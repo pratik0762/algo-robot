@@ -1206,13 +1206,13 @@ export default function StrategyPage() {
                     key={strat.id}
                     onClick={() => setSelectedStrategyId(strat.id)}
                     style={{
-                      background: isSelected ? 'rgba(37, 99, 235, 0.12)' : 'rgba(255, 255, 255, 0.02)',
-                      border: isSelected ? '1px solid #2563eb' : '1px solid var(--border-subtle)',
-                      borderRadius: 'var(--radius-lg)',
+                      background: isSelected ? '#eff6ff' : '#ffffff',
+                      border: isSelected ? '2px solid #2563eb' : '1px solid #e2e8f0',
+                      borderRadius: '12px',
                       padding: '20px',
                       cursor: 'pointer',
                       transition: 'all 0.2s ease',
-                      boxShadow: isSelected ? '0 8px 30px rgba(37, 99, 235, 0.18)' : 'none',
+                      boxShadow: isSelected ? '0 4px 14px rgba(37, 99, 235, 0.18)' : '0 1px 3px rgba(0, 0, 0, 0.05)',
                       display: 'flex',
                       flexDirection: 'column',
                       justifyContent: 'space-between',
@@ -1223,9 +1223,9 @@ export default function StrategyPage() {
                       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '8px' }}>
                         <span
                           style={{
-                            background: 'rgba(37, 99, 235, 0.18)',
-                            color: '#a5b4fc',
-                            border: '1px solid rgba(37, 99, 235, 0.35)',
+                            background: '#eff6ff',
+                            color: '#2563eb',
+                            border: '1px solid #bfdbfe',
                             padding: '2px 8px',
                             borderRadius: '4px',
                             fontSize: '0.64rem',
@@ -1237,9 +1237,9 @@ export default function StrategyPage() {
 
                         <span
                           style={{
-                            background: isActive ? 'rgba(16, 185, 129, 0.15)' : 'rgba(239, 68, 68, 0.15)',
-                            color: isActive ? '#34d399' : '#f87171',
-                            border: isActive ? '1px solid rgba(16, 185, 129, 0.3)' : '1px solid rgba(239, 68, 68, 0.3)',
+                            background: isActive ? '#ecfdf5' : '#fef2f2',
+                            color: isActive ? '#16a34a' : '#dc2626',
+                            border: isActive ? '1px solid #a7f3d0' : '1px solid #fecaca',
                             padding: '2px 8px',
                             borderRadius: '4px',
                             fontSize: '0.62rem',
@@ -1250,16 +1250,16 @@ export default function StrategyPage() {
                         </span>
                       </div>
 
-                      <h3 style={{ margin: '0 0 6px 0', fontSize: '1.05rem', fontWeight: 800, color: '#ffffff' }}>
+                      <h3 style={{ margin: '0 0 6px 0', fontSize: '1.05rem', fontWeight: 800, color: '#0f172a' }}>
                         {strat.name}
                       </h3>
 
-                      <p style={{ margin: 0, fontSize: '0.78rem', color: 'var(--text-secondary)', lineHeight: 1.4 }}>
+                      <p style={{ margin: 0, fontSize: '0.78rem', color: '#475569', lineHeight: 1.4 }}>
                         {strat.description || 'Institutional quantitative trading strategy model.'}
                       </p>
                     </div>
 
-                    <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', borderTop: '1px solid rgba(255, 255, 255, 0.05)', paddingTop: '12px', flexWrap: 'wrap', gap: '8px' }}>
+                    <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', borderTop: '1px solid #e2e8f0', paddingTop: '12px', flexWrap: 'wrap', gap: '8px' }}>
                       <span style={{ fontSize: '0.7rem', color: '#2563eb', fontWeight: 700 }}>
                         {strat.supported_instruments ? strat.supported_instruments.join(', ') : 'Stocks & F&O'}
                       </span>
@@ -1274,11 +1274,11 @@ export default function StrategyPage() {
                           }}
                           title={`Edit ${strat.name}`}
                           style={{
-                            background: 'rgba(37, 99, 235, 0.14)',
-                            border: '1px solid rgba(37, 99, 235, 0.35)',
-                            color: '#a5b4fc',
+                            background: '#eff6ff',
+                            border: '1px solid #bfdbfe',
+                            color: '#2563eb',
                             padding: '4px 9px',
-                            borderRadius: 'var(--radius-sm)',
+                            borderRadius: '6px',
                             fontSize: '0.7rem',
                             fontWeight: 700,
                             cursor: 'pointer',
@@ -1301,11 +1301,11 @@ export default function StrategyPage() {
                           }}
                           title={`Delete ${strat.name}`}
                           style={{
-                            background: 'rgba(239, 68, 68, 0.12)',
-                            border: '1px solid rgba(239, 68, 68, 0.32)',
-                            color: '#f87171',
+                            background: '#fef2f2',
+                            border: '1px solid #fecaca',
+                            color: '#dc2626',
                             padding: '4px 9px',
-                            borderRadius: 'var(--radius-sm)',
+                            borderRadius: '6px',
                             fontSize: '0.7rem',
                             fontWeight: 700,
                             cursor: 'pointer',
@@ -1369,7 +1369,7 @@ export default function StrategyPage() {
           >
             <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '20px' }}>
               <div>
-                <h2 style={{ fontSize: '1.25rem', fontWeight: 800, margin: 0, color: '#ffffff' }}>
+                <h2 style={{ fontSize: '1.25rem', fontWeight: 800, margin: 0, color: '#0f172a' }}>
                   Create New Quantitative Strategy
                 </h2>
                 <p style={{ margin: '4px 0 0 0', fontSize: '0.8rem', color: 'var(--text-secondary)' }}>
@@ -1701,7 +1701,7 @@ export default function StrategyPage() {
               }}
             >
               <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '16px' }}>
-                <h3 style={{ margin: 0, fontSize: '1.1rem', fontWeight: 800, color: '#ffffff' }}>
+                <h3 style={{ margin: 0, fontSize: '1.1rem', fontWeight: 800, color: '#0f172a' }}>
                   Backtest Simulation Desk
                 </h3>
                 <button
@@ -2125,7 +2125,7 @@ export default function StrategyPage() {
                 <Trash2 size={20} />
               </div>
               <div>
-                <h3 style={{ margin: 0, fontSize: '1.1rem', fontWeight: 800, color: '#ffffff' }}>
+                <h3 style={{ margin: 0, fontSize: '1.1rem', fontWeight: 800, color: '#0f172a' }}>
                   Delete Strategy
                 </h3>
                 <span style={{ fontSize: '0.74rem', color: '#94a3b8' }}>
