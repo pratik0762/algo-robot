@@ -320,7 +320,7 @@ function TradeSignalsContent() {
   }, [signals, viewMode, outcomeFilter, selectedStrategy, selectedCap, selectedType, selectedTimeframe, searchTerm]);
 
   return (
-    <div style={{ minHeight: '100vh', background: 'var(--bg-primary)', color: 'var(--text-primary)' }}>
+    <div style={{ minHeight: '100vh', background: '#f8fafc', color: '#0f172a' }}>
       {/* Top Barometer Strip */}
       <IndicesBarometer />
 
@@ -342,23 +342,28 @@ function TradeSignalsContent() {
             flexWrap: 'wrap',
             gap: '16px',
             marginBottom: '20px',
-            background: 'linear-gradient(135deg, rgba(15, 23, 42, 0.95), rgba(30, 41, 59, 0.7))',
-            padding: '20px 24px',
-            borderRadius: 'var(--radius-lg)',
-            border: '1px solid rgba(239, 68, 68, 0.3)',
-            boxShadow: '0 8px 32px rgba(0, 0, 0, 0.36)'
+            background: '#ffffff',
+            padding: '16px 24px',
+            borderRadius: '12px',
+            border: '1px solid #e2e8f0',
+            boxShadow: '0 1px 3px rgba(0, 0, 0, 0.05)'
           }}
         >
           <div style={{ display: 'flex', alignItems: 'center', gap: '14px', flexWrap: 'wrap' }}>
             <Link
               href="/"
-              className="btn btn-secondary"
               style={{
                 display: 'inline-flex',
                 alignItems: 'center',
                 gap: '6px',
-                fontSize: '0.8rem',
-                padding: '8px 12px',
+                fontSize: '13px',
+                padding: '7px 12px',
+                background: '#ffffff',
+                border: '1px solid #e2e8f0',
+                color: '#334155',
+                borderRadius: '8px',
+                fontWeight: 600,
+                textDecoration: 'none',
               }}
             >
               &larr; Back
@@ -366,16 +371,16 @@ function TradeSignalsContent() {
 
             <button
               onClick={() => setNavDrawerOpen(true)}
-              className="btn btn-secondary"
               style={{
                 display: 'inline-flex',
                 alignItems: 'center',
                 gap: '8px',
-                fontSize: '0.82rem',
-                padding: '8px 14px',
-                border: '1px solid rgba(16, 185, 129, 0.4)',
-                background: 'rgba(16, 185, 129, 0.1)',
-                color: '#34d399',
+                fontSize: '13px',
+                padding: '7px 14px',
+                border: '1px solid #a7f3d0',
+                background: '#ecfdf5',
+                color: '#065f46',
+                borderRadius: '8px',
                 fontWeight: 700,
                 cursor: 'pointer',
               }}
@@ -390,27 +395,27 @@ function TradeSignalsContent() {
                   width: '38px',
                   height: '38px',
                   borderRadius: '10px',
-                  background: 'linear-gradient(135deg, #ef4444 0%, #f59e0b 100%)',
+                  background: '#eff6ff',
+                  border: '1px solid #bfdbfe',
                   display: 'flex',
                   alignItems: 'center',
                   justifyContent: 'center',
-                  color: 'white',
-                  boxShadow: '0 0 16px rgba(239, 68, 68, 0.4)'
+                  color: '#2563eb'
                 }}
               >
                 <Zap size={20} />
               </div>
               <div>
                 <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-                  <h1 style={{ fontSize: '1.45rem', fontWeight: 900, margin: 0, letterSpacing: '-0.02em', color: '#ffffff' }}>
+                  <h1 style={{ fontSize: '18px', fontWeight: 800, margin: 0, letterSpacing: '-0.01em', color: '#0f172a' }}>
                     ALGORITHMIC TRADE SIGNALS
                   </h1>
                   <span
                     style={{
-                      background: 'rgba(239, 68, 68, 0.18)',
-                      border: '1px solid rgba(239, 68, 68, 0.35)',
-                      color: '#f87171',
-                      fontSize: '0.62rem',
+                      background: '#eff6ff',
+                      border: '1px solid #bfdbfe',
+                      color: '#2563eb',
+                      fontSize: '11px',
                       fontWeight: 800,
                       padding: '2px 8px',
                       borderRadius: '6px',
@@ -420,7 +425,7 @@ function TradeSignalsContent() {
                     LIVE FEED &bull; ALL CAPS
                   </span>
                 </div>
-                <div style={{ fontSize: '0.78rem', color: 'var(--text-secondary)', marginTop: '2px' }}>
+                <div style={{ fontSize: '12px', color: '#64748b', marginTop: '2px' }}>
                   Multi-Strategy High Probability Signals &bull; Large-Cap, Mid-Cap &amp; Small-Cap Universe &bull; No Charts Required
                 </div>
               </div>
@@ -434,13 +439,13 @@ function TradeSignalsContent() {
                 display: 'inline-flex',
                 alignItems: 'center',
                 gap: '8px',
-                padding: '8px 14px',
+                padding: '7px 14px',
                 borderRadius: '8px',
-                background: 'rgba(16, 185, 129, 0.12)',
-                border: '1px solid rgba(16, 185, 129, 0.35)',
-                color: '#34d399',
-                fontSize: '0.78rem',
-                fontWeight: 800,
+                background: '#ecfdf5',
+                border: '1px solid #a7f3d0',
+                color: '#065f46',
+                fontSize: '12px',
+                fontWeight: 700,
               }}
               title="Real-Time Automated Background Synchronization"
             >
@@ -492,38 +497,38 @@ function TradeSignalsContent() {
               marginBottom: '20px'
             }}
           >
-            <div style={{ background: 'var(--panel)', padding: '14px 18px', borderRadius: '12px', border: '1px solid rgba(16, 185, 129, 0.3)' }}>
-              <div style={{ fontSize: '0.70rem', color: 'var(--text-muted)', textTransform: 'uppercase', fontWeight: 700 }}>
+            <div style={{ background: '#ffffff', padding: '14px 18px', borderRadius: '12px', border: '1px solid #bbf7d0', boxShadow: '0 1px 3px rgba(0, 0, 0, 0.05)' }}>
+              <div style={{ fontSize: '11px', color: '#64748b', textTransform: 'uppercase', fontWeight: 700 }}>
                 Active BUY Signals
               </div>
-              <div style={{ fontSize: '1.4rem', fontWeight: 900, color: '#34d399', marginTop: '4px' }}>
+              <div style={{ fontSize: '20px', fontWeight: 800, color: '#16a34a', marginTop: '4px' }}>
                 {summary.buy_count} Setups
               </div>
             </div>
 
-            <div style={{ background: 'var(--panel)', padding: '14px 18px', borderRadius: '12px', border: '1px solid rgba(239, 68, 68, 0.3)' }}>
-              <div style={{ fontSize: '0.70rem', color: 'var(--text-muted)', textTransform: 'uppercase', fontWeight: 700 }}>
+            <div style={{ background: '#ffffff', padding: '14px 18px', borderRadius: '12px', border: '1px solid #fecaca', boxShadow: '0 1px 3px rgba(0, 0, 0, 0.05)' }}>
+              <div style={{ fontSize: '11px', color: '#64748b', textTransform: 'uppercase', fontWeight: 700 }}>
                 Active SELL Signals
               </div>
-              <div style={{ fontSize: '1.4rem', fontWeight: 900, color: '#f87171', marginTop: '4px' }}>
+              <div style={{ fontSize: '20px', fontWeight: 800, color: '#dc2626', marginTop: '4px' }}>
                 {summary.sell_count} Setups
               </div>
             </div>
 
-            <div style={{ background: 'var(--panel)', padding: '14px 18px', borderRadius: '12px', border: '1px solid rgba(37, 99, 235, 0.3)' }}>
-              <div style={{ fontSize: '0.70rem', color: 'var(--text-muted)', textTransform: 'uppercase', fontWeight: 700 }}>
+            <div style={{ background: '#ffffff', padding: '14px 18px', borderRadius: '12px', border: '1px solid #bfdbfe', boxShadow: '0 1px 3px rgba(0, 0, 0, 0.05)' }}>
+              <div style={{ fontSize: '11px', color: '#64748b', textTransform: 'uppercase', fontWeight: 700 }}>
                 Large-Cap Signals
               </div>
-              <div style={{ fontSize: '1.4rem', fontWeight: 900, color: '#a5b4fc', marginTop: '4px' }}>
+              <div style={{ fontSize: '20px', fontWeight: 800, color: '#2563eb', marginTop: '4px' }}>
                 {summary.large_cap_count} Stocks
               </div>
             </div>
 
-            <div style={{ background: 'var(--panel)', padding: '14px 18px', borderRadius: '12px', border: '1px solid rgba(245, 158, 11, 0.3)' }}>
-              <div style={{ fontSize: '0.70rem', color: 'var(--text-muted)', textTransform: 'uppercase', fontWeight: 700 }}>
+            <div style={{ background: '#ffffff', padding: '14px 18px', borderRadius: '12px', border: '1px solid #fde68a', boxShadow: '0 1px 3px rgba(0, 0, 0, 0.05)' }}>
+              <div style={{ fontSize: '11px', color: '#64748b', textTransform: 'uppercase', fontWeight: 700 }}>
                 Mid &amp; Small-Cap Signals
               </div>
-              <div style={{ fontSize: '1.4rem', fontWeight: 900, color: '#fbbf24', marginTop: '4px' }}>
+              <div style={{ fontSize: '20px', fontWeight: 800, color: '#d97706', marginTop: '4px' }}>
                 {summary.mid_cap_count + summary.small_cap_count} Stocks
               </div>
             </div>
@@ -533,9 +538,9 @@ function TradeSignalsContent() {
         {/* Capital Protection & NSE Data Feed Protocol Banner */}
         <div
           style={{
-            background: 'linear-gradient(135deg, rgba(16, 185, 129, 0.12) 0%, rgba(15, 23, 42, 0.8) 100%)',
-            border: '1px solid rgba(16, 185, 129, 0.35)',
-            borderRadius: 'var(--radius-lg)',
+            background: '#ecfdf5',
+            border: '1px solid #a7f3d0',
+            borderRadius: '12px',
             padding: '16px 20px',
             marginBottom: '20px',
             display: 'flex',
@@ -543,7 +548,7 @@ function TradeSignalsContent() {
             justifyContent: 'space-between',
             flexWrap: 'wrap',
             gap: '14px',
-            boxShadow: '0 4px 20px rgba(0, 0, 0, 0.25)'
+            boxShadow: '0 1px 3px rgba(0, 0, 0, 0.05)'
           }}
         >
           <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
@@ -552,38 +557,37 @@ function TradeSignalsContent() {
                 width: '36px',
                 height: '36px',
                 borderRadius: '8px',
-                background: 'rgba(16, 185, 129, 0.2)',
-                border: '1px solid rgba(16, 185, 129, 0.4)',
+                background: '#d1fae5',
+                border: '1px solid #a7f3d0',
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'center',
-                color: '#34d399',
-                flexShrink: 0
+                color: '#065f46'
               }}
             >
               <ShieldCheck size={20} />
             </div>
             <div>
               <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap' }}>
-                <span style={{ fontSize: '0.88rem', fontWeight: 900, color: '#ffffff', letterSpacing: '-0.01em' }}>
-                  NSE OFFICIAL CHART &amp; LIVE FEED VERIFICATION ENGINE
+                <span style={{ fontSize: '14px', fontWeight: 800, color: '#065f46', letterSpacing: '-0.01em' }}>
+                  NSE OFFICIAL CHART & LIVE FEED VERIFICATION ENGINE
                 </span>
-                <span style={{ background: 'rgba(16, 185, 129, 0.2)', color: '#34d399', fontSize: '0.62rem', fontWeight: 800, padding: '2px 8px', borderRadius: '4px', border: '1px solid rgba(16, 185, 129, 0.4)' }}>
+                <span style={{ background: '#ffffff', color: '#065f46', fontSize: '11px', fontWeight: 800, padding: '2px 8px', borderRadius: '4px', border: '1px solid #a7f3d0' }}>
                   CAPITAL PROTECTION ACTIVE
                 </span>
-                <span style={{ background: 'rgba(56, 189, 248, 0.15)', color: '#38bdf8', fontSize: '0.62rem', fontWeight: 800, padding: '2px 8px', borderRadius: '4px', border: '1px solid rgba(56, 189, 248, 0.4)' }}>
+                <span style={{ background: '#eff6ff', color: '#2563eb', fontSize: '11px', fontWeight: 800, padding: '2px 8px', borderRadius: '4px', border: '1px solid #bfdbfe' }}>
                   MIN 1:2 RISK-TO-REWARD
                 </span>
               </div>
-              <div style={{ fontSize: '0.74rem', color: 'var(--text-secondary)', marginTop: '3px', lineHeight: 1.4 }}>
-                Every algorithmic setup is derived from real-time NSE price action &amp; multi-timeframe indicators with a non-negotiable <strong>Hard Stop-Loss</strong>. Always observe risk rules to prevent capital drawdown.
+              <div style={{ fontSize: '12px', color: '#047857', marginTop: '3px', lineHeight: 1.4 }}>
+                Every algorithmic setup is derived from real-time NSE price action & multi-timeframe indicators with a non-negotiable <strong>Hard Stop-Loss</strong>. Always observe risk rules to prevent capital drawdown.
               </div>
             </div>
           </div>
 
           <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-            <span style={{ fontSize: '0.70rem', color: '#94a3b8' }}>Risk Cap:</span>
-            <span style={{ background: 'rgba(239, 68, 68, 0.15)', color: '#f87171', border: '1px solid rgba(239, 68, 68, 0.35)', padding: '3px 8px', borderRadius: '6px', fontSize: '0.70rem', fontWeight: 800 }}>
+            <span style={{ fontSize: '12px', color: '#64748b' }}>Risk Cap:</span>
+            <span style={{ background: '#fef2f2', color: '#dc2626', border: '1px solid #fecaca', padding: '3px 8px', borderRadius: '6px', fontSize: '12px', fontWeight: 800 }}>
               Max 1.5% Loss / Trade
             </span>
           </div>
@@ -598,10 +602,11 @@ function TradeSignalsContent() {
             flexWrap: 'wrap',
             gap: '12px',
             marginBottom: '16px',
-            background: 'rgba(15, 23, 42, 0.75)',
-            border: '1px solid rgba(255, 255, 255, 0.08)',
+            background: '#ffffff',
+            border: '1px solid #e2e8f0',
             borderRadius: '12px',
-            padding: '10px 16px'
+            padding: '10px 16px',
+            boxShadow: '0 1px 3px rgba(0, 0, 0, 0.05)'
           }}
         >
           <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap' }}>
@@ -613,17 +618,16 @@ function TradeSignalsContent() {
                 gap: '8px',
                 padding: '8px 16px',
                 borderRadius: '8px',
-                fontSize: '0.8rem',
+                fontSize: '13px',
                 fontWeight: viewMode === 'ACTIVE' ? 800 : 600,
-                background: viewMode === 'ACTIVE' ? 'linear-gradient(135deg, #059669 0%, #10b981 100%)' : 'rgba(255, 255, 255, 0.04)',
-                border: viewMode === 'ACTIVE' ? '1px solid #34d399' : '1px solid rgba(255, 255, 255, 0.08)',
-                color: viewMode === 'ACTIVE' ? '#ffffff' : 'var(--text-secondary)',
+                background: viewMode === 'ACTIVE' ? '#ecfdf5' : '#f8fafc',
+                border: viewMode === 'ACTIVE' ? '1px solid #a7f3d0' : '1px solid #e2e8f0',
+                color: viewMode === 'ACTIVE' ? '#065f46' : '#64748b',
                 cursor: 'pointer',
-                boxShadow: viewMode === 'ACTIVE' ? '0 0 14px rgba(16, 185, 129, 0.35)' : 'none',
                 transition: 'all 0.15s ease'
               }}
             >
-              <span style={{ width: '8px', height: '8px', borderRadius: '50%', background: '#34d399', boxShadow: '0 0 8px #34d399' }} />
+              <span style={{ width: '8px', height: '8px', borderRadius: '50%', background: '#10b981' }} />
               <span>Active Signals (Live Desk)</span>
             </button>
 
@@ -635,13 +639,12 @@ function TradeSignalsContent() {
                 gap: '8px',
                 padding: '8px 16px',
                 borderRadius: '8px',
-                fontSize: '0.8rem',
+                fontSize: '13px',
                 fontWeight: viewMode === 'ALL' ? 800 : 600,
-                background: viewMode === 'ALL' ? 'linear-gradient(135deg, #1d4ed8 0%, #2563eb 100%)' : 'rgba(255, 255, 255, 0.04)',
-                border: viewMode === 'ALL' ? '1px solid #818cf8' : '1px solid rgba(255, 255, 255, 0.08)',
-                color: viewMode === 'ALL' ? '#ffffff' : 'var(--text-secondary)',
+                background: viewMode === 'ALL' ? '#eff6ff' : '#f8fafc',
+                border: viewMode === 'ALL' ? '1px solid #bfdbfe' : '1px solid #e2e8f0',
+                color: viewMode === 'ALL' ? '#2563eb' : '#64748b',
                 cursor: 'pointer',
-                boxShadow: viewMode === 'ALL' ? '0 0 14px rgba(37, 99, 235, 0.35)' : 'none',
                 transition: 'all 0.15s ease'
               }}
             >
@@ -657,13 +660,12 @@ function TradeSignalsContent() {
                 gap: '8px',
                 padding: '8px 16px',
                 borderRadius: '8px',
-                fontSize: '0.8rem',
+                fontSize: '13px',
                 fontWeight: viewMode === 'ARCHIVED' ? 800 : 600,
-                background: viewMode === 'ARCHIVED' ? 'linear-gradient(135deg, #475569 0%, #64748b 100%)' : 'rgba(255, 255, 255, 0.04)',
-                border: viewMode === 'ARCHIVED' ? '1px solid #94a3b8' : '1px solid rgba(255, 255, 255, 0.08)',
-                color: viewMode === 'ARCHIVED' ? '#ffffff' : 'var(--text-secondary)',
+                background: viewMode === 'ARCHIVED' ? '#f1f5f9' : '#f8fafc',
+                border: viewMode === 'ARCHIVED' ? '1px solid #cbd5e1' : '1px solid #e2e8f0',
+                color: viewMode === 'ARCHIVED' ? '#334155' : '#64748b',
                 cursor: 'pointer',
-                boxShadow: viewMode === 'ARCHIVED' ? '0 0 14px rgba(148, 163, 184, 0.35)' : 'none',
                 transition: 'all 0.15s ease'
               }}
             >
@@ -672,17 +674,17 @@ function TradeSignalsContent() {
             </button>
           </div>
 
-          <div style={{ display: 'flex', alignItems: 'center', gap: '8px', fontSize: '0.74rem' }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '8px', fontSize: '12px' }}>
             {viewMode === 'ACTIVE' ? (
-              <span style={{ color: '#34d399', fontWeight: 700 }}>
+              <span style={{ color: '#065f46', fontWeight: 700 }}>
                 ⚡ Focused Live Desk &bull; Old, closed &amp; expired setups hidden by default
               </span>
             ) : viewMode === 'ALL' ? (
-              <span style={{ color: '#818cf8', fontWeight: 700 }}>
+              <span style={{ color: '#2563eb', fontWeight: 700 }}>
                 📜 Immutable Signal Ledger &bull; Full historical audit trail with MFE/MAE excursions
               </span>
             ) : (
-              <span style={{ color: '#94a3b8', fontWeight: 700 }}>
+              <span style={{ color: '#64748b', fontWeight: 700 }}>
                 🗄️ Past session archived signals &bull; Preserved indefinitely
               </span>
             )}
@@ -692,17 +694,18 @@ function TradeSignalsContent() {
         {/* Filter Controls Panel */}
         <div
           style={{
-            background: 'var(--panel)',
-            border: '1px solid var(--border-subtle)',
-            borderRadius: 'var(--radius-lg)',
+            background: '#ffffff',
+            border: '1px solid #e2e8f0',
+            borderRadius: '12px',
             padding: '18px 20px',
-            marginBottom: '20px'
+            marginBottom: '20px',
+            boxShadow: '0 1px 3px rgba(0, 0, 0, 0.05)'
           }}
         >
           {/* Strategy Selection Filter (Extensible - Full wrapping, zero text cut-off) */}
           <div style={{ marginBottom: '16px' }}>
             <div style={{ marginBottom: '10px' }}>
-              <span style={{ fontSize: '0.75rem', fontWeight: 800, color: 'var(--text-muted)', textTransform: 'uppercase', letterSpacing: '0.04em' }}>
+              <span style={{ fontSize: '11px', fontWeight: 800, color: '#64748b', textTransform: 'uppercase', letterSpacing: '0.04em' }}>
                 FILTER BY QUANT STRATEGY ({strategies.length} Strategies Supported)
               </span>
             </div>
@@ -729,19 +732,19 @@ function TradeSignalsContent() {
                       fontSize: '0.78rem',
                       fontWeight: isActive ? 800 : 600,
                       background: isActive
-                        ? 'linear-gradient(135deg, #1d4ed8 0%, #2563eb 100%)'
+                        ? '#2563eb'
                         : isCustom
-                        ? 'rgba(16, 185, 129, 0.08)'
-                        : 'rgba(255, 255, 255, 0.04)',
+                        ? '#ecfdf5'
+                        : '#f8fafc',
                       border: isActive
-                        ? '1px solid #818cf8'
+                        ? '1px solid #2563eb'
                         : isCustom
-                        ? '1px solid rgba(16, 185, 129, 0.3)'
-                        : '1px solid rgba(255, 255, 255, 0.08)',
-                      color: isActive ? '#ffffff' : isCustom ? '#34d399' : 'var(--text-secondary)',
+                        ? '1px solid #a7f3d0'
+                        : '1px solid #e2e8f0',
+                      color: isActive ? '#ffffff' : isCustom ? '#065f46' : '#475569',
                       cursor: 'pointer',
                       transition: 'all 0.15s ease',
-                      boxShadow: isActive ? '0 0 14px rgba(37, 99, 235, 0.4)' : 'none',
+                      boxShadow: isActive ? '0 1px 3px rgba(37, 99, 235, 0.3)' : 'none',
                       display: 'inline-flex',
                       alignItems: 'center',
                       gap: '6px',
@@ -754,7 +757,7 @@ function TradeSignalsContent() {
                       <span
                         style={{
                           background: 'rgba(16, 185, 129, 0.25)',
-                          color: '#34d399',
+                          color: '#16a34a',
                           fontSize: '0.62rem',
                           padding: '1px 5px',
                           borderRadius: '4px',
@@ -776,9 +779,9 @@ function TradeSignalsContent() {
                   borderRadius: '8px',
                   fontSize: '0.78rem',
                   fontWeight: 700,
-                  background: 'rgba(37, 99, 235, 0.1)',
-                  border: '1px dashed rgba(37, 99, 235, 0.4)',
-                  color: '#a5b4fc',
+                  background: '#eff6ff',
+                  border: '1px dashed #bfdbfe',
+                  color: '#2563eb',
                   textDecoration: 'none',
                   display: 'inline-flex',
                   alignItems: 'center',
@@ -799,7 +802,7 @@ function TradeSignalsContent() {
           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '14px' }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: '12px', flexWrap: 'wrap' }}>
               {/* Market Cap Pill Filters */}
-              <div style={{ display: 'flex', alignItems: 'center', gap: '6px', background: 'rgba(255, 255, 255, 0.03)', padding: '4px', borderRadius: '8px', border: '1px solid rgba(255, 255, 255, 0.08)' }}>
+              <div style={{ display: 'flex', alignItems: 'center', gap: '6px', background: '#f1f5f9', padding: '4px', borderRadius: '8px', border: '1px solid #e2e8f0' }}>
                 {[
                   { id: 'ALL', label: 'All Caps' },
                   { id: 'LARGE_CAP', label: 'Large-Cap' },
@@ -817,7 +820,7 @@ function TradeSignalsContent() {
                         fontSize: '0.74rem',
                         fontWeight: isActive ? 800 : 500,
                         background: isActive ? '#2563eb' : 'transparent',
-                        color: isActive ? '#ffffff' : 'var(--text-secondary)',
+                        color: isActive ? '#ffffff' : '#64748b',
                         border: 'none',
                         cursor: 'pointer',
                       }}
@@ -829,7 +832,7 @@ function TradeSignalsContent() {
               </div>
 
               {/* BUY / SELL Action Filter */}
-              <div style={{ display: 'flex', alignItems: 'center', gap: '6px', background: 'rgba(255, 255, 255, 0.03)', padding: '4px', borderRadius: '8px', border: '1px solid rgba(255, 255, 255, 0.08)' }}>
+              <div style={{ display: 'flex', alignItems: 'center', gap: '6px', background: '#f1f5f9', padding: '4px', borderRadius: '8px', border: '1px solid #e2e8f0' }}>
                 {[
                   { id: 'ALL', label: 'All Signals' },
                   { id: 'BUY', label: 'BUY Only' },
@@ -850,7 +853,7 @@ function TradeSignalsContent() {
                         fontSize: '0.74rem',
                         fontWeight: isActive ? 800 : 500,
                         background: isActive ? activeBg : 'transparent',
-                        color: isActive ? '#ffffff' : 'var(--text-secondary)',
+                        color: isActive ? '#ffffff' : '#64748b',
                         border: 'none',
                         cursor: 'pointer',
                       }}
@@ -862,7 +865,7 @@ function TradeSignalsContent() {
               </div>
 
               {/* Timeframe Filter Pills */}
-              <div style={{ display: 'flex', alignItems: 'center', gap: '6px', background: 'rgba(255, 255, 255, 0.03)', padding: '4px', borderRadius: '8px', border: '1px solid rgba(255, 255, 255, 0.08)' }}>
+              <div style={{ display: 'flex', alignItems: 'center', gap: '6px', background: '#f1f5f9', padding: '4px', borderRadius: '8px', border: '1px solid #e2e8f0' }}>
                 {[
                   { id: 'ALL', label: 'All Timeframes' },
                   { id: '5m', label: '5m' },
@@ -881,7 +884,7 @@ function TradeSignalsContent() {
                         fontSize: '0.74rem',
                         fontWeight: isActive ? 800 : 500,
                         background: isActive ? '#0284c7' : 'transparent',
-                        color: isActive ? '#ffffff' : 'var(--text-secondary)',
+                        color: isActive ? '#ffffff' : '#64748b',
                         border: 'none',
                         cursor: 'pointer',
                       }}
@@ -894,8 +897,8 @@ function TradeSignalsContent() {
 
               {/* Phase 5: Date Range Filter (Visible in Trade History / Archived views) */}
               {viewMode !== 'ACTIVE' && (
-                <div style={{ display: 'flex', alignItems: 'center', gap: '6px', background: 'rgba(255, 255, 255, 0.03)', padding: '4px', borderRadius: '8px', border: '1px solid rgba(255, 255, 255, 0.08)' }}>
-                  <span style={{ fontSize: '0.68rem', color: 'var(--text-muted)', paddingLeft: '4px', fontWeight: 700 }}>DATE:</span>
+                <div style={{ display: 'flex', alignItems: 'center', gap: '6px', background: '#f1f5f9', padding: '4px', borderRadius: '8px', border: '1px solid #e2e8f0' }}>
+                  <span style={{ fontSize: '0.68rem', color: '#64748b', paddingLeft: '4px', fontWeight: 700 }}>DATE:</span>
                   {[
                     { id: 'today', label: 'Today' },
                     { id: 'yesterday', label: 'Yesterday' },
@@ -914,7 +917,7 @@ function TradeSignalsContent() {
                           fontSize: '0.74rem',
                           fontWeight: isActive ? 800 : 500,
                           background: isActive ? '#2563eb' : 'transparent',
-                          color: isActive ? '#ffffff' : 'var(--text-secondary)',
+                          color: isActive ? '#ffffff' : '#64748b',
                           border: 'none',
                           cursor: 'pointer',
                         }}
@@ -928,8 +931,8 @@ function TradeSignalsContent() {
 
               {/* Phase 5: Outcome / Status Filter (Visible in Trade History / Archived views) */}
               {viewMode !== 'ACTIVE' && (
-                <div style={{ display: 'flex', alignItems: 'center', gap: '6px', background: 'rgba(255, 255, 255, 0.03)', padding: '4px', borderRadius: '8px', border: '1px solid rgba(255, 255, 255, 0.08)' }}>
-                  <span style={{ fontSize: '0.68rem', color: 'var(--text-muted)', paddingLeft: '4px', fontWeight: 700 }}>OUTCOME:</span>
+                <div style={{ display: 'flex', alignItems: 'center', gap: '6px', background: '#f1f5f9', padding: '4px', borderRadius: '8px', border: '1px solid #e2e8f0' }}>
+                  <span style={{ fontSize: '0.68rem', color: '#64748b', paddingLeft: '4px', fontWeight: 700 }}>OUTCOME:</span>
                   {[
                     { id: 'ALL', label: 'All Outcomes' },
                     { id: 'TARGET_1_HIT', label: 'Target 1 Hit' },
@@ -954,7 +957,7 @@ function TradeSignalsContent() {
                           fontSize: '0.74rem',
                           fontWeight: isActive ? 800 : 500,
                           background: isActive ? activeBg : 'transparent',
-                          color: isActive ? '#ffffff' : 'var(--text-secondary)',
+                          color: isActive ? '#ffffff' : '#64748b',
                           border: 'none',
                           cursor: 'pointer',
                         }}
@@ -969,7 +972,7 @@ function TradeSignalsContent() {
 
             {/* Search Input */}
             <div style={{ position: 'relative', minWidth: '260px' }}>
-              <Search size={14} style={{ position: 'absolute', left: '12px', top: '50%', transform: 'translateY(-50%)', color: 'var(--text-muted)' }} />
+              <Search size={14} style={{ position: 'absolute', left: '12px', top: '50%', transform: 'translateY(-50%)', color: '#64748b' }} />
               <input
                 type="text"
                 value={searchTerm}
@@ -997,10 +1000,10 @@ function TradeSignalsContent() {
             style={{
               marginBottom: '20px',
               padding: '16px 20px',
-              background: 'linear-gradient(135deg, rgba(30, 41, 59, 0.7) 0%, rgba(15, 23, 42, 0.88) 100%)',
-              border: '1px solid rgba(37, 99, 235, 0.35)',
+              background: '#f8fafc',
+              border: '1px solid #e2e8f0',
               borderRadius: '12px',
-              boxShadow: '0 4px 20px rgba(0, 0, 0, 0.25)'
+              boxShadow: '0 1px 3px rgba(0, 0, 0, 0.05)'
             }}
           >
             {/* Strategy Header Strip */}
@@ -1018,18 +1021,18 @@ function TradeSignalsContent() {
                       {activeStrategyObj.badge}
                     </span>
                     {activeStrategyObj.is_custom && (
-                      <span style={{ background: 'rgba(16, 185, 129, 0.25)', border: '1px solid #10b981', color: '#34d399', fontSize: '0.64rem', fontWeight: 900, padding: '2px 8px', borderRadius: '4px' }}>
+                      <span style={{ background: 'rgba(16, 185, 129, 0.25)', border: '1px solid #10b981', color: '#16a34a', fontSize: '0.64rem', fontWeight: 900, padding: '2px 8px', borderRadius: '4px' }}>
                         FORMULATED CUSTOM
                       </span>
                     )}
-                    <span style={{ background: 'rgba(56, 189, 248, 0.15)', border: '1px solid rgba(56, 189, 248, 0.35)', color: '#38bdf8', fontSize: '0.64rem', fontWeight: 800, padding: '2px 8px', borderRadius: '4px' }}>
+                    <span style={{ background: 'rgba(56, 189, 248, 0.15)', border: '1px solid rgba(56, 189, 248, 0.35)', color: '#0284c7', fontSize: '0.64rem', fontWeight: 800, padding: '2px 8px', borderRadius: '4px' }}>
                       v{activeStrategyObj.version || '1.0.0'}
                     </span>
-                    <span style={{ background: 'rgba(16, 185, 129, 0.15)', border: '1px solid rgba(16, 185, 129, 0.35)', color: '#34d399', fontSize: '0.64rem', fontWeight: 800, padding: '2px 8px', borderRadius: '4px' }}>
+                    <span style={{ background: 'rgba(16, 185, 129, 0.15)', border: '1px solid rgba(16, 185, 129, 0.35)', color: '#16a34a', fontSize: '0.64rem', fontWeight: 800, padding: '2px 8px', borderRadius: '4px' }}>
                       WIN RATE: {activeStrategyObj.win_rate || '70%'}
                     </span>
                   </div>
-                  <div style={{ fontSize: '0.75rem', color: 'var(--text-muted)', marginTop: '2px' }}>
+                  <div style={{ fontSize: '0.75rem', color: '#64748b', marginTop: '2px' }}>
                     {activeStrategyObj.description || activeStrategyObj.trading_objective || 'Quantitative algorithm formulated and active on the Strategy Desk.'}
                   </div>
                 </div>
@@ -1077,10 +1080,10 @@ function TradeSignalsContent() {
             </div>
 
             {/* Formulated Components Summary Grid */}
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: '10px', marginTop: '12px', paddingTop: '12px', borderTop: '1px solid rgba(255, 255, 255, 0.08)' }}>
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: '10px', marginTop: '12px', paddingTop: '12px', borderTop: '1px solid #e2e8f0' }}>
               {/* 1. Indicators */}
-              <div style={{ background: 'rgba(0, 0, 0, 0.25)', borderRadius: '8px', padding: '10px 12px', border: '1px solid rgba(255, 255, 255, 0.05)' }}>
-                <div style={{ fontSize: '0.68rem', fontWeight: 800, color: '#a5b4fc', textTransform: 'uppercase', marginBottom: '6px' }}>
+              <div style={{ background: '#ffffff', borderRadius: '8px', padding: '10px 12px', border: '1px solid #e2e8f0' }}>
+                <div style={{ fontSize: '0.68rem', fontWeight: 800, color: '#2563eb', textTransform: 'uppercase', marginBottom: '6px' }}>
                   Configured Technical Indicators ({activeStrategyObj.indicators?.length || 0})
                 </div>
                 <div style={{ display: 'flex', flexWrap: 'wrap', gap: '6px' }}>
@@ -1108,40 +1111,40 @@ function TradeSignalsContent() {
                       );
                     })
                   ) : (
-                    <span style={{ fontSize: '0.72rem', color: 'var(--text-muted)' }}>Multi-indicator quantitative model</span>
+                    <span style={{ fontSize: '0.72rem', color: '#64748b' }}>Multi-indicator quantitative model</span>
                   )}
                 </div>
               </div>
 
               {/* 2. Formulated Conditions */}
-              <div style={{ background: 'rgba(0, 0, 0, 0.25)', borderRadius: '8px', padding: '10px 12px', border: '1px solid rgba(255, 255, 255, 0.05)' }}>
-                <div style={{ fontSize: '0.68rem', fontWeight: 800, color: '#34d399', textTransform: 'uppercase', marginBottom: '6px' }}>
+              <div style={{ background: '#ffffff', borderRadius: '8px', padding: '10px 12px', border: '1px solid #e2e8f0' }}>
+                <div style={{ fontSize: '0.68rem', fontWeight: 800, color: '#16a34a', textTransform: 'uppercase', marginBottom: '6px' }}>
                   Formulated Entry Logic
                 </div>
                 <div style={{ fontSize: '0.72rem', color: 'var(--text-secondary)', lineHeight: 1.4 }}>
                   {activeStrategyObj.buy_conditions && activeStrategyObj.buy_conditions.length > 0 ? (
                     <div>
-                      <strong style={{ color: '#34d399' }}>BUY:</strong> {activeStrategyObj.buy_conditions[0]}
+                      <strong style={{ color: '#16a34a' }}>BUY:</strong> {activeStrategyObj.buy_conditions[0]}
                     </div>
                   ) : null}
                   {activeStrategyObj.sell_conditions && activeStrategyObj.sell_conditions.length > 0 ? (
                     <div style={{ marginTop: '3px' }}>
-                      <strong style={{ color: '#f87171' }}>SELL:</strong> {activeStrategyObj.sell_conditions[0]}
+                      <strong style={{ color: '#dc2626' }}>SELL:</strong> {activeStrategyObj.sell_conditions[0]}
                     </div>
                   ) : null}
                 </div>
               </div>
 
               {/* 3. Risk & Target Model */}
-              <div style={{ background: 'rgba(0, 0, 0, 0.25)', borderRadius: '8px', padding: '10px 12px', border: '1px solid rgba(255, 255, 255, 0.05)' }}>
-                <div style={{ fontSize: '0.68rem', fontWeight: 800, color: '#fbbf24', textTransform: 'uppercase', marginBottom: '6px' }}>
+              <div style={{ background: '#ffffff', borderRadius: '8px', padding: '10px 12px', border: '1px solid #e2e8f0' }}>
+                <div style={{ fontSize: '0.68rem', fontWeight: 800, color: '#d97706', textTransform: 'uppercase', marginBottom: '6px' }}>
                   Capital Protection & Targets
                 </div>
                 <div style={{ fontSize: '0.72rem', color: 'var(--text-secondary)', lineHeight: 1.4 }}>
                   <div>
-                    <strong style={{ color: '#fbbf24' }}>R:R Ratio:</strong> {activeStrategyObj.risk_reward || '1 : 2.0 minimum'}
+                    <strong style={{ color: '#d97706' }}>R:R Ratio:</strong> {activeStrategyObj.risk_reward || '1 : 2.0 minimum'}
                   </div>
-                  <div style={{ marginTop: '2px', color: 'var(--text-muted)' }}>
+                  <div style={{ marginTop: '2px', color: '#64748b' }}>
                     {activeStrategyObj.stop_loss_logic ? activeStrategyObj.stop_loss_logic.slice(0, 95) + '...' : 'Dynamic ATR Stop Loss buffer with 1:2 R:R profit target.'}
                   </div>
                 </div>
@@ -1151,9 +1154,9 @@ function TradeSignalsContent() {
         )}
 
         {/* Header Results Count Strip */}
-        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '14px', fontSize: '0.78rem', color: 'var(--text-muted)' }}>
+        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '14px', fontSize: '0.78rem', color: '#64748b' }}>
           <div>
-            Showing <strong style={{ color: '#ffffff' }}>{filteredSignals.length}</strong> {viewMode === 'ACTIVE' ? 'active live setups (closed hidden)' : viewMode === 'ALL' ? 'historical ledger signals' : 'archived signals'}
+            Showing <strong style={{ color: '#0f172a' }}>{filteredSignals.length}</strong> {viewMode === 'ACTIVE' ? 'active live setups (closed hidden)' : viewMode === 'ALL' ? 'historical ledger signals' : 'archived signals'}
             {selectedStrategy !== 'all' && <span> for <strong>{strategies.find(s => s.id === selectedStrategy)?.name}</strong></span>}
             {selectedCap !== 'ALL' && <span> in <strong>{selectedCap.replace('_', ' ')}</strong></span>}
             {viewMode !== 'ACTIVE' && <span> &bull; Date: <strong>{dateRange.replace('_', ' ').toUpperCase()}</strong></span>}
@@ -1167,14 +1170,14 @@ function TradeSignalsContent() {
 
         {/* Signals List - Rendered in the exact format of the attached screenshot */}
         {loading ? (
-          <div style={{ padding: '48px 0', textAlign: 'center', color: 'var(--text-muted)' }}>
+          <div style={{ padding: '48px 0', textAlign: 'center', color: '#64748b' }}>
             <RefreshCw size={24} className="pulse-indicator" color="#2563eb" style={{ margin: '0 auto 12px auto' }} />
             <div>Loading live algorithmic trade signals...</div>
           </div>
         ) : filteredSignals.length === 0 ? (
-          <div style={{ padding: '44px 24px', textAlign: 'center', background: 'var(--panel)', borderRadius: '12px', border: '1px solid var(--border-subtle)' }}>
+          <div style={{ padding: '44px 24px', textAlign: 'center', background: '#ffffff', borderRadius: '12px', border: '1px dashed #cbd5e1', boxShadow: '0 1px 3px rgba(0, 0, 0, 0.05)' }}>
             <Activity size={32} color="#2563eb" style={{ margin: '0 auto 12px auto' }} />
-            <h3 style={{ margin: '0 0 6px 0', fontSize: '1.05rem', color: '#ffffff' }}>
+            <h3 style={{ margin: '0 0 6px 0', fontSize: '16px', fontWeight: 800, color: '#0f172a' }}>
               {activeStrategyObj ? `No Active Signals for "${activeStrategyObj.name}"` : 'No Trade Signals Found'}
             </h3>
             <p style={{ margin: '0 auto 16px auto', fontSize: '0.8rem', color: 'var(--text-secondary)', maxWidth: '580px', lineHeight: 1.5 }}>
@@ -1233,17 +1236,13 @@ function TradeSignalsContent() {
                 <div
                   key={sig.id}
                   style={{
-                    background: isBuy
-                      ? 'linear-gradient(135deg, rgba(16, 185, 129, 0.16) 0%, rgba(5, 150, 105, 0.06) 100%)'
-                      : isSell
-                      ? 'linear-gradient(135deg, rgba(239, 68, 68, 0.16) 0%, rgba(185, 28, 28, 0.06) 100%)'
-                      : 'linear-gradient(135deg, rgba(51, 65, 85, 0.2) 0%, rgba(30, 41, 59, 0.1) 100%)',
+                    background: '#ffffff',
                     border: isBuy
-                      ? '1px solid rgba(16, 185, 129, 0.45)'
+                      ? '1px solid #bbf7d0'
                       : isSell
-                      ? '1px solid rgba(239, 68, 68, 0.45)'
-                      : '1px solid rgba(255, 255, 255, 0.1)',
-                    borderRadius: 'var(--radius-md)',
+                      ? '1px solid #fecaca'
+                      : '1px solid #e2e8f0',
+                    borderRadius: '12px',
                     padding: '16px 20px',
                     display: 'flex',
                     alignItems: 'center',
@@ -1263,14 +1262,13 @@ function TradeSignalsContent() {
                       style={{
                         padding: '8px 16px',
                         borderRadius: '8px',
-                        background: isBuy ? '#10b981' : isSell ? '#ef4444' : '#475569',
-                        color: 'white',
-                        fontWeight: 900,
-                        fontSize: '1.05rem',
+                        background: isBuy ? '#16a34a' : isSell ? '#dc2626' : '#64748b',
+                        color: '#ffffff',
+                        fontWeight: 800,
+                        fontSize: '15px',
                         display: 'flex',
                         alignItems: 'center',
                         gap: '6px',
-                        boxShadow: isBuy ? '0 0 16px rgba(16, 185, 129, 0.4)' : '0 0 16px rgba(239, 68, 68, 0.4)',
                         flexShrink: 0,
                       }}
                     >
@@ -1290,9 +1288,9 @@ function TradeSignalsContent() {
                       <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '6px', flexWrap: 'wrap' }}>
                         <span
                           style={{
-                            background: 'rgba(37, 99, 235, 0.22)',
-                            border: '1px solid rgba(129, 140, 248, 0.5)',
-                            color: '#e0e7ff',
+                            background: '#eff6ff',
+                            border: '1px solid #bfdbfe',
+                            color: '#2563eb',
                             fontSize: '0.72rem',
                             fontWeight: 800,
                             padding: '2px 8px',
@@ -1303,14 +1301,14 @@ function TradeSignalsContent() {
                           }}
                         >
                           <Zap size={12} color="#a5b4fc" />
-                          <span>STRATEGY: <strong style={{ color: '#ffffff' }}>{sig.strategy_name}</strong></span>
+                          <span>STRATEGY: <strong style={{ color: '#0f172a' }}>{sig.strategy_name}</strong></span>
                         </span>
 
                         <span
                           style={{
-                            background: 'rgba(255, 255, 255, 0.06)',
-                            border: '1px solid rgba(255, 255, 255, 0.12)',
-                            color: 'var(--text-secondary)',
+                            background: '#f8fafc',
+                            border: '1px solid #e2e8f0',
+                            color: '#64748b',
                             fontSize: '0.62rem',
                             fontWeight: 800,
                             padding: '2px 6px',
@@ -1325,7 +1323,7 @@ function TradeSignalsContent() {
                             style={{
                               background: 'rgba(16, 185, 129, 0.25)',
                               border: '1px solid #10b981',
-                              color: '#34d399',
+                              color: '#16a34a',
                               fontSize: '0.60rem',
                               fontWeight: 900,
                               padding: '1px 6px',
@@ -1339,7 +1337,7 @@ function TradeSignalsContent() {
                         {sig.strategy_version && (
                           <span
                             style={{
-                              color: 'var(--text-muted)',
+                              color: '#64748b',
                               fontSize: '0.65rem',
                               fontWeight: 700
                             }}
@@ -1368,7 +1366,7 @@ function TradeSignalsContent() {
                       </div>
 
                       <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap' }}>
-                        <span style={{ fontSize: '1.15rem', fontWeight: 900, color: '#ffffff', letterSpacing: '-0.01em' }}>
+                        <span style={{ fontSize: '16px', fontWeight: 800, color: '#0f172a', letterSpacing: '-0.01em' }}>
                           {sig.symbol} &bull; ₹{sig.current_price.toLocaleString('en-IN', { minimumFractionDigits: 2 })}
                         </span>
 
@@ -1376,7 +1374,7 @@ function TradeSignalsContent() {
                           style={{
                             background: 'rgba(37, 99, 235, 0.18)',
                             border: '1px solid rgba(37, 99, 235, 0.35)',
-                            color: '#a5b4fc',
+                            color: '#2563eb',
                             fontSize: '0.65rem',
                             fontWeight: 800,
                             padding: '2px 8px',
@@ -1421,7 +1419,7 @@ function TradeSignalsContent() {
                           style={{
                             background: 'rgba(16, 185, 129, 0.15)',
                             border: '1px solid rgba(16, 185, 129, 0.4)',
-                            color: '#34d399',
+                            color: '#16a34a',
                             fontSize: '0.62rem',
                             fontWeight: 800,
                             padding: '2px 7px',
@@ -1441,7 +1439,7 @@ function TradeSignalsContent() {
                           style={{
                             background: 'rgba(2, 132, 199, 0.2)',
                             border: '1px solid rgba(56, 189, 248, 0.45)',
-                            color: '#38bdf8',
+                            color: '#0284c7',
                             fontSize: '0.65rem',
                             fontWeight: 900,
                             padding: '2px 8px',
@@ -1466,7 +1464,7 @@ function TradeSignalsContent() {
                             style={{
                               background: 'rgba(16, 185, 129, 0.25)',
                               border: '1px solid #10b981',
-                              color: '#34d399',
+                              color: '#16a34a',
                               fontSize: '0.64rem',
                               fontWeight: 900,
                               padding: '2px 8px',
@@ -1484,7 +1482,7 @@ function TradeSignalsContent() {
                             style={{
                               background: 'rgba(16, 185, 129, 0.2)',
                               border: '1px solid rgba(52, 211, 153, 0.6)',
-                              color: '#34d399',
+                              color: '#16a34a',
                               fontSize: '0.64rem',
                               fontWeight: 900,
                               padding: '2px 8px',
@@ -1501,7 +1499,7 @@ function TradeSignalsContent() {
                             style={{
                               background: 'rgba(239, 68, 68, 0.2)',
                               border: '1px solid rgba(248, 113, 113, 0.6)',
-                              color: '#f87171',
+                              color: '#dc2626',
                               fontSize: '0.64rem',
                               fontWeight: 900,
                               padding: '2px 8px',
@@ -1521,7 +1519,7 @@ function TradeSignalsContent() {
                             style={{
                               background: 'rgba(129, 140, 248, 0.15)',
                               border: '1px solid rgba(129, 140, 248, 0.4)',
-                              color: '#a5b4fc',
+                              color: '#2563eb',
                               fontSize: '0.62rem',
                               fontWeight: 800,
                               padding: '2px 7px',
@@ -1538,7 +1536,7 @@ function TradeSignalsContent() {
                           style={{
                             background: 'rgba(37, 99, 235, 0.15)',
                             border: '1px solid rgba(37, 99, 235, 0.4)',
-                            color: '#a5b4fc',
+                            color: '#2563eb',
                             fontSize: '0.62rem',
                             fontWeight: 800,
                             padding: '2px 7px',
@@ -1552,10 +1550,10 @@ function TradeSignalsContent() {
 
                       {/* Rationale and Position Sizing */}
                       <div style={{ fontSize: '0.78rem', color: 'var(--text-secondary)', marginTop: '4px', lineHeight: 1.4 }}>
-                        Rationale: <strong style={{ color: '#38bdf8' }}>{sig.indicator_reason}</strong> &bull; {sig.execution_advice}
+                        Rationale: <strong style={{ color: '#0284c7' }}>{sig.indicator_reason}</strong> &bull; {sig.execution_advice}
                         {sig.position_size_shares ? (
-                          <span style={{ marginLeft: '6px', color: 'var(--text-muted)' }}>
-                            &bull; Size: <strong style={{ color: '#fbbf24' }}>{sig.position_size_shares.toLocaleString()} Shares</strong> (Capital: ₹{Math.round(sig.trade_capital_inr || 0).toLocaleString()})
+                          <span style={{ marginLeft: '6px', color: '#64748b' }}>
+                            &bull; Size: <strong style={{ color: '#d97706' }}>{sig.position_size_shares.toLocaleString()} Shares</strong> (Capital: ₹{Math.round(sig.trade_capital_inr || 0).toLocaleString()})
                           </span>
                         ) : null}
                       </div>
@@ -1566,7 +1564,7 @@ function TradeSignalsContent() {
                           style={{
                             background: 'rgba(16, 185, 129, 0.12)',
                             border: '1px solid rgba(16, 185, 129, 0.35)',
-                            color: '#34d399',
+                            color: '#16a34a',
                             fontSize: '0.66rem',
                             fontWeight: 800,
                             padding: '2px 8px',
@@ -1581,7 +1579,7 @@ function TradeSignalsContent() {
                           style={{
                             background: 'rgba(239, 68, 68, 0.12)',
                             border: '1px solid rgba(239, 68, 68, 0.35)',
-                            color: '#f87171',
+                            color: '#dc2626',
                             fontSize: '0.66rem',
                             fontWeight: 800,
                             padding: '2px 8px',
@@ -1609,7 +1607,7 @@ function TradeSignalsContent() {
                         )}
 
                         {sig.outcome_time && (
-                          <span style={{ fontSize: '0.66rem', color: 'var(--text-muted)' }}>
+                          <span style={{ fontSize: '0.66rem', color: '#64748b' }}>
                             Exit: {sig.outcome_time}
                           </span>
                         )}
@@ -1621,60 +1619,60 @@ function TradeSignalsContent() {
                   <div style={{ display: 'flex', alignItems: 'center', gap: '20px', flexWrap: 'wrap' }}>
                     {/* Entry */}
                     <div style={{ textAlign: 'right' }}>
-                      <div style={{ fontSize: '0.68rem', color: 'var(--text-muted)', textTransform: 'uppercase', fontWeight: 700 }}>
+                      <div style={{ fontSize: '0.68rem', color: '#64748b', textTransform: 'uppercase', fontWeight: 700 }}>
                         ENTRY
                       </div>
-                      <div style={{ fontSize: '0.98rem', fontWeight: 900, color: '#ffffff' }}>
+                      <div style={{ fontSize: '15px', fontWeight: 800, color: '#0f172a' }}>
                         ₹{sig.entry_price.toLocaleString('en-IN', { minimumFractionDigits: 2 })}
                       </div>
                     </div>
 
                     {/* Stop Loss */}
                     <div style={{ textAlign: 'right' }}>
-                      <div style={{ fontSize: '0.68rem', color: '#f87171', textTransform: 'uppercase', fontWeight: 700 }}>
+                      <div style={{ fontSize: '0.68rem', color: '#dc2626', textTransform: 'uppercase', fontWeight: 700 }}>
                         STOP LOSS
                       </div>
-                      <div style={{ fontSize: '0.98rem', fontWeight: 900, color: '#f87171' }}>
+                      <div style={{ fontSize: '0.98rem', fontWeight: 900, color: '#dc2626' }}>
                         ₹{sig.stop_loss.toLocaleString('en-IN', { minimumFractionDigits: 2 })}
                       </div>
                     </div>
 
                     {/* Target 1 */}
                     <div style={{ textAlign: 'right' }}>
-                      <div style={{ fontSize: '0.68rem', color: '#34d399', textTransform: 'uppercase', fontWeight: 700 }}>
+                      <div style={{ fontSize: '0.68rem', color: '#16a34a', textTransform: 'uppercase', fontWeight: 700 }}>
                         TARGET 1
                       </div>
-                      <div style={{ fontSize: '0.98rem', fontWeight: 900, color: '#34d399' }}>
+                      <div style={{ fontSize: '0.98rem', fontWeight: 900, color: '#16a34a' }}>
                         ₹{sig.target_1.toLocaleString('en-IN', { minimumFractionDigits: 2 })}
                       </div>
                     </div>
 
                     {/* Target 2 */}
                     <div style={{ textAlign: 'right' }}>
-                      <div style={{ fontSize: '0.68rem', color: '#22d3ee', textTransform: 'uppercase', fontWeight: 700 }}>
+                      <div style={{ fontSize: '0.68rem', color: '#0284c7', textTransform: 'uppercase', fontWeight: 700 }}>
                         TARGET 2
                       </div>
-                      <div style={{ fontSize: '0.98rem', fontWeight: 900, color: '#22d3ee' }}>
+                      <div style={{ fontSize: '0.98rem', fontWeight: 900, color: '#0284c7' }}>
                         ₹{sig.target_2.toLocaleString('en-IN', { minimumFractionDigits: 2 })}
                       </div>
                     </div>
 
                     {/* Risk / Reward */}
                     <div style={{ textAlign: 'right' }}>
-                      <div style={{ fontSize: '0.68rem', color: 'var(--text-muted)', textTransform: 'uppercase', fontWeight: 700 }}>
+                      <div style={{ fontSize: '0.68rem', color: '#64748b', textTransform: 'uppercase', fontWeight: 700 }}>
                         RISK / REWARD
                       </div>
-                      <div style={{ fontSize: '0.98rem', fontWeight: 900, color: '#fbbf24' }}>
+                      <div style={{ fontSize: '0.98rem', fontWeight: 900, color: '#d97706' }}>
                         {sig.risk_reward}
                       </div>
                     </div>
 
                     {/* Timeframe Metric Column (Requested Feature) */}
                     <div style={{ textAlign: 'right' }}>
-                      <div style={{ fontSize: '0.68rem', color: '#38bdf8', textTransform: 'uppercase', fontWeight: 700 }}>
+                      <div style={{ fontSize: '0.68rem', color: '#0284c7', textTransform: 'uppercase', fontWeight: 700 }}>
                         TIMEFRAME
                       </div>
-                      <div style={{ fontSize: '0.98rem', fontWeight: 900, color: '#38bdf8' }}>
+                      <div style={{ fontSize: '0.98rem', fontWeight: 900, color: '#0284c7' }}>
                         {sig.timeframe.toUpperCase()}
                       </div>
                     </div>
@@ -1683,12 +1681,12 @@ function TradeSignalsContent() {
                     <div
                       style={{
                         paddingLeft: '14px',
-                        borderLeft: '1px solid rgba(255, 255, 255, 0.1)',
+                        borderLeft: '1px solid #e2e8f0',
                         textAlign: 'right',
                         minWidth: '135px'
                       }}
                     >
-                      <div style={{ fontSize: '0.66rem', color: 'var(--text-muted)', display: 'flex', alignItems: 'center', justifyContent: 'flex-end', gap: '4px' }}>
+                      <div style={{ fontSize: '0.66rem', color: '#64748b', display: 'flex', alignItems: 'center', justifyContent: 'flex-end', gap: '4px' }}>
                         <Clock size={11} color="#818cf8" />
                         <span>{sig.issued_at}</span>
                       </div>
@@ -1696,7 +1694,7 @@ function TradeSignalsContent() {
                         style={{
                           fontSize: '0.78rem',
                           fontWeight: 800,
-                          color: '#38bdf8',
+                          color: '#0284c7',
                           marginTop: '2px',
                           display: 'flex',
                           alignItems: 'center',
@@ -1715,18 +1713,17 @@ function TradeSignalsContent() {
                         onClick={() => openChartModal(sig)}
                         className="btn"
                         style={{
-                          background: isBuy ? 'rgba(16, 185, 129, 0.16)' : 'rgba(239, 68, 68, 0.16)',
-                          border: isBuy ? '1.5px solid #10b981' : '1.5px solid #ef4444',
-                          color: isBuy ? '#34d399' : '#f87171',
+                          background: '#eff6ff',
+                          border: '1px solid #bfdbfe',
+                          color: '#2563eb',
                           padding: '7px 12px',
                           borderRadius: '8px',
                           cursor: 'pointer',
                           display: 'inline-flex',
                           alignItems: 'center',
                           gap: '6px',
-                          fontSize: '0.78rem',
-                          fontWeight: 800,
-                          boxShadow: isBuy ? '0 0 10px rgba(16, 185, 129, 0.25)' : '0 0 10px rgba(239, 68, 68, 0.25)',
+                          fontSize: '12px',
+                          fontWeight: 700,
                           whiteSpace: 'nowrap',
                           transition: 'all 0.15s ease'
                         }}
@@ -1753,7 +1750,7 @@ function TradeSignalsContent() {
 
 export default function TradeSignalsPage() {
   return (
-    <React.Suspense fallback={<div style={{ minHeight: '100vh', background: '#0a0d14' }} />}>
+    <React.Suspense fallback={<div style={{ minHeight: '100vh', background: '#f8fafc' }} />}>
       <TradeSignalsContent />
     </React.Suspense>
   );

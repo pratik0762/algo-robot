@@ -615,7 +615,7 @@ export default function StrategyBuilderModal({
             gap: '6px',
             padding: '10px 24px',
             borderBottom: '1px solid #1e293b',
-            background: 'rgba(15, 23, 42, 0.6)',
+            background: '#f8fafc',
             overflowX: 'auto'
           }}
         >
@@ -686,7 +686,7 @@ export default function StrategyBuilderModal({
                     style={{
                       width: '100%',
                       padding: '10px 14px',
-                      background: 'rgba(15, 23, 42, 0.8)',
+                      background: '#f8fafc',
                       border: '1px solid #334155',
                       borderRadius: '8px',
                       color: '#f8fafc',
@@ -733,7 +733,7 @@ export default function StrategyBuilderModal({
                   style={{
                     width: '100%',
                     padding: '10px 14px',
-                    background: 'rgba(15, 23, 42, 0.8)',
+                    background: '#f8fafc',
                     border: '1px solid #334155',
                     borderRadius: '8px',
                     color: '#f8fafc',
@@ -755,7 +755,7 @@ export default function StrategyBuilderModal({
                   style={{
                     width: '100%',
                     padding: '10px 14px',
-                    background: 'rgba(15, 23, 42, 0.8)',
+                    background: '#f8fafc',
                     border: '1px solid #334155',
                     borderRadius: '8px',
                     color: '#f8fafc',
@@ -884,7 +884,7 @@ export default function StrategyBuilderModal({
                     style={{
                       width: '100%',
                       padding: '8px 10px',
-                      background: 'rgba(15, 23, 42, 0.8)',
+                      background: '#f8fafc',
                       border: '1px solid #334155',
                       borderRadius: '8px',
                       color: '#f8fafc',
@@ -930,7 +930,7 @@ export default function StrategyBuilderModal({
                       <div
                         key={index}
                         style={{
-                          background: 'rgba(15, 23, 42, 0.7)',
+                          background: '#f8fafc',
                           border: '1px solid #1e293b',
                           borderRadius: '10px',
                           padding: '12px 16px',
@@ -1180,7 +1180,7 @@ export default function StrategyBuilderModal({
               </div>
 
               {/* Target Multipliers */}
-              <div style={{ background: 'rgba(15, 23, 42, 0.6)', border: '1px solid #1e293b', borderRadius: '12px', padding: '16px' }}>
+              <div style={{ background: '#f8fafc', border: '1px solid #1e293b', borderRadius: '12px', padding: '16px' }}>
                 <h4 style={{ fontSize: '0.78rem', fontWeight: 800, color: '#94a3b8', margin: '0 0 12px', textTransform: 'uppercase' }}>
                   Target Multipliers & Risk / Reward
                 </h4>
@@ -1305,7 +1305,7 @@ export default function StrategyBuilderModal({
               <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: '14px' }}>
                 <label
                   style={{
-                    background: 'rgba(15, 23, 42, 0.6)',
+                    background: '#f8fafc',
                     border: '1px solid #1e293b',
                     borderRadius: '10px',
                     padding: '14px',
@@ -1338,7 +1338,7 @@ export default function StrategyBuilderModal({
 
                 <label
                   style={{
-                    background: 'rgba(15, 23, 42, 0.6)',
+                    background: '#f8fafc',
                     border: '1px solid #1e293b',
                     borderRadius: '10px',
                     padding: '14px',
@@ -1371,7 +1371,7 @@ export default function StrategyBuilderModal({
 
                 <label
                   style={{
-                    background: 'rgba(15, 23, 42, 0.6)',
+                    background: '#f8fafc',
                     border: '1px solid #1e293b',
                     borderRadius: '10px',
                     padding: '14px',
@@ -1404,7 +1404,7 @@ export default function StrategyBuilderModal({
 
                 <label
                   style={{
-                    background: 'rgba(15, 23, 42, 0.6)',
+                    background: '#f8fafc',
                     border: '1px solid #1e293b',
                     borderRadius: '10px',
                     padding: '14px',
@@ -1481,7 +1481,7 @@ export default function StrategyBuilderModal({
               {/* Readable Summary Card */}
               <div
                 style={{
-                  background: 'rgba(15, 23, 42, 0.8)',
+                  background: '#f8fafc',
                   border: '1px solid #1e293b',
                   borderRadius: '12px',
                   padding: '20px',

@@ -102,8 +102,8 @@ export default function StrategyLogicCard({
       <div
         style={{
           marginTop: '12px',
-          background: 'linear-gradient(135deg, rgba(30, 41, 59, 0.4) 0%, rgba(15, 23, 42, 0.6) 100%)',
-          border: '1px dashed rgba(37, 99, 235, 0.3)',
+          background: '#eff6ff',
+          border: '1px dashed #bfdbfe',
           borderRadius: '12px',
           padding: '14px 18px',
           display: 'flex',
@@ -131,7 +131,7 @@ export default function StrategyLogicCard({
             <Cpu size={18} />
           </div>
           <div>
-            <div style={{ fontSize: '0.82rem', fontWeight: 800, color: '#ffffff' }}>
+            <div style={{ fontSize: '0.82rem', fontWeight: 800, color: '#0f172a' }}>
               Select Any Specific Strategy Pill to Inspect Complete Strategy Logic
             </div>
             <div style={{ fontSize: '0.72rem', color: 'var(--text-secondary)', marginTop: '2px' }}>
@@ -185,8 +185,8 @@ export default function StrategyLogicCard({
         onClick={() => setIsExpanded(!isExpanded)}
         style={{
           padding: '14px 20px',
-          background: 'linear-gradient(90deg, rgba(37, 99, 235, 0.12) 0%, rgba(15, 23, 42, 0.6) 100%)',
-          borderBottom: isExpanded ? '1px solid rgba(37, 99, 235, 0.2)' : 'none',
+          background: '#f8fafc',
+          borderBottom: isExpanded ? '1px solid #bfdbfe' : '1px solid #e2e8f0',
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'space-between',
@@ -213,7 +213,7 @@ export default function StrategyLogicCard({
           </div>
           <div>
             <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap' }}>
-              <span style={{ fontSize: '0.90rem', fontWeight: 900, color: '#ffffff', letterSpacing: '-0.01em' }}>
+              <span style={{ fontSize: '0.90rem', fontWeight: 900, color: '#0f172a', letterSpacing: '-0.01em' }}>
                 Strategy Logic: {strategy.name}
               </span>
               <span
@@ -268,7 +268,7 @@ export default function StrategyLogicCard({
             style={{
               background: 'linear-gradient(135deg, #10b981 0%, #059669 100%)',
               border: '1px solid #34d399',
-              color: '#ffffff',
+              color: '#0f172a',
               borderRadius: '6px',
               padding: '4px 12px',
               fontSize: '0.68rem',
@@ -293,7 +293,7 @@ export default function StrategyLogicCard({
               style={{
                 background: 'linear-gradient(135deg, #1d4ed8 0%, #2563eb 100%)',
                 border: '1px solid #818cf8',
-                color: '#ffffff',
+                color: '#0f172a',
                 borderRadius: '6px',
                 padding: '4px 12px',
                 fontSize: '0.68rem',
@@ -421,8 +421,8 @@ export default function StrategyLogicCard({
           {/* 1. Strategy Overview */}
           <div
             style={{
-              background: 'rgba(255, 255, 255, 0.02)',
-              border: '1px solid rgba(255, 255, 255, 0.06)',
+              background: '#f8fafc',
+              border: '1px solid #e2e8f0',
               borderRadius: '10px',
               padding: '16px'
             }}
@@ -439,11 +439,11 @@ export default function StrategyLogicCard({
             <div style={{ display: 'flex', flexWrap: 'wrap', gap: '16px', fontSize: '0.74rem', color: 'var(--text-secondary)' }}>
               <div>
                 <strong style={{ color: '#94a3b8' }}>Category:</strong>{' '}
-                <span style={{ color: '#ffffff' }}>{strategy.category}</span>
+                <span style={{ color: '#0f172a' }}>{strategy.category}</span>
               </div>
               <div>
                 <strong style={{ color: '#94a3b8' }}>Trading Objective:</strong>{' '}
-                <span style={{ color: '#ffffff' }}>{strategy.trading_objective}</span>
+                <span style={{ color: '#0f172a' }}>{strategy.trading_objective}</span>
               </div>
               <div>
                 <strong style={{ color: '#94a3b8' }}>Supported Instruments:</strong>{' '}
@@ -488,7 +488,7 @@ export default function StrategyLogicCard({
             </div>
 
             {/* Phase 4: Multi-Asset Instrument Compatibility Matrix */}
-            <div style={{ marginTop: '14px', borderTop: '1px solid rgba(255, 255, 255, 0.06)', paddingTop: '10px' }}>
+            <div style={{ marginTop: '14px', borderTop: '1px solid #e2e8f0', paddingTop: '10px' }}>
               <div style={{ fontSize: '0.70rem', fontWeight: 800, color: '#94a3b8', textTransform: 'uppercase', marginBottom: '8px' }}>
                 Multi-Asset Compatibility & Derivative Contract Specs
               </div>
@@ -539,14 +539,14 @@ export default function StrategyLogicCard({
                 <div
                   key={idx}
                   style={{
-                    background: 'rgba(15, 23, 42, 0.6)',
+                    background: '#f8fafc',
                     border: '1px solid rgba(56, 189, 248, 0.25)',
                     borderRadius: '8px',
                     padding: '10px 14px'
                   }}
                 >
                   <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-                    <span style={{ fontSize: '0.78rem', fontWeight: 800, color: '#ffffff' }}>{ind.name}</span>
+                    <span style={{ fontSize: '0.78rem', fontWeight: 800, color: '#0f172a' }}>{ind.name}</span>
                     <span
                       style={{
                         background: 'rgba(56, 189, 248, 0.15)',
@@ -639,8 +639,8 @@ export default function StrategyLogicCard({
             {/* 5. Stop Loss Logic */}
             <div
               style={{
-                background: 'rgba(255, 255, 255, 0.02)',
-                border: '1px solid rgba(255, 255, 255, 0.08)',
+                background: '#f8fafc',
+                border: '1px solid #e2e8f0',
                 borderRadius: '8px',
                 padding: '12px 14px'
               }}
@@ -659,8 +659,8 @@ export default function StrategyLogicCard({
             {/* 6. Target Calculation */}
             <div
               style={{
-                background: 'rgba(255, 255, 255, 0.02)',
-                border: '1px solid rgba(255, 255, 255, 0.08)',
+                background: '#f8fafc',
+                border: '1px solid #e2e8f0',
                 borderRadius: '8px',
                 padding: '12px 14px'
               }}
@@ -681,8 +681,8 @@ export default function StrategyLogicCard({
             {/* 7. Risk / Reward */}
             <div
               style={{
-                background: 'rgba(255, 255, 255, 0.02)',
-                border: '1px solid rgba(255, 255, 255, 0.08)',
+                background: '#f8fafc',
+                border: '1px solid #e2e8f0',
                 borderRadius: '8px',
                 padding: '12px 14px'
               }}
@@ -710,8 +710,8 @@ export default function StrategyLogicCard({
             {/* 8. Exit Conditions */}
             <div
               style={{
-                background: 'rgba(255, 255, 255, 0.02)',
-                border: '1px solid rgba(255, 255, 255, 0.08)',
+                background: '#f8fafc',
+                border: '1px solid #e2e8f0',
                 borderRadius: '8px',
                 padding: '12px 14px'
               }}
@@ -734,8 +734,8 @@ export default function StrategyLogicCard({
             {/* 9. Confirmation Rules */}
             <div
               style={{
-                background: 'rgba(255, 255, 255, 0.02)',
-                border: '1px solid rgba(255, 255, 255, 0.08)',
+                background: '#f8fafc',
+                border: '1px solid #e2e8f0',
                 borderRadius: '8px',
                 padding: '12px 14px'
               }}
@@ -777,7 +777,7 @@ export default function StrategyLogicCard({
                 </div>
                 <div>
                   <span style={{ color: '#94a3b8' }}>Instruments:</span>{' '}
-                  <span style={{ color: '#ffffff' }}>{strategy.status.applicable_instruments}</span>
+                  <span style={{ color: '#0f172a' }}>{strategy.status.applicable_instruments}</span>
                 </div>
                 <div>
                   <span style={{ color: '#94a3b8' }}>Evaluation:</span>{' '}

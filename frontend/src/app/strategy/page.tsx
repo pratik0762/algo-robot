@@ -589,7 +589,7 @@ export default function StrategyPage() {
   };
 
   return (
-    <div style={{ minHeight: '100vh', background: 'var(--bg-primary)', color: 'var(--text-primary)' }}>
+    <div style={{ minHeight: '100vh', background: '#f8fafc', color: '#0f172a' }}>
       {/* Top Indices Barometer */}
       <IndicesBarometer />
 
@@ -604,23 +604,28 @@ export default function StrategyPage() {
             flexWrap: 'wrap',
             gap: '16px',
             marginBottom: '24px',
-            background: 'linear-gradient(135deg, rgba(15, 23, 42, 0.95), rgba(30, 41, 59, 0.7))',
-            padding: '24px 28px',
-            borderRadius: 'var(--radius-lg)',
-            border: '1px solid rgba(37, 99, 235, 0.35)',
-            boxShadow: '0 8px 32px rgba(0, 0, 0, 0.36)'
+            background: '#ffffff',
+            padding: '16px 24px',
+            borderRadius: '12px',
+            border: '1px solid #e2e8f0',
+            boxShadow: '0 1px 3px rgba(0, 0, 0, 0.05)'
           }}
         >
           <div style={{ display: 'flex', alignItems: 'center', gap: '14px', flexWrap: 'wrap' }}>
             <Link
               href="/"
-              className="btn btn-secondary"
               style={{
                 display: 'inline-flex',
                 alignItems: 'center',
                 gap: '6px',
-                fontSize: '0.8rem',
-                padding: '8px 12px',
+                fontSize: '13px',
+                padding: '7px 12px',
+                background: '#ffffff',
+                border: '1px solid #e2e8f0',
+                color: '#334155',
+                borderRadius: '8px',
+                fontWeight: 600,
+                textDecoration: 'none',
               }}
             >
               &larr; Back
@@ -628,16 +633,16 @@ export default function StrategyPage() {
 
             <button
               onClick={() => setNavDrawerOpen(true)}
-              className="btn btn-secondary"
               style={{
                 display: 'inline-flex',
                 alignItems: 'center',
                 gap: '8px',
-                fontSize: '0.82rem',
-                padding: '8px 14px',
-                border: '1px solid rgba(16, 185, 129, 0.4)',
-                background: 'rgba(16, 185, 129, 0.1)',
-                color: '#34d399',
+                fontSize: '13px',
+                padding: '7px 14px',
+                border: '1px solid #a7f3d0',
+                background: '#ecfdf5',
+                color: '#065f46',
+                borderRadius: '8px',
                 fontWeight: 700,
                 cursor: 'pointer',
               }}
@@ -648,16 +653,17 @@ export default function StrategyPage() {
 
             <div>
               <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-                <h1 style={{ fontSize: '1.65rem', fontWeight: 900, margin: 0, letterSpacing: '-0.02em', color: '#ffffff' }}>
+                <h1 style={{ fontSize: '18px', fontWeight: 800, margin: 0, letterSpacing: '-0.01em', color: '#0f172a' }}>
                   Strategy
                 </h1>
                 <span
                   style={{
-                    background: 'linear-gradient(135deg, #1d4ed8 0%, #2563eb 100%)',
-                    color: '#ffffff',
+                    background: '#eff6ff',
+                    border: '1px solid #bfdbfe',
+                    color: '#2563eb',
                     padding: '2px 8px',
-                    borderRadius: '4px',
-                    fontSize: '0.66rem',
+                    borderRadius: '6px',
+                    fontSize: '11px',
                     fontWeight: 800,
                     letterSpacing: '0.04em'
                   }}
@@ -665,7 +671,7 @@ export default function StrategyPage() {
                   QUANT LAB
                 </span>
               </div>
-              <p style={{ margin: '4px 0 0 0', fontSize: '0.86rem', color: 'var(--text-secondary)' }}>
+              <p style={{ margin: '4px 0 0 0', fontSize: '12px', color: '#64748b' }}>
                 Create, configure, manage, and backtest your trading strategies.
               </p>
             </div>
@@ -683,8 +689,9 @@ export default function StrategyPage() {
                 fontSize: '0.82rem',
                 fontWeight: 700,
                 padding: '9px 16px',
-                background: 'linear-gradient(135deg, #1d4ed8 0%, #2563eb 100%)',
-                boxShadow: '0 0 16px rgba(37, 99, 235, 0.4)'
+                background: '#2563eb',
+                color: '#ffffff',
+                borderRadius: '8px'
               }}
             >
               <PlusCircle size={16} />
@@ -701,9 +708,10 @@ export default function StrategyPage() {
                 fontSize: '0.82rem',
                 fontWeight: 700,
                 padding: '9px 16px',
-                background: 'rgba(16, 185, 129, 0.15)',
-                border: '1px solid rgba(16, 185, 129, 0.4)',
-                color: '#34d399'
+                background: '#ecfdf5',
+                border: '1px solid #a7f3d0',
+                color: '#065f46',
+                borderRadius: '8px'
               }}
             >
               <Play size={15} />
@@ -723,9 +731,10 @@ export default function StrategyPage() {
         >
           <div
             style={{
-              background: 'rgba(255, 255, 255, 0.03)',
-              border: '1px solid var(--border-subtle)',
-              borderRadius: 'var(--radius-md)',
+              background: '#ffffff',
+              border: '1px solid #e2e8f0',
+              borderRadius: '12px',
+              boxShadow: '0 1px 3px rgba(0, 0, 0, 0.05)',
               padding: '16px 20px',
               display: 'flex',
               alignItems: 'center',
@@ -737,12 +746,12 @@ export default function StrategyPage() {
                 width: '42px',
                 height: '42px',
                 borderRadius: '10px',
-                background: 'rgba(37, 99, 235, 0.15)',
-                border: '1px solid rgba(37, 99, 235, 0.3)',
+                background: '#eff6ff',
+                border: '1px solid #bfdbfe',
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'center',
-                color: '#818cf8'
+                color: '#2563eb'
               }}
             >
               <SlidersHorizontal size={20} />
@@ -751,10 +760,10 @@ export default function StrategyPage() {
               <div style={{ fontSize: '0.72rem', color: 'var(--text-muted)', fontWeight: 700, textTransform: 'uppercase' }}>
                 Total Strategies
               </div>
-              <div style={{ fontSize: '1.4rem', fontWeight: 900, color: '#ffffff' }}>
+              <div style={{ fontSize: '20px', fontWeight: 800, color: '#0f172a' }}>
                 {stats.total_strategies}
               </div>
-              <div style={{ fontSize: '0.68rem', color: '#818cf8' }}>
+              <div style={{ fontSize: '0.68rem', color: '#2563eb' }}>
                 {stats.builtin_strategies} Built-in | {stats.custom_strategies} Custom
               </div>
             </div>
@@ -762,9 +771,10 @@ export default function StrategyPage() {
 
           <div
             style={{
-              background: 'rgba(255, 255, 255, 0.03)',
-              border: '1px solid var(--border-subtle)',
-              borderRadius: 'var(--radius-md)',
+              background: '#ffffff',
+              border: '1px solid #e2e8f0',
+              borderRadius: '12px',
+              boxShadow: '0 1px 3px rgba(0, 0, 0, 0.05)',
               padding: '16px 20px',
               display: 'flex',
               alignItems: 'center',
@@ -776,12 +786,12 @@ export default function StrategyPage() {
                 width: '42px',
                 height: '42px',
                 borderRadius: '10px',
-                background: 'rgba(16, 185, 129, 0.15)',
-                border: '1px solid rgba(16, 185, 129, 0.3)',
+                background: '#ecfdf5',
+                border: '1px solid #a7f3d0',
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'center',
-                color: '#34d399'
+                color: '#16a34a'
               }}
             >
               <Activity size={20} />
@@ -790,7 +800,7 @@ export default function StrategyPage() {
               <div style={{ fontSize: '0.72rem', color: 'var(--text-muted)', fontWeight: 700, textTransform: 'uppercase' }}>
                 Active Operational
               </div>
-              <div style={{ fontSize: '1.4rem', fontWeight: 900, color: '#34d399' }}>
+              <div style={{ fontSize: '20px', fontWeight: 800, color: '#16a34a' }}>
                 {stats.active_strategies}
               </div>
               <div style={{ fontSize: '0.68rem', color: 'var(--text-muted)' }}>
@@ -801,9 +811,10 @@ export default function StrategyPage() {
 
           <div
             style={{
-              background: 'rgba(255, 255, 255, 0.03)',
-              border: '1px solid var(--border-subtle)',
-              borderRadius: 'var(--radius-md)',
+              background: '#ffffff',
+              border: '1px solid #e2e8f0',
+              borderRadius: '12px',
+              boxShadow: '0 1px 3px rgba(0, 0, 0, 0.05)',
               padding: '16px 20px',
               display: 'flex',
               alignItems: 'center',
@@ -815,12 +826,12 @@ export default function StrategyPage() {
                 width: '42px',
                 height: '42px',
                 borderRadius: '10px',
-                background: 'rgba(245, 158, 11, 0.15)',
-                border: '1px solid rgba(245, 158, 11, 0.3)',
+                background: '#fffbeb',
+                border: '1px solid #fde68a',
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'center',
-                color: '#fbbf24'
+                color: '#d97706'
               }}
             >
               <History size={20} />
@@ -829,7 +840,7 @@ export default function StrategyPage() {
               <div style={{ fontSize: '0.72rem', color: 'var(--text-muted)', fontWeight: 700, textTransform: 'uppercase' }}>
                 Backtested Runs
               </div>
-              <div style={{ fontSize: '1.4rem', fontWeight: 900, color: '#fbbf24' }}>
+              <div style={{ fontSize: '20px', fontWeight: 800, color: '#d97706' }}>
                 {stats.backtested_runs}
               </div>
               <div style={{ fontSize: '0.68rem', color: 'var(--text-muted)' }}>
@@ -840,9 +851,10 @@ export default function StrategyPage() {
 
           <div
             style={{
-              background: 'rgba(255, 255, 255, 0.03)',
-              border: '1px solid var(--border-subtle)',
-              borderRadius: 'var(--radius-md)',
+              background: '#ffffff',
+              border: '1px solid #e2e8f0',
+              borderRadius: '12px',
+              boxShadow: '0 1px 3px rgba(0, 0, 0, 0.05)',
               padding: '16px 20px',
               display: 'flex',
               alignItems: 'center',
@@ -854,12 +866,12 @@ export default function StrategyPage() {
                 width: '42px',
                 height: '42px',
                 borderRadius: '10px',
-                background: 'rgba(56, 189, 248, 0.15)',
-                border: '1px solid rgba(56, 189, 248, 0.3)',
+                background: '#f0f9ff',
+                border: '1px solid #bae6fd',
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'center',
-                color: '#38bdf8'
+                color: '#0284c7'
               }}
             >
               <Layers size={20} />
@@ -868,10 +880,10 @@ export default function StrategyPage() {
               <div style={{ fontSize: '0.72rem', color: 'var(--text-muted)', fontWeight: 700, textTransform: 'uppercase' }}>
                 Asset Class Support
               </div>
-              <div style={{ fontSize: '1.05rem', fontWeight: 800, color: '#ffffff' }}>
+              <div style={{ fontSize: '18px', fontWeight: 800, color: '#0f172a' }}>
                 Stocks &amp; F&amp;O
               </div>
-              <div style={{ fontSize: '0.68rem', color: '#38bdf8' }}>
+              <div style={{ fontSize: '0.68rem', color: '#0284c7' }}>
                 Cash, Futures &amp; Options
               </div>
             </div>
@@ -884,7 +896,7 @@ export default function StrategyPage() {
             display: 'flex',
             alignItems: 'stretch',
             gap: '6px',
-            borderBottom: '1px solid var(--border-subtle)',
+            borderBottom: '1px solid #e2e8f0',
             marginBottom: '24px',
             paddingBottom: '12px',
             width: '100%',
@@ -895,9 +907,9 @@ export default function StrategyPage() {
           <button
             onClick={() => setActiveTab('REPOSITORY')}
             style={{
-              background: activeTab === 'REPOSITORY' ? 'rgba(37, 99, 235, 0.2)' : 'transparent',
-              border: activeTab === 'REPOSITORY' ? '1px solid #2563eb' : '1px solid transparent',
-              color: activeTab === 'REPOSITORY' ? '#ffffff' : 'var(--text-secondary)',
+              background: activeTab === 'REPOSITORY' ? '#eff6ff' : '#ffffff',
+              border: activeTab === 'REPOSITORY' ? '1px solid #bfdbfe' : '1px solid #e2e8f0',
+              color: activeTab === 'REPOSITORY' ? '#2563eb' : '#64748b',
               padding: '8px 10px',
               borderRadius: 'var(--radius-md)',
               fontWeight: 700,
@@ -921,9 +933,9 @@ export default function StrategyPage() {
           <button
             onClick={() => setActiveTab('BUILDER')}
             style={{
-              background: activeTab === 'BUILDER' ? 'rgba(37, 99, 235, 0.2)' : 'transparent',
-              border: activeTab === 'BUILDER' ? '1px solid #2563eb' : '1px solid transparent',
-              color: activeTab === 'BUILDER' ? '#ffffff' : 'var(--text-secondary)',
+              background: activeTab === 'BUILDER' ? '#eff6ff' : '#ffffff',
+              border: activeTab === 'BUILDER' ? '1px solid #bfdbfe' : '1px solid #e2e8f0',
+              color: activeTab === 'BUILDER' ? '#2563eb' : '#64748b',
               padding: '8px 10px',
               borderRadius: 'var(--radius-md)',
               fontWeight: 700,
@@ -947,9 +959,9 @@ export default function StrategyPage() {
           <button
             onClick={() => setActiveTab('BACKTEST')}
             style={{
-              background: activeTab === 'BACKTEST' ? 'rgba(16, 185, 129, 0.2)' : 'transparent',
-              border: activeTab === 'BACKTEST' ? '1px solid #10b981' : '1px solid transparent',
-              color: activeTab === 'BACKTEST' ? '#ffffff' : 'var(--text-secondary)',
+              background: activeTab === 'BACKTEST' ? '#ecfdf5' : '#ffffff',
+              border: activeTab === 'BACKTEST' ? '1px solid #a7f3d0' : '1px solid #e2e8f0',
+              color: activeTab === 'BACKTEST' ? '#065f46' : '#64748b',
               padding: '8px 10px',
               borderRadius: 'var(--radius-md)',
               fontWeight: 700,
@@ -973,9 +985,9 @@ export default function StrategyPage() {
           <button
             onClick={() => setActiveTab('MULTILEG')}
             style={{
-              background: activeTab === 'MULTILEG' ? 'rgba(168, 85, 247, 0.2)' : 'transparent',
-              border: activeTab === 'MULTILEG' ? '1px solid #a855f7' : '1px solid transparent',
-              color: activeTab === 'MULTILEG' ? '#ffffff' : 'var(--text-secondary)',
+              background: activeTab === 'MULTILEG' ? '#faf5ff' : '#ffffff',
+              border: activeTab === 'MULTILEG' ? '1px solid #e9d5ff' : '1px solid #e2e8f0',
+              color: activeTab === 'MULTILEG' ? '#9333ea' : '#64748b',
               padding: '8px 10px',
               borderRadius: 'var(--radius-md)',
               fontWeight: 700,
@@ -999,9 +1011,9 @@ export default function StrategyPage() {
           <button
             onClick={() => setActiveTab('OPTIMIZER')}
             style={{
-              background: activeTab === 'OPTIMIZER' ? 'rgba(56, 189, 248, 0.2)' : 'transparent',
-              border: activeTab === 'OPTIMIZER' ? '1px solid #38bdf8' : '1px solid transparent',
-              color: activeTab === 'OPTIMIZER' ? '#ffffff' : 'var(--text-secondary)',
+              background: activeTab === 'OPTIMIZER' ? '#f0f9ff' : '#ffffff',
+              border: activeTab === 'OPTIMIZER' ? '1px solid #bae6fd' : '1px solid #e2e8f0',
+              color: activeTab === 'OPTIMIZER' ? '#0284c7' : '#64748b',
               padding: '8px 10px',
               borderRadius: 'var(--radius-md)',
               fontWeight: 700,
@@ -1025,9 +1037,9 @@ export default function StrategyPage() {
           <button
             onClick={() => setActiveTab('PAPERTRADING')}
             style={{
-              background: activeTab === 'PAPERTRADING' ? 'rgba(16, 185, 129, 0.2)' : 'transparent',
-              border: activeTab === 'PAPERTRADING' ? '1px solid #10b981' : '1px solid transparent',
-              color: activeTab === 'PAPERTRADING' ? '#ffffff' : 'var(--text-secondary)',
+              background: activeTab === 'PAPERTRADING' ? '#ecfdf5' : '#ffffff',
+              border: activeTab === 'PAPERTRADING' ? '1px solid #a7f3d0' : '1px solid #e2e8f0',
+              color: activeTab === 'PAPERTRADING' ? '#065f46' : '#64748b',
               padding: '8px 10px',
               borderRadius: 'var(--radius-md)',
               fontWeight: 700,
@@ -1089,7 +1101,7 @@ export default function StrategyPage() {
                 flexWrap: 'wrap',
                 gap: '12px',
                 marginBottom: '20px',
-                background: 'rgba(255, 255, 255, 0.02)',
+                background: '#ffffff',
                 padding: '14px 18px',
                 borderRadius: 'var(--radius-md)',
                 border: '1px solid var(--border-subtle)'
@@ -1100,9 +1112,9 @@ export default function StrategyPage() {
                 <button
                   onClick={() => setSelectedCategory('ALL')}
                   style={{
-                    background: selectedCategory === 'ALL' ? '#2563eb' : 'rgba(255, 255, 255, 0.04)',
-                    color: selectedCategory === 'ALL' ? '#ffffff' : 'var(--text-secondary)',
-                    border: '1px solid var(--border-subtle)',
+                    background: selectedCategory === 'ALL' ? '#2563eb' : '#f8fafc',
+                    color: selectedCategory === 'ALL' ? '#ffffff' : '#64748b',
+                    border: '1px solid #cbd5e1',
                     padding: '6px 12px',
                     borderRadius: 'var(--radius-sm)',
                     fontSize: '0.74rem',
@@ -1117,9 +1129,9 @@ export default function StrategyPage() {
                     key={cat}
                     onClick={() => setSelectedCategory(cat)}
                     style={{
-                      background: selectedCategory === cat ? '#2563eb' : 'rgba(255, 255, 255, 0.04)',
-                      color: selectedCategory === cat ? '#ffffff' : 'var(--text-secondary)',
-                      border: '1px solid var(--border-subtle)',
+                      background: selectedCategory === cat ? '#2563eb' : '#f8fafc',
+                      color: selectedCategory === cat ? '#ffffff' : '#64748b',
+                      border: '1px solid #cbd5e1',
                       padding: '6px 12px',
                       borderRadius: 'var(--radius-sm)',
                       fontSize: '0.74rem',
@@ -1144,8 +1156,8 @@ export default function StrategyPage() {
                     width: '100%',
                     padding: '8px 12px 8px 34px',
                     borderRadius: 'var(--radius-md)',
-                    border: '1px solid var(--border-subtle)',
-                    background: 'rgba(15, 23, 42, 0.6)',
+                    border: '1px solid #cbd5e1',
+                    background: '#f8fafc',
                     color: '#ffffff',
                     fontSize: '0.8rem',
                     outline: 'none'
@@ -1248,7 +1260,7 @@ export default function StrategyPage() {
                     </div>
 
                     <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', borderTop: '1px solid rgba(255, 255, 255, 0.05)', paddingTop: '12px', flexWrap: 'wrap', gap: '8px' }}>
-                      <span style={{ fontSize: '0.7rem', color: '#818cf8', fontWeight: 700 }}>
+                      <span style={{ fontSize: '0.7rem', color: '#2563eb', fontWeight: 700 }}>
                         {strat.supported_instruments ? strat.supported_instruments.join(', ') : 'Stocks & F&O'}
                       </span>
 
@@ -1318,7 +1330,7 @@ export default function StrategyPage() {
                           style={{
                             background: 'rgba(16, 185, 129, 0.15)',
                             border: '1px solid rgba(16, 185, 129, 0.4)',
-                            color: '#34d399',
+                            color: '#16a34a',
                             padding: '4px 10px',
                             borderRadius: 'var(--radius-sm)',
                             fontSize: '0.7rem',
@@ -1348,11 +1360,11 @@ export default function StrategyPage() {
         {activeTab === 'BUILDER' && (
           <div
             style={{
-              background: 'rgba(255, 255, 255, 0.02)',
-              border: '1px solid var(--border-subtle)',
+              background: '#ffffff',
+              border: '1px solid #cbd5e1',
               borderRadius: 'var(--radius-lg)',
               padding: '28px',
-              boxShadow: '0 8px 32px rgba(0, 0, 0, 0.24)'
+              boxShadow: '0 1px 3px rgba(0, 0, 0, 0.05)'
             }}
           >
             <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '20px' }}>
@@ -1379,7 +1391,7 @@ export default function StrategyPage() {
                 style={{
                   background: 'rgba(16, 185, 129, 0.15)',
                   border: '1px solid #10b981',
-                  color: '#34d399',
+                  color: '#16a34a',
                   padding: '12px 16px',
                   borderRadius: 'var(--radius-md)',
                   marginBottom: '20px',
@@ -1411,8 +1423,8 @@ export default function StrategyPage() {
                     style={{
                       width: '100%',
                       padding: '10px 14px',
-                      background: 'rgba(15, 23, 42, 0.6)',
-                      border: '1px solid var(--border-subtle)',
+                      background: '#f8fafc',
+                      border: '1px solid #cbd5e1',
                       borderRadius: 'var(--radius-md)',
                       color: '#ffffff',
                       fontSize: '0.85rem',
@@ -1432,8 +1444,8 @@ export default function StrategyPage() {
                       style={{
                         width: '100%',
                         padding: '10px 12px',
-                        background: 'rgba(15, 23, 42, 0.8)',
-                        border: '1px solid var(--border-subtle)',
+                        background: '#f8fafc',
+                        border: '1px solid #cbd5e1',
                         borderRadius: 'var(--radius-md)',
                         color: '#ffffff',
                         fontSize: '0.85rem'
@@ -1461,8 +1473,8 @@ export default function StrategyPage() {
                       style={{
                         width: '100%',
                         padding: '10px 12px',
-                        background: 'rgba(15, 23, 42, 0.8)',
-                        border: '1px solid var(--border-subtle)',
+                        background: '#f8fafc',
+                        border: '1px solid #cbd5e1',
                         borderRadius: 'var(--radius-md)',
                         color: '#ffffff',
                         fontSize: '0.85rem'
@@ -1488,8 +1500,8 @@ export default function StrategyPage() {
                     style={{
                       width: '100%',
                       padding: '10px 14px',
-                      background: 'rgba(15, 23, 42, 0.6)',
-                      border: '1px solid var(--border-subtle)',
+                      background: '#f8fafc',
+                      border: '1px solid #cbd5e1',
                       borderRadius: 'var(--radius-md)',
                       color: '#ffffff',
                       fontSize: '0.82rem',
@@ -1539,7 +1551,7 @@ export default function StrategyPage() {
               {/* Right Column: Conditions & Risk */}
               <div style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
                 <div>
-                  <label style={{ display: 'block', fontSize: '0.75rem', fontWeight: 700, color: '#34d399', marginBottom: '6px' }}>
+                  <label style={{ display: 'block', fontSize: '0.75rem', fontWeight: 700, color: '#16a34a', marginBottom: '6px' }}>
                     BUY ENTRY CONDITIONS (1 RULE PER LINE)
                   </label>
                   <textarea
@@ -1597,8 +1609,8 @@ export default function StrategyPage() {
                       style={{
                         width: '100%',
                         padding: '8px 12px',
-                        background: 'rgba(15, 23, 42, 0.6)',
-                        border: '1px solid var(--border-subtle)',
+                        background: '#f8fafc',
+                        border: '1px solid #cbd5e1',
                         borderRadius: 'var(--radius-md)',
                         color: '#ffffff',
                         fontSize: '0.85rem'
@@ -1620,8 +1632,8 @@ export default function StrategyPage() {
                       style={{
                         width: '100%',
                         padding: '8px 12px',
-                        background: 'rgba(15, 23, 42, 0.6)',
-                        border: '1px solid var(--border-subtle)',
+                        background: '#f8fafc',
+                        border: '1px solid #cbd5e1',
                         borderRadius: 'var(--radius-md)',
                         color: '#ffffff',
                         fontSize: '0.85rem'
@@ -1681,8 +1693,8 @@ export default function StrategyPage() {
             {/* Backtest Configuration Strip */}
             <div
               style={{
-                background: 'rgba(255, 255, 255, 0.02)',
-                border: '1px solid var(--border-subtle)',
+                background: '#ffffff',
+                border: '1px solid #cbd5e1',
                 borderRadius: 'var(--radius-lg)',
                 padding: '24px',
                 marginBottom: '24px'
@@ -1713,8 +1725,8 @@ export default function StrategyPage() {
                     style={{
                       width: '100%',
                       padding: '9px 12px',
-                      background: 'rgba(15, 23, 42, 0.8)',
-                      border: '1px solid var(--border-subtle)',
+                      background: '#f8fafc',
+                      border: '1px solid #cbd5e1',
                       borderRadius: 'var(--radius-md)',
                       color: '#ffffff',
                       fontSize: '0.82rem'
@@ -1738,8 +1750,8 @@ export default function StrategyPage() {
                     style={{
                       width: '100%',
                       padding: '9px 12px',
-                      background: 'rgba(15, 23, 42, 0.8)',
-                      border: '1px solid var(--border-subtle)',
+                      background: '#f8fafc',
+                      border: '1px solid #cbd5e1',
                       borderRadius: 'var(--radius-md)',
                       color: '#ffffff',
                       fontSize: '0.82rem'
@@ -1761,8 +1773,8 @@ export default function StrategyPage() {
                     style={{
                       width: '100%',
                       padding: '9px 12px',
-                      background: 'rgba(15, 23, 42, 0.8)',
-                      border: '1px solid var(--border-subtle)',
+                      background: '#f8fafc',
+                      border: '1px solid #cbd5e1',
                       borderRadius: 'var(--radius-md)',
                       color: '#ffffff',
                       fontSize: '0.82rem'
@@ -1786,8 +1798,8 @@ export default function StrategyPage() {
                     style={{
                       width: '100%',
                       padding: '9px 12px',
-                      background: 'rgba(15, 23, 42, 0.8)',
-                      border: '1px solid var(--border-subtle)',
+                      background: '#f8fafc',
+                      border: '1px solid #cbd5e1',
                       borderRadius: 'var(--radius-md)',
                       color: '#ffffff',
                       fontSize: '0.82rem'
@@ -1807,8 +1819,8 @@ export default function StrategyPage() {
                     style={{
                       width: '100%',
                       padding: '9px 12px',
-                      background: 'rgba(15, 23, 42, 0.8)',
-                      border: '1px solid var(--border-subtle)',
+                      background: '#f8fafc',
+                      border: '1px solid #cbd5e1',
                       borderRadius: 'var(--radius-md)',
                       color: '#ffffff',
                       fontSize: '0.82rem'
@@ -1829,8 +1841,8 @@ export default function StrategyPage() {
                   style={{
                     width: '100%',
                     padding: '9px 12px',
-                    background: 'rgba(15, 23, 42, 0.8)',
-                    border: '1px solid var(--border-subtle)',
+                    background: '#f8fafc',
+                    border: '1px solid #cbd5e1',
                     borderRadius: 'var(--radius-md)',
                     color: '#ffffff',
                     fontSize: '0.82rem'
@@ -1881,17 +1893,17 @@ export default function StrategyPage() {
               <div style={{ display: 'flex', flexDirection: 'column', gap: '20px' }}>
                 {/* Performance Metrics Cards */}
                 <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(160px, 1fr))', gap: '12px' }}>
-                  <div style={{ background: 'rgba(255, 255, 255, 0.03)', padding: '14px', borderRadius: 'var(--radius-md)', border: '1px solid var(--border-subtle)' }}>
+                  <div style={{ background: '#ffffff', padding: '14px', borderRadius: '8px', border: '1px solid #e2e8f0' }}>
                     <div style={{ fontSize: '0.68rem', color: 'var(--text-muted)', fontWeight: 700 }}>NET PROFIT</div>
-                    <div style={{ fontSize: '1.2rem', fontWeight: 900, color: btResults.metrics.net_profit >= 0 ? '#34d399' : '#f87171' }}>
+                    <div style={{ fontSize: '1.2rem', fontWeight: 900, color: btResults.metrics.net_profit >= 0 ? '#16a34a' : '#dc2626' }}>
                       {btResults.metrics.net_profit >= 0 ? '+' : ''}₹{btResults.metrics.net_profit?.toLocaleString()}
                     </div>
                     <div style={{ fontSize: '0.65rem', color: 'var(--text-muted)' }}>{btResults.metrics.net_return_pct}% ROI</div>
                   </div>
 
-                  <div style={{ background: 'rgba(255, 255, 255, 0.03)', padding: '14px', borderRadius: 'var(--radius-md)', border: '1px solid var(--border-subtle)' }}>
+                  <div style={{ background: '#ffffff', padding: '14px', borderRadius: '8px', border: '1px solid #e2e8f0' }}>
                     <div style={{ fontSize: '0.68rem', color: 'var(--text-muted)', fontWeight: 700 }}>WIN RATE</div>
-                    <div style={{ fontSize: '1.2rem', fontWeight: 900, color: '#34d399' }}>
+                    <div style={{ fontSize: '1.2rem', fontWeight: 900, color: '#16a34a' }}>
                       {btResults.metrics.win_rate_pct}%
                     </div>
                     <div style={{ fontSize: '0.65rem', color: 'var(--text-muted)' }}>
@@ -1899,15 +1911,15 @@ export default function StrategyPage() {
                     </div>
                   </div>
 
-                  <div style={{ background: 'rgba(255, 255, 255, 0.03)', padding: '14px', borderRadius: 'var(--radius-md)', border: '1px solid var(--border-subtle)' }}>
+                  <div style={{ background: '#ffffff', padding: '14px', borderRadius: '8px', border: '1px solid #e2e8f0' }}>
                     <div style={{ fontSize: '0.68rem', color: 'var(--text-muted)', fontWeight: 700 }}>PROFIT FACTOR</div>
-                    <div style={{ fontSize: '1.2rem', fontWeight: 900, color: '#fbbf24' }}>
+                    <div style={{ fontSize: '1.2rem', fontWeight: 900, color: '#d97706' }}>
                       {btResults.metrics.profit_factor}
                     </div>
                     <div style={{ fontSize: '0.65rem', color: 'var(--text-muted)' }}>Gross Win/Loss ratio</div>
                   </div>
 
-                  <div style={{ background: 'rgba(255, 255, 255, 0.03)', padding: '14px', borderRadius: 'var(--radius-md)', border: '1px solid var(--border-subtle)' }}>
+                  <div style={{ background: '#ffffff', padding: '14px', borderRadius: '8px', border: '1px solid #e2e8f0' }}>
                     <div style={{ fontSize: '0.68rem', color: 'var(--text-muted)', fontWeight: 700 }}>MAX DRAWDOWN</div>
                     <div style={{ fontSize: '1.2rem', fontWeight: 900, color: '#f87171' }}>
                       {btResults.metrics.max_drawdown_pct}%
@@ -1915,7 +1927,7 @@ export default function StrategyPage() {
                     <div style={{ fontSize: '0.65rem', color: 'var(--text-muted)' }}>Peak to trough</div>
                   </div>
 
-                  <div style={{ background: 'rgba(255, 255, 255, 0.03)', padding: '14px', borderRadius: 'var(--radius-md)', border: '1px solid var(--border-subtle)' }}>
+                  <div style={{ background: '#ffffff', padding: '14px', borderRadius: '8px', border: '1px solid #e2e8f0' }}>
                     <div style={{ fontSize: '0.68rem', color: 'var(--text-muted)', fontWeight: 700 }}>TOTAL CHARGES</div>
                     <div style={{ fontSize: '1.2rem', fontWeight: 900, color: '#94a3b8' }}>
                       ₹{btResults.metrics.total_charges?.toLocaleString()}
@@ -1927,7 +1939,7 @@ export default function StrategyPage() {
                 {/* Export Bar */}
                 <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
                   <div style={{ fontSize: '0.8rem', color: 'var(--text-muted)', fontWeight: 700 }}>
-                    SIMULATION RUN ID: <span style={{ color: '#818cf8' }}>{btResults.backtest_id || 'LOCAL-SIM'}</span>
+                    SIMULATION RUN ID: <span style={{ color: '#2563eb' }}>{btResults.backtest_id || 'LOCAL-SIM'}</span>
                   </div>
                   <button
                     onClick={handleExportCSV}
@@ -1942,8 +1954,8 @@ export default function StrategyPage() {
                 {/* Trade Log Table */}
                 <div
                   style={{
-                    background: 'rgba(255, 255, 255, 0.02)',
-                    border: '1px solid var(--border-subtle)',
+                    background: '#ffffff',
+                    border: '1px solid #cbd5e1',
                     borderRadius: 'var(--radius-lg)',
                     padding: '18px',
                     overflowX: 'auto'
@@ -1954,7 +1966,7 @@ export default function StrategyPage() {
                   </h4>
                   <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '0.74rem' }}>
                     <thead>
-                      <tr style={{ borderBottom: '1px solid var(--border-subtle)', color: 'var(--text-muted)', textAlign: 'left' }}>
+                      <tr style={{ borderBottom: '1px solid #e2e8f0', color: 'var(--text-muted)', textAlign: 'left' }}>
                         <th style={{ padding: '8px' }}>Trade ID</th>
                         <th style={{ padding: '8px' }}>Symbol</th>
                         <th style={{ padding: '8px' }}>TF</th>
@@ -1973,11 +1985,11 @@ export default function StrategyPage() {
                       {(btResults.trades || []).map((t: any) => {
                         const isWin = t.net_pnl > 0;
                         return (
-                          <tr key={t.trade_id} style={{ borderBottom: '1px solid rgba(255, 255, 255, 0.04)' }}>
-                            <td style={{ padding: '8px', color: '#818cf8', fontWeight: 700 }}>{t.trade_id}</td>
+                          <tr key={t.trade_id} style={{ borderBottom: '1px solid #f1f5f9' }}>
+                            <td style={{ padding: '8px', color: '#2563eb', fontWeight: 700 }}>{t.trade_id}</td>
                             <td style={{ padding: '8px', fontWeight: 800 }}>{t.contract_symbol || t.symbol}</td>
                             <td style={{ padding: '8px' }}>
-                              <span style={{ padding: '2px 5px', borderRadius: '4px', background: 'rgba(56, 189, 248, 0.15)', color: '#38bdf8', fontWeight: 800, fontSize: '0.68rem' }}>
+                              <span style={{ padding: '2px 5px', borderRadius: '4px', background: 'rgba(56, 189, 248, 0.15)', color: '#0284c7', fontWeight: 800, fontSize: '0.68rem' }}>
                                 {(t.timeframe || btResults.timeframe || '15m').toUpperCase()}
                               </span>
                             </td>
@@ -1996,7 +2008,7 @@ export default function StrategyPage() {
                             </td>
                             <td style={{ padding: '8px', color: '#cbd5e1', whiteSpace: 'nowrap' }}>
                               <span style={{ color: '#f8fafc', fontWeight: 700 }}>{t.entry_time ? t.entry_time.split(' ')[0] : '—'}</span>{' '}
-                              <span style={{ color: '#38bdf8' }}>{t.entry_time ? t.entry_time.split(' ')[1] : ''}</span>
+                              <span style={{ color: '#0284c7' }}>{t.entry_time ? t.entry_time.split(' ')[1] : ''}</span>
                             </td>
                             <td style={{ padding: '8px', color: '#cbd5e1', whiteSpace: 'nowrap' }}>
                               <span style={{ color: '#f8fafc', fontWeight: 700 }}>{t.exit_time ? t.exit_time.split(' ')[0] : '—'}</span>{' '}
@@ -2004,7 +2016,7 @@ export default function StrategyPage() {
                             </td>
                             <td style={{ padding: '8px' }}>₹{t.entry_price}</td>
                             <td style={{ padding: '8px' }}>₹{t.exit_price}</td>
-                            <td style={{ padding: '8px', color: '#fbbf24' }}>{t.quantity}</td>
+                            <td style={{ padding: '8px', color: '#d97706' }}>{t.quantity}</td>
                             <td style={{ padding: '8px' }}>{t.outcome}</td>
                             <td style={{ padding: '8px' }}>+{t.mfe_pct}% / {t.mae_pct}%</td>
                             <td style={{ padding: '8px', textAlign: 'right', fontWeight: 800, color: isWin ? '#34d399' : '#f87171' }}>
@@ -2086,10 +2098,10 @@ export default function StrategyPage() {
               width: '100%',
               maxWidth: '500px',
               background: 'linear-gradient(180deg, #131a2e 0%, #0c101d 100%)',
-              border: '1px solid rgba(239, 68, 68, 0.35)',
+              border: '1px solid #fecaca',
               borderRadius: '16px',
               padding: '24px',
-              boxShadow: '0 25px 60px -15px rgba(0, 0, 0, 0.9), 0 0 30px rgba(239, 68, 68, 0.15)',
+              boxShadow: '0 20px 25px -5px rgba(0, 0, 0, 0.1)',
               color: '#ffffff'
             }}
             onClick={(e) => e.stopPropagation()}
@@ -2102,7 +2114,7 @@ export default function StrategyPage() {
                   height: '42px',
                   borderRadius: '12px',
                   background: 'rgba(239, 68, 68, 0.15)',
-                  border: '1px solid rgba(239, 68, 68, 0.35)',
+                  border: '1px solid #fecaca',
                   color: '#f87171',
                   display: 'flex',
                   alignItems: 'center',
@@ -2183,7 +2195,7 @@ export default function StrategyPage() {
               <div
                 style={{
                   background: 'rgba(239, 68, 68, 0.15)',
-                  border: '1px solid rgba(239, 68, 68, 0.35)',
+                  border: '1px solid #fecaca',
                   borderRadius: '8px',
                   padding: '10px 14px',
                   marginBottom: '16px',

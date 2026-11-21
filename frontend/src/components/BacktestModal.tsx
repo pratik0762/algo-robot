@@ -276,7 +276,7 @@ export default function BacktestModal({ isOpen, onClose, initialStrategyId }: Ba
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'space-between',
-            background: 'linear-gradient(90deg, rgba(37, 99, 235, 0.15) 0%, rgba(15, 23, 42, 0.6) 100%)'
+            background: '#f8fafc'
           }}
         >
           <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
@@ -377,7 +377,7 @@ export default function BacktestModal({ isOpen, onClose, initialStrategyId }: Ba
             style={{
               padding: '16px 24px',
               borderBottom: '1px solid rgba(255, 255, 255, 0.06)',
-              background: 'rgba(15, 23, 42, 0.65)',
+              background: '#f8fafc',
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'space-between',
@@ -658,7 +658,7 @@ export default function BacktestModal({ isOpen, onClose, initialStrategyId }: Ba
                   No saved backtest runs found. Execute a simulation from the Simulation Desk to automatically record it.
                 </div>
               ) : (
-                <div style={{ overflowX: 'auto', background: 'rgba(15, 23, 42, 0.7)', borderRadius: '12px', border: '1px solid rgba(255, 255, 255, 0.08)' }}>
+                <div style={{ overflowX: 'auto', background: '#f8fafc', borderRadius: '12px', border: '1px solid rgba(255, 255, 255, 0.08)' }}>
                   <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '0.78rem' }}>
                     <thead>
                       <tr style={{ color: 'var(--text-muted)', borderBottom: '1px solid rgba(255, 255, 255, 0.1)', textAlign: 'left' }}>
@@ -798,7 +798,7 @@ export default function BacktestModal({ isOpen, onClose, initialStrategyId }: Ba
                     }}
                   >
                     {/* Net Profit & Return */}
-                    <div style={{ background: 'rgba(15, 23, 42, 0.7)', border: '1px solid rgba(16, 185, 129, 0.3)', borderRadius: '12px', padding: '14px 16px' }}>
+                    <div style={{ background: '#f8fafc', border: '1px solid rgba(16, 185, 129, 0.3)', borderRadius: '12px', padding: '14px 16px' }}>
                       <div style={{ fontSize: '0.68rem', color: 'var(--text-muted)', textTransform: 'uppercase', fontWeight: 700 }}>
                         NET P&amp;L (AFTER TAXES)
                       </div>
@@ -811,7 +811,7 @@ export default function BacktestModal({ isOpen, onClose, initialStrategyId }: Ba
                     </div>
 
                     {/* Win Rate */}
-                    <div style={{ background: 'rgba(15, 23, 42, 0.7)', border: '1px solid rgba(37, 99, 235, 0.3)', borderRadius: '12px', padding: '14px 16px' }}>
+                    <div style={{ background: '#f8fafc', border: '1px solid rgba(37, 99, 235, 0.3)', borderRadius: '12px', padding: '14px 16px' }}>
                       <div style={{ fontSize: '0.68rem', color: 'var(--text-muted)', textTransform: 'uppercase', fontWeight: 700 }}>
                         WIN RATE
                       </div>
@@ -824,7 +824,7 @@ export default function BacktestModal({ isOpen, onClose, initialStrategyId }: Ba
                     </div>
 
                     {/* Profit Factor */}
-                    <div style={{ background: 'rgba(15, 23, 42, 0.7)', border: '1px solid rgba(245, 158, 11, 0.3)', borderRadius: '12px', padding: '14px 16px' }}>
+                    <div style={{ background: '#f8fafc', border: '1px solid rgba(245, 158, 11, 0.3)', borderRadius: '12px', padding: '14px 16px' }}>
                       <div style={{ fontSize: '0.68rem', color: 'var(--text-muted)', textTransform: 'uppercase', fontWeight: 700 }}>
                         PROFIT FACTOR
                       </div>
@@ -837,7 +837,7 @@ export default function BacktestModal({ isOpen, onClose, initialStrategyId }: Ba
                     </div>
 
                     {/* Max Drawdown */}
-                    <div style={{ background: 'rgba(15, 23, 42, 0.7)', border: '1px solid rgba(239, 68, 68, 0.3)', borderRadius: '12px', padding: '14px 16px' }}>
+                    <div style={{ background: '#f8fafc', border: '1px solid rgba(239, 68, 68, 0.3)', borderRadius: '12px', padding: '14px 16px' }}>
                       <div style={{ fontSize: '0.68rem', color: 'var(--text-muted)', textTransform: 'uppercase', fontWeight: 700 }}>
                         MAX DRAWDOWN
                       </div>
@@ -850,7 +850,7 @@ export default function BacktestModal({ isOpen, onClose, initialStrategyId }: Ba
                     </div>
 
                     {/* Sharpe & Sortino */}
-                    <div style={{ background: 'rgba(15, 23, 42, 0.7)', border: '1px solid rgba(56, 189, 248, 0.3)', borderRadius: '12px', padding: '14px 16px' }}>
+                    <div style={{ background: '#f8fafc', border: '1px solid rgba(56, 189, 248, 0.3)', borderRadius: '12px', padding: '14px 16px' }}>
                       <div style={{ fontSize: '0.68rem', color: 'var(--text-muted)', textTransform: 'uppercase', fontWeight: 700 }}>
                         SHARPE / SORTINO
                       </div>
@@ -863,7 +863,7 @@ export default function BacktestModal({ isOpen, onClose, initialStrategyId }: Ba
                     </div>
 
                     {/* Total Charges & Taxes */}
-                    <div style={{ background: 'rgba(15, 23, 42, 0.7)', border: '1px solid rgba(148, 163, 184, 0.3)', borderRadius: '12px', padding: '14px 16px' }}>
+                    <div style={{ background: '#f8fafc', border: '1px solid rgba(148, 163, 184, 0.3)', borderRadius: '12px', padding: '14px 16px' }}>
                       <div style={{ fontSize: '0.68rem', color: 'var(--text-muted)', textTransform: 'uppercase', fontWeight: 700 }}>
                         TOTAL TAXES &amp; BROKERAGE
                       </div>
@@ -880,7 +880,7 @@ export default function BacktestModal({ isOpen, onClose, initialStrategyId }: Ba
                   {results.equity_curve && results.equity_curve.length > 1 && (
                     <div
                       style={{
-                        background: 'rgba(15, 23, 42, 0.8)',
+                        background: '#f8fafc',
                         border: '1px solid rgba(255, 255, 255, 0.08)',
                         borderRadius: '12px',
                         padding: '18px 20px',
@@ -941,7 +941,7 @@ export default function BacktestModal({ isOpen, onClose, initialStrategyId }: Ba
                   {results.monthly_breakdown && results.monthly_breakdown.length > 0 && (
                     <div
                       style={{
-                        background: 'rgba(15, 23, 42, 0.8)',
+                        background: '#f8fafc',
                         border: '1px solid rgba(255, 255, 255, 0.08)',
                         borderRadius: '12px',
                         padding: '16px 20px',
@@ -986,7 +986,7 @@ export default function BacktestModal({ isOpen, onClose, initialStrategyId }: Ba
                   {results.trades && results.trades.length > 0 && (
                     <div
                       style={{
-                        background: 'rgba(15, 23, 42, 0.8)',
+                        background: '#f8fafc',
                         border: '1px solid rgba(255, 255, 255, 0.08)',
                         borderRadius: '12px',
                         padding: '16px 20px'

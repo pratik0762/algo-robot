@@ -203,11 +203,11 @@ export default function SupplyDemandStrategyDesk({
       {/* Strategy Hero Header */}
       <div
         style={{
-          background: 'linear-gradient(135deg, rgba(24, 24, 27, 0.95) 0%, rgba(15, 23, 42, 0.95) 100%)',
-          border: '1px solid rgba(37, 99, 235, 0.3)',
-          borderRadius: 'var(--radius-lg)',
+          background: '#ffffff',
+          border: '1px solid #e2e8f0',
+          borderRadius: '12px',
           padding: '24px',
-          boxShadow: '0 8px 32px rgba(0, 0, 0, 0.4)'
+          boxShadow: '0 1px 3px rgba(0, 0, 0, 0.05)'
         }}
       >
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', flexWrap: 'wrap', gap: '16px' }}>
