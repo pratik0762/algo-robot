@@ -15,6 +15,7 @@ html[data-theme='light'] {
   --bg-input: #ffffff;
   
   --border-subtle: #cbd5e1;
+  --border-color: #e2e8f0;
   --border-focus: #2563eb;
   --border-glow: rgba(37, 99, 235, 0.25);
   
@@ -38,7 +39,8 @@ html[data-theme='light'] {
   --cyan: #0284c7;
   --cyan-light: rgba(2, 132, 199, 0.12);
   
-  --card-shadow: 0 4px 20px rgba(15, 23, 42, 0.06), 0 1px 3px rgba(15, 23, 42, 0.04);
+  --card-shadow: 0 1px 3px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04);
+  --card-bg: #ffffff;
   --drawer-bg: #ffffff;
   
   --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
@@ -70,6 +72,33 @@ body {
 a {
   color: inherit;
   text-decoration: none;
+}
+
+/* Card Component */
+.card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--card-shadow);
+}
+
+/* Form Controls */
+.input-field,
+.select-field {
+  background: var(--bg-input);
+  border: 1px solid var(--border-subtle);
+  border-radius: 8px;
+  color: var(--text-primary);
+  font-family: inherit;
+  font-size: 0.875rem;
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.input-field:focus,
+.select-field:focus {
+  border-color: var(--border-focus);
+  box-shadow: 0 0 0 3px var(--border-glow);
 }
 
 /* Glassmorphism / White Card */

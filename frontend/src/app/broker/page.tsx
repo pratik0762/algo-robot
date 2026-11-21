@@ -44,6 +44,11 @@ function BrokerContent() {
         {/* Page Header */}
         <div
           style={{
+            background: '#ffffff',
+            border: '1px solid #e2e8f0',
+            borderRadius: '12px',
+            padding: '18px 24px',
+            boxShadow: '0 1px 3px rgba(0, 0, 0, 0.05)',
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'space-between',
