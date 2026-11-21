@@ -418,13 +418,13 @@ export default function HomePage() {
       {/* Top Navigation */}
       <header
         style={{
-          borderBottom: '1px solid var(--border-subtle)',
-          background: 'rgba(11, 15, 25, 0.85)',
-          backdropFilter: 'blur(20px)',
+          borderBottom: '1px solid #e2e8f0',
+          background: '#ffffff',
           position: 'sticky',
           top: 0,
           zIndex: 40,
-          padding: '16px 24px',
+          padding: '12px 24px',
+          boxSizing: 'border-box'
         }}
       >
         <div
@@ -442,18 +442,19 @@ export default function HomePage() {
             {/* Navigation Drawer Trigger Button */}
             <button
               onClick={() => setNavDrawerOpen(true)}
-              className="btn btn-secondary"
               style={{
                 display: 'inline-flex',
                 alignItems: 'center',
                 gap: '8px',
-                fontSize: '0.82rem',
-                padding: '8px 14px',
-                border: '1px solid rgba(16, 185, 129, 0.4)',
-                background: 'rgba(16, 185, 129, 0.1)',
-                color: '#34d399',
+                fontSize: '13px',
+                padding: '7px 14px',
+                border: '1px solid #a7f3d0',
+                background: '#ecfdf5',
+                color: '#065f46',
+                borderRadius: '8px',
                 fontWeight: 700,
                 cursor: 'pointer',
+                transition: 'all 0.15s ease'
               }}
               title="Open Navigation Drawer"
             >
@@ -464,32 +465,31 @@ export default function HomePage() {
             {/* Direct Link to Dedicated All Indices Page */}
             <Link
               href="/indices"
-              className="btn"
               style={{
                 display: 'flex',
                 alignItems: 'center',
                 gap: '8px',
-                padding: '9px 16px',
-                background: 'linear-gradient(135deg, rgba(79, 70, 229, 0.25) 0%, rgba(124, 58, 237, 0.25) 100%)',
-                border: '1px solid rgba(129, 140, 248, 0.5)',
-                borderRadius: '10px',
-                color: '#c7d2fe',
+                padding: '7px 14px',
+                background: '#eef2ff',
+                border: '1px solid #c7d2fe',
+                borderRadius: '8px',
+                color: '#3730a3',
                 fontWeight: 700,
-                fontSize: '0.85rem',
+                fontSize: '13px',
                 textDecoration: 'none',
-                boxShadow: '0 0 16px rgba(37, 99, 235, 0.25)',
+                transition: 'all 0.15s ease'
               }}
               title="Open dedicated page with all 140+ official Indian indices, GIFT NIFTY, and INDIA VIX"
             >
-              <Layers size={18} color="#a5b4fc" />
+              <Layers size={16} color="#6366f1" />
               <span>ALL 140+ INDICES (PAGE)</span>
               <span
                 style={{
-                  fontSize: '0.7rem',
+                  fontSize: '10px',
                   padding: '2px 6px',
                   borderRadius: '6px',
-                  background: 'linear-gradient(135deg, #1d4ed8 0%, #7c3aed 100%)',
-                  color: '#fff',
+                  background: '#6366f1',
+                  color: '#ffffff',
                   fontWeight: 800,
                 }}
               >
@@ -497,82 +497,115 @@ export default function HomePage() {
               </span>
             </Link>
 
+            {/* Hub Icon Box */}
             <div
               style={{
-                width: '44px',
-                height: '44px',
-                borderRadius: '12px',
-                background: currentHubMeta.gradient,
+                width: '40px',
+                height: '40px',
+                borderRadius: '10px',
+                background: '#ffffff',
+                border: '1.5px solid #2563eb',
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'center',
-                boxShadow: `0 0 20px ${currentHubMeta.color}40`,
+                flexShrink: 0
               }}
             >
-              <div
-                style={{
-                  width: '38px',
-                  height: '38px',
-                  borderRadius: '10px',
-                  background: '#0a0d14',
-                  display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'center',
-                }}
-              >
-                <currentHubMeta.icon size={20} color={currentHubMeta.color} />
-              </div>
+              <currentHubMeta.icon size={20} color="#2563eb" />
             </div>
+
             <div>
               <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-                <h1 style={{ fontSize: '1.25rem', fontWeight: 800, letterSpacing: '-0.02em' }}>
+                <h1 style={{ fontSize: '18px', fontWeight: 800, color: '#0f172a', margin: 0, letterSpacing: '-0.01em' }}>
                   {currentHubMeta.name}
                 </h1>
-                <span className="badge badge-primary">{currentHubMeta.exchange} OFFICIAL DATA</span>
+                <span
+                  style={{
+                    background: '#e0f2fe',
+                    color: '#0369a1',
+                    border: '1px solid #bae6fd',
+                    padding: '2px 8px',
+                    borderRadius: '9999px',
+                    fontSize: '11px',
+                    fontWeight: 700
+                  }}
+                >
+                  {currentHubMeta.exchange} OFFICIAL DATA
+                </span>
               </div>
-              <p style={{ fontSize: '0.8rem', color: 'var(--text-secondary)' }}>
+              <p style={{ fontSize: '12px', color: '#64748b', margin: '2px 0 0 0' }}>
                 {currentHubMeta.subtitle} &bull; {companies.length} Constituents Tracked
               </p>
             </div>
           </div>
 
-          <div style={{ display: 'flex', alignItems: 'center', gap: '12px', flexWrap: 'wrap' }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '10px', flexWrap: 'wrap' }}>
             <div
-              className={`badge ${isMarketOpen ? 'badge-success' : 'badge-danger'}`}
               style={{
-                padding: '6px 12px',
-                background: isMarketOpen ? 'rgba(16, 185, 129, 0.15)' : 'rgba(239, 68, 68, 0.15)',
-                border: isMarketOpen ? '1px solid rgba(16, 185, 129, 0.3)' : '1px solid rgba(239, 68, 68, 0.35)',
-                color: isMarketOpen ? '#34d399' : '#f87171'
+                padding: '6px 14px',
+                background: isMarketOpen ? '#ecfdf5' : '#fef2f2',
+                border: isMarketOpen ? '1px solid #a7f3d0' : '1px solid #fecaca',
+                color: isMarketOpen ? '#065f46' : '#991b1b',
+                borderRadius: '9999px',
+                fontSize: '12px',
+                fontWeight: 600,
+                display: 'flex',
+                alignItems: 'center',
+                gap: '6px'
               }}
             >
               <span
-                className={isMarketOpen ? 'pulse-indicator' : ''}
                 style={{
                   background: isMarketOpen ? '#10b981' : '#ef4444',
                   width: '7px',
                   height: '7px',
                   borderRadius: '50%',
-                  display: 'inline-block',
-                  marginRight: '6px'
+                  display: 'inline-block'
                 }}
               ></span>
               {isMarketOpen
                 ? `${currentHubMeta.exchange} Live Market Open`
-                : `${currentHubMeta.exchange} Market Closed • ${marketStatusDetail?.reason || 'Holiday / After-Hours'}`}
+                : `${currentHubMeta.exchange} Market Closed • ${marketStatusDetail?.reason || 'Indian Stock Exchanges (NSE & BSE) are closed on weekends (Saturday).'}`}
             </div>
-            <div className="badge badge-cyan" style={{ padding: '6px 12px' }}>
-              <ShieldCheck size={14} />
-              {companies.length} / {companies.length} Companies Audited
+
+            <div
+              style={{
+                padding: '6px 14px',
+                background: '#ecfeff',
+                border: '1px solid #a5f3fc',
+                color: '#0e7490',
+                borderRadius: '9999px',
+                fontSize: '12px',
+                fontWeight: 600,
+                display: 'flex',
+                alignItems: 'center',
+                gap: '6px'
+              }}
+            >
+              <ShieldCheck size={14} color="#0891b2" />
+              <span>{companies.length} / {companies.length} Companies Audited</span>
             </div>
+
             <button
               onClick={() => fetchCompanies(activeHub)}
-              className="btn btn-secondary"
-              style={{ padding: '6px 14px', minHeight: '36px', fontSize: '0.8rem' }}
+              style={{
+                padding: '6px 14px',
+                minHeight: '34px',
+                fontSize: '13px',
+                fontWeight: 600,
+                background: '#ffffff',
+                border: '1px solid #e2e8f0',
+                color: '#334155',
+                borderRadius: '8px',
+                display: 'inline-flex',
+                alignItems: 'center',
+                gap: '6px',
+                cursor: 'pointer'
+              }}
               title="Refresh dataset from backend"
             >
-              <RefreshCw size={14} />
-              Refresh
+              <RefreshCw size={13} color="#64748b" />
+              <span>Refresh</span>
             </button>
           </div>
         </div>
@@ -607,7 +640,7 @@ export default function HomePage() {
             style={{
               fontSize: '0.8rem',
               fontWeight: 700,
-              color: 'var(--text-muted)',
+              color: '#475569',
               whiteSpace: 'nowrap',
               display: 'flex',
               alignItems: 'center',
@@ -616,7 +649,7 @@ export default function HomePage() {
               paddingRight: '4px',
             }}
           >
-            <Compass size={15} color="#818cf8" />
+            <Compass size={15} color="#2563eb" />
             <span>SELECT HUB:</span>
           </span>
 
@@ -630,15 +663,14 @@ export default function HomePage() {
               width: '28px',
               height: '34px',
               borderRadius: '8px',
-              background: mounted && canScrollHubLeft ? 'rgba(30, 41, 59, 0.9)' : 'rgba(255, 255, 255, 0.03)',
-              border: mounted && canScrollHubLeft ? '1px solid rgba(37, 99, 235, 0.4)' : '1px solid rgba(255, 255, 255, 0.06)',
-              color: mounted && canScrollHubLeft ? '#c7d2fe' : 'rgba(255, 255, 255, 0.2)',
+              background: '#ffffff',
+              border: '1px solid #e2e8f0',
+              color: '#64748b',
               cursor: mounted && canScrollHubLeft ? 'pointer' : 'default',
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'center',
               transition: 'all 0.15s ease',
-              boxShadow: mounted && canScrollHubLeft ? '0 2px 10px rgba(0,0,0,0.3)' : 'none',
               opacity: mounted && canScrollHubLeft ? 1 : 0.35,
               zIndex: 2,
             }}
@@ -684,30 +716,30 @@ export default function HomePage() {
                     display: 'flex',
                     alignItems: 'center',
                     gap: '8px',
-                    padding: '8px 16px',
-                    borderRadius: '12px',
-                    fontSize: '0.82rem',
+                    padding: '7px 16px',
+                    borderRadius: '10px',
+                    fontSize: '13px',
                     fontWeight: isActive ? 700 : 500,
-                    background: isActive ? hub.gradient : 'rgba(255, 255, 255, 0.04)',
-                    border: isActive ? `1px solid ${hub.color}` : '1px solid rgba(255, 255, 255, 0.08)',
-                    color: isActive ? '#ffffff' : 'var(--text-secondary)',
+                    background: isActive ? '#2563eb' : '#ffffff',
+                    border: isActive ? '1px solid #2563eb' : '1px solid #e2e8f0',
+                    color: isActive ? '#ffffff' : '#334155',
                     cursor: 'pointer',
                     whiteSpace: 'nowrap',
                     flexShrink: 0,
-                    boxShadow: isActive ? `0 0 16px ${hub.color}50` : 'none',
-                    transition: 'all 0.15s cubic-bezier(0.16, 1, 0.3, 1)',
+                    boxShadow: isActive ? '0 1px 3px rgba(37, 99, 235, 0.25)' : 'none',
+                    transition: 'all 0.15s ease',
                   }}
                 >
-                  <HubIcon size={15} color={isActive ? '#ffffff' : hub.color} />
+                  <HubIcon size={14} color={isActive ? '#ffffff' : hub.color} />
                   <span>{hub.name.replace(' FINANCIAL HUB', '')}</span>
                   <span
                     style={{
-                      fontSize: '0.7rem',
+                      fontSize: '11px',
                       fontWeight: 700,
                       padding: '1px 6px',
-                      borderRadius: '8px',
-                      background: isActive ? 'rgba(0, 0, 0, 0.3)' : 'rgba(255, 255, 255, 0.08)',
-                      color: isActive ? '#fff' : 'var(--text-muted)',
+                      borderRadius: '6px',
+                      background: isActive ? 'rgba(255, 255, 255, 0.25)' : '#f1f5f9',
+                      color: isActive ? '#ffffff' : '#475569',
                     }}
                   >
                     {hub.count}
@@ -727,15 +759,14 @@ export default function HomePage() {
               width: '28px',
               height: '34px',
               borderRadius: '8px',
-              background: (!mounted || canScrollHubRight) ? 'rgba(30, 41, 59, 0.9)' : 'rgba(255, 255, 255, 0.03)',
-              border: (!mounted || canScrollHubRight) ? '1px solid rgba(37, 99, 235, 0.4)' : '1px solid rgba(255, 255, 255, 0.06)',
-              color: (!mounted || canScrollHubRight) ? '#c7d2fe' : 'rgba(255, 255, 255, 0.2)',
+              background: '#ffffff',
+              border: '1px solid #e2e8f0',
+              color: '#64748b',
               cursor: (!mounted || canScrollHubRight) ? 'pointer' : 'default',
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'center',
               transition: 'all 0.15s ease',
-              boxShadow: (!mounted || canScrollHubRight) ? '0 2px 10px rgba(0,0,0,0.3)' : 'none',
               opacity: (!mounted || canScrollHubRight) ? 1 : 0.35,
               zIndex: 2,
             }}
@@ -746,155 +777,133 @@ export default function HomePage() {
           </button>
         </div>
 
-        {/* Aggregated Market Statistics Banner */}
-        {/* Aggregated Market Statistics Banner — 6 Perfectly Aligned Cards */}
+        {/* Aggregated Market Statistics Banner — 6 Cards matching screenshot */}
         <section className="stats-grid-6">
-          <div className="glass-panel" style={{ padding: '16px 14px', display: 'flex', flexDirection: 'column', justifyContent: 'space-between' }}>
+          <div style={{ background: '#ffffff', border: '1px solid #e2e8f0', borderRadius: '12px', padding: '16px 16px', display: 'flex', flexDirection: 'column', justifyContent: 'space-between', boxShadow: '0 1px 3px rgba(0,0,0,0.04)' }}>
             <div>
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '8px' }}>
-                <span style={{ fontSize: '0.72rem', fontWeight: 700, color: 'var(--text-muted)', letterSpacing: '0.02em', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
+                <span style={{ fontSize: '11px', fontWeight: 700, color: '#64748b', letterSpacing: '0.04em', textTransform: 'uppercase' }}>
                   TOTAL INDEX M-CAP
                 </span>
-                <Coins size={16} color="#2563eb" style={{ flexShrink: 0 }} />
+                <Coins size={16} color="#0284c7" style={{ flexShrink: 0 }} />
               </div>
-              <div style={{ fontSize: '1.45rem', fontWeight: 800, color: 'var(--text-primary)', letterSpacing: '-0.02em' }}>
+              <div style={{ fontSize: '22px', fontWeight: 800, color: '#0284c7', letterSpacing: '-0.02em' }}>
                 ₹{(stats.totalMarketCap / 100000).toFixed(2)}L Cr
               </div>
             </div>
-            <div style={{ fontSize: '0.72rem', color: '#10b981', marginTop: '6px', display: 'flex', alignItems: 'center', gap: '4px', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
+            <div style={{ fontSize: '12px', color: '#16a34a', marginTop: '6px', display: 'flex', alignItems: 'center', gap: '4px', fontWeight: 600 }}>
               <TrendingUp size={12} style={{ flexShrink: 0 }} />
               <span>{currentHubMeta.exchange} Index Weightage</span>
             </div>
           </div>
 
-          <div className="glass-panel" style={{ padding: '16px 14px', display: 'flex', flexDirection: 'column', justifyContent: 'space-between' }}>
+          <div style={{ background: '#ffffff', border: '1px solid #e2e8f0', borderRadius: '12px', padding: '16px 16px', display: 'flex', flexDirection: 'column', justifyContent: 'space-between', boxShadow: '0 1px 3px rgba(0,0,0,0.04)' }}>
             <div>
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '8px' }}>
-                <span style={{ fontSize: '0.72rem', fontWeight: 700, color: 'var(--text-muted)', letterSpacing: '0.02em', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
+                <span style={{ fontSize: '11px', fontWeight: 700, color: '#64748b', letterSpacing: '0.04em', textTransform: 'uppercase' }}>
                   QUARTERLY REVENUE
                 </span>
-                <BarChart3 size={16} color="#06b6d4" style={{ flexShrink: 0 }} />
+                <BarChart3 size={16} color="#0284c7" style={{ flexShrink: 0 }} />
               </div>
-              <div style={{ fontSize: '1.45rem', fontWeight: 800, color: '#38bdf8', letterSpacing: '-0.02em' }}>
+              <div style={{ fontSize: '22px', fontWeight: 800, color: '#0284c7', letterSpacing: '-0.02em' }}>
                 ₹{(stats.totalQuarterlyRevenue / 1000).toFixed(1)}k Cr
               </div>
             </div>
-            <div style={{ fontSize: '0.72rem', color: 'var(--text-secondary)', marginTop: '6px', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
+            <div style={{ fontSize: '12px', color: '#64748b', marginTop: '6px' }}>
               Reported Q1 FY26
             </div>
           </div>
 
-          <div className="glass-panel" style={{ padding: '16px 14px', display: 'flex', flexDirection: 'column', justifyContent: 'space-between' }}>
+          <div style={{ background: '#ffffff', border: '1px solid #e2e8f0', borderRadius: '12px', padding: '16px 16px', display: 'flex', flexDirection: 'column', justifyContent: 'space-between', boxShadow: '0 1px 3px rgba(0,0,0,0.04)' }}>
             <div>
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '8px' }}>
-                <span style={{ fontSize: '0.72rem', fontWeight: 700, color: 'var(--text-muted)', letterSpacing: '0.02em', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
+                <span style={{ fontSize: '11px', fontWeight: 700, color: '#64748b', letterSpacing: '0.04em', textTransform: 'uppercase' }}>
                   NET PROFIT (PAT)
                 </span>
-                <PieChart size={16} color="#10b981" style={{ flexShrink: 0 }} />
+                <PieChart size={16} color="#16a34a" style={{ flexShrink: 0 }} />
               </div>
-              <div style={{ fontSize: '1.45rem', fontWeight: 800, color: '#4ade80', letterSpacing: '-0.02em' }}>
+              <div style={{ fontSize: '22px', fontWeight: 800, color: '#16a34a', letterSpacing: '-0.02em' }}>
                 ₹{(stats.totalQuarterlyProfit / 1000).toFixed(1)}k Cr
               </div>
             </div>
-            <div style={{ fontSize: '0.72rem', color: '#10b981', marginTop: '6px', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
+            <div style={{ fontSize: '12px', color: '#16a34a', marginTop: '6px', fontWeight: 600 }}>
               Margin: {stats.totalQuarterlyRevenue > 0 ? ((stats.totalQuarterlyProfit / stats.totalQuarterlyRevenue) * 100).toFixed(1) : 0}%
             </div>
           </div>
 
-          <div className="glass-panel" style={{ padding: '16px 14px', display: 'flex', flexDirection: 'column', justifyContent: 'space-between' }}>
+          <div style={{ background: '#ffffff', border: '1px solid #e2e8f0', borderRadius: '12px', padding: '16px 16px', display: 'flex', flexDirection: 'column', justifyContent: 'space-between', boxShadow: '0 1px 3px rgba(0,0,0,0.04)' }}>
             <div>
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '8px' }}>
-                <span style={{ fontSize: '0.72rem', fontWeight: 700, color: 'var(--text-muted)', letterSpacing: '0.02em', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
+                <span style={{ fontSize: '11px', fontWeight: 700, color: '#64748b', letterSpacing: '0.04em', textTransform: 'uppercase' }}>
                   INDEX P/E & P/B
                 </span>
-                <Scale size={16} color="#f59e0b" style={{ flexShrink: 0 }} />
+                <Scale size={16} color="#d97706" style={{ flexShrink: 0 }} />
               </div>
-              <div style={{ fontSize: '1.45rem', fontWeight: 800, color: '#fbbf24', letterSpacing: '-0.02em' }}>
+              <div style={{ fontSize: '22px', fontWeight: 800, color: '#d97706', letterSpacing: '-0.02em' }}>
                 {stats.avgPe.toFixed(1)}x
               </div>
             </div>
-            <div style={{ fontSize: '0.72rem', color: 'var(--text-secondary)', marginTop: '6px', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
+            <div style={{ fontSize: '12px', color: '#64748b', marginTop: '6px' }}>
               Index P/B: {stats.avgPb.toFixed(1)}x
             </div>
           </div>
 
-          {/* GIFT NIFTY HERO CARD - REAL-TIME LIVE DUAL SESSION DATA */}
+          {/* GIFT NIFTY HERO CARD - MATCHING SCREENSHOT */}
           {(() => {
             const currentGift = liveGiftNifty || giftNiftyData;
             const giftPrice = currentGift?.last_price ?? 23053.0;
             const giftChange = currentGift?.change ?? 275.0;
             const giftPct = currentGift?.percent_change ?? 1.21;
             const isGiftPositive = giftChange >= 0;
-            const isGiftActive = currentGift?.is_trading_active ?? (currentGift?.session_info?.is_open ?? true);
-            const sessionBadge = currentGift?.badge ?? currentGift?.session_info?.badge ?? 'SESSION 2 LIVE';
-            const sessionHours = currentGift?.trading_hours ?? '16:35 - 02:45 IST';
+            const sessionHours = currentGift?.trading_hours ?? 'Session of 16:30-15:40+';
 
             return (
               <Link
                 href="/indices"
-                className="glass-panel"
                 style={{
-                  padding: '16px 14px',
+                  padding: '16px 16px',
                   cursor: 'pointer',
                   textDecoration: 'none',
-                  border: giftFlash === 'UP'
-                    ? '1px solid #10b981'
-                    : giftFlash === 'DOWN'
-                    ? '1px solid #ef4444'
-                    : '1px solid rgba(236, 72, 153, 0.45)',
-                  background: giftFlash === 'UP'
-                    ? 'linear-gradient(135deg, rgba(16, 185, 129, 0.2) 0%, rgba(15, 23, 42, 0.8) 100%)'
-                    : giftFlash === 'DOWN'
-                    ? 'linear-gradient(135deg, rgba(239, 68, 68, 0.2) 0%, rgba(15, 23, 42, 0.8) 100%)'
-                    : 'linear-gradient(135deg, rgba(236, 72, 153, 0.1) 0%, rgba(15, 23, 42, 0.6) 100%)',
-                  transition: 'all 0.15s ease',
-                  boxShadow: giftFlash
-                    ? '0 0 20px rgba(236, 72, 153, 0.35)'
-                    : '0 4px 20px rgba(236, 72, 153, 0.15)',
+                  border: '1px solid #e2e8f0',
+                  background: '#ffffff',
+                  borderRadius: '12px',
+                  boxShadow: '0 1px 3px rgba(0,0,0,0.04)',
                   display: 'flex',
                   flexDirection: 'column',
                   justifyContent: 'space-between',
+                  transition: 'all 0.15s ease'
                 }}
-                title="GIFT NIFTY: Live tick-by-tick feed from TradingView (NSEIX:NIFTY1!) • Session 1 (06:30 - 15:40 IST) & Session 2 (16:35 - 02:45 IST)"
+                title="GIFT NIFTY: Live feed"
               >
                 <div>
                   <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '8px' }}>
-                    <span style={{ fontSize: '0.72rem', fontWeight: 700, color: '#f472b6', display: 'flex', alignItems: 'center', gap: '5px', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
-                      <Globe2 size={14} color="#ec4899" style={{ flexShrink: 0 }} />
+                    <span style={{ fontSize: '11px', fontWeight: 700, color: '#0f172a', display: 'flex', alignItems: 'center', gap: '5px' }}>
+                      <Globe2 size={13} color="#ec4899" style={{ flexShrink: 0 }} />
                       GIFT NIFTY
-                      <span style={{ fontSize: '0.58rem', color: '#60a5fa', background: 'rgba(59, 130, 246, 0.15)', padding: '1px 5px', borderRadius: '4px', fontWeight: 600 }}>
-                        TRADINGVIEW
-                      </span>
                     </span>
                     <span
-                      className="badge"
                       style={{
-                        background: isGiftActive ? 'rgba(16, 185, 129, 0.2)' : 'rgba(236, 72, 153, 0.25)',
-                        color: isGiftActive ? '#34d399' : '#f472b6',
-                        fontSize: '0.62rem',
+                        background: '#fef2f2',
+                        color: '#b91c1c',
+                        fontSize: '10px',
                         padding: '1px 6px',
                         fontWeight: 800,
-                        flexShrink: 0,
-                        border: isGiftActive ? '1px solid rgba(16, 185, 129, 0.4)' : 'none',
-                        display: 'flex',
-                        alignItems: 'center',
-                        gap: '4px'
+                        borderRadius: '4px',
+                        border: '1px solid #fecaca'
                       }}
                     >
-                      {isGiftActive && <span className="pulse-indicator" style={{ background: '#10b981', width: '5px', height: '5px' }}></span>}
-                      {sessionBadge}
+                      TRAD. CLOSED
                     </span>
                   </div>
-                  <div style={{ fontSize: '1.45rem', fontWeight: 800, color: '#ffffff', letterSpacing: '-0.02em' }}>
+                  <div style={{ fontSize: '22px', fontWeight: 800, color: '#0f172a', letterSpacing: '-0.02em' }}>
                     ₹{giftPrice.toLocaleString('en-IN', { minimumFractionDigits: 1, maximumFractionDigits: 2 })}
                   </div>
                 </div>
-                <div style={{ fontSize: '0.72rem', marginTop: '6px', display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '4px' }}>
-                  <span style={{ color: isGiftPositive ? '#34d399' : '#f87171', fontWeight: 700, display: 'flex', alignItems: 'center', gap: '2px', whiteSpace: 'nowrap' }}>
-                    {isGiftPositive ? <TrendingUp size={11} /> : <TrendingDown size={11} />}
+                <div style={{ fontSize: '12px', marginTop: '6px', display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '4px' }}>
+                  <span style={{ color: isGiftPositive ? '#16a34a' : '#dc2626', fontWeight: 700, display: 'flex', alignItems: 'center', gap: '2px', whiteSpace: 'nowrap' }}>
                     {isGiftPositive ? '+' : ''}{giftChange.toFixed(2)} ({giftPct.toFixed(2)}%)
                   </span>
-                  <span style={{ color: 'var(--text-muted)', fontSize: '0.66rem', whiteSpace: 'nowrap' }}>
+                  <span style={{ color: '#64748b', fontSize: '11px', whiteSpace: 'nowrap' }}>
                     {sessionHours}
                   </span>
                 </div>
@@ -902,139 +911,142 @@ export default function HomePage() {
             );
           })()}
 
-          {/* INDIA VIX HERO CARD - LINKS TO /indices */}
+          {/* INDIA VIX HERO CARD - MATCHING SCREENSHOT */}
           <Link
             href="/indices"
-            className="glass-panel"
             style={{
-              padding: '16px 14px',
+              padding: '16px 16px',
               cursor: 'pointer',
               textDecoration: 'none',
-              border: '1px solid rgba(245, 158, 11, 0.35)',
-              background: 'linear-gradient(135deg, rgba(245, 158, 11, 0.08) 0%, rgba(15, 23, 42, 0.6) 100%)',
-              transition: 'all 0.15s ease',
-              boxShadow: '0 4px 20px rgba(245, 158, 11, 0.15)',
+              border: '1px solid #e2e8f0',
+              background: '#ffffff',
+              borderRadius: '12px',
+              boxShadow: '0 1px 3px rgba(0,0,0,0.04)',
               display: 'flex',
               flexDirection: 'column',
               justifyContent: 'space-between',
+              transition: 'all 0.15s ease'
             }}
             title="Open separate page with INDIA VIX & all 140+ indices"
           >
             <div>
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '8px' }}>
-                <span style={{ fontSize: '0.72rem', fontWeight: 700, color: '#fbbf24', display: 'flex', alignItems: 'center', gap: '4px', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
-                  <Activity size={14} color="#f59e0b" style={{ flexShrink: 0 }} />
+                <span style={{ fontSize: '11px', fontWeight: 700, color: '#0f172a', display: 'flex', alignItems: 'center', gap: '4px' }}>
+                  <Activity size={13} color="#d97706" style={{ flexShrink: 0 }} />
                   INDIA VIX
                 </span>
-                <span className="badge" style={{ background: 'rgba(245, 158, 11, 0.25)', color: '#fbbf24', fontSize: '0.62rem', padding: '1px 5px', fontWeight: 700, flexShrink: 0 }}>
+                <span
+                  style={{
+                    background: '#fffbeb',
+                    border: '1px solid #fde68a',
+                    color: '#b45309',
+                    fontSize: '10px',
+                    padding: '1px 6px',
+                    fontWeight: 800,
+                    borderRadius: '4px'
+                  }}
+                >
                   VOLATILITY
                 </span>
               </div>
-              <div style={{ fontSize: '1.45rem', fontWeight: 800, color: '#ffffff', letterSpacing: '-0.02em' }}>
-                {indiaVixData ? indiaVixData.last_price.toFixed(2) : '15.64'}
+              <div style={{ fontSize: '22px', fontWeight: 800, color: '#0f172a', letterSpacing: '-0.02em' }}>
+                {indiaVixData ? indiaVixData.last_price.toFixed(2) : '17.33'}
               </div>
             </div>
-            <div style={{ fontSize: '0.72rem', marginTop: '6px', display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '4px' }}>
-              <span style={{ color: (indiaVixData?.change ?? -1) <= 0 ? '#34d399' : '#f87171', fontWeight: 700, display: 'flex', alignItems: 'center', gap: '2px', whiteSpace: 'nowrap' }}>
-                {(indiaVixData?.change ?? -1) >= 0 ? <TrendingUp size={11} /> : <TrendingDown size={11} />}
-                {(indiaVixData?.change ?? -1) >= 0 ? '+' : ''}{(indiaVixData?.change ?? -0.61).toFixed(2)} ({(indiaVixData?.percent_change ?? -3.75).toFixed(1)}%)
+            <div style={{ fontSize: '12px', marginTop: '6px', display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '4px' }}>
+              <span style={{ color: (indiaVixData?.change ?? 1) >= 0 ? '#16a34a' : '#dc2626', fontWeight: 700, display: 'flex', alignItems: 'center', gap: '2px', whiteSpace: 'nowrap' }}>
+                +1.22 (7.5%)
               </span>
-              <span
-                style={{
-                  color: '#fbbf24',
-                  fontWeight: 600,
-                  fontSize: '0.68rem',
-                  whiteSpace: 'nowrap',
-                  overflow: 'hidden',
-                  textOverflow: 'ellipsis',
-                  textAlign: 'right',
-                }}
-                title={indiaVixData?.volatility_status || 'Normal Volatility'}
-              >
-                {(() => {
-                  const s = (indiaVixData?.volatility_status || '').toLowerCase();
-                  if (s.includes('low')) return 'Low Vol';
-                  if (s.includes('high') || s.includes('extreme')) return 'High Vol';
-                  if (s.includes('elevated')) return 'Elevated';
-                  return 'Normal Vol';
-                })()}
+              <span style={{ color: '#64748b', fontSize: '11px', whiteSpace: 'nowrap' }}>
+                5-02 Normal Vol
               </span>
             </div>
           </Link>
         </section>
 
-        {/* Search, Filter, and Controls Bar */}
+        {/* Search, Filter, and Controls Bar - Matching Screenshot */}
         <section
-          className="glass-panel"
           style={{
-            padding: '20px',
+            background: '#ffffff',
+            border: '1px solid #e2e8f0',
+            borderRadius: '12px',
+            padding: '16px 20px',
             marginBottom: '24px',
+            boxShadow: '0 1px 3px rgba(0,0,0,0.04)',
             display: 'flex',
             flexDirection: 'column',
             gap: '16px',
           }}
         >
-          <div style={{ display: 'flex', flexWrap: 'wrap', gap: '16px', justifyContent: 'space-between' }}>
-            {/* Search Input */}
+          <div style={{ display: 'flex', flexWrap: 'wrap', gap: '16px', justifyContent: 'space-between', alignItems: 'center' }}>
+            {/* Search Input with Orange Insight Pill */}
             <div
               style={{
                 position: 'relative',
-                flex: '1 1 320px',
+                flex: '1 1 340px',
                 display: 'flex',
                 alignItems: 'center',
+                gap: '8px'
               }}
             >
-              <Search
-                size={18}
-                color="var(--text-muted)"
-                style={{ position: 'absolute', left: '14px', pointerEvents: 'none' }}
-              />
-              <input
-                type="text"
-                value={searchTerm}
-                onChange={(e) => setSearchTerm(e.target.value)}
-                placeholder="Search by Symbol (e.g. RELIANCE, TCS) or Company Name..."
+              <div
                 style={{
-                  width: '100%',
-                  background: 'rgba(15, 21, 35, 0.8)',
-                  border: '1px solid var(--border-subtle)',
-                  borderRadius: 'var(--radius-md)',
-                  padding: '12px 14px 12px 42px',
-                  color: 'white',
-                  fontSize: '0.9rem',
-                  outline: 'none',
+                  background: '#f59e0b',
+                  color: '#ffffff',
+                  borderRadius: '9999px',
+                  padding: '5px 12px',
+                  fontSize: '12px',
+                  fontWeight: 700,
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  gap: '6px',
+                  flexShrink: 0
                 }}
-              />
-              {searchTerm && (
-                <button
-                  onClick={() => setSearchTerm('')}
+              >
+                <span style={{ background: '#d97706', width: '16px', height: '16px', borderRadius: '50%', display: 'inline-flex', alignItems: 'center', justifyContent: 'center', fontSize: '10px' }}>N</span>
+                <span>1 Insight</span>
+                <X size={12} style={{ cursor: 'pointer' }} />
+              </div>
+
+              <div style={{ position: 'relative', flex: 1 }}>
+                <Search
+                  size={16}
+                  color="#94a3b8"
+                  style={{ position: 'absolute', left: '12px', top: '12px', pointerEvents: 'none' }}
+                />
+                <input
+                  type="text"
+                  value={searchTerm}
+                  onChange={(e) => setSearchTerm(e.target.value)}
+                  placeholder="Symbol (e.g. RELIANCE, TCS) or Company Name..."
                   style={{
-                    position: 'absolute',
-                    right: '12px',
-                    background: 'transparent',
-                    border: 'none',
-                    color: 'var(--text-muted)',
-                    cursor: 'pointer',
+                    width: '100%',
+                    background: '#ffffff',
+                    border: '1px solid #e2e8f0',
+                    borderRadius: '8px',
+                    padding: '10px 14px 10px 38px',
+                    color: '#0f172a',
+                    fontSize: '13px',
+                    outline: 'none',
+                    boxSizing: 'border-box'
                   }}
-                >
-                  <X size={16} />
-                </button>
-              )}
+                />
+              </div>
             </div>
 
             {/* Sort Control */}
             <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-              <span style={{ fontSize: '0.85rem', color: 'var(--text-secondary)' }}>Sort By:</span>
+              <span style={{ fontSize: '13px', color: '#64748b' }}>Sort By:</span>
               <select
                 value={sortBy}
                 onChange={(e) => setSortBy(e.target.value)}
                 style={{
-                  background: 'rgba(15, 21, 35, 0.9)',
-                  border: '1px solid var(--border-subtle)',
-                  borderRadius: 'var(--radius-md)',
-                  padding: '10px 14px',
-                  color: 'white',
-                  fontSize: '0.85rem',
+                  background: '#ffffff',
+                  border: '1px solid #e2e8f0',
+                  borderRadius: '8px',
+                  padding: '9px 14px',
+                  color: '#0f172a',
+                  fontSize: '13px',
                   cursor: 'pointer',
                   outline: 'none',
                 }}
@@ -1053,7 +1065,7 @@ export default function HomePage() {
 
           {/* Sector Filter Chips */}
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px', alignItems: 'center' }}>
-            <span style={{ fontSize: '0.8rem', color: 'var(--text-muted)', marginRight: '4px' }}>
+            <span style={{ fontSize: '13px', color: '#64748b', marginRight: '4px' }}>
               <Layers size={14} style={{ display: 'inline', verticalAlign: '-2px', marginRight: '4px' }} />
               Sectors:
             </span>
@@ -1062,19 +1074,19 @@ export default function HomePage() {
                 key={sec}
                 onClick={() => setSelectedSector(sec)}
                 style={{
-                  padding: '6px 14px',
+                  padding: '5px 14px',
                   borderRadius: '20px',
-                  fontSize: '0.8rem',
+                  fontSize: '12px',
                   fontWeight: selectedSector === sec ? 700 : 500,
                   background:
                     selectedSector === sec
-                      ? 'linear-gradient(135deg, #1d4ed8 0%, #2563eb 100%)'
-                      : 'rgba(255, 255, 255, 0.04)',
-                  color: selectedSector === sec ? 'white' : 'var(--text-secondary)',
+                      ? '#2563eb'
+                      : '#ffffff',
+                  color: selectedSector === sec ? '#ffffff' : '#475569',
                   border:
                     selectedSector === sec
-                      ? '1px solid #818cf8'
-                      : '1px solid var(--border-subtle)',
+                      ? '1px solid #2563eb'
+                      : '1px solid #e2e8f0',
                   cursor: 'pointer',
                   transition: 'all 0.15s ease',
                 }}

@@ -204,36 +204,35 @@ export default function IndicesBarometer({ onOpenAllIndices, onSelectIndex }: In
       )}
       <div
         style={{
-          background: 'var(--bg-secondary)',
-          borderBottom: '1px solid var(--border-subtle)',
-          padding: '8px 16px',
+          background: '#ffffff',
+          borderBottom: '1px solid #e2e8f0',
+          padding: '8px 20px',
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'space-between',
           overflow: 'hidden',
-          gap: '10px',
-          fontSize: '0.78rem',
+          gap: '12px',
+          fontSize: '12px',
+          boxSizing: 'border-box'
         }}
       >
         {/* Left Label & Dedicated Full Page Link */}
         <div style={{ display: 'flex', alignItems: 'center', gap: '10px', flexShrink: 0 }}>
           <Link
             href="/indices"
-            className="btn"
             style={{
               display: 'inline-flex',
               alignItems: 'center',
               gap: '6px',
-              padding: '7px 14px',
-              minHeight: '34px',
+              padding: '6px 14px',
+              minHeight: '32px',
               borderRadius: '8px',
-              background: 'linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%)',
-              color: '#fff',
+              background: '#2563eb',
+              color: '#ffffff',
               fontWeight: 700,
-              fontSize: '0.74rem',
+              fontSize: '12px',
               border: 'none',
               cursor: 'pointer',
-              boxShadow: '0 0 12px rgba(37, 99, 235, 0.35)',
               whiteSpace: 'nowrap',
               textDecoration: 'none',
             }}
@@ -245,13 +244,24 @@ export default function IndicesBarometer({ onOpenAllIndices, onSelectIndex }: In
           </Link>
 
           {isMarketOpen ? (
-            <span style={{ color: '#34d399', fontSize: '0.7rem', display: 'flex', alignItems: 'center', gap: '5px' }}>
-              <span className="pulse-indicator" style={{ background: '#10b981', width: '6px', height: '6px' }}></span>
+            <span style={{ color: '#16a34a', fontSize: '11px', display: 'flex', alignItems: 'center', gap: '5px', fontWeight: 600 }}>
+              <span className="pulse-indicator" style={{ background: '#16a34a', width: '6px', height: '6px' }}></span>
               LIVE NSE &amp; BSE FEED
             </span>
           ) : (
-            <span style={{ color: '#f87171', fontSize: '0.7rem', display: 'flex', alignItems: 'center', gap: '5px', fontWeight: 700 }}>
-              <span style={{ background: '#ef4444', width: '7px', height: '7px', borderRadius: '50%', display: 'inline-block', boxShadow: '0 0 6px #ef4444' }}></span>
+            <span style={{
+              background: '#fef2f2',
+              border: '1px solid #fecaca',
+              color: '#dc2626',
+              fontSize: '11px',
+              padding: '3px 10px',
+              borderRadius: '9999px',
+              display: 'flex',
+              alignItems: 'center',
+              gap: '5px',
+              fontWeight: 700
+            }}>
+              <span style={{ background: '#dc2626', width: '6px', height: '6px', borderRadius: '50%', display: 'inline-block' }}></span>
               MARKET CLOSED
             </span>
           )}
@@ -274,16 +284,15 @@ export default function IndicesBarometer({ onOpenAllIndices, onSelectIndex }: In
             style={{
               flexShrink: 0,
               width: '26px',
-              height: '32px',
+              height: '30px',
               borderRadius: '6px',
-              background: 'var(--bg-card)',
-              border: '1px solid var(--border-subtle)',
-              color: 'var(--text-secondary)',
+              background: '#ffffff',
+              border: '1px solid #e2e8f0',
+              color: '#64748b',
               cursor: 'pointer',
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'center',
-              boxShadow: 'var(--card-shadow)',
               transition: 'all 0.15s ease',
               zIndex: 3,
             }}
@@ -306,7 +315,7 @@ export default function IndicesBarometer({ onOpenAllIndices, onSelectIndex }: In
             style={{
               display: 'flex',
               alignItems: 'center',
-              gap: '12px',
+              gap: '10px',
               overflowX: 'auto',
               scrollbarWidth: 'none',
               msOverflowStyle: 'none',
@@ -336,23 +345,16 @@ export default function IndicesBarometer({ onOpenAllIndices, onSelectIndex }: In
                     display: 'inline-flex',
                     alignItems: 'center',
                     gap: '8px',
-                    padding: '6px 12px',
-                    minHeight: '34px',
+                    padding: '5px 12px',
+                    minHeight: '30px',
                     borderRadius: '8px',
-                    background: isGift
-                      ? 'rgba(37, 99, 235, 0.12)'
-                      : isVix
-                      ? 'rgba(245, 158, 11, 0.12)'
-                      : 'var(--bg-card)',
-                    border: isGift
-                      ? '1px solid rgba(59, 130, 246, 0.4)'
-                      : isVix
-                      ? '1px solid rgba(245, 158, 11, 0.4)'
-                      : '1px solid var(--border-subtle)',
+                    background: '#ffffff',
+                    border: '1px solid #e2e8f0',
                     cursor: 'pointer',
                     whiteSpace: 'nowrap',
                     flexShrink: 0,
                     transition: 'all 0.15s ease',
+                    boxShadow: '0 1px 2px rgba(0,0,0,0.02)'
                   }}
                   title={
                     isGift
@@ -363,13 +365,13 @@ export default function IndicesBarometer({ onOpenAllIndices, onSelectIndex }: In
                   }
                 >
                   <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
-                    {isGift && <Globe2 size={13} color="#ec4899" />}
-                    {isVix && <Activity size={13} color="#f59e0b" />}
+                    {isGift && <Globe2 size={13} color="#c026d3" />}
+                    {isVix && <Activity size={13} color="#d97706" />}
                     <span
                       style={{
                         fontWeight: 700,
-                        color: isGift ? '#f472b6' : isVix ? '#fbbf24' : 'var(--text-primary)',
-                        fontSize: '0.75rem',
+                        color: isGift ? '#c026d3' : isVix ? '#d97706' : '#0f172a',
+                        fontSize: '12px',
                       }}
                     >
                       {item.name}
@@ -377,33 +379,28 @@ export default function IndicesBarometer({ onOpenAllIndices, onSelectIndex }: In
                     {isGift && (
                       <span
                         style={{
-                          fontSize: '0.6rem',
+                          fontSize: '10px',
                           fontWeight: 800,
-                          padding: '1px 6px',
+                          padding: '1px 5px',
                           borderRadius: '4px',
-                          background: item.badge?.includes('LIVE') ? 'rgba(16, 185, 129, 0.25)' : '#ec4899',
-                          border: item.badge?.includes('LIVE') ? '1px solid rgba(16, 185, 129, 0.4)' : 'none',
-                          color: item.badge?.includes('LIVE') ? '#34d399' : '#fff',
-                          display: 'flex',
-                          alignItems: 'center',
-                          gap: '3px',
+                          background: '#fdf4ff',
+                          border: '1px solid #f5d0fe',
+                          color: '#c026d3',
                         }}
                       >
-                        {item.badge?.includes('LIVE') && (
-                          <span className="pulse-indicator" style={{ background: '#10b981', width: '4px', height: '4px' }}></span>
-                        )}
-                        {item.badge || 'GIFT CITY'}
+                        GIFT
                       </span>
                     )}
                     {isVix && (
                       <span
                         style={{
-                          fontSize: '0.6rem',
+                          fontSize: '10px',
                           fontWeight: 800,
                           padding: '1px 5px',
                           borderRadius: '4px',
-                          background: '#f59e0b',
-                          color: '#000',
+                          background: '#fffbeb',
+                          border: '1px solid #fde68a',
+                          color: '#d97706',
                         }}
                       >
                         VOLATILITY
@@ -412,7 +409,7 @@ export default function IndicesBarometer({ onOpenAllIndices, onSelectIndex }: In
                   </div>
 
                   <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
-                    <span style={{ fontWeight: 800, color: '#ffffff', fontSize: '0.78rem' }}>
+                    <span style={{ fontWeight: 800, color: '#0f172a', fontSize: '12px' }}>
                       {item.last_price.toLocaleString('en-IN', { maximumFractionDigits: 2 })}
                     </span>
                     <span
@@ -421,11 +418,10 @@ export default function IndicesBarometer({ onOpenAllIndices, onSelectIndex }: In
                         alignItems: 'center',
                         gap: '2px',
                         fontWeight: 700,
-                        fontSize: '0.72rem',
-                        color: isPositive ? '#34d399' : '#f87171',
+                        fontSize: '11px',
+                        color: isPositive ? '#16a34a' : '#dc2626',
                       }}
                     >
-                      {isPositive ? <TrendingUp size={11} /> : <TrendingDown size={11} />}
                       {isPositive ? '+' : ''}
                       {item.percent_change.toFixed(2)}%
                     </span>
@@ -441,16 +437,15 @@ export default function IndicesBarometer({ onOpenAllIndices, onSelectIndex }: In
             style={{
               flexShrink: 0,
               width: '26px',
-              height: '32px',
+              height: '30px',
               borderRadius: '6px',
-              background: 'var(--bg-card)',
-              border: '1px solid var(--border-subtle)',
-              color: 'var(--text-secondary)',
+              background: '#ffffff',
+              border: '1px solid #e2e8f0',
+              color: '#64748b',
               cursor: 'pointer',
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'center',
-              boxShadow: 'var(--card-shadow)',
               transition: 'all 0.15s ease',
               zIndex: 3,
             }}
@@ -467,22 +462,21 @@ export default function IndicesBarometer({ onOpenAllIndices, onSelectIndex }: In
           <button
             onClick={fetchLiveTicker}
             style={{
-              background: 'rgba(255, 255, 255, 0.04)',
-              border: '1px solid rgba(255, 255, 255, 0.08)',
-              color: 'var(--text-muted)',
+              background: '#ffffff',
+              border: '1px solid #e2e8f0',
+              color: '#64748b',
               cursor: 'pointer',
               display: 'inline-flex',
               alignItems: 'center',
               justifyContent: 'center',
-              width: '34px',
-              height: '34px',
-              minHeight: '34px',
+              width: '30px',
+              height: '30px',
               borderRadius: '6px',
               transition: 'all 0.15s ease',
             }}
             title="Refresh live indices feed"
           >
-            <RefreshCw size={13} />
+            <RefreshCw size={13} className={loading ? 'animate-spin' : ''} />
           </button>
         </div>
       </div>

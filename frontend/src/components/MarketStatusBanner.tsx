@@ -64,42 +64,23 @@ export default function MarketStatusBanner({ statusDetail: propDetail, compact =
     return () => clearInterval(interval);
   }, [propDetail]);
 
-  if (!detail) return null;
-
-  // If the market is open, optionally show a subtle active banner or nothing
-  if (detail.is_open) {
-    return null;
-  }
-
-  const isHoliday = detail.reason_category === 'TRADING_HOLIDAY';
-  const isWeekend = detail.reason_category === 'WEEKEND';
-
-  const badgeBg = isHoliday
-    ? 'rgba(239, 68, 68, 0.16)'
-    : isWeekend
-    ? 'rgba(245, 158, 11, 0.16)'
-    : 'rgba(37, 99, 235, 0.16)';
-  const badgeBorder = isHoliday
-    ? 'rgba(239, 68, 68, 0.4)'
-    : isWeekend
-    ? 'rgba(245, 158, 11, 0.4)'
-    : 'rgba(37, 99, 235, 0.4)';
-  const badgeColor = isHoliday ? '#f87171' : isWeekend ? '#fbbf24' : '#a5b4fc';
+  if (!detail || detail.is_open) return null;
 
   if (compact) {
     return (
       <div
         style={{
-          background: 'rgba(239, 68, 68, 0.08)',
-          borderBottom: '1px solid rgba(239, 68, 68, 0.25)',
-          padding: '6px 16px',
+          background: '#f8fafc',
+          borderBottom: '1px solid #e2e8f0',
+          padding: '6px 24px',
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'space-between',
-          fontSize: '0.74rem',
-          color: '#f87171',
-          gap: '8px',
+          fontSize: '12px',
+          color: '#0f172a',
+          gap: '12px',
           flexWrap: 'wrap',
+          boxSizing: 'border-box'
         }}
       >
         <div style={{ display: 'flex', alignItems: 'center', gap: '8px', minWidth: 0 }}>
@@ -110,15 +91,14 @@ export default function MarketStatusBanner({ statusDetail: propDetail, compact =
               borderRadius: '50%',
               background: '#ef4444',
               display: 'inline-block',
-              boxShadow: '0 0 8px rgba(239, 68, 68, 0.8)',
-              flexShrink: 0,
+              flexShrink: 0
             }}
           />
-          <strong style={{ color: '#ffffff' }}>{detail.badge}:</strong>
-          <span style={{ color: 'var(--text-secondary)' }}>{detail.reason}</span>
+          <strong style={{ color: '#0f172a', fontWeight: 700 }}>{detail.badge}:</strong>
+          <span style={{ color: '#475569' }}>{detail.reason}</span>
         </div>
-        <div style={{ display: 'flex', alignItems: 'center', gap: '6px', fontSize: '0.70rem', color: '#fbbf24', flexShrink: 0 }}>
-          <Clock size={12} />
+        <div style={{ display: 'flex', alignItems: 'center', gap: '6px', fontSize: '12px', color: '#d97706', flexShrink: 0, fontWeight: 600 }}>
+          <Clock size={13} color="#d97706" />
           <span>Next Open: <strong>{detail.next_session}</strong></span>
         </div>
       </div>
@@ -128,57 +108,58 @@ export default function MarketStatusBanner({ statusDetail: propDetail, compact =
   return (
     <div
       style={{
-        background: 'linear-gradient(135deg, rgba(239, 68, 68, 0.10) 0%, rgba(15, 23, 42, 0.95) 50%, rgba(245, 158, 11, 0.10) 100%)',
-        border: '1px solid rgba(239, 68, 68, 0.35)',
+        background: '#fffbeb',
+        border: '1px solid #fef3c7',
         borderRadius: '12px',
-        padding: '14px 18px',
-        marginBottom: '16px',
-        boxShadow: '0 4px 20px rgba(0, 0, 0, 0.4)',
+        padding: '16px 20px',
+        marginBottom: '20px',
+        boxShadow: '0 1px 3px rgba(0, 0, 0, 0.03)',
         position: 'relative',
         overflow: 'hidden',
+        boxSizing: 'border-box'
       }}
     >
-      {/* Top Banner Row */}
+      {/* Top Banner Row matching screenshot */}
       <div
         style={{
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'space-between',
           flexWrap: 'wrap',
-          gap: '12px',
+          gap: '16px'
         }}
       >
-        <div style={{ display: 'flex', alignItems: 'center', gap: '12px', minWidth: 0, flex: 1 }}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: '14px', minWidth: 0, flex: 1 }}>
           <div
             style={{
-              width: '38px',
-              height: '38px',
+              width: '40px',
+              height: '40px',
               borderRadius: '10px',
-              background: 'rgba(239, 68, 68, 0.15)',
-              border: '1px solid rgba(239, 68, 68, 0.4)',
+              background: '#fee2e2',
+              border: '1px solid #fecaca',
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'center',
               color: '#ef4444',
-              flexShrink: 0,
+              flexShrink: 0
             }}
           >
             <AlertTriangle size={20} />
           </div>
 
           <div style={{ minWidth: 0 }}>
-            <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap' }}>
+            <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap', marginBottom: '3px' }}>
               <span
                 style={{
-                  fontSize: '0.64rem',
-                  fontWeight: 900,
+                  fontSize: '11px',
+                  fontWeight: 800,
                   letterSpacing: '0.04em',
                   textTransform: 'uppercase',
                   padding: '2px 8px',
                   borderRadius: '6px',
-                  background: badgeBg,
-                  border: `1px solid ${badgeBorder}`,
-                  color: badgeColor,
+                  background: '#fef3c7',
+                  border: '1px solid #fde68a',
+                  color: '#92400e'
                 }}
               >
                 {detail.badge}
@@ -186,11 +167,11 @@ export default function MarketStatusBanner({ statusDetail: propDetail, compact =
 
               <h2
                 style={{
-                  fontSize: '0.98rem',
+                  fontSize: '15px',
                   fontWeight: 800,
-                  color: '#ffffff',
+                  color: '#0f172a',
                   margin: 0,
-                  letterSpacing: '-0.01em',
+                  letterSpacing: '-0.01em'
                 }}
               >
                 {detail.headline}
@@ -199,10 +180,10 @@ export default function MarketStatusBanner({ statusDetail: propDetail, compact =
 
             <p
               style={{
-                fontSize: '0.78rem',
-                color: 'var(--text-secondary)',
-                margin: '3px 0 0 0',
-                lineHeight: 1.4,
+                fontSize: '12.5px',
+                color: '#475569',
+                margin: 0,
+                lineHeight: 1.4
               }}
             >
               {detail.reason}
@@ -210,21 +191,17 @@ export default function MarketStatusBanner({ statusDetail: propDetail, compact =
           </div>
         </div>
 
-        {/* Next Session Box & Toggle */}
-        <div style={{ display: 'flex', alignItems: 'center', gap: '10px', flexShrink: 0 }}>
+        {/* Next Session Box & Details Toggle */}
+        <div style={{ display: 'flex', alignItems: 'center', gap: '12px', flexShrink: 0 }}>
           <div
             style={{
-              background: 'rgba(255, 255, 255, 0.04)',
-              border: '1px solid rgba(255, 255, 255, 0.08)',
-              padding: '6px 12px',
-              borderRadius: '8px',
-              textAlign: 'right',
+              textAlign: 'right'
             }}
           >
-            <div style={{ fontSize: '0.64rem', color: 'var(--text-muted)', textTransform: 'uppercase', fontWeight: 700 }}>
+            <div style={{ fontSize: '10px', color: '#64748b', textTransform: 'uppercase', fontWeight: 700, letterSpacing: '0.04em' }}>
               Next Trading Session
             </div>
-            <div style={{ fontSize: '0.76rem', color: '#38bdf8', fontWeight: 800 }}>
+            <div style={{ fontSize: '13px', color: '#0369a1', fontWeight: 700 }}>
               {detail.next_session}
             </div>
           </div>
@@ -232,18 +209,19 @@ export default function MarketStatusBanner({ statusDetail: propDetail, compact =
           <button
             onClick={() => setIsExpanded(!isExpanded)}
             style={{
-              background: 'rgba(255, 255, 255, 0.05)',
-              border: '1px solid rgba(255, 255, 255, 0.1)',
-              borderRadius: '8px',
-              color: 'var(--text-secondary)',
-              padding: '6px 10px',
-              fontSize: '0.72rem',
+              background: '#ffffff',
+              border: '1px solid #cbd5e1',
+              borderRadius: '6px',
+              color: '#475569',
+              padding: '5px 12px',
+              fontSize: '12px',
+              fontWeight: 600,
               display: 'flex',
               alignItems: 'center',
               gap: '4px',
-              cursor: 'pointer',
+              cursor: 'pointer'
             }}
-            title="Toggle closure details and live data guarantees"
+            title="Toggle closure details"
           >
             <span>{isExpanded ? 'Less' : 'Details'}</span>
             {isExpanded ? <ChevronUp size={13} /> : <ChevronDown size={13} />}
@@ -251,55 +229,26 @@ export default function MarketStatusBanner({ statusDetail: propDetail, compact =
         </div>
       </div>
 
-      {/* Expanded Detailed Explanation & Live Data Guarantee */}
+      {/* Expanded Accordion Details */}
       {isExpanded && (
         <div
           style={{
-            marginTop: '12px',
-            paddingTop: '12px',
-            borderTop: '1px solid rgba(255, 255, 255, 0.08)',
-            display: 'grid',
-            gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))',
-            gap: '12px',
-            fontSize: '0.74rem',
+            marginTop: '16px',
+            paddingTop: '16px',
+            borderTop: '1px solid #fde68a',
+            fontSize: '12px',
+            color: '#334155',
+            lineHeight: 1.6
           }}
         >
-          <div
-            style={{
-              background: 'rgba(0, 0, 0, 0.25)',
-              padding: '10px 14px',
-              borderRadius: '8px',
-              border: '1px solid rgba(255, 255, 255, 0.05)',
-            }}
-          >
-            <div style={{ display: 'flex', alignItems: 'center', gap: '6px', color: '#fbbf24', fontWeight: 700, marginBottom: '4px' }}>
-              <Info size={14} />
-              <span>Official Closure Explanation</span>
-            </div>
-            <p style={{ margin: 0, color: 'var(--text-secondary)', lineHeight: 1.5 }}>
-              {detail.detailed_explanation}
-            </p>
+          <div style={{ marginBottom: '8px' }}>
+            <strong>Authentic Schedule:</strong> Regular NSE/BSE trading hours are Monday to Friday, 09:15 AM to 03:30 PM IST.
           </div>
-
-          <div
-            style={{
-              background: 'rgba(16, 185, 129, 0.06)',
-              padding: '10px 14px',
-              borderRadius: '8px',
-              border: '1px solid rgba(16, 185, 129, 0.2)',
-            }}
-          >
-            <div style={{ display: 'flex', alignItems: 'center', gap: '6px', color: '#34d399', fontWeight: 700, marginBottom: '4px' }}>
-              <ShieldCheck size={14} />
-              <span>Live Market & Data Integrity Guarantee</span>
-            </div>
-            <p style={{ margin: 0, color: 'var(--text-secondary)', lineHeight: 1.5 }}>
-              All stock prices, indices, and 52-week metrics displayed across the platform are official closing settlement numbers certified by the National Stock Exchange of India (NSE) and Bombay Stock Exchange (BSE). In accordance with exchange integrity standards, <strong>zero synthetic micro-price fluctuations occur</strong> while the market is closed.
-            </p>
+          <div>
+            <strong>GIFT NIFTY Dual Session:</strong> Operates 06:30 AM to 15:40 PM & 16:35 PM to 02:45 AM IST on trading days.
           </div>
         </div>
       )}
     </div>
   );
 }
-

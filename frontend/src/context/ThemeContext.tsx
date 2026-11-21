@@ -13,7 +13,7 @@ interface ThemeContextType {
 const ThemeContext = createContext<ThemeContextType | undefined>(undefined);
 
 export function ThemeProvider({ children }: { children: React.ReactNode }) {
-  const [theme, setThemeState] = useState<Theme>('dark');
+  const [theme, setThemeState] = useState<Theme>('light');
   const [mounted, setMounted] = useState(false);
 
   useEffect(() => {
@@ -23,8 +23,8 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
       setThemeState(storedTheme);
       document.documentElement.setAttribute('data-theme', storedTheme);
     } else {
-      // Default to dark mode
-      document.documentElement.setAttribute('data-theme', 'dark');
+      // Default to light mode
+      document.documentElement.setAttribute('data-theme', 'light');
     }
   }, []);
 
