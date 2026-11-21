@@ -26,15 +26,15 @@ function BrokerContent() {
   const [navDrawerOpen, setNavDrawerOpen] = useState<boolean>(false);
 
   return (
-    <div style={{ minHeight: '100vh', background: 'var(--background)', color: 'var(--text-primary)' }}>
+    <div style={{ minHeight: '100vh', background: '#f8fafc', color: '#0f172a' }}>
       {/* Top Benchmark Indices Barometer */}
       <IndicesBarometer />
 
       {/* Main Container */}
       <div style={{ maxWidth: '1440px', margin: '0 auto', padding: '24px 20px 80px 20px' }}>
         {/* Breadcrumb Navigation */}
-        <div style={{ display: 'flex', alignItems: 'center', gap: '8px', fontSize: '0.78rem', color: 'var(--text-muted)', marginBottom: '16px' }}>
-          <Link href="/" style={{ color: 'var(--text-muted)', textDecoration: 'none' }}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: '8px', fontSize: '0.78rem', color: '#64748b', marginBottom: '16px' }}>
+          <Link href="/" style={{ color: '#64748b', textDecoration: 'none' }}>
             Algo Robot
           </Link>
           <ChevronRight size={14} />
@@ -55,13 +55,18 @@ function BrokerContent() {
           <div style={{ display: 'flex', alignItems: 'center', gap: '14px' }}>
             <Link
               href="/"
-              className="btn btn-secondary"
               style={{
                 display: 'inline-flex',
                 alignItems: 'center',
                 gap: '6px',
-                fontSize: '0.8rem',
-                padding: '8px 12px',
+                fontSize: '13px',
+                padding: '7px 12px',
+                background: '#ffffff',
+                border: '1px solid #e2e8f0',
+                color: '#334155',
+                borderRadius: '8px',
+                fontWeight: 600,
+                textDecoration: 'none',
               }}
             >
               &larr; Back
@@ -69,16 +74,16 @@ function BrokerContent() {
 
             <button
               onClick={() => setNavDrawerOpen(true)}
-              className="btn btn-secondary"
               style={{
                 display: 'inline-flex',
                 alignItems: 'center',
                 gap: '8px',
-                fontSize: '0.82rem',
-                padding: '8px 14px',
-                border: '1px solid rgba(16, 185, 129, 0.4)',
-                background: 'rgba(16, 185, 129, 0.1)',
-                color: '#34d399',
+                fontSize: '13px',
+                padding: '7px 14px',
+                border: '1px solid #a7f3d0',
+                background: '#ecfdf5',
+                color: '#065f46',
+                borderRadius: '8px',
                 fontWeight: 700,
                 cursor: 'pointer',
               }}
@@ -104,7 +109,7 @@ function BrokerContent() {
             </div>
             <div>
               <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-                <h1 style={{ fontSize: '1.75rem', fontWeight: 900, margin: 0, color: '#ffffff', letterSpacing: '-0.02em' }}>
+                <h1 style={{ fontSize: '1.75rem', fontWeight: 900, margin: 0, color: '#0f172a', letterSpacing: '-0.02em' }}>
                   Broker
                 </h1>
                 <span
@@ -121,7 +126,7 @@ function BrokerContent() {
                   LIVE OMS / RMS
                 </span>
               </div>
-              <p style={{ margin: '4px 0 0 0', fontSize: '0.86rem', color: 'var(--text-secondary)' }}>
+              <p style={{ margin: '4px 0 0 0', fontSize: '0.86rem', color: '#64748b' }}>
                 Connect, manage, and monitor your trading broker accounts from one place.
               </p>
             </div>
@@ -134,13 +139,13 @@ function BrokerContent() {
                 display: 'inline-flex',
                 alignItems: 'center',
                 gap: '6px',
-                fontSize: '0.82rem',
-                fontWeight: 700,
-                padding: '9px 16px',
-                borderRadius: 'var(--radius-md)',
-                background: 'rgba(37, 99, 235, 0.15)',
-                border: '1px solid rgba(37, 99, 235, 0.4)',
-                color: '#818cf8',
+                fontSize: '13px',
+                fontWeight: 600,
+                padding: '8px 16px',
+                borderRadius: '8px',
+                background: '#eff6ff',
+                border: '1px solid #bfdbfe',
+                color: '#2563eb',
                 textDecoration: 'none'
               }}
             >
@@ -154,13 +159,13 @@ function BrokerContent() {
                 display: 'inline-flex',
                 alignItems: 'center',
                 gap: '6px',
-                fontSize: '0.82rem',
-                fontWeight: 700,
-                padding: '9px 16px',
-                borderRadius: 'var(--radius-md)',
-                background: 'rgba(239, 68, 68, 0.15)',
-                border: '1px solid rgba(239, 68, 68, 0.4)',
-                color: '#f87171',
+                fontSize: '13px',
+                fontWeight: 600,
+                padding: '8px 16px',
+                borderRadius: '8px',
+                background: '#fef2f2',
+                border: '1px solid #fecaca',
+                color: '#dc2626',
                 textDecoration: 'none'
               }}
             >
@@ -182,7 +187,7 @@ function BrokerContent() {
 
 export default function BrokerPage() {
   return (
-    <React.Suspense fallback={<div style={{ minHeight: '100vh', background: '#0a0d14' }} />}>
+    <React.Suspense fallback={<div style={{ minHeight: '100vh', background: '#f8fafc' }} />}>
       <BrokerContent />
     </React.Suspense>
   );
