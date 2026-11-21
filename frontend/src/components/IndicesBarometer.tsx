@@ -178,18 +178,18 @@ export default function IndicesBarometer({ onOpenAllIndices, onSelectIndex }: In
     return (
       <div
         style={{
-          background: 'rgba(15, 23, 42, 0.7)',
-          borderBottom: '1px solid rgba(255, 255, 255, 0.08)',
+          background: '#ffffff',
+          borderBottom: '1px solid #e2e8f0',
           padding: '8px 24px',
-          fontSize: '0.75rem',
-          color: 'var(--text-muted)',
+          fontSize: '12px',
+          color: '#64748b',
           display: 'flex',
           alignItems: 'center',
           gap: '8px',
         }}
       >
-        <RefreshCw size={13} className="pulse-indicator" color="#2563eb" />
-        <span>Loading live market indices, GIFT NIFTY & India VIX...</span>
+        <RefreshCw size={13} className="animate-spin" color="#2563eb" />
+        <span style={{ fontWeight: 500 }}>Loading live market indices, GIFT NIFTY &amp; India VIX...</span>
       </div>
     );
   }
