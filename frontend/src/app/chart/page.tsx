@@ -805,14 +805,14 @@ function HeatmapContent() {
   };
 
   const getTileBorder = (pct: number, isSelected: boolean): string => {
-    if (isSelected) return '2px solid #38bdf8';
+    if (isSelected) return '2px solid #2563eb';
     if (pct > 0) return '1px solid rgba(16, 185, 129, 0.45)';
     if (pct < 0) return '1px solid rgba(239, 68, 68, 0.45)';
-    return '1px solid rgba(255, 255, 255, 0.1)';
+    return '1px solid #e2e8f0';
   };
 
   return (
-    <div style={{ minHeight: '100vh', background: 'var(--bg-primary)', color: 'var(--text-primary)' }}>
+    <div style={{ minHeight: '100vh', background: '#f8fafc', color: '#0f172a' }}>
       {/* Top Barometer Strip */}
       <IndicesBarometer />
 
@@ -834,24 +834,29 @@ function HeatmapContent() {
             flexWrap: 'wrap',
             gap: '16px',
             marginBottom: '20px',
-            background: 'linear-gradient(135deg, rgba(15, 23, 42, 0.95), rgba(30, 41, 59, 0.7))',
-            padding: '20px 24px',
-            borderRadius: 'var(--radius-lg)',
-            border: '1px solid rgba(56, 189, 248, 0.35)',
-            boxShadow: '0 8px 32px rgba(0, 0, 0, 0.36)'
+            background: '#ffffff',
+            padding: '16px 24px',
+            borderRadius: '12px',
+            border: '1px solid #e2e8f0',
+            boxShadow: '0 1px 3px rgba(0, 0, 0, 0.05)'
           }}
         >
           {/* Left Title & Navigation Buttons */}
           <div style={{ display: 'flex', alignItems: 'center', gap: '14px', flexWrap: 'wrap' }}>
             <Link
               href="/"
-              className="btn btn-secondary"
               style={{
                 display: 'inline-flex',
                 alignItems: 'center',
                 gap: '6px',
-                fontSize: '0.8rem',
-                padding: '8px 12px',
+                fontSize: '13px',
+                padding: '7px 12px',
+                background: '#ffffff',
+                border: '1px solid #e2e8f0',
+                color: '#334155',
+                borderRadius: '8px',
+                fontWeight: 600,
+                textDecoration: 'none',
               }}
             >
               &larr; Back
@@ -859,16 +864,16 @@ function HeatmapContent() {
 
             <button
               onClick={() => setNavDrawerOpen(true)}
-              className="btn btn-secondary"
               style={{
                 display: 'inline-flex',
                 alignItems: 'center',
                 gap: '8px',
-                fontSize: '0.82rem',
-                padding: '8px 14px',
-                border: '1px solid rgba(16, 185, 129, 0.4)',
-                background: 'rgba(16, 185, 129, 0.1)',
-                color: '#34d399',
+                fontSize: '13px',
+                padding: '7px 14px',
+                border: '1px solid #a7f3d0',
+                background: '#ecfdf5',
+                color: '#065f46',
+                borderRadius: '8px',
                 fontWeight: 700,
                 cursor: 'pointer',
               }}
@@ -883,27 +888,26 @@ function HeatmapContent() {
                   width: '38px',
                   height: '38px',
                   borderRadius: '10px',
-                  background: 'linear-gradient(135deg, #0284c7 0%, #38bdf8 100%)',
+                  background: '#eff6ff',
+                  border: '1px solid #bfdbfe',
                   display: 'flex',
                   alignItems: 'center',
                   justifyContent: 'center',
-                  color: 'white',
-                  boxShadow: '0 0 16px rgba(56, 189, 248, 0.4)'
+                  color: '#2563eb'
                 }}
               >
                 <Grid size={20} />
               </div>
               <div>
-                <h1 style={{ fontSize: '1.4rem', fontWeight: 900, margin: 0, letterSpacing: '-0.02em', color: '#ffffff' }}>
+                <h1 style={{ fontSize: '18px', fontWeight: 800, margin: 0, letterSpacing: '-0.01em', color: '#0f172a' }}>
                   NSE MARKET HEAT MAP
                 </h1>
-                <div style={{ fontSize: '0.78rem', color: 'var(--text-secondary)', marginTop: '2px' }}>
-                  Live Market Breadth &bull; Sector Performance Matrix &bull; Interactive Stock Selection
+                <div style={{ fontSize: '12px', color: '#64748b', marginTop: '2px' }}>
+                  Live Market Breadth &bull; Sector Relative Performance &bull; Instant Stock Inspection
                 </div>
               </div>
             </div>
           </div>
-
           {/* Right Action Shortcuts */}
           <div style={{ display: 'flex', alignItems: 'center', gap: '10px', flexWrap: 'wrap' }}>
             {/* Live Exchange Sync Indicator */}
@@ -979,10 +983,11 @@ function HeatmapContent() {
         {/* Market Breadth & Sector Pulse Barometer Strip */}
         <div
           style={{
-            background: 'var(--panel)',
-            border: '1px solid var(--border-subtle)',
-            borderRadius: 'var(--radius-lg)',
+            background: '#ffffff',
+            border: '1px solid #e2e8f0',
+            borderRadius: '12px',
             padding: '16px 20px',
+            boxShadow: '0 1px 3px rgba(0, 0, 0, 0.05)',
             marginBottom: '20px',
             display: 'flex',
             alignItems: 'center',
@@ -994,14 +999,14 @@ function HeatmapContent() {
           {/* Advances vs Declines Visual Ratio Bar */}
           <div style={{ flex: '1 1 360px' }}>
             <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '8px' }}>
-              <div style={{ fontSize: '0.74rem', fontWeight: 800, color: 'var(--text-muted)', textTransform: 'uppercase' }}>
+              <div style={{ fontSize: '0.74rem', fontWeight: 800, color: '#64748b', textTransform: 'uppercase' }}>
                 MARKET BREADTH (ADVANCES / DECLINES)
               </div>
               <div style={{ fontSize: '0.74rem', fontWeight: 800 }}>
                 <span style={{ color: '#34d399' }}>▲ {breadthStats.advances} Adv</span>
-                <span style={{ color: 'var(--text-muted)', margin: '0 6px' }}>&bull;</span>
+                <span style={{ color: '#64748b', margin: '0 6px' }}>&bull;</span>
                 <span style={{ color: '#f87171' }}>▼ {breadthStats.declines} Dec</span>
-                <span style={{ color: 'var(--text-muted)', margin: '0 6px' }}>&bull;</span>
+                <span style={{ color: '#64748b', margin: '0 6px' }}>&bull;</span>
                 <span style={{ color: '#94a3b8' }}>▬ {breadthStats.unchanged} Unch</span>
               </div>
             </div>
@@ -1012,7 +1017,7 @@ function HeatmapContent() {
                 width: '100%',
                 height: '8px',
                 borderRadius: '4px',
-                background: 'rgba(255, 255, 255, 0.08)',
+                background: '#f1f5f9',
                 overflow: 'hidden',
                 display: 'flex'
               }}
@@ -1036,7 +1041,7 @@ function HeatmapContent() {
 
           {/* Color Heat Legend */}
           <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap' }}>
-            <span style={{ fontSize: '0.72rem', color: 'var(--text-muted)', fontWeight: 700 }}>HEAT GRADIENT:</span>
+            <span style={{ fontSize: '0.72rem', color: '#64748b', fontWeight: 700 }}>HEAT GRADIENT:</span>
             <div style={{ display: 'flex', alignItems: 'center', gap: '4px' }}>
               <span style={{ background: '#047857', color: 'white', padding: '2px 6px', borderRadius: '4px', fontSize: '0.65rem', fontWeight: 800 }}>
                 &gt;+2%
@@ -1067,12 +1072,12 @@ function HeatmapContent() {
         {selectedStock && (
           <div
             style={{
-              background: 'linear-gradient(135deg, rgba(15, 23, 42, 0.95) 0%, rgba(30, 41, 59, 0.85) 100%)',
-              border: '1.5px solid #38bdf8',
-              borderRadius: 'var(--radius-lg)',
+              background: '#ffffff',
+              border: '1px solid #e2e8f0',
+              borderRadius: '12px',
               padding: '20px 24px',
               marginBottom: '20px',
-              boxShadow: '0 8px 30px rgba(56, 189, 248, 0.15)',
+              boxShadow: '0 1px 3px rgba(0, 0, 0, 0.05)',
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'space-between',
@@ -1083,10 +1088,10 @@ function HeatmapContent() {
             {/* Stock Title & Tags */}
             <div style={{ flex: '1 1 320px' }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap' }}>
-                <span style={{ fontSize: '1.35rem', fontWeight: 900, color: '#ffffff', letterSpacing: '-0.02em' }}>
+                <span style={{ fontSize: '20px', fontWeight: 900, color: '#0f172a', letterSpacing: '-0.02em' }}>
                   {selectedStock.symbol}
                 </span>
-                <span style={{ fontSize: '0.90rem', color: 'var(--text-secondary)' }}>
+                <span style={{ fontSize: '13px', color: '#64748b' }}>
                   {selectedStock.company_name}
                 </span>
                 <span
@@ -1118,7 +1123,7 @@ function HeatmapContent() {
 
               {/* Price and Day Change */}
               <div style={{ display: 'flex', alignItems: 'baseline', gap: '12px', marginTop: '6px' }}>
-                <span style={{ fontSize: '1.65rem', fontWeight: 900, color: '#ffffff' }}>
+                <span style={{ fontSize: '24px', fontWeight: 900, color: '#0f172a' }}>
                   ₹{selectedStock.ltp.toLocaleString('en-IN', { minimumFractionDigits: 2 })}
                 </span>
                 <span
@@ -1136,12 +1141,12 @@ function HeatmapContent() {
 
             {/* 52-Week Range Barometer */}
             <div style={{ flex: '1 1 280px' }}>
-              <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', fontSize: '0.72rem', color: 'var(--text-muted)', marginBottom: '4px' }}>
+              <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', fontSize: '0.72rem', color: '#64748b', marginBottom: '4px' }}>
                 <span>52W Low: <strong>₹{selectedStock.low_52w.toFixed(1)}</strong></span>
                 <span style={{ color: '#38bdf8', fontWeight: 800 }}>52-WEEK RANGE</span>
                 <span>52W High: <strong>₹{selectedStock.high_52w.toFixed(1)}</strong></span>
               </div>
-              <div style={{ width: '100%', height: '6px', background: 'rgba(255, 255, 255, 0.1)', borderRadius: '3px', position: 'relative' }}>
+              <div style={{ width: '100%', height: '6px', background: '#e2e8f0', borderRadius: '3px', position: 'relative' }}>
                 {(() => {
                   const range = selectedStock.high_52w - selectedStock.low_52w || 1;
                   const pos = Math.min(100, Math.max(0, ((selectedStock.ltp - selectedStock.low_52w) / range) * 100));
@@ -1164,8 +1169,8 @@ function HeatmapContent() {
                 })()}
               </div>
               <div style={{ display: 'flex', justifyContent: 'space-between', marginTop: '6px', fontSize: '0.70rem', color: 'var(--text-secondary)' }}>
-                <span>Index Weight: <strong style={{ color: '#ffffff' }}>{selectedStock.index_weight_pct}%</strong></span>
-                <span>P/E Ratio: <strong style={{ color: '#ffffff' }}>{selectedStock.pe_ratio.toFixed(1)}</strong></span>
+                <span>Index Weight: <strong style={{ color: '#0f172a' }}>{selectedStock.index_weight_pct}%</strong></span>
+                <span>P/E Ratio: <strong style={{ color: '#0f172a' }}>{selectedStock.pe_ratio.toFixed(1)}</strong></span>
                 <span>Signal: <strong style={{ color: selectedStock.percent_change >= 0 ? '#34d399' : '#f87171' }}>{selectedStock.signal}</strong></span>
               </div>
             </div>
@@ -1176,7 +1181,7 @@ function HeatmapContent() {
                 href={`/signals?search=${encodeURIComponent(selectedStock.symbol)}`}
                 className="btn"
                 style={{
-                  background: 'linear-gradient(135deg, #1d4ed8 0%, #2563eb 100%)',
+                  background: '#2563eb',
                   color: 'white',
                   padding: '9px 18px',
                   borderRadius: '8px',
@@ -1185,7 +1190,7 @@ function HeatmapContent() {
                   display: 'inline-flex',
                   alignItems: 'center',
                   gap: '6px',
-                  boxShadow: '0 0 15px rgba(37, 99, 235, 0.35)',
+                  boxShadow: '0 1px 3px rgba(37, 99, 235, 0.3)',
                   border: 'none',
                   cursor: 'pointer'
                 }}
@@ -1197,19 +1202,21 @@ function HeatmapContent() {
 
               <Link
                 href={`/52-week?search=${encodeURIComponent(selectedStock.symbol)}`}
-                className="btn btn-secondary"
                 style={{
-                  padding: '9px 14px',
+                  padding: '8px 14px',
                   borderRadius: '8px',
-                  fontSize: '0.78rem',
-                  fontWeight: 700,
+                  fontSize: '13px',
+                  fontWeight: 600,
+                  background: '#ffffff',
+                  border: '1px solid #e2e8f0',
+                  color: '#334155',
                   display: 'inline-flex',
                   alignItems: 'center',
-                  gap: '6px'
+                  gap: '6px',
+                  textDecoration: 'none'
                 }}
-                title="Inspect 52-Week High/Low Proximity Radar"
               >
-                <TrendingUp size={15} color="#10b981" />
+                <TrendingUp size={15} color="#16a34a" />
                 <span>52W Radar</span>
               </Link>
 
@@ -1217,9 +1224,9 @@ function HeatmapContent() {
                 href={`/terminal?symbol=${encodeURIComponent(selectedStock.symbol)}`}
                 className="btn"
                 style={{
-                  background: 'rgba(56, 189, 248, 0.15)',
-                  border: '1px solid rgba(56, 189, 248, 0.4)',
-                  color: '#38bdf8',
+                  background: '#eff6ff',
+                  border: '1px solid #bfdbfe',
+                  color: '#2563eb',
                   padding: '9px 16px',
                   borderRadius: '8px',
                   fontSize: '0.80rem',
@@ -1244,7 +1251,7 @@ function HeatmapContent() {
                   padding: '9px 12px',
                   borderRadius: '8px',
                   fontSize: '0.78rem',
-                  color: 'var(--text-muted)'
+                  color: '#64748b'
                 }}
                 title="View on Official NSE Website"
               >
@@ -1257,10 +1264,11 @@ function HeatmapContent() {
         {/* Filter & Search Bar */}
         <div
           style={{
-            background: 'var(--panel)',
-            border: '1px solid var(--border-subtle)',
-            borderRadius: 'var(--radius-lg)',
+            background: '#ffffff',
+            border: '1px solid #e2e8f0',
+            borderRadius: '12px',
             padding: '16px 20px',
+            boxShadow: '0 1px 3px rgba(0, 0, 0, 0.05)',
             marginBottom: '20px'
           }}
         >
@@ -1294,7 +1302,7 @@ function HeatmapContent() {
 
             {/* Sort Options */}
             <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap' }}>
-              <span style={{ fontSize: '0.74rem', color: 'var(--text-muted)', fontWeight: 700 }}>SORT:</span>
+              <span style={{ fontSize: '0.74rem', color: '#64748b', fontWeight: 700 }}>SORT:</span>
               <select
                 value={sortBy}
                 onChange={(e) => setSortBy(e.target.value as any)}
@@ -1354,7 +1362,7 @@ function HeatmapContent() {
 
           {/* Sector Filter Tabs */}
           <div style={{ display: 'flex', alignItems: 'center', gap: '8px', overflowX: 'auto', paddingBottom: '4px', scrollbarWidth: 'none' }}>
-            <span style={{ fontSize: '0.72rem', color: 'var(--text-muted)', fontWeight: 800, whiteSpace: 'nowrap' }}>
+            <span style={{ fontSize: '0.72rem', color: '#64748b', fontWeight: 800, whiteSpace: 'nowrap' }}>
               SECTORS:
             </span>
             {availableSectorNames.map((secName) => {
@@ -1385,7 +1393,7 @@ function HeatmapContent() {
 
         {/* Heat Map Main Display */}
         {loading && !currentSectors.length ? (
-          <div style={{ padding: '60px 0', textAlign: 'center', color: 'var(--text-muted)' }}>
+          <div style={{ padding: '60px 0', textAlign: 'center', color: '#64748b' }}>
             <RefreshCw size={28} className="pulse-indicator" color="#38bdf8" style={{ margin: '0 auto 12px auto' }} />
             <div>Loading live NSE India market map...</div>
           </div>
@@ -1396,17 +1404,17 @@ function HeatmapContent() {
               <div
                 key={sec.sector}
                 style={{
-                  background: 'rgba(15, 23, 42, 0.75)',
-                  borderRadius: 'var(--radius-lg)',
-                  border: '1px solid rgba(255, 255, 255, 0.08)',
+                  background: '#ffffff',
+                  borderRadius: '12px',
+                  border: '1px solid #e2e8f0',
                   padding: '18px 20px',
-                  boxShadow: '0 4px 20px rgba(0, 0, 0, 0.25)'
+                  boxShadow: '0 1px 3px rgba(0, 0, 0, 0.05)'
                 }}
               >
                 {/* Sector Header Strip */}
                 <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '14px', flexWrap: 'wrap', gap: '8px' }}>
                   <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-                    <span style={{ fontSize: '1.05rem', fontWeight: 900, color: '#ffffff', letterSpacing: '-0.01em' }}>
+                    <span style={{ fontSize: '16px', fontWeight: 800, color: '#0f172a', letterSpacing: '-0.01em' }}>
                       {sec.sector}
                     </span>
                     <span
@@ -1415,9 +1423,9 @@ function HeatmapContent() {
                         fontWeight: 800,
                         padding: '3px 10px',
                         borderRadius: '6px',
-                        background: sec.average_percent_change >= 0 ? 'rgba(16, 185, 129, 0.2)' : 'rgba(239, 68, 68, 0.2)',
-                        color: sec.average_percent_change >= 0 ? '#34d399' : '#f87171',
-                        border: sec.average_percent_change >= 0 ? '1px solid rgba(16, 185, 129, 0.4)' : '1px solid rgba(239, 68, 68, 0.4)'
+                        background: sec.average_percent_change >= 0 ? '#ecfdf5' : '#fef2f2',
+                        color: sec.average_percent_change >= 0 ? '#16a34a' : '#dc2626',
+                        border: sec.average_percent_change >= 0 ? '1px solid #a7f3d0' : '1px solid #fecaca'
                       }}
                     >
                       {sec.average_percent_change >= 0 ? '+' : ''}
@@ -1425,8 +1433,8 @@ function HeatmapContent() {
                     </span>
                   </div>
 
-                  <div style={{ fontSize: '0.74rem', color: 'var(--text-muted)' }}>
-                    Index Weight: <strong style={{ color: '#38bdf8' }}>{sec.total_index_weight_pct}%</strong> &bull; {sec.stocks.length} Constituents
+                  <div style={{ fontSize: '0.74rem', color: '#64748b' }}>
+                    Index Weight: <strong style={{ color: '#2563eb' }}>{sec.total_index_weight_pct}%</strong> &bull; {sec.stocks.length} Constituents
                   </div>
                 </div>
 
@@ -1614,7 +1622,7 @@ function HeatmapContent() {
 
 export default function ChartingAndHeatmapPage() {
   return (
-    <React.Suspense fallback={<div style={{ minHeight: '100vh', background: '#0a0d14' }} />}>
+    <React.Suspense fallback={<div style={{ minHeight: '100vh', background: '#f8fafc' }} />}>
       <HeatmapContent />
     </React.Suspense>
   );
