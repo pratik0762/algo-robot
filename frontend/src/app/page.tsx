@@ -1104,14 +1104,14 @@ export default function HomePage() {
             justifyContent: 'space-between',
             alignItems: 'center',
             marginBottom: '16px',
-            color: 'var(--text-secondary)',
+            color: '#64748b',
             fontSize: '0.85rem',
             flexWrap: 'wrap',
             gap: '8px'
           }}
         >
           <span>
-            Showing <strong>{filteredCompanies.length}</strong> of <strong>{companies.length}</strong> constituents in {currentHubMeta.name}
+            Showing <strong style={{ color: '#0f172a' }}>{filteredCompanies.length}</strong> of <strong style={{ color: '#0f172a' }}>{companies.length}</strong> constituents in {currentHubMeta.name}
           </span>
           <span>Click any company card to open comprehensive financial statements & filings</span>
         </div>
@@ -1122,12 +1122,13 @@ export default function HomePage() {
             style={{
               padding: '64px',
               textAlign: 'center',
-              color: 'var(--text-secondary)',
-              background: 'var(--bg-card)',
-              borderRadius: 'var(--radius-lg)',
+              color: '#64748b',
+              background: '#ffffff',
+              borderRadius: '12px',
+              border: '1px solid #e2e8f0',
             }}
           >
-            <RefreshCw size={32} className="pulse-indicator" style={{ margin: '0 auto 16px auto', display: 'block' }} />
+            <RefreshCw size={32} className="pulse-indicator" style={{ margin: '0 auto 16px auto', display: 'block', color: '#2563eb' }} />
             Loading {currentHubMeta.name} company financial reports from backend...
           </div>
         ) : (
@@ -1151,7 +1152,6 @@ export default function HomePage() {
                   key={company.symbol}
                   onMouseEnter={() => prefetchCompany(company.symbol)}
                   onClick={() => openCompanyReader(company.symbol)}
-                  className="glass-panel"
                   style={{
                     padding: '20px',
                     cursor: 'pointer',
@@ -1161,14 +1161,15 @@ export default function HomePage() {
                     transition: 'all 0.15s ease',
                     willChange: 'transform, background',
                     background: flash === 'UP'
-                      ? 'linear-gradient(135deg, rgba(16, 185, 129, 0.22) 0%, rgba(15, 23, 42, 0.9) 100%)'
+                      ? 'linear-gradient(135deg, rgba(220, 252, 231, 0.9) 0%, #ffffff 100%)'
                       : flash === 'DOWN'
-                      ? 'linear-gradient(135deg, rgba(239, 68, 68, 0.22) 0%, rgba(15, 23, 42, 0.9) 100%)'
-                      : 'rgba(255, 255, 255, 0.02)',
-                    borderColor: flash === 'UP' ? '#10b981' : (flash === 'DOWN' ? '#ef4444' : 'var(--border-subtle)'),
+                      ? 'linear-gradient(135deg, rgba(254, 226, 226, 0.9) 0%, #ffffff 100%)'
+                      : '#ffffff',
+                    border: flash === 'UP' ? '1px solid #10b981' : (flash === 'DOWN' ? '1px solid #ef4444' : '1px solid #e2e8f0'),
+                    borderRadius: '12px',
                     boxShadow: flash === 'UP'
-                      ? '0 0 20px rgba(16, 185, 129, 0.35)'
-                      : (flash === 'DOWN' ? '0 0 20px rgba(239, 68, 68, 0.35)' : 'none'),
+                      ? '0 0 20px rgba(16, 185, 129, 0.2)'
+                      : (flash === 'DOWN' ? '0 0 20px rgba(239, 68, 68, 0.2)' : '0 1px 3px rgba(0, 0, 0, 0.05)'),
                   }}
                 >
                   <div>
@@ -1178,28 +1179,28 @@ export default function HomePage() {
                         display: 'flex',
                         alignItems: 'baseline',
                         justifyContent: 'space-between',
-                        padding: '8px 12px',
+                        padding: '10px 14px',
                         borderRadius: '10px',
-                        background: 'rgba(0, 0, 0, 0.4)',
-                        border: '1px solid rgba(255, 255, 255, 0.06)',
+                        background: '#f8fafc',
+                        border: '1px solid #e2e8f0',
                         marginBottom: '14px',
                       }}
                     >
                       <div>
-                        <div style={{ fontSize: '0.65rem', color: 'var(--text-muted)', fontWeight: 600, display: 'flex', alignItems: 'center', gap: '4px' }}>
+                        <div style={{ fontSize: '0.68rem', color: '#64748b', fontWeight: 700, display: 'flex', alignItems: 'center', gap: '5px', letterSpacing: '0.02em' }}>
                           <span
                             className={isMarketOpen ? 'pulse-indicator' : ''}
                             style={{
-                              background: isMarketOpen ? (isPositive ? '#10b981' : '#ef4444') : '#64748b',
-                              width: '5px',
-                              height: '5px',
+                              background: isMarketOpen ? (isPositive ? '#16a34a' : '#dc2626') : '#94a3b8',
+                              width: '6px',
+                              height: '6px',
                               borderRadius: '50%',
                               display: 'inline-block',
                             }}
                           ></span>
                           {isMarketOpen ? 'LIVE TICK PRICE' : 'OFFICIAL CLOSING PRICE'}
                         </div>
-                        <div style={{ fontSize: '1.35rem', fontWeight: 900, color: '#ffffff', letterSpacing: '-0.02em', marginTop: '2px' }}>
+                        <div style={{ fontSize: '1.35rem', fontWeight: 900, color: '#0f172a', letterSpacing: '-0.02em', marginTop: '2px' }}>
                           ₹{ltp.toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
                         </div>
                       </div>
@@ -1211,14 +1212,14 @@ export default function HomePage() {
                             gap: '2px',
                             fontSize: '0.82rem',
                             fontWeight: 800,
-                            color: isPositive ? '#34d399' : '#f87171',
+                            color: isPositive ? '#16a34a' : '#dc2626',
                           }}
                         >
                           {isPositive ? <TrendingUp size={13} /> : <TrendingDown size={13} />}
                           {isPositive ? '+' : ''}{chg.toFixed(2)} ({pct.toFixed(2)}%)
                         </span>
                         {live && (
-                          <div style={{ fontSize: '0.65rem', color: 'var(--text-muted)', marginTop: '2px' }}>
+                          <div style={{ fontSize: '0.65rem', color: '#64748b', marginTop: '2px' }}>
                             Bid: ₹{live.bid.toFixed(2)} &bull; Ask: ₹{live.ask.toFixed(2)}
                           </div>
                         )}
@@ -1233,7 +1234,7 @@ export default function HomePage() {
                             display: 'inline-block',
                             fontWeight: 800,
                             fontSize: '1.15rem',
-                            color: '#818cf8',
+                            color: '#2563eb',
                             letterSpacing: '-0.01em',
                           }}
                         >
@@ -1242,8 +1243,8 @@ export default function HomePage() {
                         <h3
                           style={{
                             fontSize: '0.95rem',
-                            fontWeight: 600,
-                            color: 'var(--text-primary)',
+                            fontWeight: 700,
+                            color: '#0f172a',
                             marginTop: '2px',
                             lineHeight: 1.3,
                           }}
@@ -1253,171 +1254,172 @@ export default function HomePage() {
                       </div>
                       <span
                         style={{
-                          padding: '4px 8px',
+                          padding: '3px 8px',
                           borderRadius: '6px',
-                          background: 'rgba(255, 255, 255, 0.05)',
+                          background: '#f1f5f9',
+                          border: '1px solid #e2e8f0',
                           fontSize: '0.7rem',
-                          fontWeight: 600,
-                          color: 'var(--text-secondary)',
+                          fontWeight: 700,
+                          color: '#475569',
                         }}
                       >
                         NSE
                       </span>
                     </div>
 
-                  {/* Sector & Industry */}
-                  <div style={{ fontSize: '0.75rem', color: 'var(--text-muted)', marginBottom: '14px' }}>
-                    {company.sector} • {company.industry.split('/')[0]}
-                  </div>
+                    {/* Sector & Industry */}
+                    <div style={{ fontSize: '0.75rem', color: '#64748b', marginBottom: '14px' }}>
+                      {company.sector} • {company.industry.split('/')[0]}
+                    </div>
 
-                  {/* 52-Week High & Low Range Indicator */}
-                  {(() => {
-                    const h52 = live?.high_52w || company.high_52w || 0;
-                    const l52 = live?.low_52w || company.low_52w || 0;
-                    const rangeSpan = h52 - l52;
-                    const rangePct = rangeSpan > 0 ? Math.min(Math.max(((ltp - l52) / rangeSpan) * 100, 0), 100) : 50;
+                    {/* 52-Week High & Low Range Indicator */}
+                    {(() => {
+                      const h52 = live?.high_52w || company.high_52w || 0;
+                      const l52 = live?.low_52w || company.low_52w || 0;
+                      const rangeSpan = h52 - l52;
+                      const rangePct = rangeSpan > 0 ? Math.min(Math.max(((ltp - l52) / rangeSpan) * 100, 0), 100) : 50;
 
-                    if (h52 <= 0 || l52 <= 0) return null;
+                      if (h52 <= 0 || l52 <= 0) return null;
 
-                    return (
-                      <div
-                        style={{
-                          background: 'rgba(15, 23, 42, 0.75)',
-                          border: '1px solid rgba(255, 255, 255, 0.06)',
-                          borderRadius: '8px',
-                          padding: '8px 12px',
-                          marginBottom: '14px',
-                        }}
-                      >
+                      return (
                         <div
                           style={{
-                            display: 'flex',
-                            justifyContent: 'space-between',
-                            alignItems: 'center',
-                            fontSize: '0.68rem',
-                            marginBottom: '6px',
-                          }}
-                        >
-                          <span style={{ color: 'var(--text-muted)' }}>
-                            52W L: <strong style={{ color: '#f87171' }}>₹{l52.toLocaleString('en-IN', { maximumFractionDigits: 1 })}</strong>
-                          </span>
-                          <span style={{ color: '#818cf8', fontWeight: 800, fontSize: '0.62rem', letterSpacing: '0.04em', textTransform: 'uppercase' }}>
-                            52-Week Range
-                          </span>
-                          <span style={{ color: 'var(--text-muted)' }}>
-                            52W H: <strong style={{ color: '#34d399' }}>₹{h52.toLocaleString('en-IN', { maximumFractionDigits: 1 })}</strong>
-                          </span>
-                        </div>
-                        {/* Visual Gradient Range Track & Current Price Needle Indicator */}
-                        <div
-                          style={{
-                            position: 'relative',
-                            height: '5px',
-                            background: 'rgba(255, 255, 255, 0.08)',
-                            borderRadius: '3px',
+                            background: '#f8fafc',
+                            border: '1px solid #e2e8f0',
+                            borderRadius: '8px',
+                            padding: '8px 12px',
+                            marginBottom: '14px',
                           }}
                         >
                           <div
                             style={{
-                              position: 'absolute',
-                              left: 0,
-                              top: 0,
-                              bottom: 0,
-                              width: `${rangePct}%`,
-                              background: 'linear-gradient(90deg, #ef4444 0%, #fbbf24 50%, #10b981 100%)',
+                              display: 'flex',
+                              justifyContent: 'space-between',
+                              alignItems: 'center',
+                              fontSize: '0.68rem',
+                              marginBottom: '6px',
+                            }}
+                          >
+                            <span style={{ color: '#64748b' }}>
+                              52W L: <strong style={{ color: '#dc2626' }}>₹{l52.toLocaleString('en-IN', { maximumFractionDigits: 1 })}</strong>
+                            </span>
+                            <span style={{ color: '#2563eb', fontWeight: 800, fontSize: '0.65rem', letterSpacing: '0.04em', textTransform: 'uppercase' }}>
+                              52-Week Range
+                            </span>
+                            <span style={{ color: '#64748b' }}>
+                              52W H: <strong style={{ color: '#16a34a' }}>₹{h52.toLocaleString('en-IN', { maximumFractionDigits: 1 })}</strong>
+                            </span>
+                          </div>
+                          {/* Visual Gradient Range Track & Current Price Needle Indicator */}
+                          <div
+                            style={{
+                              position: 'relative',
+                              height: '5px',
+                              background: '#e2e8f0',
                               borderRadius: '3px',
                             }}
-                          />
-                          <div
-                            style={{
-                              position: 'absolute',
-                              left: `calc(${rangePct}% - 4px)`,
-                              top: '-3px',
-                              width: '8px',
-                              height: '11px',
-                              background: '#ffffff',
-                              borderRadius: '2px',
-                              boxShadow: '0 0 6px rgba(255, 255, 255, 0.8)',
-                            }}
-                            title={`Current LTP: ₹${ltp.toFixed(2)} (${rangePct.toFixed(0)}% within 52W range)`}
-                          />
+                          >
+                            <div
+                              style={{
+                                position: 'absolute',
+                                left: 0,
+                                top: 0,
+                                bottom: 0,
+                                width: `${rangePct}%`,
+                                background: 'linear-gradient(90deg, #ef4444 0%, #fbbf24 50%, #10b981 100%)',
+                                borderRadius: '3px',
+                              }}
+                            />
+                            <div
+                              style={{
+                                position: 'absolute',
+                                left: `calc(${rangePct}% - 4px)`,
+                                top: '-3px',
+                                width: '8px',
+                                height: '11px',
+                                background: '#2563eb',
+                                borderRadius: '2px',
+                                boxShadow: '0 0 4px rgba(37, 99, 235, 0.5)',
+                              }}
+                              title={`Current LTP: ₹${ltp.toFixed(2)} (${rangePct.toFixed(0)}% within 52W range)`}
+                            />
+                          </div>
+                        </div>
+                      );
+                    })()}
+
+                    {/* Key Financial Metrics Grid */}
+                    <div
+                      style={{
+                        display: 'grid',
+                        gridTemplateColumns: '1fr 1fr',
+                        gap: '10px',
+                        background: '#f8fafc',
+                        padding: '12px',
+                        borderRadius: '10px',
+                        marginBottom: '16px',
+                        border: '1px solid #e2e8f0',
+                      }}
+                    >
+                      <div>
+                        <div style={{ fontSize: '0.68rem', color: '#64748b', fontWeight: 700 }}>MARKET CAP</div>
+                        <div style={{ fontSize: '0.95rem', fontWeight: 800, color: '#0f172a' }}>
+                          ₹{(company.market_cap_cr / 1000).toFixed(1)}k Cr
                         </div>
                       </div>
-                    );
-                  })()}
-
-                  {/* Key Financial Metrics Grid */}
-                  <div
-                    style={{
-                      display: 'grid',
-                      gridTemplateColumns: '1fr 1fr',
-                      gap: '10px',
-                      background: 'rgba(10, 13, 20, 0.6)',
-                      padding: '12px',
-                      borderRadius: 'var(--radius-md)',
-                      marginBottom: '16px',
-                      border: '1px solid rgba(255, 255, 255, 0.04)',
-                    }}
-                  >
-                    <div>
-                      <div style={{ fontSize: '0.7rem', color: 'var(--text-muted)' }}>MARKET CAP</div>
-                      <div style={{ fontSize: '0.95rem', fontWeight: 700, color: 'var(--text-primary)' }}>
-                        ₹{(company.market_cap_cr / 1000).toFixed(1)}k Cr
+                      <div>
+                        <div style={{ fontSize: '0.68rem', color: '#64748b', fontWeight: 700 }}>P/E RATIO</div>
+                        <div style={{ fontSize: '0.95rem', fontWeight: 800, color: '#d97706' }}>
+                          {company.pe_ratio.toFixed(1)}x
+                        </div>
                       </div>
-                    </div>
-                    <div>
-                      <div style={{ fontSize: '0.7rem', color: 'var(--text-muted)' }}>P/E RATIO</div>
-                      <div style={{ fontSize: '0.95rem', fontWeight: 700, color: '#fbbf24' }}>
-                        {company.pe_ratio.toFixed(1)}x
+                      <div>
+                        <div style={{ fontSize: '0.68rem', color: '#64748b', fontWeight: 700 }}>REVENUE (QTR)</div>
+                        <div style={{ fontSize: '0.95rem', fontWeight: 800, color: '#0284c7' }}>
+                          ₹{company.revenue_latest_cr.toLocaleString('en-IN', { maximumFractionDigits: 0 })} Cr
+                        </div>
                       </div>
-                    </div>
-                    <div>
-                      <div style={{ fontSize: '0.7rem', color: 'var(--text-muted)' }}>REVENUE (QTR)</div>
-                      <div style={{ fontSize: '0.95rem', fontWeight: 700, color: '#38bdf8' }}>
-                        ₹{company.revenue_latest_cr.toLocaleString('en-IN', { maximumFractionDigits: 0 })} Cr
-                      </div>
-                    </div>
-                    <div>
-                      <div style={{ fontSize: '0.7rem', color: 'var(--text-muted)' }}>NET PROFIT (QTR)</div>
-                      <div style={{ fontSize: '0.95rem', fontWeight: 700, color: '#4ade80' }}>
-                        ₹{company.net_profit_latest_cr.toLocaleString('en-IN', { maximumFractionDigits: 0 })} Cr
+                      <div>
+                        <div style={{ fontSize: '0.68rem', color: '#64748b', fontWeight: 700 }}>NET PROFIT (QTR)</div>
+                        <div style={{ fontSize: '0.95rem', fontWeight: 800, color: '#16a34a' }}>
+                          ₹{company.net_profit_latest_cr.toLocaleString('en-IN', { maximumFractionDigits: 0 })} Cr
+                        </div>
                       </div>
                     </div>
                   </div>
-                </div>
 
-                {/* Card Action Footer */}
-                <div
-                  style={{
-                    display: 'flex',
-                    alignItems: 'center',
-                    justifyContent: 'space-between',
-                    paddingTop: '12px',
-                    borderTop: '1px solid rgba(255, 255, 255, 0.06)',
-                  }}
-                >
-                  <span style={{ fontSize: '0.75rem', color: '#10b981', display: 'flex', alignItems: 'center', gap: '4px' }}>
-                    <ArrowUpRight size={14} />
-                    YoY Growth: +{company.yoy_profit_growth_pct}%
-                  </span>
+                  {/* Card Action Footer */}
                   <div
                     style={{
                       display: 'flex',
                       alignItems: 'center',
-                      gap: '4px',
-                      fontSize: '0.8rem',
-                      fontWeight: 600,
-                      color: '#818cf8',
+                      justifyContent: 'space-between',
+                      paddingTop: '12px',
+                      borderTop: '1px solid #f1f5f9',
                     }}
                   >
-                    Read Financials
-                    <ChevronRight size={16} />
+                    <span style={{ fontSize: '0.75rem', color: '#16a34a', fontWeight: 600, display: 'flex', alignItems: 'center', gap: '4px' }}>
+                      <ArrowUpRight size={14} />
+                      YoY Growth: +{company.yoy_profit_growth_pct}%
+                    </span>
+                    <div
+                      style={{
+                        display: 'flex',
+                        alignItems: 'center',
+                        gap: '4px',
+                        fontSize: '0.8rem',
+                        fontWeight: 700,
+                        color: '#2563eb',
+                      }}
+                    >
+                      Read Financials
+                      <ChevronRight size={16} />
+                    </div>
                   </div>
                 </div>
-              </div>
-            );
-          })}
-        </div>
+              );
+            })}
+          </div>
         )}
       </div>
 
