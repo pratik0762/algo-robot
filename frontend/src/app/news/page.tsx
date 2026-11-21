@@ -180,13 +180,12 @@ export default function NewsPage() {
   }, [newsData, selectedCompany, selectedSentiment, selectedImpact, searchTerm]);
 
   return (
-    <div style={{ minHeight: '100vh', display: 'flex', flexDirection: 'column', background: '#0a0d14' }}>
+    <div style={{ minHeight: '100vh', display: 'flex', flexDirection: 'column', background: '#f8fafc', color: '#0f172a' }}>
       {/* Top Header */}
       <header
         style={{
-          borderBottom: '1px solid var(--border-subtle)',
-          background: 'rgba(15, 23, 42, 0.85)',
-          backdropFilter: 'blur(16px)',
+          borderBottom: '1px solid #e2e8f0',
+          background: '#ffffff',
           position: 'sticky',
           top: 0,
           zIndex: 40,
@@ -196,7 +195,7 @@ export default function NewsPage() {
           style={{
             maxWidth: '1440px',
             margin: '0 auto',
-            padding: '14px 24px',
+            padding: '12px 24px',
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'space-between',
@@ -204,16 +203,21 @@ export default function NewsPage() {
             flexWrap: 'wrap',
           }}
         >
-          <div style={{ display: 'flex', alignItems: 'center', gap: '14px' }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '14px', flexWrap: 'wrap' }}>
             <Link
               href="/"
-              className="btn btn-secondary"
               style={{
                 display: 'inline-flex',
                 alignItems: 'center',
                 gap: '6px',
-                fontSize: '0.8rem',
-                padding: '8px 12px',
+                fontSize: '13px',
+                padding: '7px 12px',
+                background: '#ffffff',
+                border: '1px solid #e2e8f0',
+                color: '#334155',
+                borderRadius: '8px',
+                fontWeight: 600,
+                textDecoration: 'none'
               }}
             >
               &larr; Back
@@ -221,47 +225,74 @@ export default function NewsPage() {
 
             <button
               onClick={() => setNavDrawerOpen(true)}
-              className="btn btn-secondary"
               style={{
                 display: 'inline-flex',
                 alignItems: 'center',
                 gap: '8px',
-                fontSize: '0.82rem',
-                padding: '8px 14px',
-                border: '1px solid rgba(16, 185, 129, 0.4)',
-                background: 'rgba(16, 185, 129, 0.1)',
-                color: '#34d399',
+                fontSize: '13px',
+                padding: '7px 14px',
+                border: '1px solid #a7f3d0',
+                background: '#ecfdf5',
+                color: '#065f46',
+                borderRadius: '8px',
                 fontWeight: 700,
-                cursor: 'pointer',
+                cursor: 'pointer'
               }}
             >
               <Menu size={16} />
               <span>Drawer</span>
             </button>
 
+            <div
+              style={{
+                width: '40px',
+                height: '40px',
+                borderRadius: '10px',
+                background: '#ffffff',
+                border: '1.5px solid #2563eb',
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+                flexShrink: 0
+              }}
+            >
+              <Newspaper size={20} color="#2563eb" />
+            </div>
+
             <div>
               <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-                <h1 style={{ fontSize: '1.25rem', fontWeight: 900, color: '#ffffff', letterSpacing: '-0.02em', margin: 0 }}>
-                  MARKET & COMPANY NEWS
+                <h1 style={{ fontSize: '18px', fontWeight: 800, color: '#0f172a', letterSpacing: '-0.01em', margin: 0 }}>
+                  MARKET &amp; COMPANY NEWS
                 </h1>
                 <span
-                  className="badge"
                   style={{
-                    background: 'rgba(37, 99, 235, 0.2)',
-                    color: '#a5b4fc',
-                    border: '1px solid rgba(37, 99, 235, 0.4)',
-                    fontSize: '0.68rem',
-                    fontWeight: 800,
+                    background: '#e0f2fe',
+                    color: '#0369a1',
+                    border: '1px solid #bae6fd',
+                    padding: '2px 8px',
+                    borderRadius: '9999px',
+                    fontSize: '11px',
+                    fontWeight: 700
                   }}
                 >
                   OFFICIAL NSE INDIA DISCLOSURES
                 </span>
-                <span className="badge badge-success" style={{ fontSize: '0.68rem' }}>
+                <span
+                  style={{
+                    background: '#ecfdf5',
+                    color: '#065f46',
+                    border: '1px solid #a7f3d0',
+                    padding: '2px 8px',
+                    borderRadius: '9999px',
+                    fontSize: '11px',
+                    fontWeight: 700
+                  }}
+                >
                   REAL-TIME IMPACT ENGINE
                 </span>
               </div>
-              <p style={{ fontSize: '0.78rem', color: 'var(--text-secondary)', margin: '2px 0 0 0' }}>
-                Verified market-moving news, stock price impact analysis & official reference links across Indian Equities
+              <p style={{ fontSize: '12px', color: '#64748b', margin: '2px 0 0 0' }}>
+                Verified market-moving news, stock price impact analysis &amp; official reference links across Indian Equities
               </p>
             </div>
           </div>
@@ -270,12 +301,24 @@ export default function NewsPage() {
             <button
               onClick={() => fetchNews(true)}
               disabled={refreshing}
-              className="btn btn-secondary"
-              style={{ padding: '8px 14px', fontSize: '0.8rem', display: 'flex', alignItems: 'center', gap: '6px' }}
+              style={{
+                padding: '6px 14px',
+                minHeight: '34px',
+                fontSize: '13px',
+                fontWeight: 600,
+                background: '#ffffff',
+                border: '1px solid #e2e8f0',
+                color: '#334155',
+                borderRadius: '8px',
+                display: 'inline-flex',
+                alignItems: 'center',
+                gap: '6px',
+                cursor: 'pointer'
+              }}
               title="Refresh latest news feed"
             >
-              <RefreshCw size={14} className={refreshing ? 'pulse-indicator' : ''} />
-              {refreshing ? 'Updating News...' : 'Refresh News'}
+              <RefreshCw size={13} color="#64748b" className={refreshing ? 'pulse-indicator' : ''} />
+              <span>{refreshing ? 'Updating News...' : 'Refresh News'}</span>
             </button>
           </div>
         </div>
@@ -291,9 +334,9 @@ export default function NewsPage() {
         {newsData?.market_news_sentiment && (
           <div
             style={{
-              background: 'linear-gradient(135deg, rgba(245, 158, 11, 0.12) 0%, rgba(37, 99, 235, 0.12) 100%)',
-              border: '1px solid rgba(245, 158, 11, 0.35)',
-              borderRadius: 'var(--radius-lg)',
+              background: '#ffffff',
+              border: '1px solid #e2e8f0',
+              borderRadius: '12px',
               padding: '14px 20px',
               marginBottom: '24px',
               display: 'flex',
@@ -301,31 +344,46 @@ export default function NewsPage() {
               justifyContent: 'space-between',
               gap: '14px',
               flexWrap: 'wrap',
-              boxShadow: '0 4px 24px rgba(245, 158, 11, 0.12)',
+              boxShadow: '0 1px 3px rgba(0, 0, 0, 0.05)',
             }}
           >
             <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-              <Zap size={20} color="#fbbf24" style={{ flexShrink: 0 }} />
+              <div
+                style={{
+                  width: '36px',
+                  height: '36px',
+                  borderRadius: '8px',
+                  background: '#fef3c7',
+                  border: '1px solid #fde68a',
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  color: '#d97706',
+                  flexShrink: 0
+                }}
+              >
+                <Zap size={18} />
+              </div>
               <div>
-                <span style={{ fontSize: '0.70rem', fontWeight: 800, color: '#fbbf24', textTransform: 'uppercase', letterSpacing: '0.05em' }}>
+                <span style={{ fontSize: '11px', fontWeight: 800, color: '#d97706', textTransform: 'uppercase', letterSpacing: '0.04em' }}>
                   MARKET SENTIMENT VERDICT
                 </span>
-                <div style={{ fontSize: '0.90rem', fontWeight: 800, color: '#ffffff', marginTop: '2px' }}>
+                <div style={{ fontSize: '15px', fontWeight: 800, color: '#0f172a', marginTop: '1px' }}>
                   {newsData.market_news_sentiment}
                 </div>
               </div>
             </div>
 
-            <div style={{ display: 'flex', alignItems: 'center', gap: '14px', fontSize: '0.78rem' }}>
-              <span style={{ color: '#34d399', fontWeight: 700, display: 'flex', alignItems: 'center', gap: '4px' }}>
+            <div style={{ display: 'flex', alignItems: 'center', gap: '16px', fontSize: '13px' }}>
+              <span style={{ color: '#16a34a', fontWeight: 700, display: 'flex', alignItems: 'center', gap: '4px' }}>
                 <TrendingUp size={14} />
                 {newsData.bullish_count} Bullish Catalysts
               </span>
-              <span style={{ color: '#f87171', fontWeight: 700, display: 'flex', alignItems: 'center', gap: '4px' }}>
+              <span style={{ color: '#dc2626', fontWeight: 700, display: 'flex', alignItems: 'center', gap: '4px' }}>
                 <TrendingDown size={14} />
                 {newsData.bearish_count} Bearish Headwinds
               </span>
-              <span style={{ color: '#fbbf24', fontWeight: 700, display: 'flex', alignItems: 'center', gap: '4px' }}>
+              <span style={{ color: '#d97706', fontWeight: 700, display: 'flex', alignItems: 'center', gap: '4px' }}>
                 <Flame size={14} />
                 {newsData.high_impact_count} High Impact News
               </span>
@@ -335,27 +393,28 @@ export default function NewsPage() {
 
         {/* SECTION 1: TOP MARKET-MOVING NEWS (PINNED AT THE TOP) */}
         <section style={{ marginBottom: '32px' }}>
-          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '16px' }}>
+          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '16px', flexWrap: 'wrap', gap: '8px' }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
               <div
                 style={{
                   width: '28px',
                   height: '28px',
                   borderRadius: '8px',
-                  background: 'linear-gradient(135deg, #ef4444 0%, #f59e0b 100%)',
+                  background: '#fef2f2',
+                  border: '1px solid #fecaca',
                   display: 'flex',
                   alignItems: 'center',
                   justifyContent: 'center',
-                  color: 'white',
+                  color: '#dc2626',
                 }}
               >
                 <Flame size={16} />
               </div>
-              <h2 style={{ fontSize: '1.15rem', fontWeight: 900, color: '#ffffff', letterSpacing: '-0.01em', margin: 0 }}>
-                TOP MARKET-MOVING NEWS (HIGH IMPACT ON STOCKS & BENCHMARKS)
+              <h2 style={{ fontSize: '18px', fontWeight: 800, color: '#0f172a', letterSpacing: '-0.01em', margin: 0 }}>
+                TOP MARKET-MOVING NEWS (HIGH IMPACT ON STOCKS &amp; BENCHMARKS)
               </h2>
             </div>
-            <span style={{ fontSize: '0.75rem', color: 'var(--text-muted)' }}>
+            <span style={{ fontSize: '12px', color: '#64748b' }}>
               Pinned at top • Evaluated for highest potential price volatility
             </span>
           </div>
@@ -370,23 +429,22 @@ export default function NewsPage() {
             {topMarketMoving.map((item) => {
               const isBull = item.sentiment === 'BULLISH';
               const isBear = item.sentiment === 'BEARISH';
-              const badgeBg = isBull ? 'rgba(16, 185, 129, 0.15)' : isBear ? 'rgba(239, 68, 68, 0.15)' : 'rgba(245, 158, 11, 0.15)';
-              const badgeColor = isBull ? '#34d399' : isBear ? '#f87171' : '#fbbf24';
-              const borderColor = isBull ? 'rgba(16, 185, 129, 0.4)' : isBear ? 'rgba(239, 68, 68, 0.4)' : 'rgba(245, 158, 11, 0.4)';
+              const badgeBg = isBull ? '#ecfdf5' : isBear ? '#fef2f2' : '#fef3c7';
+              const badgeColor = isBull ? '#16a34a' : isBear ? '#dc2626' : '#d97706';
+              const borderColor = isBull ? '#a7f3d0' : isBear ? '#fecaca' : '#fde68a';
 
               return (
                 <div
                   key={item.id}
-                  className="glass-panel"
                   style={{
                     padding: '20px',
-                    borderRadius: 'var(--radius-lg)',
-                    border: `1px solid ${borderColor}`,
-                    background: 'linear-gradient(180deg, rgba(30, 41, 59, 0.7) 0%, rgba(15, 23, 42, 0.85) 100%)',
+                    borderRadius: '12px',
+                    border: '1px solid #e2e8f0',
+                    background: '#ffffff',
                     display: 'flex',
                     flexDirection: 'column',
                     justifyContent: 'space-between',
-                    boxShadow: `0 8px 30px ${isBull ? 'rgba(16, 185, 129, 0.1)' : 'rgba(239, 68, 68, 0.1)'}`,
+                    boxShadow: '0 1px 3px rgba(0, 0, 0, 0.05)',
                     position: 'relative',
                     overflow: 'hidden',
                   }}
@@ -398,13 +456,14 @@ export default function NewsPage() {
                         {item.company_symbol !== 'BROAD_MARKET' ? (
                           <span
                             style={{
-                              background: 'linear-gradient(135deg, #1d4ed8 0%, #2563eb 100%)',
-                              color: '#ffffff',
-                              fontWeight: 900,
-                              fontSize: '0.75rem',
-                              padding: '3px 8px',
+                              background: '#eff6ff',
+                              color: '#2563eb',
+                              border: '1px solid #bfdbfe',
+                              fontWeight: 800,
+                              fontSize: '12px',
+                              padding: '2px 8px',
                               borderRadius: '6px',
-                              letterSpacing: '0.04em',
+                              letterSpacing: '0.02em',
                             }}
                           >
                             {item.company_symbol}
@@ -412,31 +471,33 @@ export default function NewsPage() {
                         ) : (
                           <span
                             style={{
-                              background: 'linear-gradient(135deg, #059669 0%, #10b981 100%)',
-                              color: '#ffffff',
-                              fontWeight: 900,
-                              fontSize: '0.75rem',
-                              padding: '3px 8px',
+                              background: '#ecfdf5',
+                              color: '#065f46',
+                              border: '1px solid #a7f3d0',
+                              fontWeight: 800,
+                              fontSize: '12px',
+                              padding: '2px 8px',
                               borderRadius: '6px',
                             }}
                           >
                             NIFTY 50
                           </span>
                         )}
-                        <span style={{ fontSize: '0.80rem', fontWeight: 700, color: 'var(--text-secondary)' }}>
+                        <span style={{ fontSize: '13px', fontWeight: 700, color: '#0f172a' }}>
                           {item.company_name}
                         </span>
                       </div>
 
                       <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
                         <span
-                          className="badge"
                           style={{
                             background: badgeBg,
                             color: badgeColor,
                             border: `1px solid ${borderColor}`,
                             fontWeight: 800,
-                            fontSize: '0.68rem',
+                            fontSize: '11px',
+                            padding: '2px 8px',
+                            borderRadius: '6px',
                             display: 'flex',
                             alignItems: 'center',
                             gap: '4px',
@@ -451,10 +512,10 @@ export default function NewsPage() {
                     {/* Headline */}
                     <h3
                       style={{
-                        fontSize: '1.02rem',
+                        fontSize: '16px',
                         fontWeight: 800,
-                        color: '#ffffff',
-                        lineHeight: 1.45,
+                        color: '#0f172a',
+                        lineHeight: 1.4,
                         margin: '0 0 12px 0',
                         letterSpacing: '-0.01em',
                       }}
@@ -465,10 +526,10 @@ export default function NewsPage() {
                     {/* Potential Stock & Market Impact Details */}
                     <div
                       style={{
-                        background: 'rgba(0, 0, 0, 0.45)',
-                        border: '1px solid rgba(255, 255, 255, 0.08)',
-                        borderRadius: '10px',
-                        padding: '12px 14px',
+                        background: '#f8fafc',
+                        border: '1px solid #e2e8f0',
+                        borderRadius: '8px',
+                        padding: '12px',
                         marginBottom: '14px',
                       }}
                     >
@@ -478,7 +539,7 @@ export default function NewsPage() {
                           alignItems: 'center',
                           gap: '6px',
                           color: badgeColor,
-                          fontSize: '0.72rem',
+                          fontSize: '11px',
                           fontWeight: 800,
                           textTransform: 'uppercase',
                           letterSpacing: '0.04em',
@@ -486,12 +547,12 @@ export default function NewsPage() {
                         }}
                       >
                         <Zap size={13} />
-                        POTENTIAL STOCK & MARKET IMPACT:
+                        POTENTIAL STOCK &amp; MARKET IMPACT:
                       </div>
                       <p
                         style={{
-                          fontSize: '0.80rem',
-                          color: 'var(--text-primary)',
+                          fontSize: '13px',
+                          color: '#334155',
                           lineHeight: 1.5,
                           margin: 0,
                         }}
@@ -504,7 +565,7 @@ export default function NewsPage() {
                   {/* Footer Row: Source, Time, Tags & Reference Link */}
                   <div
                     style={{
-                      borderTop: '1px solid rgba(255, 255, 255, 0.06)',
+                      borderTop: '1px solid #f1f5f9',
                       paddingTop: '12px',
                       display: 'flex',
                       alignItems: 'center',
@@ -513,8 +574,8 @@ export default function NewsPage() {
                       flexWrap: 'wrap',
                     }}
                   >
-                    <div style={{ display: 'flex', alignItems: 'center', gap: '12px', fontSize: '0.74rem', color: 'var(--text-muted)' }}>
-                      <span style={{ fontWeight: 600, color: 'var(--text-secondary)' }}>Source: {item.source}</span>
+                    <div style={{ display: 'flex', alignItems: 'center', gap: '12px', fontSize: '12px', color: '#64748b' }}>
+                      <span>Source: <strong style={{ color: '#0f172a' }}>{item.source}</strong></span>
                       <span style={{ display: 'flex', alignItems: 'center', gap: '4px' }}>
                         <Clock size={12} />
                         {item.published_time}
@@ -525,15 +586,16 @@ export default function NewsPage() {
                       href={getOfficialNseUrl(item.company_symbol, item.url)}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="btn btn-secondary"
                       style={{
-                        padding: '7px 14px',
-                        minHeight: '34px',
-                        fontSize: '0.74rem',
+                        padding: '6px 12px',
+                        minHeight: '32px',
+                        fontSize: '12px',
                         fontWeight: 700,
-                        color: '#38bdf8',
-                        borderColor: 'rgba(56, 189, 248, 0.3)',
-                        background: 'rgba(56, 189, 248, 0.08)',
+                        color: '#2563eb',
+                        borderColor: '#bfdbfe',
+                        background: '#eff6ff',
+                        borderRadius: '6px',
+                        border: '1px solid #bfdbfe',
                         display: 'inline-flex',
                         alignItems: 'center',
                         gap: '5px',
@@ -541,8 +603,8 @@ export default function NewsPage() {
                       }}
                       title="Read official NSE regulatory filing / disclosure (PDF / NSE Portal)"
                     >
-                      <span>NSE Official Filing (PDF / Link)</span>
-                      <ExternalLink size={13} />
+                      <span>NSE Official Filing</span>
+                      <ExternalLink size={12} />
                     </a>
                   </div>
                 </div>
@@ -554,11 +616,12 @@ export default function NewsPage() {
         {/* SECTION 2: SEARCH & FILTER CONTROLS */}
         <section
           style={{
-            background: 'rgba(15, 23, 42, 0.6)',
-            border: '1px solid var(--border-subtle)',
-            borderRadius: 'var(--radius-lg)',
-            padding: '16px 20px',
+            background: '#ffffff',
+            border: '1px solid #e2e8f0',
+            borderRadius: '12px',
+            padding: '14px 18px',
             marginBottom: '24px',
+            boxShadow: '0 1px 3px rgba(0, 0, 0, 0.05)',
           }}
         >
           <div
@@ -573,8 +636,8 @@ export default function NewsPage() {
             {/* Search Input */}
             <div style={{ position: 'relative', flex: '1 1 300px', minWidth: '240px' }}>
               <Search
-                size={16}
-                color="var(--text-muted)"
+                size={15}
+                color="#64748b"
                 style={{ position: 'absolute', left: '12px', top: '50%', transform: 'translateY(-50%)' }}
               />
               <input
@@ -584,12 +647,12 @@ export default function NewsPage() {
                 onChange={(e) => setSearchTerm(e.target.value)}
                 style={{
                   width: '100%',
-                  background: 'rgba(0, 0, 0, 0.4)',
-                  border: '1px solid rgba(255, 255, 255, 0.1)',
-                  borderRadius: 'var(--radius-md)',
-                  padding: '9px 12px 9px 38px',
-                  color: '#ffffff',
-                  fontSize: '0.82rem',
+                  background: '#f8fafc',
+                  border: '1px solid #e2e8f0',
+                  borderRadius: '8px',
+                  padding: '8px 12px 8px 36px',
+                  color: '#0f172a',
+                  fontSize: '13px',
                   outline: 'none',
                   boxSizing: 'border-box',
                 }}
@@ -603,12 +666,12 @@ export default function NewsPage() {
                 value={selectedCompany}
                 onChange={(e) => setSelectedCompany(e.target.value)}
                 style={{
-                  background: 'rgba(0, 0, 0, 0.5)',
-                  border: '1px solid rgba(255, 255, 255, 0.12)',
-                  color: '#ffffff',
-                  fontSize: '0.78rem',
-                  padding: '8px 12px',
-                  borderRadius: 'var(--radius-md)',
+                  background: '#ffffff',
+                  border: '1px solid #e2e8f0',
+                  color: '#0f172a',
+                  fontSize: '13px',
+                  padding: '7px 12px',
+                  borderRadius: '8px',
                   outline: 'none',
                   cursor: 'pointer',
                 }}
@@ -626,12 +689,12 @@ export default function NewsPage() {
                 value={selectedSentiment}
                 onChange={(e) => setSelectedSentiment(e.target.value)}
                 style={{
-                  background: 'rgba(0, 0, 0, 0.5)',
-                  border: '1px solid rgba(255, 255, 255, 0.12)',
-                  color: '#ffffff',
-                  fontSize: '0.78rem',
-                  padding: '8px 12px',
-                  borderRadius: 'var(--radius-md)',
+                  background: '#ffffff',
+                  border: '1px solid #e2e8f0',
+                  color: '#0f172a',
+                  fontSize: '13px',
+                  padding: '7px 12px',
+                  borderRadius: '8px',
                   outline: 'none',
                   cursor: 'pointer',
                 }}
@@ -647,12 +710,12 @@ export default function NewsPage() {
                 value={selectedImpact}
                 onChange={(e) => setSelectedImpact(e.target.value)}
                 style={{
-                  background: 'rgba(0, 0, 0, 0.5)',
-                  border: '1px solid rgba(255, 255, 255, 0.12)',
-                  color: '#ffffff',
-                  fontSize: '0.78rem',
-                  padding: '8px 12px',
-                  borderRadius: 'var(--radius-md)',
+                  background: '#ffffff',
+                  border: '1px solid #e2e8f0',
+                  color: '#0f172a',
+                  fontSize: '13px',
+                  padding: '7px 12px',
+                  borderRadius: '8px',
                   outline: 'none',
                   cursor: 'pointer',
                 }}
@@ -670,8 +733,16 @@ export default function NewsPage() {
                     setSelectedImpact('ALL');
                     setSearchTerm('');
                   }}
-                  className="btn btn-secondary"
-                  style={{ padding: '7px 12px', fontSize: '0.74rem' }}
+                  style={{
+                    padding: '7px 12px',
+                    fontSize: '12px',
+                    background: '#f1f5f9',
+                    border: '1px solid #e2e8f0',
+                    color: '#475569',
+                    borderRadius: '8px',
+                    cursor: 'pointer',
+                    fontWeight: 600
+                  }}
                 >
                   Clear Filters
                 </button>
@@ -682,12 +753,12 @@ export default function NewsPage() {
 
         {/* SECTION 3: ALL COMPANY & MARKET NEWS FEED */}
         <section>
-          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '16px' }}>
-            <h2 style={{ fontSize: '1.05rem', fontWeight: 800, color: '#ffffff', margin: 0, display: 'flex', alignItems: 'center', gap: '8px' }}>
+          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '16px', flexWrap: 'wrap', gap: '8px' }}>
+            <h2 style={{ fontSize: '18px', fontWeight: 800, color: '#0f172a', margin: 0, display: 'flex', alignItems: 'center', gap: '8px' }}>
               <Newspaper size={18} color="#2563eb" />
-              <span>LIVE COMPANY NEWS & IMPACT DISCLOSURES ({filteredNews.length})</span>
+              <span>LIVE COMPANY NEWS &amp; IMPACT DISCLOSURES ({filteredNews.length})</span>
             </h2>
-            <span style={{ fontSize: '0.75rem', color: 'var(--text-muted)' }}>
+            <span style={{ fontSize: '12px', color: '#64748b' }}>
               Showing verified real-time articles with financial impact assessment
             </span>
           </div>
@@ -696,22 +767,22 @@ export default function NewsPage() {
             {filteredNews.map((item) => {
               const isBull = item.sentiment === 'BULLISH';
               const isBear = item.sentiment === 'BEARISH';
-              const badgeBg = isBull ? 'rgba(16, 185, 129, 0.15)' : isBear ? 'rgba(239, 68, 68, 0.15)' : 'rgba(245, 158, 11, 0.15)';
-              const badgeColor = isBull ? '#34d399' : isBear ? '#f87171' : '#fbbf24';
+              const badgeBg = isBull ? '#ecfdf5' : isBear ? '#fef2f2' : '#fef3c7';
+              const badgeColor = isBull ? '#16a34a' : isBear ? '#dc2626' : '#d97706';
+              const borderColor = isBull ? '#a7f3d0' : isBear ? '#fecaca' : '#fde68a';
 
               return (
                 <article
                   key={item.id}
-                  className="glass-panel"
                   style={{
                     padding: '18px 20px',
-                    borderRadius: 'var(--radius-lg)',
-                    border: '1px solid rgba(255, 255, 255, 0.08)',
-                    background: 'rgba(15, 23, 42, 0.65)',
+                    borderRadius: '12px',
+                    border: '1px solid #e2e8f0',
+                    background: '#ffffff',
                     display: 'flex',
                     flexDirection: 'column',
                     gap: '10px',
-                    transition: 'all 0.2s ease',
+                    boxShadow: '0 1px 3px rgba(0, 0, 0, 0.05)',
                   }}
                 >
                   {/* Top Metadata Row */}
@@ -719,33 +790,35 @@ export default function NewsPage() {
                     <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap' }}>
                       <span
                         style={{
-                          background: 'rgba(37, 99, 235, 0.2)',
-                          color: '#818cf8',
+                          background: '#eff6ff',
+                          color: '#2563eb',
                           fontWeight: 800,
-                          fontSize: '0.72rem',
+                          fontSize: '12px',
                           padding: '2px 8px',
                           borderRadius: '6px',
-                          border: '1px solid rgba(37, 99, 235, 0.3)',
+                          border: '1px solid #bfdbfe',
                         }}
                       >
                         {item.company_symbol}
                       </span>
-                      <span style={{ fontSize: '0.82rem', fontWeight: 700, color: '#ffffff' }}>
+                      <span style={{ fontSize: '13px', fontWeight: 700, color: '#0f172a' }}>
                         {item.company_name}
                       </span>
-                      <span style={{ fontSize: '0.74rem', color: 'var(--text-muted)' }}>
+                      <span style={{ fontSize: '12px', color: '#64748b' }}>
                         &bull; {item.sector}
                       </span>
                     </div>
 
                     <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
                       <span
-                        className="badge"
                         style={{
                           background: badgeBg,
                           color: badgeColor,
+                          border: `1px solid ${borderColor}`,
                           fontWeight: 800,
-                          fontSize: '0.66rem',
+                          fontSize: '11px',
+                          padding: '2px 8px',
+                          borderRadius: '6px'
                         }}
                       >
                         {item.impact_rating} &bull; {item.sentiment} ({item.impact_score}/10)
@@ -756,9 +829,9 @@ export default function NewsPage() {
                   {/* Headline */}
                   <h3
                     style={{
-                      fontSize: '0.98rem',
+                      fontSize: '15px',
                       fontWeight: 700,
-                      color: '#ffffff',
+                      color: '#0f172a',
                       lineHeight: 1.4,
                       margin: 0,
                     }}
@@ -769,12 +842,15 @@ export default function NewsPage() {
                   {/* Impact Analysis Details */}
                   <div
                     style={{
-                      background: 'rgba(0, 0, 0, 0.3)',
+                      background: '#f8fafc',
                       borderLeft: `3px solid ${badgeColor}`,
+                      borderTop: '1px solid #e2e8f0',
+                      borderRight: '1px solid #e2e8f0',
+                      borderBottom: '1px solid #e2e8f0',
                       padding: '8px 12px',
                       borderRadius: '0 6px 6px 0',
-                      fontSize: '0.78rem',
-                      color: 'var(--text-secondary)',
+                      fontSize: '12px',
+                      color: '#334155',
                       lineHeight: 1.45,
                     }}
                   >
@@ -791,12 +867,12 @@ export default function NewsPage() {
                       gap: '8px',
                       flexWrap: 'wrap',
                       marginTop: '4px',
-                      fontSize: '0.74rem',
-                      color: 'var(--text-muted)',
+                      fontSize: '12px',
+                      color: '#64748b',
                     }}
                   >
                     <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-                      <span>Source: <strong style={{ color: 'var(--text-secondary)' }}>{item.source}</strong></span>
+                      <span>Source: <strong style={{ color: '#0f172a' }}>{item.source}</strong></span>
                       <span>&bull;</span>
                       <span>{item.published_at}</span>
                     </div>
@@ -806,11 +882,12 @@ export default function NewsPage() {
                         <span
                           key={idx}
                           style={{
-                            fontSize: '0.66rem',
+                            fontSize: '11px',
                             padding: '2px 6px',
                             borderRadius: '4px',
-                            background: 'rgba(255, 255, 255, 0.04)',
-                            color: 'var(--text-muted)',
+                            background: '#f1f5f9',
+                            color: '#64748b',
+                            border: '1px solid #e2e8f0',
                           }}
                         >
                           #{tag}
@@ -822,17 +899,17 @@ export default function NewsPage() {
                         target="_blank"
                         rel="noopener noreferrer"
                         style={{
-                          color: '#38bdf8',
+                          color: '#2563eb',
                           display: 'inline-flex',
                           alignItems: 'center',
                           gap: '4px',
                           textDecoration: 'none',
                           fontWeight: 700,
-                          padding: '6px 12px',
-                          minHeight: '34px',
+                          padding: '5px 10px',
+                          minHeight: '32px',
                           borderRadius: '6px',
-                          background: 'rgba(56, 189, 248, 0.1)',
-                          border: '1px solid rgba(56, 189, 248, 0.25)',
+                          background: '#eff6ff',
+                          border: '1px solid #bfdbfe',
                         }}
                       >
                         <span>NSE Official Filing</span>
