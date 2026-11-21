@@ -522,8 +522,8 @@ export default function MarketHeatmapPage() {
   return (
     <div style={{
       minHeight: '100vh',
-      background: 'var(--bg-main, #050811)',
-      color: 'var(--text-primary, #ffffff)',
+      background: '#f8fafc',
+      color: '#0f172a',
       paddingBottom: isFullScreen ? '0' : '60px'
     }}>
       {/* Platform Navigation Drawer */}
@@ -531,7 +531,7 @@ export default function MarketHeatmapPage() {
 
       {/* Top Benchmark Indices Barometer */}
       {!isFullScreen && (
-        <div style={{ borderBottom: '1px solid var(--border-subtle, rgba(255, 255, 255, 0.08))', background: 'rgba(5, 8, 17, 0.95)', position: 'sticky', top: 0, zIndex: 40 }}>
+        <div style={{ borderBottom: '1px solid #e2e8f0', background: '#ffffff', position: 'sticky', top: 0, zIndex: 40 }}>
           <IndicesBarometer />
         </div>
       )}
@@ -549,13 +549,18 @@ export default function MarketHeatmapPage() {
             <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
               <Link
                 href="/"
-                className="btn btn-secondary"
                 style={{
                   display: 'inline-flex',
                   alignItems: 'center',
                   gap: '6px',
-                  fontSize: '0.8rem',
-                  padding: '8px 12px',
+                  fontSize: '13px',
+                  padding: '7px 12px',
+                  background: '#ffffff',
+                  border: '1px solid #e2e8f0',
+                  color: '#334155',
+                  borderRadius: '8px',
+                  fontWeight: 600,
+                  textDecoration: 'none',
                 }}
               >
                 &larr; Back
@@ -563,16 +568,16 @@ export default function MarketHeatmapPage() {
 
               <button
                 onClick={() => setNavDrawerOpen(true)}
-                className="btn btn-secondary"
                 style={{
                   display: 'inline-flex',
                   alignItems: 'center',
                   gap: '8px',
-                  fontSize: '0.82rem',
-                  padding: '8px 14px',
-                  border: '1px solid rgba(16, 185, 129, 0.4)',
-                  background: 'rgba(16, 185, 129, 0.1)',
-                  color: '#34d399',
+                  fontSize: '13px',
+                  padding: '7px 14px',
+                  border: '1px solid #a7f3d0',
+                  background: '#ecfdf5',
+                  color: '#065f46',
+                  borderRadius: '8px',
                   fontWeight: 700,
                   cursor: 'pointer',
                 }}
@@ -580,26 +585,66 @@ export default function MarketHeatmapPage() {
                 <Menu size={16} />
                 <span>Drawer</span>
               </button>
+
+              <div
+                style={{
+                  width: '36px',
+                  height: '36px',
+                  borderRadius: '8px',
+                  background: '#ffffff',
+                  border: '1.5px solid #2563eb',
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  flexShrink: 0,
+                }}
+              >
+                <Grid size={18} color="#2563eb" />
+              </div>
+
+              <div>
+                <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+                  <h1 style={{ fontSize: '18px', fontWeight: 800, margin: 0, color: '#0f172a', letterSpacing: '-0.01em' }}>
+                    NSE &amp; BSE MARKET HEATMAP
+                  </h1>
+                  <span
+                    style={{
+                      background: '#eff6ff',
+                      color: '#1d4ed8',
+                      fontSize: '11px',
+                      fontWeight: 700,
+                      padding: '2px 8px',
+                      borderRadius: '9999px',
+                      border: '1px solid #bfdbfe',
+                    }}
+                  >
+                    REAL-TIME EQUITY ENGINE
+                  </span>
+                </div>
+                <p style={{ margin: '2px 0 0 0', fontSize: '12px', color: '#64748b' }}>
+                  Visualizing multi-timeframe returns, trading volume surges &amp; sector contribution across 500+ Indian Equities
+                </p>
+              </div>
             </div>
 
             {/* Session Indicator Badge */}
             <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
               <span style={{
-                fontSize: '0.74rem',
+                fontSize: '11px',
                 display: 'inline-flex',
                 alignItems: 'center',
                 gap: '6px',
                 padding: '4px 10px',
-                borderRadius: '6px',
-                background: heatmapData?.session_info?.is_market_open ? 'rgba(16, 185, 129, 0.15)' : 'rgba(239, 68, 68, 0.15)',
-                border: `1px solid ${heatmapData?.session_info?.is_market_open ? 'rgba(16, 185, 129, 0.4)' : 'rgba(239, 68, 68, 0.4)'}`,
-                color: heatmapData?.session_info?.is_market_open ? '#34d399' : '#f87171',
+                borderRadius: '9999px',
+                background: heatmapData?.session_info?.is_market_open ? '#ecfdf5' : '#fef2f2',
+                border: `1px solid ${heatmapData?.session_info?.is_market_open ? '#a7f3d0' : '#fecaca'}`,
+                color: heatmapData?.session_info?.is_market_open ? '#065f46' : '#dc2626',
                 fontWeight: 700
               }}>
-                <span style={{ width: '7px', height: '7px', borderRadius: '50%', background: heatmapData?.session_info?.is_market_open ? '#10b981' : '#ef4444' }}></span>
+                <span style={{ width: '7px', height: '7px', borderRadius: '50%', background: heatmapData?.session_info?.is_market_open ? '#16a34a' : '#dc2626' }}></span>
                 {heatmapData?.session_info?.session_status === 'LIVE' ? 'MARKET LIVE • CONTINUOUS TRADING' : 'MARKET CLOSED • SATURDAY / HOLIDAY'}
               </span>
-              <span style={{ fontSize: '0.72rem', color: 'var(--text-muted)' }}>
+              <span style={{ fontSize: '12px', color: '#64748b' }}>
                 {heatmapData?.session_info?.current_time_ist || '09:15 - 15:30 IST'}
               </span>
             </div>
@@ -610,20 +655,21 @@ export default function MarketHeatmapPage() {
         {/* HEADER CONTROLS BAR: EXCHANGES, INDICES, MODES & FILTERS       */}
         {/* ============================================================== */}
         <div style={{
-          background: 'var(--bg-card, #0d131f)',
-          border: '1px solid var(--border-subtle, rgba(255, 255, 255, 0.08))',
+          background: '#ffffff',
+          border: '1px solid #e2e8f0',
           borderRadius: '12px',
-          padding: '12px 18px',
+          padding: '14px 18px',
           marginBottom: '16px',
           display: 'flex',
           flexDirection: 'column',
-          gap: '12px'
+          gap: '12px',
+          boxShadow: '0 1px 3px rgba(0, 0, 0, 0.05)',
         }}>
           {/* Row 1: Exchange Tabs & Primary Tab Modes */}
           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '12px' }}>
             {/* Exchange Tabs */}
             <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
-              <span style={{ fontSize: '0.76rem', color: 'var(--text-muted)', fontWeight: 700, marginRight: '4px' }}>EXCHANGE:</span>
+              <span style={{ fontSize: '12px', color: '#64748b', fontWeight: 700, marginRight: '4px' }}>EXCHANGE:</span>
               {(['ALL', 'NSE', 'BSE'] as const).map(ex => (
                 <button
                   key={ex}
@@ -631,12 +677,12 @@ export default function MarketHeatmapPage() {
                   style={{
                     padding: '5px 14px',
                     borderRadius: '6px',
-                    fontSize: '0.78rem',
-                    fontWeight: 800,
+                    fontSize: '12px',
+                    fontWeight: 700,
                     cursor: 'pointer',
-                    border: 'none',
-                    background: exchange === ex ? 'linear-gradient(135deg, #0891b2 0%, #06b6d4 100%)' : 'rgba(255, 255, 255, 0.05)',
-                    color: exchange === ex ? '#ffffff' : 'var(--text-secondary)',
+                    border: exchange === ex ? '1px solid #2563eb' : '1px solid #e2e8f0',
+                    background: exchange === ex ? '#2563eb' : '#f8fafc',
+                    color: exchange === ex ? '#ffffff' : '#475569',
                     transition: 'all 0.15s ease'
                   }}
                 >
@@ -646,18 +692,18 @@ export default function MarketHeatmapPage() {
             </div>
 
             {/* View Mode Tabs (Treemap, Sectors, Index Contribution, Screener, Compare) */}
-            <div style={{ display: 'flex', alignItems: 'center', background: 'rgba(15, 23, 42, 0.8)', padding: '3px', borderRadius: '8px', border: '1px solid var(--border-subtle)' }}>
+            <div style={{ display: 'flex', alignItems: 'center', background: '#f8fafc', padding: '3px', borderRadius: '8px', border: '1px solid #e2e8f0' }}>
               <button
                 onClick={() => setActiveTab('treemap')}
                 style={{
                   padding: '6px 14px',
                   borderRadius: '6px',
-                  fontSize: '0.78rem',
+                  fontSize: '12px',
                   fontWeight: 700,
                   cursor: 'pointer',
                   border: 'none',
-                  background: activeTab === 'treemap' ? 'linear-gradient(135deg, #1d4ed8 0%, #2563eb 100%)' : 'transparent',
-                  color: activeTab === 'treemap' ? '#ffffff' : 'var(--text-secondary)',
+                  background: activeTab === 'treemap' ? '#2563eb' : 'transparent',
+                  color: activeTab === 'treemap' ? '#ffffff' : '#64748b',
                   display: 'flex',
                   alignItems: 'center',
                   gap: '6px'
@@ -671,12 +717,12 @@ export default function MarketHeatmapPage() {
                 style={{
                   padding: '6px 14px',
                   borderRadius: '6px',
-                  fontSize: '0.78rem',
+                  fontSize: '12px',
                   fontWeight: 700,
                   cursor: 'pointer',
                   border: 'none',
-                  background: activeTab === 'sectors' ? 'linear-gradient(135deg, #1d4ed8 0%, #2563eb 100%)' : 'transparent',
-                  color: activeTab === 'sectors' ? '#ffffff' : 'var(--text-secondary)',
+                  background: activeTab === 'sectors' ? '#2563eb' : 'transparent',
+                  color: activeTab === 'sectors' ? '#ffffff' : '#64748b',
                   display: 'flex',
                   alignItems: 'center',
                   gap: '6px'
@@ -690,12 +736,12 @@ export default function MarketHeatmapPage() {
                 style={{
                   padding: '6px 14px',
                   borderRadius: '6px',
-                  fontSize: '0.78rem',
+                  fontSize: '12px',
                   fontWeight: 700,
                   cursor: 'pointer',
                   border: 'none',
-                  background: activeTab === 'index_contrib' ? 'linear-gradient(135deg, #1d4ed8 0%, #2563eb 100%)' : 'transparent',
-                  color: activeTab === 'index_contrib' ? '#ffffff' : 'var(--text-secondary)',
+                  background: activeTab === 'index_contrib' ? '#2563eb' : 'transparent',
+                  color: activeTab === 'index_contrib' ? '#ffffff' : '#64748b',
                   display: 'flex',
                   alignItems: 'center',
                   gap: '6px'
@@ -709,12 +755,12 @@ export default function MarketHeatmapPage() {
                 style={{
                   padding: '6px 14px',
                   borderRadius: '6px',
-                  fontSize: '0.78rem',
+                  fontSize: '12px',
                   fontWeight: 700,
                   cursor: 'pointer',
                   border: 'none',
-                  background: activeTab === 'screener' ? 'linear-gradient(135deg, #059669 0%, #10b981 100%)' : 'transparent',
-                  color: activeTab === 'screener' ? '#ffffff' : 'var(--text-secondary)',
+                  background: activeTab === 'screener' ? '#16a34a' : 'transparent',
+                  color: activeTab === 'screener' ? '#ffffff' : '#64748b',
                   display: 'flex',
                   alignItems: 'center',
                   gap: '6px'
@@ -728,12 +774,12 @@ export default function MarketHeatmapPage() {
                 style={{
                   padding: '6px 14px',
                   borderRadius: '6px',
-                  fontSize: '0.78rem',
+                  fontSize: '12px',
                   fontWeight: 700,
                   cursor: 'pointer',
                   border: 'none',
-                  background: activeTab === 'compare' ? 'linear-gradient(135deg, #d97706 0%, #f59e0b 100%)' : 'transparent',
-                  color: activeTab === 'compare' ? '#ffffff' : 'var(--text-secondary)',
+                  background: activeTab === 'compare' ? '#d97706' : 'transparent',
+                  color: activeTab === 'compare' ? '#ffffff' : '#64748b',
                   display: 'flex',
                   alignItems: 'center',
                   gap: '6px'
@@ -747,7 +793,7 @@ export default function MarketHeatmapPage() {
 
           {/* Row 2: Index Quick Filters Pills */}
           <div style={{ display: 'flex', alignItems: 'center', gap: '8px', overflowX: 'auto', paddingBottom: '4px' }}>
-            <span style={{ fontSize: '0.74rem', color: 'var(--text-muted)', fontWeight: 700, whiteSpace: 'nowrap' }}>INDICES:</span>
+            <span style={{ fontSize: '12px', color: '#64748b', fontWeight: 700, whiteSpace: 'nowrap' }}>INDICES:</span>
             {[
               { label: 'All Stocks', id: 'ALL' },
               { label: 'Nifty 50', id: 'NIFTY 50' },
@@ -768,13 +814,13 @@ export default function MarketHeatmapPage() {
                 style={{
                   padding: '4px 12px',
                   borderRadius: '20px',
-                  fontSize: '0.72rem',
+                  fontSize: '12px',
                   fontWeight: 700,
                   whiteSpace: 'nowrap',
                   cursor: 'pointer',
-                  border: indexFilter === idx.id ? '1px solid #38bdf8' : '1px solid var(--border-subtle)',
-                  background: indexFilter === idx.id ? 'rgba(56, 189, 248, 0.18)' : 'rgba(255, 255, 255, 0.03)',
-                  color: indexFilter === idx.id ? '#38bdf8' : 'var(--text-secondary)'
+                  border: indexFilter === idx.id ? '1px solid #2563eb' : '1px solid #e2e8f0',
+                  background: indexFilter === idx.id ? '#2563eb' : '#ffffff',
+                  color: indexFilter === idx.id ? '#ffffff' : '#64748b'
                 }}
               >
                 {idx.label}
@@ -787,16 +833,16 @@ export default function MarketHeatmapPage() {
             <div style={{ display: 'flex', alignItems: 'center', gap: '10px', flexWrap: 'wrap' }}>
               {/* Heatmap Mode (8 Modes) */}
               <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
-                <span style={{ fontSize: '0.74rem', color: 'var(--text-muted)' }}>Mode:</span>
+                <span style={{ fontSize: '12px', color: '#64748b' }}>Mode:</span>
                 <select
                   value={heatmapMode}
                   onChange={e => setHeatmapMode(e.target.value)}
                   style={{
-                    background: 'rgba(15, 23, 42, 0.9)',
-                    border: '1px solid var(--border-subtle)',
+                    background: '#ffffff',
+                    border: '1px solid #cbd5e1',
                     borderRadius: '6px',
-                    color: '#ffffff',
-                    fontSize: '0.74rem',
+                    color: '#0f172a',
+                    fontSize: '12px',
                     padding: '5px 10px',
                     cursor: 'pointer'
                   }}
@@ -811,23 +857,23 @@ export default function MarketHeatmapPage() {
                   <option value="ytd">🗓️ Mode 4: Year-to-Date (YTD Performance)</option>
                   <option value="volume">📊 Mode 5: Volume Heatmap (vs 20-SMA Ratio)</option>
                   <option value="relative_strength">⚡ Mode 6: Relative Strength (Alpha vs Nifty 50)</option>
-                  <option value="volatility">🌪️ Mode 7: Volatility (ATR % & Daily Range)</option>
+                  <option value="volatility">🌪️ Mode 7: Volatility (ATR % &amp; Daily Range)</option>
                   <option value="market_breadth">⚖️ Mode 8: Market Breadth (Advancing / Declining)</option>
                 </select>
               </div>
 
               {/* Tile Size Mode */}
               <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
-                <span style={{ fontSize: '0.74rem', color: 'var(--text-muted)' }}>Tile Size:</span>
+                <span style={{ fontSize: '12px', color: '#64748b' }}>Tile Size:</span>
                 <select
                   value={sizeBy}
                   onChange={e => setSizeBy(e.target.value)}
                   style={{
-                    background: 'rgba(15, 23, 42, 0.9)',
-                    border: '1px solid var(--border-subtle)',
+                    background: '#ffffff',
+                    border: '1px solid #cbd5e1',
                     borderRadius: '6px',
-                    color: '#ffffff',
-                    fontSize: '0.74rem',
+                    color: '#0f172a',
+                    fontSize: '12px',
                     padding: '5px 10px',
                     cursor: 'pointer'
                   }}
@@ -842,16 +888,16 @@ export default function MarketHeatmapPage() {
 
               {/* Grouping Mode */}
               <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
-                <span style={{ fontSize: '0.74rem', color: 'var(--text-muted)' }}>Group By:</span>
+                <span style={{ fontSize: '12px', color: '#64748b' }}>Group By:</span>
                 <select
                   value={groupBy}
                   onChange={e => setGroupBy(e.target.value)}
                   style={{
-                    background: 'rgba(15, 23, 42, 0.9)',
-                    border: '1px solid var(--border-subtle)',
+                    background: '#ffffff',
+                    border: '1px solid #cbd5e1',
                     borderRadius: '6px',
-                    color: '#ffffff',
-                    fontSize: '0.74rem',
+                    color: '#0f172a',
+                    fontSize: '12px',
                     padding: '5px 10px',
                     cursor: 'pointer'
                   }}
@@ -866,16 +912,16 @@ export default function MarketHeatmapPage() {
 
               {/* Cap Filter */}
               <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
-                <span style={{ fontSize: '0.74rem', color: 'var(--text-muted)' }}>Cap:</span>
+                <span style={{ fontSize: '12px', color: '#64748b' }}>Cap:</span>
                 <select
                   value={capCategory}
                   onChange={e => setCapCategory(e.target.value)}
                   style={{
-                    background: 'rgba(15, 23, 42, 0.9)',
-                    border: '1px solid var(--border-subtle)',
+                    background: '#ffffff',
+                    border: '1px solid #cbd5e1',
                     borderRadius: '6px',
-                    color: '#ffffff',
-                    fontSize: '0.74rem',
+                    color: '#0f172a',
+                    fontSize: '12px',
                     padding: '5px 10px',
                     cursor: 'pointer'
                   }}
@@ -894,18 +940,18 @@ export default function MarketHeatmapPage() {
                 style={{
                   padding: '5px 12px',
                   borderRadius: '6px',
-                  fontSize: '0.74rem',
+                  fontSize: '12px',
                   fontWeight: 700,
                   cursor: 'pointer',
-                  border: showWatchlistOnly ? '1px solid #f59e0b' : '1px solid var(--border-subtle)',
-                  background: showWatchlistOnly ? 'rgba(245, 158, 11, 0.2)' : 'rgba(255, 255, 255, 0.05)',
-                  color: showWatchlistOnly ? '#f59e0b' : 'var(--text-secondary)',
+                  border: showWatchlistOnly ? '1px solid #fde68a' : '1px solid #e2e8f0',
+                  background: showWatchlistOnly ? '#fffbeb' : '#ffffff',
+                  color: showWatchlistOnly ? '#d97706' : '#64748b',
                   display: 'flex',
                   alignItems: 'center',
                   gap: '6px'
                 }}
               >
-                <Star size={13} fill={showWatchlistOnly ? '#f59e0b' : 'none'} color={showWatchlistOnly ? '#f59e0b' : '#94a3b8'} />
+                <Star size={13} fill={showWatchlistOnly ? '#d97706' : 'none'} color={showWatchlistOnly ? '#d97706' : '#94a3b8'} />
                 <span>My Watchlist ({watchlist.length})</span>
               </button>
             </div>
@@ -914,20 +960,21 @@ export default function MarketHeatmapPage() {
             <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
               {/* Search Bar */}
               <div style={{ position: 'relative' }}>
-                <Search size={14} color="#94a3b8" style={{ position: 'absolute', left: '10px', top: '50%', transform: 'translateY(-50%)' }} />
+                <Search size={14} color="#64748b" style={{ position: 'absolute', left: '10px', top: '50%', transform: 'translateY(-50%)' }} />
                 <input
                   type="text"
                   placeholder="Search stock, sector..."
                   value={searchQuery}
                   onChange={e => setSearchQuery(e.target.value)}
                   style={{
-                    background: 'rgba(15, 23, 42, 0.9)',
-                    border: '1px solid var(--border-subtle)',
+                    background: '#f8fafc',
+                    border: '1px solid #cbd5e1',
                     borderRadius: '6px',
                     padding: '5px 10px 5px 30px',
-                    color: '#ffffff',
-                    fontSize: '0.74rem',
-                    width: '180px'
+                    color: '#0f172a',
+                    fontSize: '12px',
+                    width: '180px',
+                    outline: 'none',
                   }}
                 />
               </div>
@@ -937,10 +984,10 @@ export default function MarketHeatmapPage() {
                 onClick={fetchHeatmapData}
                 style={{
                   padding: '5px 10px',
-                  background: 'rgba(255, 255, 255, 0.06)',
-                  border: '1px solid var(--border-subtle)',
+                  background: '#ffffff',
+                  border: '1px solid #e2e8f0',
                   borderRadius: '6px',
-                  color: '#ffffff',
+                  color: '#334155',
                   cursor: 'pointer'
                 }}
                 title="Refresh Heatmap Data"
@@ -953,10 +1000,10 @@ export default function MarketHeatmapPage() {
                 onClick={() => setIsFullScreen(!isFullScreen)}
                 style={{
                   padding: '5px 10px',
-                  background: 'rgba(255, 255, 255, 0.06)',
-                  border: '1px solid var(--border-subtle)',
+                  background: '#ffffff',
+                  border: '1px solid #e2e8f0',
                   borderRadius: '6px',
-                  color: '#ffffff',
+                  color: '#334155',
                   cursor: 'pointer'
                 }}
                 title={isFullScreen ? "Exit Fullscreen" : "Full Screen Heatmap"}
@@ -977,33 +1024,33 @@ export default function MarketHeatmapPage() {
             gap: '12px',
             marginBottom: '16px'
           }}>
-            <div style={{ background: 'var(--bg-card)', padding: '10px 14px', borderRadius: '8px', border: '1px solid var(--border-subtle)' }}>
-              <span style={{ fontSize: '0.68rem', color: 'var(--text-muted)', fontWeight: 700 }}>STOCKS MONITORED</span>
-              <div style={{ fontSize: '1.1rem', fontWeight: 800, color: '#ffffff' }}>{heatmapData.market_breadth.total_securities}</div>
-              <div style={{ fontSize: '0.68rem', color: 'var(--text-secondary)' }}>Universe Depth: 500+</div>
+            <div style={{ background: '#ffffff', padding: '12px 16px', borderRadius: '10px', border: '1px solid #e2e8f0', boxShadow: '0 1px 3px rgba(0,0,0,0.05)' }}>
+              <span style={{ fontSize: '11px', color: '#64748b', fontWeight: 700, textTransform: 'uppercase' }}>STOCKS MONITORED</span>
+              <div style={{ fontSize: '20px', fontWeight: 900, color: '#0f172a', marginTop: '2px' }}>{heatmapData.market_breadth.total_securities}</div>
+              <div style={{ fontSize: '11px', color: '#64748b' }}>Universe Depth: 500+</div>
             </div>
 
-            <div style={{ background: 'var(--bg-card)', padding: '10px 14px', borderRadius: '8px', border: '1px solid var(--border-subtle)' }}>
-              <span style={{ fontSize: '0.68rem', color: '#34d399', fontWeight: 700 }}>ADVANCES / DECLINES</span>
-              <div style={{ fontSize: '1.1rem', fontWeight: 800, color: '#ffffff', display: 'flex', alignItems: 'center', gap: '8px' }}>
-                <span style={{ color: '#10b981' }}>{heatmapData.market_breadth.advances} ▲</span>
-                <span style={{ color: '#ef4444' }}>{heatmapData.market_breadth.declines} ▼</span>
+            <div style={{ background: '#ffffff', padding: '12px 16px', borderRadius: '10px', border: '1px solid #e2e8f0', boxShadow: '0 1px 3px rgba(0,0,0,0.05)' }}>
+              <span style={{ fontSize: '11px', color: '#16a34a', fontWeight: 700, textTransform: 'uppercase' }}>ADVANCES / DECLINES</span>
+              <div style={{ fontSize: '20px', fontWeight: 900, color: '#0f172a', display: 'flex', alignItems: 'center', gap: '8px', marginTop: '2px' }}>
+                <span style={{ color: '#16a34a' }}>{heatmapData.market_breadth.advances} ▲</span>
+                <span style={{ color: '#dc2626' }}>{heatmapData.market_breadth.declines} ▼</span>
               </div>
-              <div style={{ fontSize: '0.68rem', color: 'var(--text-secondary)' }}>A/D Ratio: {heatmapData.market_breadth.adv_dec_ratio}</div>
+              <div style={{ fontSize: '11px', color: '#64748b' }}>A/D Ratio: {heatmapData.market_breadth.adv_dec_ratio}</div>
             </div>
 
-            <div style={{ background: 'var(--bg-card)', padding: '10px 14px', borderRadius: '8px', border: '1px solid var(--border-subtle)' }}>
-              <span style={{ fontSize: '0.68rem', color: '#c084fc', fontWeight: 700 }}>MARKET TURNOVER</span>
-              <div style={{ fontSize: '1.1rem', fontWeight: 800, color: '#c084fc' }}>₹{heatmapData.market_breadth.total_turnover_cr?.toLocaleString()} Cr</div>
-              <div style={{ fontSize: '0.68rem', color: 'var(--text-secondary)' }}>Mcap: ₹{(heatmapData.market_breadth.total_market_cap_cr / 100000).toFixed(1)} Lakh Cr</div>
+            <div style={{ background: '#ffffff', padding: '12px 16px', borderRadius: '10px', border: '1px solid #e2e8f0', boxShadow: '0 1px 3px rgba(0,0,0,0.05)' }}>
+              <span style={{ fontSize: '11px', color: '#7c3aed', fontWeight: 700, textTransform: 'uppercase' }}>MARKET TURNOVER</span>
+              <div style={{ fontSize: '20px', fontWeight: 900, color: '#7c3aed', marginTop: '2px' }}>₹{heatmapData.market_breadth.total_turnover_cr?.toLocaleString()} Cr</div>
+              <div style={{ fontSize: '11px', color: '#64748b' }}>Mcap: ₹{(heatmapData.market_breadth.total_market_cap_cr / 100000).toFixed(1)} Lakh Cr</div>
             </div>
 
-            <div style={{ background: 'var(--bg-card)', padding: '10px 14px', borderRadius: '8px', border: '1px solid var(--border-subtle)' }}>
-              <span style={{ fontSize: '0.68rem', color: '#38bdf8', fontWeight: 700 }}>MOVING AVERAGE BREADTH</span>
-              <div style={{ fontSize: '0.90rem', fontWeight: 800, color: '#ffffff', marginTop: '3px' }}>
-                &gt;20 EMA: <strong style={{ color: '#38bdf8' }}>{heatmapData.market_breadth.percent_above_20_ema}%</strong>
+            <div style={{ background: '#ffffff', padding: '12px 16px', borderRadius: '10px', border: '1px solid #e2e8f0', boxShadow: '0 1px 3px rgba(0,0,0,0.05)' }}>
+              <span style={{ fontSize: '11px', color: '#2563eb', fontWeight: 700, textTransform: 'uppercase' }}>MOVING AVERAGE BREADTH</span>
+              <div style={{ fontSize: '15px', fontWeight: 800, color: '#0f172a', marginTop: '4px' }}>
+                &gt;20 EMA: <strong style={{ color: '#2563eb' }}>{heatmapData.market_breadth.percent_above_20_ema}%</strong>
               </div>
-              <div style={{ fontSize: '0.68rem', color: 'var(--text-secondary)' }}>
+              <div style={{ fontSize: '11px', color: '#64748b' }}>
                 &gt;50 EMA: {heatmapData.market_breadth.percent_above_50_ema}% | &gt;200 EMA: {heatmapData.market_breadth.percent_above_200_ema}%
               </div>
             </div>
@@ -1015,39 +1062,40 @@ export default function MarketHeatmapPage() {
         {/* ============================================================== */}
         {activeTab === 'treemap' && (
           <div style={{
-            background: 'var(--bg-card, #0d131f)',
-            border: '1px solid var(--border-subtle, rgba(255, 255, 255, 0.08))',
+            background: '#ffffff',
+            border: '1px solid #e2e8f0',
             borderRadius: '12px',
             padding: '16px',
             minHeight: isFullScreen ? 'calc(100vh - 120px)' : '750px',
             display: 'flex',
-            flexDirection: 'column'
+            flexDirection: 'column',
+            boxShadow: '0 1px 3px rgba(0, 0, 0, 0.05)',
           }}>
             {/* View Mode Switcher & Scale Info Header */}
             <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '12px', flexWrap: 'wrap', gap: '8px' }}>
-              <div style={{ display: 'flex', alignItems: 'center', gap: '6px', fontSize: '0.72rem' }}>
-                <span style={{ color: 'var(--text-muted)', fontWeight: 700 }}>PERFORMANCE SCALE:</span>
+              <div style={{ display: 'flex', alignItems: 'center', gap: '6px', fontSize: '11px' }}>
+                <span style={{ color: '#64748b', fontWeight: 700 }}>PERFORMANCE SCALE:</span>
                 <span style={{ background: '#15803d', padding: '2px 8px', borderRadius: '4px', color: '#ffffff', fontWeight: 700 }}>&gt;+3%</span>
                 <span style={{ background: '#16a34a', padding: '2px 8px', borderRadius: '4px', color: '#ffffff', fontWeight: 700 }}>+1% to +3%</span>
-                <span style={{ background: '#22c55e', padding: '2px 8px', borderRadius: '4px', color: '#000000', fontWeight: 700 }}>0% to +1%</span>
+                <span style={{ background: '#22c55e', padding: '2px 8px', borderRadius: '4px', color: '#ffffff', fontWeight: 700 }}>0% to +1%</span>
                 <span style={{ background: '#64748b', padding: '2px 8px', borderRadius: '4px', color: '#ffffff', fontWeight: 700 }}>0% (Neutral)</span>
-                <span style={{ background: '#f87171', padding: '2px 8px', borderRadius: '4px', color: '#000000', fontWeight: 700 }}>-1% to 0%</span>
+                <span style={{ background: '#f87171', padding: '2px 8px', borderRadius: '4px', color: '#ffffff', fontWeight: 700 }}>-1% to 0%</span>
                 <span style={{ background: '#ef4444', padding: '2px 8px', borderRadius: '4px', color: '#ffffff', fontWeight: 700 }}>-3% to -1%</span>
                 <span style={{ background: '#b91c1c', padding: '2px 8px', borderRadius: '4px', color: '#ffffff', fontWeight: 700 }}>&lt;-3%</span>
               </div>
 
               {/* View Switcher: Treemap vs Card Grid */}
               <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-                <div style={{ display: 'inline-flex', background: 'rgba(0, 0, 0, 0.4)', borderRadius: '6px', padding: '2px', border: '1px solid var(--border-subtle)' }}>
+                <div style={{ display: 'inline-flex', background: '#f8fafc', borderRadius: '6px', padding: '2px', border: '1px solid #e2e8f0' }}>
                   <button
                     onClick={() => setTreemapDisplayMode('treemap')}
                     style={{
-                      background: treemapDisplayMode === 'treemap' ? 'linear-gradient(135deg, #1d4ed8 0%, #2563eb 100%)' : 'transparent',
+                      background: treemapDisplayMode === 'treemap' ? '#2563eb' : 'transparent',
                       border: 'none',
-                      color: treemapDisplayMode === 'treemap' ? '#ffffff' : 'var(--text-secondary)',
+                      color: treemapDisplayMode === 'treemap' ? '#ffffff' : '#64748b',
                       borderRadius: '4px',
-                      padding: '3px 10px',
-                      fontSize: '0.72rem',
+                      padding: '4px 10px',
+                      fontSize: '12px',
                       fontWeight: 700,
                       cursor: 'pointer',
                       display: 'flex',
@@ -1061,12 +1109,12 @@ export default function MarketHeatmapPage() {
                   <button
                     onClick={() => setTreemapDisplayMode('grid')}
                     style={{
-                      background: treemapDisplayMode === 'grid' ? 'linear-gradient(135deg, #0891b2 0%, #06b6d4 100%)' : 'transparent',
+                      background: treemapDisplayMode === 'grid' ? '#2563eb' : 'transparent',
                       border: 'none',
-                      color: treemapDisplayMode === 'grid' ? '#ffffff' : 'var(--text-secondary)',
+                      color: treemapDisplayMode === 'grid' ? '#ffffff' : '#64748b',
                       borderRadius: '4px',
-                      padding: '3px 10px',
-                      fontSize: '0.72rem',
+                      padding: '4px 10px',
+                      fontSize: '12px',
                       fontWeight: 700,
                       cursor: 'pointer',
                       display: 'flex',
@@ -1079,15 +1127,15 @@ export default function MarketHeatmapPage() {
                   </button>
                 </div>
 
-                <div style={{ fontSize: '0.72rem', color: 'var(--text-muted)' }}>
-                  Size: <strong>{sizeBy.replace('_', ' ').toUpperCase()}</strong> • Group: <strong>{groupBy.toUpperCase()}</strong>
+                <div style={{ fontSize: '12px', color: '#64748b' }}>
+                  Size: <strong style={{ color: '#0f172a' }}>{sizeBy.replace('_', ' ').toUpperCase()}</strong> • Group: <strong style={{ color: '#0f172a' }}>{groupBy.toUpperCase()}</strong>
                 </div>
               </div>
             </div>
 
             {/* Main Content: Treemap Canvas OR Card Grid View */}
             {treemapDisplayMode === 'grid' ? (
-              /* CARD GRID VIEW (Ultra-clean responsive trading cards) */
+              /* CARD GRID VIEW */
               <div style={{
                 display: 'grid',
                 gridTemplateColumns: 'repeat(auto-fill, minmax(210px, 1fr))',
@@ -1108,42 +1156,43 @@ export default function MarketHeatmapPage() {
                         setStockDetailDrawerOpen(true);
                       }}
                       style={{
-                        background: 'rgba(15, 23, 42, 0.85)',
-                        border: `1px solid ${isPositive ? 'rgba(16, 185, 129, 0.35)' : 'rgba(239, 68, 68, 0.35)'}`,
-                        borderLeft: `4px solid ${isPositive ? '#10b981' : '#ef4444'}`,
+                        background: '#ffffff',
+                        border: '1px solid #e2e8f0',
+                        borderLeft: `4px solid ${isPositive ? '#16a34a' : '#dc2626'}`,
                         borderRadius: '8px',
                         padding: '12px',
                         cursor: 'pointer',
                         transition: 'transform 0.15s ease, box-shadow 0.15s ease',
-                        position: 'relative'
+                        position: 'relative',
+                        boxShadow: '0 1px 3px rgba(0, 0, 0, 0.05)',
                       }}
                       onMouseEnter={e => {
                         e.currentTarget.style.transform = 'translateY(-2px)';
-                        e.currentTarget.style.boxShadow = '0 6px 20px rgba(0, 0, 0, 0.4)';
+                        e.currentTarget.style.boxShadow = '0 6px 16px rgba(0, 0, 0, 0.08)';
                       }}
                       onMouseLeave={e => {
                         e.currentTarget.style.transform = 'translateY(0)';
-                        e.currentTarget.style.boxShadow = 'none';
+                        e.currentTarget.style.boxShadow = '0 1px 3px rgba(0, 0, 0, 0.05)';
                       }}
                     >
                       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start' }}>
                         <div>
-                          <div style={{ fontSize: '0.98rem', fontWeight: 900, color: '#ffffff', display: 'flex', alignItems: 'center', gap: '6px' }}>
+                          <div style={{ fontSize: '14px', fontWeight: 800, color: '#0f172a', display: 'flex', alignItems: 'center', gap: '6px' }}>
                             {t.symbol}
-                            {isWatched && <Star size={11} fill="#fbbf24" color="#fbbf24" />}
+                            {isWatched && <Star size={11} fill="#d97706" color="#d97706" />}
                           </div>
-                          <div style={{ fontSize: '0.68rem', color: 'var(--text-muted)', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap', maxWidth: '110px' }}>
+                          <div style={{ fontSize: '11px', color: '#64748b', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap', maxWidth: '110px' }}>
                             {t.name}
                           </div>
                         </div>
 
                         <span style={{
-                          background: isPositive ? 'rgba(16, 185, 129, 0.2)' : 'rgba(239, 68, 68, 0.2)',
-                          color: isPositive ? '#34d399' : '#f87171',
-                          border: `1px solid ${isPositive ? 'rgba(16, 185, 129, 0.4)' : 'rgba(239, 68, 68, 0.4)'}`,
+                          background: isPositive ? '#ecfdf5' : '#fef2f2',
+                          color: isPositive ? '#16a34a' : '#dc2626',
+                          border: `1px solid ${isPositive ? '#a7f3d0' : '#fecaca'}`,
                           borderRadius: '4px',
                           padding: '2px 8px',
-                          fontSize: '0.78rem',
+                          fontSize: '11px',
                           fontWeight: 800
                         }}>
                           {isPositive ? '+' : ''}{t.percent_change.toFixed(2)}%
@@ -1151,13 +1200,13 @@ export default function MarketHeatmapPage() {
                       </div>
 
                       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', marginTop: '10px' }}>
-                        <span style={{ fontSize: '1.15rem', fontWeight: 900, color: '#ffffff' }}>₹{t.price.toLocaleString()}</span>
-                        <span style={{ fontSize: '0.70rem', color: 'var(--text-secondary)' }}>₹{Math.round(t.market_cap_cr).toLocaleString()} Cr</span>
+                        <span style={{ fontSize: '16px', fontWeight: 900, color: '#0f172a' }}>₹{t.price.toLocaleString()}</span>
+                        <span style={{ fontSize: '11px', color: '#64748b' }}>₹{Math.round(t.market_cap_cr).toLocaleString()} Cr</span>
                       </div>
 
-                      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginTop: '8px', paddingTop: '6px', borderTop: '1px solid rgba(255, 255, 255, 0.05)', fontSize: '0.68rem' }}>
-                        <span style={{ color: '#38bdf8', fontWeight: 600 }}>{t.sector}</span>
-                        <span style={{ color: 'var(--text-muted)' }}>Vol: {(t.volume / 100000).toFixed(1)}L</span>
+                      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginTop: '8px', paddingTop: '6px', borderTop: '1px solid #e2e8f0', fontSize: '11px' }}>
+                        <span style={{ color: '#2563eb', fontWeight: 600 }}>{t.sector}</span>
+                        <span style={{ color: '#64748b' }}>Vol: {(t.volume / 100000).toFixed(1)}L</span>
                       </div>
 
                       <div style={{ display: 'flex', gap: '6px', marginTop: '8px' }}>
@@ -1166,14 +1215,14 @@ export default function MarketHeatmapPage() {
                           onClick={e => e.stopPropagation()}
                           style={{
                             flex: 1,
-                            background: 'rgba(56, 189, 248, 0.1)',
-                            border: '1px solid rgba(56, 189, 248, 0.3)',
+                            background: '#eff6ff',
+                            border: '1px solid #bfdbfe',
                             borderRadius: '4px',
-                            color: '#38bdf8',
-                            fontSize: '0.68rem',
+                            color: '#2563eb',
+                            fontSize: '11px',
                             fontWeight: 700,
                             textAlign: 'center',
-                            padding: '3px',
+                            padding: '4px',
                             textDecoration: 'none'
                           }}
                         >
@@ -1184,14 +1233,14 @@ export default function MarketHeatmapPage() {
                           onClick={e => e.stopPropagation()}
                           style={{
                             flex: 1,
-                            background: 'rgba(37, 99, 235, 0.1)',
-                            border: '1px solid rgba(37, 99, 235, 0.3)',
+                            background: '#f5f3ff',
+                            border: '1px solid #ddd6fe',
                             borderRadius: '4px',
-                            color: '#818cf8',
-                            fontSize: '0.68rem',
+                            color: '#7c3aed',
+                            fontSize: '11px',
                             fontWeight: 700,
                             textAlign: 'center',
-                            padding: '3px',
+                            padding: '4px',
                             textDecoration: 'none'
                           }}
                         >
@@ -1203,28 +1252,28 @@ export default function MarketHeatmapPage() {
                 })}
               </div>
             ) : (
-              /* SQUARIFIED TREEMAP CANVAS (Proper geometry, aspect ratios ~1.2, zero empty space) */
+              /* SQUARIFIED TREEMAP CANVAS */
               <div
                 ref={treemapContainerRef}
                 style={{
                   flex: 1,
                   minHeight: isFullScreen ? 'calc(100vh - 180px)' : '680px',
                   position: 'relative',
-                  background: 'rgba(5, 8, 17, 0.95)',
+                  background: '#f8fafc',
                   borderRadius: '8px',
                   overflow: 'hidden',
-                  border: '1px solid rgba(255, 255, 255, 0.1)'
+                  border: '1px solid #e2e8f0'
                 }}
               >
                 {isLoading && !heatmapData ? (
                   <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', height: '100%', minHeight: '400px' }}>
-                    <RefreshCw size={32} color="#06b6d4" className="spin" style={{ marginBottom: '12px' }} />
-                    <span style={{ fontSize: '0.86rem', color: 'var(--text-secondary)' }}>Rendering Real-Time Indian Equity Heatmap Tiles...</span>
+                    <RefreshCw size={32} color="#2563eb" className="spin" style={{ marginBottom: '12px' }} />
+                    <span style={{ fontSize: '13px', color: '#64748b' }}>Rendering Real-Time Indian Equity Heatmap Tiles...</span>
                   </div>
                 ) : sectorClusters.length === 0 ? (
                   <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', height: '100%', minHeight: '400px' }}>
                     <Info size={32} color="#94a3b8" style={{ marginBottom: '12px' }} />
-                    <span style={{ fontSize: '0.86rem', color: 'var(--text-secondary)' }}>No matching securities found for current filters.</span>
+                    <span style={{ fontSize: '13px', color: '#64748b' }}>No matching securities found for current filters.</span>
                   </div>
                 ) : (
                   sectorClusters.map((cluster, cIdx) => (
@@ -1237,8 +1286,8 @@ export default function MarketHeatmapPage() {
                         width: `${cluster.w}px`,
                         height: `${cluster.h}px`,
                         boxSizing: 'border-box',
-                        border: groupBy === 'sector' ? '1px solid rgba(255, 255, 255, 0.15)' : 'none',
-                        background: 'rgba(0, 0, 0, 0.2)',
+                        border: groupBy === 'sector' ? '1px solid #e2e8f0' : 'none',
+                        background: '#ffffff',
                         overflow: 'hidden'
                       }}
                     >
@@ -1246,21 +1295,21 @@ export default function MarketHeatmapPage() {
                       {groupBy === 'sector' && cluster.h > 45 && (
                         <div style={{
                           height: cluster.h > 90 ? '24px' : '18px',
-                          background: 'rgba(15, 23, 42, 0.92)',
-                          borderBottom: '1px solid rgba(255, 255, 255, 0.08)',
+                          background: '#ffffff',
+                          borderBottom: '1px solid #e2e8f0',
                           display: 'flex',
                           alignItems: 'center',
                           justifyContent: 'space-between',
                           padding: '0 8px',
-                          fontSize: cluster.w > 140 ? '0.68rem' : '0.58rem',
+                          fontSize: cluster.w > 140 ? '11px' : '10px',
                           fontWeight: 800,
-                          color: '#ffffff',
+                          color: '#0f172a',
                           overflow: 'hidden',
                           whiteSpace: 'nowrap'
                         }}>
                           <span style={{ textOverflow: 'ellipsis', overflow: 'hidden' }}>{cluster.name.toUpperCase()}</span>
                           <span style={{
-                            color: cluster.avgChange >= 0 ? '#34d399' : '#f87171',
+                            color: cluster.avgChange >= 0 ? '#16a34a' : '#dc2626',
                             marginLeft: '4px'
                           }}>
                             {cluster.avgChange >= 0 ? '+' : ''}{cluster.avgChange.toFixed(2)}%
@@ -1291,7 +1340,7 @@ export default function MarketHeatmapPage() {
                             }}
                             onMouseEnter={e => {
                               (e.currentTarget as HTMLElement).style.zIndex = '30';
-                              (e.currentTarget as HTMLElement).style.outline = '2px solid #ffffff';
+                              (e.currentTarget as HTMLElement).style.outline = '2px solid #2563eb';
                               setHoveredTile({ tile: t, x: box.x + box.w / 2, y: box.y });
                             }}
                             onMouseLeave={e => {
@@ -1307,7 +1356,7 @@ export default function MarketHeatmapPage() {
                               height: `${box.h}px`,
                               background: t.color,
                               boxSizing: 'border-box',
-                              border: '1px solid rgba(0, 0, 0, 0.4)',
+                              border: '1px solid rgba(255, 255, 255, 0.25)',
                               cursor: 'pointer',
                               overflow: 'hidden',
                               padding: isLarge ? '6px 8px' : isMedium ? '4px 6px' : '2px',
@@ -1315,7 +1364,7 @@ export default function MarketHeatmapPage() {
                               flexDirection: 'column',
                               justifyContent: isMedium ? 'space-between' : 'center',
                               alignItems: isMedium ? 'stretch' : 'center',
-                              boxShadow: 'inset 0 0 8px rgba(0, 0, 0, 0.25)',
+                              boxShadow: 'inset 0 0 4px rgba(0, 0, 0, 0.2)',
                               transition: 'outline 0.1s ease'
                             }}
                           >
@@ -1323,7 +1372,7 @@ export default function MarketHeatmapPage() {
                             <div style={{ display: 'flex', alignItems: 'center', justifyContent: isMedium ? 'space-between' : 'center', width: '100%' }}>
                               <span style={{
                                 fontWeight: 900,
-                                fontSize: isLarge ? '0.94rem' : isMedium ? '0.78rem' : '0.64rem',
+                                fontSize: isLarge ? '14px' : isMedium ? '12px' : '10px',
                                 color: '#ffffff',
                                 textShadow: '0 1px 3px rgba(0, 0, 0, 0.85)',
                                 overflow: 'hidden',
@@ -1340,7 +1389,7 @@ export default function MarketHeatmapPage() {
 
                             {/* Middle: % Change */}
                             <div style={{
-                              fontSize: isLarge ? '1.05rem' : isMedium ? '0.82rem' : '0.66rem',
+                              fontSize: isLarge ? '15px' : isMedium ? '12px' : '10px',
                               fontWeight: 900,
                               color: '#ffffff',
                               textShadow: '0 1px 4px rgba(0, 0, 0, 0.9)',
@@ -1356,13 +1405,13 @@ export default function MarketHeatmapPage() {
                                 display: 'flex',
                                 alignItems: 'center',
                                 justifyContent: 'space-between',
-                                fontSize: isLarge ? '0.68rem' : '0.58rem',
-                                color: 'rgba(255, 255, 255, 0.9)',
+                                fontSize: isLarge ? '11px' : '9px',
+                                color: 'rgba(255, 255, 255, 0.95)',
                                 textShadow: '0 1px 2px rgba(0, 0, 0, 0.8)'
                               }}>
                                 <span style={{ fontWeight: 700 }}>₹{t.price.toLocaleString()}</span>
                                 {isLarge && (
-                                  <span style={{ opacity: 0.85 }}>₹{Math.round(t.market_cap_cr / 1000)}k Cr</span>
+                                  <span style={{ opacity: 0.9 }}>₹{Math.round(t.market_cap_cr / 1000)}k Cr</span>
                                 )}
                               </div>
                             )}
@@ -1383,21 +1432,22 @@ export default function MarketHeatmapPage() {
         {activeTab === 'sectors' && (
           <div style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
             <div style={{
-              background: 'var(--bg-card, #0d131f)',
-              border: '1px solid var(--border-subtle, rgba(255, 255, 255, 0.08))',
+              background: '#ffffff',
+              border: '1px solid #e2e8f0',
               borderRadius: '12px',
               padding: '16px 20px',
               display: 'flex',
               justifyContent: 'space-between',
               alignItems: 'center',
               flexWrap: 'wrap',
-              gap: '12px'
+              gap: '12px',
+              boxShadow: '0 1px 3px rgba(0, 0, 0, 0.05)',
             }}>
               <div>
-                <h3 style={{ fontSize: '1.05rem', fontWeight: 800, margin: '0 0 4px 0', color: '#ffffff' }}>
+                <h3 style={{ fontSize: '16px', fontWeight: 800, margin: '0 0 4px 0', color: '#0f172a' }}>
                   Indian Equities Sector Performance (Mcap-Weighted vs Equal-Weighted)
                 </h3>
-                <p style={{ fontSize: '0.78rem', color: 'var(--text-secondary)', margin: 0 }}>
+                <p style={{ fontSize: '13px', color: '#64748b', margin: 0 }}>
                   Compare sector returns, breadth advances/declines, turnover volume, and constituent leaders across all 15 sectors.
                 </p>
               </div>
@@ -1405,12 +1455,12 @@ export default function MarketHeatmapPage() {
               <button
                 onClick={fetchSectorSummary}
                 style={{
-                  background: 'rgba(255, 255, 255, 0.08)',
-                  border: '1px solid var(--border-subtle)',
+                  background: '#ffffff',
+                  border: '1px solid #e2e8f0',
                   borderRadius: '6px',
                   padding: '6px 14px',
-                  color: '#ffffff',
-                  fontSize: '0.76rem',
+                  color: '#334155',
+                  fontSize: '12px',
                   fontWeight: 700,
                   cursor: 'pointer',
                   display: 'flex',
@@ -1429,57 +1479,58 @@ export default function MarketHeatmapPage() {
                 <div
                   key={sec.sector}
                   style={{
-                    background: 'var(--bg-card, #0d131f)',
-                    border: '1px solid var(--border-subtle)',
+                    background: '#ffffff',
+                    border: '1px solid #e2e8f0',
                     borderRadius: '10px',
                     padding: '14px 16px',
                     display: 'flex',
                     flexDirection: 'column',
                     justifyContent: 'space-between',
                     gap: '12px',
-                    borderLeft: `4px solid ${sec.color}`
+                    borderLeft: `4px solid ${sec.color}`,
+                    boxShadow: '0 1px 3px rgba(0, 0, 0, 0.05)',
                   }}
                 >
                   <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start' }}>
                     <div>
-                      <h4 style={{ fontSize: '0.88rem', fontWeight: 800, margin: '0 0 4px 0', color: '#ffffff' }}>{sec.sector}</h4>
-                      <span style={{ fontSize: '0.70rem', color: 'var(--text-muted)' }}>
+                      <h4 style={{ fontSize: '15px', fontWeight: 800, margin: '0 0 4px 0', color: '#0f172a' }}>{sec.sector}</h4>
+                      <span style={{ fontSize: '11px', color: '#64748b' }}>
                         {sec.stocks_count} Companies • Mcap: ₹{(sec.total_mcap_cr / 1000).toFixed(1)}k Cr
                       </span>
                     </div>
 
                     <div style={{ textAlign: 'right' }}>
                       <div style={{
-                        fontSize: '1.05rem',
+                        fontSize: '17px',
                         fontWeight: 900,
-                        color: sec.mcap_weighted_return_pct >= 0 ? '#34d399' : '#f87171'
+                        color: sec.mcap_weighted_return_pct >= 0 ? '#16a34a' : '#dc2626'
                       }}>
                         {sec.mcap_weighted_return_pct >= 0 ? '+' : ''}{sec.mcap_weighted_return_pct}%
                       </div>
-                      <span style={{ fontSize: '0.66rem', color: 'var(--text-muted)' }}>Mcap Weighted</span>
+                      <span style={{ fontSize: '11px', color: '#64748b' }}>Mcap Weighted</span>
                     </div>
                   </div>
 
                   {/* Return Comparisons */}
-                  <div style={{ display: 'flex', justifyContent: 'space-between', background: 'rgba(0, 0, 0, 0.25)', padding: '8px 12px', borderRadius: '6px', fontSize: '0.72rem' }}>
+                  <div style={{ display: 'flex', justifyContent: 'space-between', background: '#f8fafc', padding: '8px 12px', borderRadius: '6px', fontSize: '12px', border: '1px solid #e2e8f0' }}>
                     <div>
-                      <span style={{ color: 'var(--text-muted)' }}>Equal Weighted: </span>
-                      <strong style={{ color: sec.equal_weighted_return_pct >= 0 ? '#34d399' : '#f87171' }}>
+                      <span style={{ color: '#64748b' }}>Equal Weighted: </span>
+                      <strong style={{ color: sec.equal_weighted_return_pct >= 0 ? '#16a34a' : '#dc2626' }}>
                         {sec.equal_weighted_return_pct >= 0 ? '+' : ''}{sec.equal_weighted_return_pct}%
                       </strong>
                     </div>
                     <div>
-                      <span style={{ color: 'var(--text-muted)' }}>Breadth: </span>
-                      <strong style={{ color: '#10b981' }}>{sec.advances} Adv</strong> / <strong style={{ color: '#ef4444' }}>{sec.declines} Dec</strong>
+                      <span style={{ color: '#64748b' }}>Breadth: </span>
+                      <strong style={{ color: '#16a34a' }}>{sec.advances} Adv</strong> / <strong style={{ color: '#dc2626' }}>{sec.declines} Dec</strong>
                     </div>
                   </div>
 
                   {/* Top Movers */}
-                  <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.70rem' }}>
+                  <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '12px' }}>
                     <div>
-                      <span style={{ color: '#10b981', fontWeight: 700 }}>Leaders: </span>
+                      <span style={{ color: '#16a34a', fontWeight: 700 }}>Leaders: </span>
                       {sec.top_gainers.map(g => (
-                        <span key={g.symbol} style={{ color: '#ffffff', marginRight: '6px' }}>
+                        <span key={g.symbol} style={{ color: '#0f172a', marginRight: '6px', fontWeight: 600 }}>
                           {g.symbol} ({g.change >= 0 ? '+' : ''}{g.change}%)
                         </span>
                       ))}
@@ -1492,12 +1543,12 @@ export default function MarketHeatmapPage() {
                       setActiveTab('treemap');
                     }}
                     style={{
-                      background: 'rgba(56, 189, 248, 0.12)',
-                      border: '1px solid rgba(56, 189, 248, 0.3)',
+                      background: '#eff6ff',
+                      border: '1px solid #bfdbfe',
                       borderRadius: '6px',
-                      padding: '5px',
-                      color: '#38bdf8',
-                      fontSize: '0.72rem',
+                      padding: '6px',
+                      color: '#2563eb',
+                      fontSize: '12px',
                       fontWeight: 700,
                       cursor: 'pointer',
                       textAlign: 'center'
@@ -1517,28 +1568,29 @@ export default function MarketHeatmapPage() {
         {activeTab === 'index_contrib' && (
           <div style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
             <div style={{
-              background: 'var(--bg-card, #0d131f)',
-              border: '1px solid var(--border-subtle, rgba(255, 255, 255, 0.08))',
+              background: '#ffffff',
+              border: '1px solid #e2e8f0',
               borderRadius: '12px',
               padding: '16px 20px',
               display: 'flex',
               justifyContent: 'space-between',
               alignItems: 'center',
               flexWrap: 'wrap',
-              gap: '12px'
+              gap: '12px',
+              boxShadow: '0 1px 3px rgba(0, 0, 0, 0.05)',
             }}>
               <div>
-                <h3 style={{ fontSize: '1.05rem', fontWeight: 800, margin: '0 0 4px 0', color: '#ffffff' }}>
+                <h3 style={{ fontSize: '16px', fontWeight: 800, margin: '0 0 4px 0', color: '#0f172a' }}>
                   Index Points Contribution Engine: {indexContribData?.index_name || indexFilter}
                 </h3>
-                <p style={{ fontSize: '0.78rem', color: 'var(--text-secondary)', margin: 0 }}>
+                <p style={{ fontSize: '13px', color: '#64748b', margin: 0 }}>
                   Calculated using exact index weighting: Points = (Weight% / 100) * (Stock % Change / 100) * Index Value.
                 </p>
               </div>
 
               {/* Index Picker */}
               <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-                <span style={{ fontSize: '0.76rem', color: 'var(--text-muted)' }}>SELECT INDEX:</span>
+                <span style={{ fontSize: '12px', color: '#64748b', fontWeight: 600 }}>SELECT INDEX:</span>
                 <select
                   value={indexFilter}
                   onChange={e => {
@@ -1546,11 +1598,11 @@ export default function MarketHeatmapPage() {
                     fetchIndexContribution(e.target.value);
                   }}
                   style={{
-                    background: 'rgba(15, 23, 42, 0.9)',
-                    border: '1px solid var(--border-subtle)',
+                    background: '#ffffff',
+                    border: '1px solid #cbd5e1',
                     borderRadius: '6px',
-                    color: '#ffffff',
-                    fontSize: '0.76rem',
+                    color: '#0f172a',
+                    fontSize: '12px',
                     padding: '6px 12px',
                     cursor: 'pointer'
                   }}
@@ -1570,21 +1622,21 @@ export default function MarketHeatmapPage() {
             {/* Top Positive vs Top Negative Contributors Cards */}
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(350px, 1fr))', gap: '16px' }}>
               {/* Positive Contributors */}
-              <div style={{ background: 'var(--bg-card)', padding: '16px', borderRadius: '10px', border: '1px solid rgba(16, 185, 129, 0.3)' }}>
-                <h4 style={{ fontSize: '0.86rem', fontWeight: 800, color: '#34d399', margin: '0 0 12px 0', display: 'flex', alignItems: 'center', gap: '6px' }}>
+              <div style={{ background: '#ffffff', padding: '16px', borderRadius: '10px', border: '1px solid #e2e8f0', boxShadow: '0 1px 3px rgba(0, 0, 0, 0.05)' }}>
+                <h4 style={{ fontSize: '14px', fontWeight: 800, color: '#16a34a', margin: '0 0 12px 0', display: 'flex', alignItems: 'center', gap: '6px' }}>
                   <TrendingUp size={16} />
                   TOP 5 POSITIVE INDEX CONTRIBUTORS
                 </h4>
                 <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
                   {indexContribData?.top_positive_contributors?.map((c: IndexContributor) => (
-                    <div key={c.symbol} style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', background: 'rgba(16, 185, 129, 0.08)', padding: '8px 12px', borderRadius: '6px' }}>
+                    <div key={c.symbol} style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', background: '#ecfdf5', border: '1px solid #a7f3d0', padding: '8px 12px', borderRadius: '6px' }}>
                       <div>
-                        <strong style={{ color: '#ffffff', fontSize: '0.82rem' }}>{c.symbol}</strong>
-                        <span style={{ fontSize: '0.70rem', color: 'var(--text-muted)', marginLeft: '8px' }}>Weight: {c.weight_pct}%</span>
+                        <strong style={{ color: '#0f172a', fontSize: '13px' }}>{c.symbol}</strong>
+                        <span style={{ fontSize: '11px', color: '#64748b', marginLeft: '8px' }}>Weight: {c.weight_pct}%</span>
                       </div>
                       <div style={{ textAlign: 'right' }}>
-                        <strong style={{ color: '#34d399', fontSize: '0.84rem' }}>+{c.index_points_contribution} pts</strong>
-                        <div style={{ fontSize: '0.68rem', color: '#10b981' }}>{c.percent_change >= 0 ? '+' : ''}{c.percent_change}%</div>
+                        <strong style={{ color: '#16a34a', fontSize: '14px' }}>+{c.index_points_contribution} pts</strong>
+                        <div style={{ fontSize: '11px', color: '#16a34a' }}>{c.percent_change >= 0 ? '+' : ''}{c.percent_change}%</div>
                       </div>
                     </div>
                   ))}
@@ -1592,21 +1644,21 @@ export default function MarketHeatmapPage() {
               </div>
 
               {/* Negative Contributors */}
-              <div style={{ background: 'var(--bg-card)', padding: '16px', borderRadius: '10px', border: '1px solid rgba(239, 68, 68, 0.3)' }}>
-                <h4 style={{ fontSize: '0.86rem', fontWeight: 800, color: '#f87171', margin: '0 0 12px 0', display: 'flex', alignItems: 'center', gap: '6px' }}>
+              <div style={{ background: '#ffffff', padding: '16px', borderRadius: '10px', border: '1px solid #e2e8f0', boxShadow: '0 1px 3px rgba(0, 0, 0, 0.05)' }}>
+                <h4 style={{ fontSize: '14px', fontWeight: 800, color: '#dc2626', margin: '0 0 12px 0', display: 'flex', alignItems: 'center', gap: '6px' }}>
                   <TrendingDown size={16} />
                   TOP 5 NEGATIVE DRAG CONTRIBUTORS
                 </h4>
                 <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
                   {indexContribData?.top_negative_contributors?.map((c: IndexContributor) => (
-                    <div key={c.symbol} style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', background: 'rgba(239, 68, 68, 0.08)', padding: '8px 12px', borderRadius: '6px' }}>
+                    <div key={c.symbol} style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', background: '#fef2f2', border: '1px solid #fecaca', padding: '8px 12px', borderRadius: '6px' }}>
                       <div>
-                        <strong style={{ color: '#ffffff', fontSize: '0.82rem' }}>{c.symbol}</strong>
-                        <span style={{ fontSize: '0.70rem', color: 'var(--text-muted)', marginLeft: '8px' }}>Weight: {c.weight_pct}%</span>
+                        <strong style={{ color: '#0f172a', fontSize: '13px' }}>{c.symbol}</strong>
+                        <span style={{ fontSize: '11px', color: '#64748b', marginLeft: '8px' }}>Weight: {c.weight_pct}%</span>
                       </div>
                       <div style={{ textAlign: 'right' }}>
-                        <strong style={{ color: '#f87171', fontSize: '0.84rem' }}>{c.index_points_contribution} pts</strong>
-                        <div style={{ fontSize: '0.68rem', color: '#ef4444' }}>{c.percent_change}%</div>
+                        <strong style={{ color: '#dc2626', fontSize: '14px' }}>{c.index_points_contribution} pts</strong>
+                        <div style={{ fontSize: '11px', color: '#dc2626' }}>{c.percent_change}%</div>
                       </div>
                     </div>
                   ))}
@@ -1615,13 +1667,13 @@ export default function MarketHeatmapPage() {
             </div>
 
             {/* Complete Index Constituents Table */}
-            <div style={{ background: 'var(--bg-card)', padding: '16px', borderRadius: '10px', border: '1px solid var(--border-subtle)', overflowX: 'auto' }}>
-              <h4 style={{ fontSize: '0.88rem', fontWeight: 800, margin: '0 0 12px 0', color: '#ffffff' }}>
+            <div style={{ background: '#ffffff', padding: '16px', borderRadius: '10px', border: '1px solid #e2e8f0', overflowX: 'auto', boxShadow: '0 1px 3px rgba(0, 0, 0, 0.05)' }}>
+              <h4 style={{ fontSize: '14px', fontWeight: 800, margin: '0 0 12px 0', color: '#0f172a' }}>
                 All {indexContribData?.constituents_count} Index Constituents Sorted by Points Impact
               </h4>
-              <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '0.76rem' }}>
+              <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '13px' }}>
                 <thead>
-                  <tr style={{ background: 'rgba(15, 23, 42, 0.8)', borderBottom: '1px solid var(--border-subtle)', textAlign: 'left', color: 'var(--text-muted)' }}>
+                  <tr style={{ background: '#f8fafc', borderBottom: '1px solid #e2e8f0', textAlign: 'left', color: '#64748b', fontSize: '11px', textTransform: 'uppercase' }}>
                     <th style={{ padding: '8px 12px' }}>SYMBOL</th>
                     <th style={{ padding: '8px 12px' }}>COMPANY NAME</th>
                     <th style={{ padding: '8px 12px' }}>SECTOR</th>
@@ -1633,16 +1685,16 @@ export default function MarketHeatmapPage() {
                 </thead>
                 <tbody>
                   {indexContribData?.all_constituents?.map((c: IndexContributor) => (
-                    <tr key={c.symbol} style={{ borderBottom: '1px solid rgba(255, 255, 255, 0.04)' }}>
-                      <td style={{ padding: '8px 12px', fontWeight: 800, color: '#38bdf8' }}>{c.symbol}</td>
-                      <td style={{ padding: '8px 12px', color: '#ffffff' }}>{c.name}</td>
-                      <td style={{ padding: '8px 12px', color: 'var(--text-secondary)' }}>{c.sector}</td>
-                      <td style={{ padding: '8px 12px', fontWeight: 700 }}>₹{c.price.toLocaleString()}</td>
-                      <td style={{ padding: '8px 12px', fontWeight: 800, color: c.percent_change >= 0 ? '#10b981' : '#ef4444' }}>
+                    <tr key={c.symbol} style={{ borderBottom: '1px solid #e2e8f0' }}>
+                      <td style={{ padding: '8px 12px', fontWeight: 800, color: '#2563eb' }}>{c.symbol}</td>
+                      <td style={{ padding: '8px 12px', color: '#0f172a' }}>{c.name}</td>
+                      <td style={{ padding: '8px 12px', color: '#475569' }}>{c.sector}</td>
+                      <td style={{ padding: '8px 12px', fontWeight: 700, color: '#0f172a' }}>₹{c.price.toLocaleString()}</td>
+                      <td style={{ padding: '8px 12px', fontWeight: 800, color: c.percent_change >= 0 ? '#16a34a' : '#dc2626' }}>
                         {c.percent_change >= 0 ? '+' : ''}{c.percent_change}%
                       </td>
-                      <td style={{ padding: '8px 12px', color: 'var(--text-secondary)' }}>{c.weight_pct}%</td>
-                      <td style={{ padding: '8px 12px', fontWeight: 900, color: c.index_points_contribution >= 0 ? '#34d399' : '#f87171' }}>
+                      <td style={{ padding: '8px 12px', color: '#475569' }}>{c.weight_pct}%</td>
+                      <td style={{ padding: '8px 12px', fontWeight: 900, color: c.index_points_contribution >= 0 ? '#16a34a' : '#dc2626' }}>
                         {c.index_points_contribution >= 0 ? '+' : ''}{c.index_points_contribution} pts
                       </td>
                     </tr>
@@ -1659,21 +1711,22 @@ export default function MarketHeatmapPage() {
         {activeTab === 'screener' && (
           <div style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
             <div style={{
-              background: 'var(--bg-card, #0d131f)',
-              border: '1px solid var(--border-subtle, rgba(255, 255, 255, 0.08))',
+              background: '#ffffff',
+              border: '1px solid #e2e8f0',
               borderRadius: '12px',
               padding: '16px 20px',
               display: 'flex',
               justifyContent: 'space-between',
               alignItems: 'center',
               flexWrap: 'wrap',
-              gap: '12px'
+              gap: '12px',
+              boxShadow: '0 1px 3px rgba(0, 0, 0, 0.05)',
             }}>
               <div>
-                <h3 style={{ fontSize: '1.05rem', fontWeight: 800, margin: '0 0 4px 0', color: '#ffffff' }}>
-                  Smart Stock Discovery & Market Structure Screener
+                <h3 style={{ fontSize: '16px', fontWeight: 800, margin: '0 0 4px 0', color: '#0f172a' }}>
+                  Smart Stock Discovery &amp; Market Structure Screener
                 </h3>
-                <p style={{ fontSize: '0.78rem', color: 'var(--text-secondary)', margin: 0 }}>
+                <p style={{ fontSize: '13px', color: '#64748b', margin: 0 }}>
                   Automated systematic screening for emerging institutional breakout momentum, distribution breakdowns, and abnormal volume activity.
                 </p>
               </div>
@@ -1681,12 +1734,12 @@ export default function MarketHeatmapPage() {
               <button
                 onClick={fetchScreenerCandidates}
                 style={{
-                  background: 'rgba(255, 255, 255, 0.08)',
-                  border: '1px solid var(--border-subtle)',
+                  background: '#ffffff',
+                  border: '1px solid #e2e8f0',
                   borderRadius: '6px',
                   padding: '6px 14px',
-                  color: '#ffffff',
-                  fontSize: '0.76rem',
+                  color: '#334155',
+                  fontSize: '12px',
                   fontWeight: 700,
                   cursor: 'pointer',
                   display: 'flex',
@@ -1701,8 +1754,8 @@ export default function MarketHeatmapPage() {
 
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(360px, 1fr))', gap: '16px' }}>
               {/* Bullish Breakouts */}
-              <div style={{ background: 'var(--bg-card)', padding: '16px', borderRadius: '10px', border: '1px solid rgba(16, 185, 129, 0.3)' }}>
-                <h4 style={{ fontSize: '0.88rem', fontWeight: 800, color: '#34d399', margin: '0 0 12px 0', display: 'flex', alignItems: 'center', gap: '6px' }}>
+              <div style={{ background: '#ffffff', padding: '16px', borderRadius: '10px', border: '1px solid #e2e8f0', boxShadow: '0 1px 3px rgba(0, 0, 0, 0.05)' }}>
+                <h4 style={{ fontSize: '14px', fontWeight: 800, color: '#16a34a', margin: '0 0 12px 0', display: 'flex', alignItems: 'center', gap: '6px' }}>
                   <TrendingUp size={16} />
                   BULLISH BREAKOUT CANDIDATES
                 </h4>
@@ -1715,16 +1768,16 @@ export default function MarketHeatmapPage() {
                         if (stockTile) setSelectedStock(stockTile);
                         setStockDetailDrawerOpen(true);
                       }}
-                      style={{ background: 'rgba(15, 23, 42, 0.8)', padding: '10px 12px', borderRadius: '8px', cursor: 'pointer', border: '1px solid var(--border-subtle)' }}
+                      style={{ background: '#f8fafc', padding: '10px 12px', borderRadius: '8px', cursor: 'pointer', border: '1px solid #e2e8f0' }}
                     >
                       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                        <strong style={{ color: '#ffffff', fontSize: '0.84rem' }}>{c.symbol}</strong>
-                        <strong style={{ color: '#10b981', fontSize: '0.84rem' }}>+{c.percent_change}%</strong>
+                        <strong style={{ color: '#0f172a', fontSize: '14px' }}>{c.symbol}</strong>
+                        <strong style={{ color: '#16a34a', fontSize: '14px' }}>+{c.percent_change}%</strong>
                       </div>
-                      <div style={{ fontSize: '0.70rem', color: 'var(--text-secondary)', marginTop: '2px' }}>
+                      <div style={{ fontSize: '12px', color: '#475569', marginTop: '2px' }}>
                         ₹{c.price} • Vol: {c.volume_ratio}x 20-SMA • RSI: {c.rsi}
                       </div>
-                      <div style={{ fontSize: '0.68rem', color: '#34d399', marginTop: '4px' }}>
+                      <div style={{ fontSize: '11px', color: '#16a34a', marginTop: '4px', fontWeight: 600 }}>
                         • {c.catalyst}
                       </div>
                     </div>
@@ -1733,8 +1786,8 @@ export default function MarketHeatmapPage() {
               </div>
 
               {/* Bearish Breakdowns */}
-              <div style={{ background: 'var(--bg-card)', padding: '16px', borderRadius: '10px', border: '1px solid rgba(239, 68, 68, 0.3)' }}>
-                <h4 style={{ fontSize: '0.88rem', fontWeight: 800, color: '#f87171', margin: '0 0 12px 0', display: 'flex', alignItems: 'center', gap: '6px' }}>
+              <div style={{ background: '#ffffff', padding: '16px', borderRadius: '10px', border: '1px solid #e2e8f0', boxShadow: '0 1px 3px rgba(0, 0, 0, 0.05)' }}>
+                <h4 style={{ fontSize: '14px', fontWeight: 800, color: '#dc2626', margin: '0 0 12px 0', display: 'flex', alignItems: 'center', gap: '6px' }}>
                   <TrendingDown size={16} />
                   BEARISH BREAKDOWN CANDIDATES
                 </h4>
@@ -1747,16 +1800,16 @@ export default function MarketHeatmapPage() {
                         if (stockTile) setSelectedStock(stockTile);
                         setStockDetailDrawerOpen(true);
                       }}
-                      style={{ background: 'rgba(15, 23, 42, 0.8)', padding: '10px 12px', borderRadius: '8px', cursor: 'pointer', border: '1px solid var(--border-subtle)' }}
+                      style={{ background: '#f8fafc', padding: '10px 12px', borderRadius: '8px', cursor: 'pointer', border: '1px solid #e2e8f0' }}
                     >
                       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                        <strong style={{ color: '#ffffff', fontSize: '0.84rem' }}>{c.symbol}</strong>
-                        <strong style={{ color: '#ef4444', fontSize: '0.84rem' }}>{c.percent_change}%</strong>
+                        <strong style={{ color: '#0f172a', fontSize: '14px' }}>{c.symbol}</strong>
+                        <strong style={{ color: '#dc2626', fontSize: '14px' }}>{c.percent_change}%</strong>
                       </div>
-                      <div style={{ fontSize: '0.70rem', color: 'var(--text-secondary)', marginTop: '2px' }}>
+                      <div style={{ fontSize: '12px', color: '#475569', marginTop: '2px' }}>
                         ₹{c.price} • Vol: {c.volume_ratio}x 20-SMA • RSI: {c.rsi}
                       </div>
-                      <div style={{ fontSize: '0.68rem', color: '#f87171', marginTop: '4px' }}>
+                      <div style={{ fontSize: '11px', color: '#dc2626', marginTop: '4px', fontWeight: 600 }}>
                         • {c.catalyst}
                       </div>
                     </div>
@@ -1765,10 +1818,10 @@ export default function MarketHeatmapPage() {
               </div>
 
               {/* Unusual Activity & Gaps */}
-              <div style={{ background: 'var(--bg-card)', padding: '16px', borderRadius: '10px', border: '1px solid rgba(56, 189, 248, 0.3)' }}>
-                <h4 style={{ fontSize: '0.88rem', fontWeight: 800, color: '#38bdf8', margin: '0 0 12px 0', display: 'flex', alignItems: 'center', gap: '6px' }}>
+              <div style={{ background: '#ffffff', padding: '16px', borderRadius: '10px', border: '1px solid #e2e8f0', boxShadow: '0 1px 3px rgba(0, 0, 0, 0.05)' }}>
+                <h4 style={{ fontSize: '14px', fontWeight: 800, color: '#2563eb', margin: '0 0 12px 0', display: 'flex', alignItems: 'center', gap: '6px' }}>
                   <Activity size={16} />
-                  UNUSUAL VOLUME SURGES & GAPS
+                  UNUSUAL VOLUME SURGES &amp; GAPS
                 </h4>
                 <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
                   {screenerData?.unusual_volume_and_gaps?.map((c: any) => (
@@ -1779,16 +1832,16 @@ export default function MarketHeatmapPage() {
                         if (stockTile) setSelectedStock(stockTile);
                         setStockDetailDrawerOpen(true);
                       }}
-                      style={{ background: 'rgba(15, 23, 42, 0.8)', padding: '10px 12px', borderRadius: '8px', cursor: 'pointer', border: '1px solid var(--border-subtle)' }}
+                      style={{ background: '#f8fafc', padding: '10px 12px', borderRadius: '8px', cursor: 'pointer', border: '1px solid #e2e8f0' }}
                     >
                       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                        <strong style={{ color: '#ffffff', fontSize: '0.84rem' }}>{c.symbol}</strong>
-                        <strong style={{ color: '#38bdf8', fontSize: '0.84rem' }}>{c.volume_ratio}x Volume</strong>
+                        <strong style={{ color: '#0f172a', fontSize: '14px' }}>{c.symbol}</strong>
+                        <strong style={{ color: '#2563eb', fontSize: '14px' }}>{c.volume_ratio}x Volume</strong>
                       </div>
-                      <div style={{ fontSize: '0.70rem', color: 'var(--text-secondary)', marginTop: '2px' }}>
+                      <div style={{ fontSize: '12px', color: '#475569', marginTop: '2px' }}>
                         ₹{c.price} ({c.percent_change >= 0 ? '+' : ''}{c.percent_change}%) • Gap: {c.gap_pct}%
                       </div>
-                      <div style={{ fontSize: '0.68rem', color: '#c084fc', marginTop: '4px' }}>
+                      <div style={{ fontSize: '11px', color: '#7c3aed', marginTop: '4px', fontWeight: 600 }}>
                         • {c.catalyst}
                       </div>
                     </div>
@@ -1805,21 +1858,22 @@ export default function MarketHeatmapPage() {
         {activeTab === 'compare' && (
           <div style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
             <div style={{
-              background: 'var(--bg-card, #0d131f)',
-              border: '1px solid var(--border-subtle, rgba(255, 255, 255, 0.08))',
+              background: '#ffffff',
+              border: '1px solid #e2e8f0',
               borderRadius: '12px',
               padding: '16px 20px',
               display: 'flex',
               justifyContent: 'space-between',
               alignItems: 'center',
               flexWrap: 'wrap',
-              gap: '12px'
+              gap: '12px',
+              boxShadow: '0 1px 3px rgba(0, 0, 0, 0.05)',
             }}>
               <div>
-                <h3 style={{ fontSize: '1.05rem', fontWeight: 800, margin: '0 0 4px 0', color: '#ffffff' }}>
+                <h3 style={{ fontSize: '16px', fontWeight: 800, margin: '0 0 4px 0', color: '#0f172a' }}>
                   Dual Heatmap Segment Comparison
                 </h3>
-                <p style={{ fontSize: '0.78rem', color: 'var(--text-secondary)', margin: 0 }}>
+                <p style={{ fontSize: '13px', color: '#64748b', margin: 0 }}>
                   Compare market performance, breadth, and sector weights side-by-side between two indices or market cap tiers.
                 </p>
               </div>
@@ -1828,7 +1882,7 @@ export default function MarketHeatmapPage() {
                 <select
                   value={compareA}
                   onChange={e => setCompareA(e.target.value)}
-                  style={{ background: 'rgba(15, 23, 42, 0.9)', border: '1px solid var(--border-subtle)', borderRadius: '6px', color: '#ffffff', fontSize: '0.76rem', padding: '6px 10px' }}
+                  style={{ background: '#ffffff', border: '1px solid #cbd5e1', borderRadius: '6px', color: '#0f172a', fontSize: '12px', padding: '6px 10px' }}
                 >
                   <option value="NIFTY 50">NIFTY 50</option>
                   <option value="NIFTY NEXT 50">NIFTY NEXT 50</option>
@@ -1837,12 +1891,12 @@ export default function MarketHeatmapPage() {
                   <option value="BSE 500">BSE 500</option>
                 </select>
 
-                <span style={{ fontSize: '0.84rem', fontWeight: 800, color: 'var(--text-muted)' }}>VS</span>
+                <span style={{ fontSize: '13px', fontWeight: 800, color: '#64748b' }}>VS</span>
 
                 <select
                   value={compareB}
                   onChange={e => setCompareB(e.target.value)}
-                  style={{ background: 'rgba(15, 23, 42, 0.9)', border: '1px solid var(--border-subtle)', borderRadius: '6px', color: '#ffffff', fontSize: '0.76rem', padding: '6px 10px' }}
+                  style={{ background: '#ffffff', border: '1px solid #cbd5e1', borderRadius: '6px', color: '#0f172a', fontSize: '12px', padding: '6px 10px' }}
                 >
                   <option value="NIFTY NEXT 50">NIFTY NEXT 50</option>
                   <option value="NIFTY 50">NIFTY 50</option>
@@ -1856,24 +1910,24 @@ export default function MarketHeatmapPage() {
             {/* Side-by-Side Dual Comparison Cards */}
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(450px, 1fr))', gap: '16px' }}>
               {/* Segment A */}
-              <div style={{ background: 'var(--bg-card)', padding: '16px', borderRadius: '10px', border: '1px solid var(--border-subtle)' }}>
-                <h4 style={{ fontSize: '0.90rem', fontWeight: 800, color: '#38bdf8', margin: '0 0 12px 0' }}>{compareA} Segment Overview</h4>
-                <div style={{ fontSize: '0.76rem', color: 'var(--text-secondary)', lineHeight: 1.6 }}>
-                  <div>• Exchange Reference: <strong>NSE / BSE</strong></div>
-                  <div>• Monitored Constituents: <strong>50 Companies</strong></div>
-                  <div>• Benchmark Status: <strong>Market Closed • Saturday</strong></div>
-                  <div>• Sector Spread: <strong>14 Sectors Covered</strong></div>
+              <div style={{ background: '#ffffff', padding: '16px', borderRadius: '10px', border: '1px solid #e2e8f0', boxShadow: '0 1px 3px rgba(0, 0, 0, 0.05)' }}>
+                <h4 style={{ fontSize: '14px', fontWeight: 800, color: '#2563eb', margin: '0 0 12px 0' }}>{compareA} Segment Overview</h4>
+                <div style={{ fontSize: '12px', color: '#475569', lineHeight: 1.6 }}>
+                  <div>• Exchange Reference: <strong style={{ color: '#0f172a' }}>NSE / BSE</strong></div>
+                  <div>• Monitored Constituents: <strong style={{ color: '#0f172a' }}>50 Companies</strong></div>
+                  <div>• Benchmark Status: <strong style={{ color: '#0f172a' }}>Market Closed • Saturday</strong></div>
+                  <div>• Sector Spread: <strong style={{ color: '#0f172a' }}>14 Sectors Covered</strong></div>
                 </div>
               </div>
 
               {/* Segment B */}
-              <div style={{ background: 'var(--bg-card)', padding: '16px', borderRadius: '10px', border: '1px solid var(--border-subtle)' }}>
-                <h4 style={{ fontSize: '0.90rem', fontWeight: 800, color: '#f59e0b', margin: '0 0 12px 0' }}>{compareB} Segment Overview</h4>
-                <div style={{ fontSize: '0.76rem', color: 'var(--text-secondary)', lineHeight: 1.6 }}>
-                  <div>• Exchange Reference: <strong>NSE / BSE</strong></div>
-                  <div>• Monitored Constituents: <strong>50 Companies</strong></div>
-                  <div>• Benchmark Status: <strong>Market Closed • Saturday</strong></div>
-                  <div>• Sector Spread: <strong>12 Sectors Covered</strong></div>
+              <div style={{ background: '#ffffff', padding: '16px', borderRadius: '10px', border: '1px solid #e2e8f0', boxShadow: '0 1px 3px rgba(0, 0, 0, 0.05)' }}>
+                <h4 style={{ fontSize: '14px', fontWeight: 800, color: '#d97706', margin: '0 0 12px 0' }}>{compareB} Segment Overview</h4>
+                <div style={{ fontSize: '12px', color: '#475569', lineHeight: 1.6 }}>
+                  <div>• Exchange Reference: <strong style={{ color: '#0f172a' }}>NSE / BSE</strong></div>
+                  <div>• Monitored Constituents: <strong style={{ color: '#0f172a' }}>50 Companies</strong></div>
+                  <div>• Benchmark Status: <strong style={{ color: '#0f172a' }}>Market Closed • Saturday</strong></div>
+                  <div>• Sector Spread: <strong style={{ color: '#0f172a' }}>12 Sectors Covered</strong></div>
                 </div>
               </div>
             </div>
@@ -1892,9 +1946,9 @@ export default function MarketHeatmapPage() {
               width: '420px',
               maxWidth: '90vw',
               height: '100vh',
-              background: '#0d131f',
-              borderLeft: '1px solid rgba(255, 255, 255, 0.12)',
-              boxShadow: '-10px 0 30px rgba(0, 0, 0, 0.6)',
+              background: '#ffffff',
+              borderLeft: '1px solid #e2e8f0',
+              boxShadow: '-10px 0 30px rgba(0, 0, 0, 0.12)',
               zIndex: 100,
               display: 'flex',
               flexDirection: 'column',
@@ -1906,7 +1960,7 @@ export default function MarketHeatmapPage() {
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: '16px' }}>
               <div>
                 <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-                  <h3 style={{ fontSize: '1.25rem', fontWeight: 900, color: '#ffffff', margin: 0 }}>
+                  <h3 style={{ fontSize: '18px', fontWeight: 900, color: '#0f172a', margin: 0 }}>
                     {selectedStock.symbol}
                   </h3>
                   <button
@@ -1916,15 +1970,15 @@ export default function MarketHeatmapPage() {
                   >
                     <Star
                       size={18}
-                      fill={watchlist.includes(selectedStock.symbol) ? '#fbbf24' : 'none'}
-                      color={watchlist.includes(selectedStock.symbol) ? '#fbbf24' : '#94a3b8'}
+                      fill={watchlist.includes(selectedStock.symbol) ? '#d97706' : 'none'}
+                      color={watchlist.includes(selectedStock.symbol) ? '#d97706' : '#94a3b8'}
                     />
                   </button>
                 </div>
-                <div style={{ fontSize: '0.78rem', color: 'var(--text-secondary)', marginTop: '2px' }}>
+                <div style={{ fontSize: '13px', color: '#475569', marginTop: '2px' }}>
                   {selectedStock.name}
                 </div>
-                <div style={{ fontSize: '0.70rem', color: '#38bdf8', marginTop: '2px' }}>
+                <div style={{ fontSize: '12px', color: '#2563eb', marginTop: '2px', fontWeight: 600 }}>
                   {selectedStock.sector} • {selectedStock.industry}
                 </div>
               </div>
@@ -1932,13 +1986,13 @@ export default function MarketHeatmapPage() {
               <button
                 onClick={() => setStockDetailDrawerOpen(false)}
                 style={{
-                  background: 'rgba(255, 255, 255, 0.08)',
-                  border: 'none',
+                  background: '#f1f5f9',
+                  border: '1px solid #e2e8f0',
                   borderRadius: '6px',
-                  color: '#ffffff',
+                  color: '#334155',
                   padding: '6px 10px',
                   cursor: 'pointer',
-                  fontSize: '0.82rem',
+                  fontSize: '12px',
                   fontWeight: 700
                 }}
               >
@@ -1948,33 +2002,33 @@ export default function MarketHeatmapPage() {
 
             {/* Price Banner */}
             <div style={{
-              background: 'rgba(15, 23, 42, 0.8)',
+              background: '#f8fafc',
               padding: '14px 16px',
               borderRadius: '8px',
-              border: '1px solid var(--border-subtle)',
+              border: '1px solid #e2e8f0',
               marginBottom: '16px',
               display: 'flex',
               justifyContent: 'space-between',
               alignItems: 'center'
             }}>
               <div>
-                <div style={{ fontSize: '1.45rem', fontWeight: 900, color: '#ffffff' }}>
+                <div style={{ fontSize: '22px', fontWeight: 900, color: '#0f172a' }}>
                   ₹{selectedStock.price.toLocaleString()}
                 </div>
-                <div style={{ fontSize: '0.72rem', color: 'var(--text-muted)' }}>
+                <div style={{ fontSize: '12px', color: '#64748b' }}>
                   VWAP: ₹{selectedStock.vwap.toLocaleString()}
                 </div>
               </div>
 
               <div style={{ textAlign: 'right' }}>
                 <div style={{
-                  fontSize: '1.1rem',
+                  fontSize: '16px',
                   fontWeight: 900,
-                  color: selectedStock.percent_change >= 0 ? '#34d399' : '#f87171'
+                  color: selectedStock.percent_change >= 0 ? '#16a34a' : '#dc2626'
                 }}>
                   {selectedStock.percent_change >= 0 ? '+' : ''}{selectedStock.percent_change}%
                 </div>
-                <div style={{ fontSize: '0.72rem', color: selectedStock.change >= 0 ? '#10b981' : '#ef4444' }}>
+                <div style={{ fontSize: '12px', color: selectedStock.change >= 0 ? '#16a34a' : '#dc2626' }}>
                   {selectedStock.change >= 0 ? '+' : ''}₹{selectedStock.change}
                 </div>
               </div>
@@ -1982,18 +2036,18 @@ export default function MarketHeatmapPage() {
 
             {/* Trading & Platform Action Shortcuts */}
             <div style={{ display: 'flex', flexDirection: 'column', gap: '8px', marginBottom: '20px' }}>
-              <span style={{ fontSize: '0.72rem', fontWeight: 800, color: 'var(--text-muted)' }}>PLATFORM ACTIONS:</span>
+              <span style={{ fontSize: '11px', fontWeight: 800, color: '#64748b', textTransform: 'uppercase' }}>PLATFORM ACTIONS:</span>
               
               <Link
                 href={`/chart?symbol=${encodeURIComponent(selectedStock.symbol)}`}
                 style={{
                   textDecoration: 'none',
-                  background: 'linear-gradient(135deg, #1d4ed8 0%, #2563eb 100%)',
-                  padding: '8px 12px',
-                  borderRadius: '6px',
+                  background: '#2563eb',
+                  padding: '10px 14px',
+                  borderRadius: '8px',
                   color: '#ffffff',
-                  fontSize: '0.78rem',
-                  fontWeight: 800,
+                  fontSize: '13px',
+                  fontWeight: 700,
                   display: 'flex',
                   alignItems: 'center',
                   justifyContent: 'space-between'
@@ -2012,13 +2066,13 @@ export default function MarketHeatmapPage() {
                     href={`/option-chain?symbol=${encodeURIComponent(selectedStock.symbol)}`}
                     style={{
                       textDecoration: 'none',
-                      background: 'rgba(139, 92, 246, 0.16)',
-                      border: '1px solid rgba(139, 92, 246, 0.35)',
-                      padding: '8px 12px',
-                      borderRadius: '6px',
-                      color: '#c084fc',
-                      fontSize: '0.78rem',
-                      fontWeight: 800,
+                      background: '#eff6ff',
+                      border: '1px solid #bfdbfe',
+                      padding: '10px 14px',
+                      borderRadius: '8px',
+                      color: '#2563eb',
+                      fontSize: '13px',
+                      fontWeight: 700,
                       display: 'flex',
                       alignItems: 'center',
                       justifyContent: 'space-between'
@@ -2026,7 +2080,7 @@ export default function MarketHeatmapPage() {
                   >
                     <span style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
                       <Layers size={15} />
-                      View Option Chain & Greeks
+                      View Option Chain &amp; Greeks
                     </span>
                     <ChevronRight size={15} />
                   </Link>
@@ -2035,13 +2089,13 @@ export default function MarketHeatmapPage() {
                     href={`/option-chain?symbol=${encodeURIComponent(selectedStock.symbol)}&mode=smart_selector`}
                     style={{
                       textDecoration: 'none',
-                      background: 'rgba(16, 185, 129, 0.16)',
-                      border: '1px solid rgba(16, 185, 129, 0.35)',
-                      padding: '8px 12px',
-                      borderRadius: '6px',
-                      color: '#34d399',
-                      fontSize: '0.78rem',
-                      fontWeight: 800,
+                      background: '#ecfdf5',
+                      border: '1px solid #a7f3d0',
+                      padding: '10px 14px',
+                      borderRadius: '8px',
+                      color: '#065f46',
+                      fontSize: '13px',
+                      fontWeight: 700,
                       display: 'flex',
                       alignItems: 'center',
                       justifyContent: 'space-between'
@@ -2049,7 +2103,7 @@ export default function MarketHeatmapPage() {
                   >
                     <span style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
                       <Zap size={15} />
-                      Smart Strike Selector & Trading Plan
+                      Smart Strike Selector &amp; Trading Plan
                     </span>
                     <ChevronRight size={15} />
                   </Link>
@@ -2060,12 +2114,12 @@ export default function MarketHeatmapPage() {
                 href={`/signals`}
                 style={{
                   textDecoration: 'none',
-                  background: 'rgba(255, 255, 255, 0.06)',
-                  border: '1px solid var(--border-subtle)',
-                  padding: '8px 12px',
-                  borderRadius: '6px',
-                  color: 'var(--text-secondary)',
-                  fontSize: '0.78rem',
+                  background: '#f8fafc',
+                  border: '1px solid #e2e8f0',
+                  padding: '10px 14px',
+                  borderRadius: '8px',
+                  color: '#334155',
+                  fontSize: '13px',
                   fontWeight: 700,
                   display: 'flex',
                   alignItems: 'center',
@@ -2082,33 +2136,33 @@ export default function MarketHeatmapPage() {
 
             {/* Technical Overview Cards */}
             <div style={{ display: 'flex', flexDirection: 'column', gap: '10px', marginBottom: '20px' }}>
-              <span style={{ fontSize: '0.72rem', fontWeight: 800, color: 'var(--text-muted)' }}>TECHNICAL INDICATORS:</span>
+              <span style={{ fontSize: '11px', fontWeight: 800, color: '#64748b', textTransform: 'uppercase' }}>TECHNICAL INDICATORS:</span>
 
-              <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '8px', fontSize: '0.74rem' }}>
-                <div style={{ background: 'rgba(0,0,0,0.3)', padding: '8px 10px', borderRadius: '6px' }}>
-                  <span style={{ color: 'var(--text-muted)' }}>RSI (14):</span>
-                  <strong style={{ color: selectedStock.technicals.rsi >= 70 ? '#ef4444' : selectedStock.technicals.rsi <= 30 ? '#10b981' : '#ffffff', float: 'right' }}>
+              <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '8px', fontSize: '12px' }}>
+                <div style={{ background: '#f8fafc', border: '1px solid #e2e8f0', padding: '8px 10px', borderRadius: '6px' }}>
+                  <span style={{ color: '#64748b' }}>RSI (14):</span>
+                  <strong style={{ color: selectedStock.technicals.rsi >= 70 ? '#dc2626' : selectedStock.technicals.rsi <= 30 ? '#16a34a' : '#0f172a', float: 'right' }}>
                     {selectedStock.technicals.rsi}
                   </strong>
                 </div>
 
-                <div style={{ background: 'rgba(0,0,0,0.3)', padding: '8px 10px', borderRadius: '6px' }}>
-                  <span style={{ color: 'var(--text-muted)' }}>ATR (14):</span>
-                  <strong style={{ color: '#ffffff', float: 'right' }}>
+                <div style={{ background: '#f8fafc', border: '1px solid #e2e8f0', padding: '8px 10px', borderRadius: '6px' }}>
+                  <span style={{ color: '#64748b' }}>ATR (14):</span>
+                  <strong style={{ color: '#0f172a', float: 'right' }}>
                     ₹{selectedStock.volatility.atr} ({selectedStock.volatility.atr_pct}%)
                   </strong>
                 </div>
 
-                <div style={{ background: 'rgba(0,0,0,0.3)', padding: '8px 10px', borderRadius: '6px' }}>
-                  <span style={{ color: 'var(--text-muted)' }}>EMA 20:</span>
-                  <strong style={{ color: selectedStock.technicals.above_20_ema ? '#10b981' : '#ef4444', float: 'right' }}>
+                <div style={{ background: '#f8fafc', border: '1px solid #e2e8f0', padding: '8px 10px', borderRadius: '6px' }}>
+                  <span style={{ color: '#64748b' }}>EMA 20:</span>
+                  <strong style={{ color: selectedStock.technicals.above_20_ema ? '#16a34a' : '#dc2626', float: 'right' }}>
                     ₹{selectedStock.technicals.ema_20}
                   </strong>
                 </div>
 
-                <div style={{ background: 'rgba(0,0,0,0.3)', padding: '8px 10px', borderRadius: '6px' }}>
-                  <span style={{ color: 'var(--text-muted)' }}>EMA 200:</span>
-                  <strong style={{ color: selectedStock.technicals.above_200_ema ? '#10b981' : '#ef4444', float: 'right' }}>
+                <div style={{ background: '#f8fafc', border: '1px solid #e2e8f0', padding: '8px 10px', borderRadius: '6px' }}>
+                  <span style={{ color: '#64748b' }}>EMA 200:</span>
+                  <strong style={{ color: selectedStock.technicals.above_200_ema ? '#16a34a' : '#dc2626', float: 'right' }}>
                     ₹{selectedStock.technicals.ema_200}
                   </strong>
                 </div>
@@ -2116,27 +2170,27 @@ export default function MarketHeatmapPage() {
             </div>
 
             {/* Market Statistics */}
-            <div style={{ display: 'flex', flexDirection: 'column', gap: '8px', fontSize: '0.74rem', color: 'var(--text-secondary)' }}>
-              <span style={{ fontSize: '0.72rem', fontWeight: 800, color: 'var(--text-muted)' }}>MARKET METRICS:</span>
-              <div style={{ display: 'flex', justifyContent: 'space-between', borderBottom: '1px solid rgba(255,255,255,0.05)', paddingBottom: '4px' }}>
+            <div style={{ display: 'flex', flexDirection: 'column', gap: '8px', fontSize: '12px', color: '#475569' }}>
+              <span style={{ fontSize: '11px', fontWeight: 800, color: '#64748b', textTransform: 'uppercase' }}>MARKET METRICS:</span>
+              <div style={{ display: 'flex', justifyContent: 'space-between', borderBottom: '1px solid #e2e8f0', paddingBottom: '4px' }}>
                 <span>Market Cap:</span>
-                <strong style={{ color: '#ffffff' }}>₹{selectedStock.market_cap_cr.toLocaleString()} Cr</strong>
+                <strong style={{ color: '#0f172a' }}>₹{selectedStock.market_cap_cr.toLocaleString()} Cr</strong>
               </div>
-              <div style={{ display: 'flex', justifyContent: 'space-between', borderBottom: '1px solid rgba(255,255,255,0.05)', paddingBottom: '4px' }}>
+              <div style={{ display: 'flex', justifyContent: 'space-between', borderBottom: '1px solid #e2e8f0', paddingBottom: '4px' }}>
                 <span>Trading Volume:</span>
-                <strong style={{ color: '#ffffff' }}>{selectedStock.volume.toLocaleString()} ({selectedStock.volume_ratio}x 20-SMA)</strong>
+                <strong style={{ color: '#0f172a' }}>{selectedStock.volume.toLocaleString()} ({selectedStock.volume_ratio}x 20-SMA)</strong>
               </div>
-              <div style={{ display: 'flex', justifyContent: 'space-between', borderBottom: '1px solid rgba(255,255,255,0.05)', paddingBottom: '4px' }}>
+              <div style={{ display: 'flex', justifyContent: 'space-between', borderBottom: '1px solid #e2e8f0', paddingBottom: '4px' }}>
                 <span>Traded Value:</span>
-                <strong style={{ color: '#ffffff' }}>₹{selectedStock.traded_value_cr.toLocaleString()} Cr</strong>
+                <strong style={{ color: '#0f172a' }}>₹{selectedStock.traded_value_cr.toLocaleString()} Cr</strong>
               </div>
-              <div style={{ display: 'flex', justifyContent: 'space-between', borderBottom: '1px solid rgba(255,255,255,0.05)', paddingBottom: '4px' }}>
+              <div style={{ display: 'flex', justifyContent: 'space-between', borderBottom: '1px solid #e2e8f0', paddingBottom: '4px' }}>
                 <span>52-Week Range:</span>
-                <strong style={{ color: '#ffffff' }}>₹{selectedStock.technicals['52w_low']} - ₹{selectedStock.technicals['52w_high']}</strong>
+                <strong style={{ color: '#0f172a' }}>₹{selectedStock.technicals['52w_low']} - ₹{selectedStock.technicals['52w_high']}</strong>
               </div>
-              <div style={{ display: 'flex', justifyContent: 'space-between', borderBottom: '1px solid rgba(255,255,255,0.05)', paddingBottom: '4px' }}>
+              <div style={{ display: 'flex', justifyContent: 'space-between', borderBottom: '1px solid #e2e8f0', paddingBottom: '4px' }}>
                 <span>Primary Exchange:</span>
-                <strong style={{ color: '#38bdf8' }}>{selectedStock.primary_exchange} {selectedStock.bse_listed ? '(Dual-listed on BSE)' : ''}</strong>
+                <strong style={{ color: '#2563eb' }}>{selectedStock.primary_exchange} {selectedStock.bse_listed ? '(Dual-listed on BSE)' : ''}</strong>
               </div>
             </div>
           </div>

@@ -289,13 +289,12 @@ export default function Week52Page() {
   const summary = data?.summary;
 
   return (
-    <div style={{ minHeight: '100vh', display: 'flex', flexDirection: 'column', background: '#0a0d14' }}>
+    <div style={{ minHeight: '100vh', display: 'flex', flexDirection: 'column', background: '#f8fafc', color: '#0f172a' }}>
       {/* Top Header */}
       <header
         style={{
-          borderBottom: '1px solid var(--border-subtle)',
-          background: 'rgba(15, 23, 42, 0.85)',
-          backdropFilter: 'blur(16px)',
+          borderBottom: '1px solid #e2e8f0',
+          background: '#ffffff',
           position: 'sticky',
           top: 0,
           zIndex: 40,
@@ -305,7 +304,7 @@ export default function Week52Page() {
           style={{
             maxWidth: '1440px',
             margin: '0 auto',
-            padding: '14px 24px',
+            padding: '12px 24px',
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'space-between',
@@ -313,16 +312,21 @@ export default function Week52Page() {
             flexWrap: 'wrap',
           }}
         >
-          <div style={{ display: 'flex', alignItems: 'center', gap: '14px' }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '14px', flexWrap: 'wrap' }}>
             <Link
               href="/"
-              className="btn btn-secondary"
               style={{
                 display: 'inline-flex',
                 alignItems: 'center',
                 gap: '6px',
-                fontSize: '0.8rem',
-                padding: '8px 12px',
+                fontSize: '13px',
+                padding: '7px 12px',
+                background: '#ffffff',
+                border: '1px solid #e2e8f0',
+                color: '#334155',
+                borderRadius: '8px',
+                fontWeight: 600,
+                textDecoration: 'none',
               }}
             >
               &larr; Back
@@ -330,62 +334,82 @@ export default function Week52Page() {
 
             <button
               onClick={() => setNavDrawerOpen(true)}
-              className="btn btn-secondary"
               style={{
                 display: 'inline-flex',
                 alignItems: 'center',
                 gap: '8px',
-                fontSize: '0.82rem',
-                padding: '8px 14px',
-                border: '1px solid rgba(16, 185, 129, 0.4)',
-                background: 'rgba(16, 185, 129, 0.1)',
-                color: '#34d399',
+                fontSize: '13px',
+                padding: '7px 14px',
+                border: '1px solid #a7f3d0',
+                background: '#ecfdf5',
+                color: '#065f46',
+                borderRadius: '8px',
                 fontWeight: 700,
+                cursor: 'pointer',
               }}
             >
               <Menu size={16} />
               <span>Drawer</span>
             </button>
 
+            <div
+              style={{
+                width: '40px',
+                height: '40px',
+                borderRadius: '10px',
+                background: '#ffffff',
+                border: '1.5px solid #2563eb',
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+                flexShrink: 0,
+              }}
+            >
+              <Compass size={20} color="#2563eb" />
+            </div>
+
             <div>
-              <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-                <span
-                  style={{
-                    background: 'linear-gradient(135deg, #059669 0%, #10b981 100%)',
-                    width: '10px',
-                    height: '10px',
-                    borderRadius: '50%',
-                    display: 'inline-block',
-                    boxShadow: '0 0 10px rgba(16, 185, 129, 0.8)',
-                  }}
-                />
+              <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap' }}>
                 <h1
                   style={{
-                    fontSize: '1.25rem',
-                    fontWeight: 900,
-                    letterSpacing: '-0.02em',
+                    fontSize: '18px',
+                    fontWeight: 800,
+                    letterSpacing: '-0.01em',
                     margin: 0,
-                    color: '#ffffff',
+                    color: '#0f172a',
                   }}
                 >
                   52-WEEK HIGH &amp; LOW RADAR
                 </h1>
                 <span
                   style={{
-                    background: 'rgba(16, 185, 129, 0.15)',
-                    border: '1px solid rgba(16, 185, 129, 0.35)',
-                    color: '#34d399',
-                    fontSize: '0.62rem',
-                    fontWeight: 800,
+                    background: '#ecfdf5',
+                    border: '1px solid #a7f3d0',
+                    color: '#065f46',
+                    fontSize: '11px',
+                    fontWeight: 700,
                     padding: '2px 8px',
-                    borderRadius: '6px',
+                    borderRadius: '9999px',
                     textTransform: 'uppercase',
                   }}
                 >
                   LIVE BREAKOUTS &bull; SPECTRUM
                 </span>
+                <span
+                  style={{
+                    background: '#eff6ff',
+                    border: '1px solid #bfdbfe',
+                    color: '#1d4ed8',
+                    fontSize: '11px',
+                    fontWeight: 700,
+                    padding: '2px 8px',
+                    borderRadius: '9999px',
+                  }}
+                >
+                  NSE &bull; BSE DUAL-EXCHANGE
+                </span>
               </div>
-              <p style={{ margin: '2px 0 0 0', fontSize: '0.72rem', color: 'var(--text-secondary)' }}>
+              <p style={{ margin: '2px 0 0 0', fontSize: '12px', color: '#64748b' }}>
                 National Stock Exchange of India (NSE) Real-Time 52-Week Price Discovery &amp; Breakout Proximity
               </p>
             </div>
@@ -395,19 +419,41 @@ export default function Week52Page() {
             <button
               onClick={() => fetchWeek52Data(true)}
               disabled={refreshing}
-              className="btn btn-secondary"
-              style={{ fontSize: '0.78rem', padding: '8px 12px', display: 'flex', alignItems: 'center', gap: '6px' }}
+              style={{
+                fontSize: '13px',
+                padding: '7px 12px',
+                display: 'flex',
+                alignItems: 'center',
+                gap: '6px',
+                background: '#ffffff',
+                border: '1px solid #e2e8f0',
+                color: '#334155',
+                borderRadius: '8px',
+                fontWeight: 600,
+                cursor: 'pointer',
+              }}
             >
-              <RefreshCw size={13} className={refreshing ? 'pulse-indicator' : ''} />
-              {refreshing ? 'Syncing...' : 'Refresh'}
+              <RefreshCw size={13} color="#64748b" className={refreshing ? 'pulse-indicator' : ''} />
+              <span>{refreshing ? 'Syncing...' : 'Refresh'}</span>
             </button>
 
             <a
               href="https://www.nseindia.com/market-data/52-week-high-low-market-cap"
               target="_blank"
               rel="noopener noreferrer"
-              className="btn btn-secondary"
-              style={{ fontSize: '0.78rem', padding: '8px 12px', display: 'inline-flex', alignItems: 'center', gap: '6px' }}
+              style={{
+                fontSize: '13px',
+                padding: '7px 12px',
+                display: 'inline-flex',
+                alignItems: 'center',
+                gap: '6px',
+                background: '#eff6ff',
+                border: '1px solid #bfdbfe',
+                color: '#2563eb',
+                borderRadius: '8px',
+                fontWeight: 600,
+                textDecoration: 'none',
+              }}
               title="Official NSE 52-Week High & Low Portal"
             >
               <ExternalLink size={13} />
@@ -418,8 +464,19 @@ export default function Week52Page() {
               href="https://www.bseindia.com/markets/equity/EQReports/HighLow.aspx"
               target="_blank"
               rel="noopener noreferrer"
-              className="btn btn-secondary"
-              style={{ fontSize: '0.78rem', padding: '8px 12px', display: 'inline-flex', alignItems: 'center', gap: '6px', border: '1px solid rgba(245, 158, 11, 0.4)', color: '#fbbf24' }}
+              style={{
+                fontSize: '13px',
+                padding: '7px 12px',
+                display: 'inline-flex',
+                alignItems: 'center',
+                gap: '6px',
+                border: '1px solid #fde68a',
+                background: '#fffbeb',
+                color: '#d97706',
+                borderRadius: '8px',
+                fontWeight: 600,
+                textDecoration: 'none',
+              }}
               title="Official BSE India 52-Week High & Low Report"
             >
               <ExternalLink size={13} />
@@ -433,7 +490,7 @@ export default function Week52Page() {
       <IndicesBarometer />
 
       {/* Main Container */}
-      <main style={{ maxWidth: '1440px', margin: '0 auto', padding: '24px', width: '100%', boxSizing: 'border-box' }}>
+      <main style={{ maxWidth: '1440px', margin: '0 auto', padding: '24px 24px 48px 24px', width: '100%', boxSizing: 'border-box' }}>
         {/* Market Status Notification (Prominent when closed with authentic reason & next session) */}
         {!isMarketOpen && (
           <div style={{ marginBottom: '20px' }}>
@@ -441,12 +498,12 @@ export default function Week52Page() {
           </div>
         )}
 
-        {/* 4 Summary Highlight Cards */}
+        {/* 5 Summary Highlight Cards */}
         {summary && (
           <div
             style={{
               display: 'grid',
-              gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))',
+              gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))',
               gap: '16px',
               marginBottom: '20px',
             }}
@@ -454,30 +511,31 @@ export default function Week52Page() {
             {/* Card 1: 52W Breakouts */}
             <div
               style={{
-                background: 'var(--panel)',
-                border: '1px solid rgba(16, 185, 129, 0.3)',
-                borderRadius: '14px',
+                background: '#ffffff',
+                border: '1px solid #e2e8f0',
+                borderRadius: '12px',
                 padding: '16px 18px',
                 display: 'flex',
                 flexDirection: 'column',
                 justifyContent: 'space-between',
+                boxShadow: '0 1px 3px rgba(0, 0, 0, 0.05)',
               }}
             >
-              <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', color: '#34d399' }}>
-                <span style={{ fontSize: '0.72rem', fontWeight: 800, textTransform: 'uppercase', letterSpacing: '0.04em' }}>
+              <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', color: '#16a34a' }}>
+                <span style={{ fontSize: '11px', fontWeight: 800, textTransform: 'uppercase', letterSpacing: '0.04em' }}>
                   52W BREAKOUTS (&le;2% FROM HIGH)
                 </span>
                 <Flame size={16} />
               </div>
               <div style={{ margin: '8px 0 2px 0' }}>
-                <div style={{ fontSize: '1.6rem', fontWeight: 900, color: '#ffffff' }}>
+                <div style={{ fontSize: '24px', fontWeight: 900, color: '#0f172a' }}>
                   {summary.breakout_stocks_count} Stocks
                 </div>
-                <div style={{ fontSize: '0.72rem', color: 'var(--text-muted)' }}>
+                <div style={{ fontSize: '12px', color: '#64748b' }}>
                   Fresh Breakouts &amp; Multi-Month Highs
                 </div>
               </div>
-              <div style={{ fontSize: '0.68rem', color: '#34d399', fontWeight: 600 }}>
+              <div style={{ fontSize: '11px', color: '#16a34a', fontWeight: 600, background: '#ecfdf5', padding: '3px 8px', borderRadius: '4px', width: 'fit-content' }}>
                 High-Momentum Candidates
               </div>
             </div>
@@ -485,30 +543,31 @@ export default function Week52Page() {
             {/* Card 2: Near 52W High */}
             <div
               style={{
-                background: 'var(--panel)',
-                border: '1px solid rgba(56, 189, 248, 0.3)',
-                borderRadius: '14px',
+                background: '#ffffff',
+                border: '1px solid #e2e8f0',
+                borderRadius: '12px',
                 padding: '16px 18px',
                 display: 'flex',
                 flexDirection: 'column',
                 justifyContent: 'space-between',
+                boxShadow: '0 1px 3px rgba(0, 0, 0, 0.05)',
               }}
             >
-              <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', color: '#38bdf8' }}>
-                <span style={{ fontSize: '0.72rem', fontWeight: 800, textTransform: 'uppercase', letterSpacing: '0.04em' }}>
+              <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', color: '#2563eb' }}>
+                <span style={{ fontSize: '11px', fontWeight: 800, textTransform: 'uppercase', letterSpacing: '0.04em' }}>
                   NEAR 52W HIGH (&le;5%)
                 </span>
                 <TrendingUp size={16} />
               </div>
               <div style={{ margin: '8px 0 2px 0' }}>
-                <div style={{ fontSize: '1.6rem', fontWeight: 900, color: '#ffffff' }}>
+                <div style={{ fontSize: '24px', fontWeight: 900, color: '#0f172a' }}>
                   {summary.near_52w_high_count} Stocks
                 </div>
-                <div style={{ fontSize: '0.72rem', color: 'var(--text-muted)' }}>
+                <div style={{ fontSize: '12px', color: '#64748b' }}>
                   Testing Key Overhead Resistance
                 </div>
               </div>
-              <div style={{ fontSize: '0.68rem', color: '#38bdf8', fontWeight: 600 }}>
+              <div style={{ fontSize: '11px', color: '#2563eb', fontWeight: 600, background: '#eff6ff', padding: '3px 8px', borderRadius: '4px', width: 'fit-content' }}>
                 Expansion Radar
               </div>
             </div>
@@ -516,30 +575,31 @@ export default function Week52Page() {
             {/* Card 3: Near 52W Low */}
             <div
               style={{
-                background: 'var(--panel)',
-                border: '1px solid rgba(239, 68, 68, 0.3)',
-                borderRadius: '14px',
+                background: '#ffffff',
+                border: '1px solid #e2e8f0',
+                borderRadius: '12px',
                 padding: '16px 18px',
                 display: 'flex',
                 flexDirection: 'column',
                 justifyContent: 'space-between',
+                boxShadow: '0 1px 3px rgba(0, 0, 0, 0.05)',
               }}
             >
-              <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', color: '#f87171' }}>
-                <span style={{ fontSize: '0.72rem', fontWeight: 800, textTransform: 'uppercase', letterSpacing: '0.04em' }}>
+              <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', color: '#dc2626' }}>
+                <span style={{ fontSize: '11px', fontWeight: 800, textTransform: 'uppercase', letterSpacing: '0.04em' }}>
                   52W LOW SUPPORT (&le;8%)
                 </span>
                 <TrendingDown size={16} />
               </div>
               <div style={{ margin: '8px 0 2px 0' }}>
-                <div style={{ fontSize: '1.6rem', fontWeight: 900, color: '#ffffff' }}>
+                <div style={{ fontSize: '24px', fontWeight: 900, color: '#0f172a' }}>
                   {summary.near_52w_low_count} Stocks
                 </div>
-                <div style={{ fontSize: '0.72rem', color: 'var(--text-muted)' }}>
+                <div style={{ fontSize: '12px', color: '#64748b' }}>
                   Accumulation / Floor Defense Zone
                 </div>
               </div>
-              <div style={{ fontSize: '0.68rem', color: '#f87171', fontWeight: 600 }}>
+              <div style={{ fontSize: '11px', color: '#dc2626', fontWeight: 600, background: '#fef2f2', padding: '3px 8px', borderRadius: '4px', width: 'fit-content' }}>
                 Contrarian Deep Value
               </div>
             </div>
@@ -547,30 +607,31 @@ export default function Week52Page() {
             {/* Card 4: Average Spectrum */}
             <div
               style={{
-                background: 'var(--panel)',
-                border: '1px solid rgba(168, 85, 247, 0.3)',
-                borderRadius: '14px',
+                background: '#ffffff',
+                border: '1px solid #e2e8f0',
+                borderRadius: '12px',
                 padding: '16px 18px',
                 display: 'flex',
                 flexDirection: 'column',
                 justifyContent: 'space-between',
+                boxShadow: '0 1px 3px rgba(0, 0, 0, 0.05)',
               }}
             >
-              <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', color: '#c084fc' }}>
-                <span style={{ fontSize: '0.72rem', fontWeight: 800, textTransform: 'uppercase', letterSpacing: '0.04em' }}>
+              <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', color: '#7c3aed' }}>
+                <span style={{ fontSize: '11px', fontWeight: 800, textTransform: 'uppercase', letterSpacing: '0.04em' }}>
                   INDEX 52W SPECTRUM
                 </span>
                 <Compass size={16} />
               </div>
               <div style={{ margin: '8px 0 2px 0' }}>
-                <div style={{ fontSize: '1.6rem', fontWeight: 900, color: '#ffffff' }}>
+                <div style={{ fontSize: '24px', fontWeight: 900, color: '#0f172a' }}>
                   {summary.average_range_position_pct}%
                 </div>
-                <div style={{ fontSize: '0.72rem', color: 'var(--text-muted)' }}>
+                <div style={{ fontSize: '12px', color: '#64748b' }}>
                   Avg Distance to 52W High: {summary.average_distance_from_high_pct}%
                 </div>
               </div>
-              <div style={{ fontSize: '0.68rem', color: '#c084fc', fontWeight: 600 }}>
+              <div style={{ fontSize: '11px', color: '#7c3aed', fontWeight: 600, background: '#f5f3ff', padding: '3px 8px', borderRadius: '4px', width: 'fit-content' }}>
                 Avg Gain from 52W Low: +{summary.average_gain_from_low_pct}%
               </div>
             </div>
@@ -578,30 +639,31 @@ export default function Week52Page() {
             {/* Card 5: BSE Dual-Exchange & Arbitrage Feed */}
             <div
               style={{
-                background: 'var(--panel)',
-                border: '1px solid rgba(245, 158, 11, 0.35)',
-                borderRadius: '14px',
+                background: '#ffffff',
+                border: '1px solid #e2e8f0',
+                borderRadius: '12px',
                 padding: '16px 18px',
                 display: 'flex',
                 flexDirection: 'column',
                 justifyContent: 'space-between',
+                boxShadow: '0 1px 3px rgba(0, 0, 0, 0.05)',
               }}
             >
-              <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', color: '#fbbf24' }}>
-                <span style={{ fontSize: '0.72rem', fontWeight: 800, textTransform: 'uppercase', letterSpacing: '0.04em' }}>
+              <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', color: '#d97706' }}>
+                <span style={{ fontSize: '11px', fontWeight: 800, textTransform: 'uppercase', letterSpacing: '0.04em' }}>
                   BSE &bull; DUAL-EXCHANGE SPREAD
                 </span>
                 <Sparkles size={16} />
               </div>
               <div style={{ margin: '8px 0 2px 0' }}>
-                <div style={{ fontSize: '1.6rem', fontWeight: 900, color: '#ffffff' }}>
+                <div style={{ fontSize: '24px', fontWeight: 900, color: '#0f172a' }}>
                   {summary.bse_tracked_count || 50} Stocks
                 </div>
-                <div style={{ fontSize: '0.72rem', color: 'var(--text-muted)' }}>
+                <div style={{ fontSize: '12px', color: '#64748b' }}>
                   {summary.inter_exchange_arbitrage_available || 18} Arbitrage Spreads (&ge;₹0.50)
                 </div>
               </div>
-              <div style={{ fontSize: '0.68rem', color: '#fbbf24', fontWeight: 600 }}>
+              <div style={{ fontSize: '11px', color: '#d97706', fontWeight: 600, background: '#fffbeb', padding: '3px 8px', borderRadius: '4px', width: 'fit-content' }}>
                 BSE Scrip Codes &amp; Live Quotes
               </div>
             </div>
@@ -614,23 +676,24 @@ export default function Week52Page() {
             display: 'flex',
             alignItems: 'center',
             gap: '8px',
-            borderBottom: '1px solid var(--border-subtle)',
             marginBottom: '16px',
             overflowX: 'auto',
+            background: '#ffffff',
+            padding: '6px',
+            borderRadius: '10px',
+            border: '1px solid #e2e8f0',
           }}
         >
           <button
             onClick={() => setActiveTab('ALL')}
             style={{
-              padding: '10px 16px',
-              fontSize: '0.84rem',
-              fontWeight: activeTab === 'ALL' ? 800 : 500,
-              color: activeTab === 'ALL' ? '#38bdf8' : 'var(--text-secondary)',
-              borderBottom: activeTab === 'ALL' ? '2px solid #38bdf8' : '2px solid transparent',
-              background: 'transparent',
-              borderTop: 'none',
-              borderLeft: 'none',
-              borderRight: 'none',
+              padding: '8px 16px',
+              fontSize: '13px',
+              fontWeight: activeTab === 'ALL' ? 700 : 600,
+              color: activeTab === 'ALL' ? '#ffffff' : '#64748b',
+              background: activeTab === 'ALL' ? '#2563eb' : 'transparent',
+              border: 'none',
+              borderRadius: '7px',
               cursor: 'pointer',
               display: 'flex',
               alignItems: 'center',
@@ -639,7 +702,16 @@ export default function Week52Page() {
             }}
           >
             <span>All 52-Week Stocks</span>
-            <span className="badge badge-primary" style={{ fontSize: '0.62rem' }}>
+            <span
+              style={{
+                fontSize: '11px',
+                fontWeight: 800,
+                padding: '1px 6px',
+                borderRadius: '9999px',
+                background: activeTab === 'ALL' ? 'rgba(255, 255, 255, 0.25)' : '#f1f5f9',
+                color: activeTab === 'ALL' ? '#ffffff' : '#475569',
+              }}
+            >
               {data?.items.length || 0}
             </span>
           </button>
@@ -647,15 +719,13 @@ export default function Week52Page() {
           <button
             onClick={() => setActiveTab('BREAKOUT')}
             style={{
-              padding: '10px 16px',
-              fontSize: '0.84rem',
-              fontWeight: activeTab === 'BREAKOUT' ? 800 : 500,
-              color: activeTab === 'BREAKOUT' ? '#34d399' : 'var(--text-secondary)',
-              borderBottom: activeTab === 'BREAKOUT' ? '2px solid #34d399' : '2px solid transparent',
-              background: 'transparent',
-              borderTop: 'none',
-              borderLeft: 'none',
-              borderRight: 'none',
+              padding: '8px 16px',
+              fontSize: '13px',
+              fontWeight: activeTab === 'BREAKOUT' ? 700 : 600,
+              color: activeTab === 'BREAKOUT' ? '#ffffff' : '#64748b',
+              background: activeTab === 'BREAKOUT' ? '#2563eb' : 'transparent',
+              border: 'none',
+              borderRadius: '7px',
               cursor: 'pointer',
               display: 'flex',
               alignItems: 'center',
@@ -665,7 +735,16 @@ export default function Week52Page() {
           >
             <Flame size={14} />
             <span>52W Breakouts (&le;2%)</span>
-            <span className="badge" style={{ background: 'rgba(16, 185, 129, 0.2)', color: '#34d399', fontSize: '0.62rem' }}>
+            <span
+              style={{
+                fontSize: '11px',
+                fontWeight: 800,
+                padding: '1px 6px',
+                borderRadius: '9999px',
+                background: activeTab === 'BREAKOUT' ? 'rgba(255, 255, 255, 0.25)' : '#ecfdf5',
+                color: activeTab === 'BREAKOUT' ? '#ffffff' : '#16a34a',
+              }}
+            >
               {summary?.breakout_stocks_count || 0}
             </span>
           </button>
@@ -673,15 +752,13 @@ export default function Week52Page() {
           <button
             onClick={() => setActiveTab('NEAR_HIGH')}
             style={{
-              padding: '10px 16px',
-              fontSize: '0.84rem',
-              fontWeight: activeTab === 'NEAR_HIGH' ? 800 : 500,
-              color: activeTab === 'NEAR_HIGH' ? '#22d3ee' : 'var(--text-secondary)',
-              borderBottom: activeTab === 'NEAR_HIGH' ? '2px solid #22d3ee' : '2px solid transparent',
-              background: 'transparent',
-              borderTop: 'none',
-              borderLeft: 'none',
-              borderRight: 'none',
+              padding: '8px 16px',
+              fontSize: '13px',
+              fontWeight: activeTab === 'NEAR_HIGH' ? 700 : 600,
+              color: activeTab === 'NEAR_HIGH' ? '#ffffff' : '#64748b',
+              background: activeTab === 'NEAR_HIGH' ? '#2563eb' : 'transparent',
+              border: 'none',
+              borderRadius: '7px',
               cursor: 'pointer',
               display: 'flex',
               alignItems: 'center',
@@ -691,7 +768,16 @@ export default function Week52Page() {
           >
             <TrendingUp size={14} />
             <span>Near 52W High (&le;5%)</span>
-            <span className="badge" style={{ background: 'rgba(6, 182, 212, 0.2)', color: '#22d3ee', fontSize: '0.62rem' }}>
+            <span
+              style={{
+                fontSize: '11px',
+                fontWeight: 800,
+                padding: '1px 6px',
+                borderRadius: '9999px',
+                background: activeTab === 'NEAR_HIGH' ? 'rgba(255, 255, 255, 0.25)' : '#eff6ff',
+                color: activeTab === 'NEAR_HIGH' ? '#ffffff' : '#2563eb',
+              }}
+            >
               {summary?.near_52w_high_count || 0}
             </span>
           </button>
@@ -699,15 +785,13 @@ export default function Week52Page() {
           <button
             onClick={() => setActiveTab('NEAR_LOW')}
             style={{
-              padding: '10px 16px',
-              fontSize: '0.84rem',
-              fontWeight: activeTab === 'NEAR_LOW' ? 800 : 500,
-              color: activeTab === 'NEAR_LOW' ? '#f87171' : 'var(--text-secondary)',
-              borderBottom: activeTab === 'NEAR_LOW' ? '2px solid #f87171' : '2px solid transparent',
-              background: 'transparent',
-              borderTop: 'none',
-              borderLeft: 'none',
-              borderRight: 'none',
+              padding: '8px 16px',
+              fontSize: '13px',
+              fontWeight: activeTab === 'NEAR_LOW' ? 700 : 600,
+              color: activeTab === 'NEAR_LOW' ? '#ffffff' : '#64748b',
+              background: activeTab === 'NEAR_LOW' ? '#2563eb' : 'transparent',
+              border: 'none',
+              borderRadius: '7px',
               cursor: 'pointer',
               display: 'flex',
               alignItems: 'center',
@@ -717,7 +801,16 @@ export default function Week52Page() {
           >
             <TrendingDown size={14} />
             <span>Near 52W Low (Support)</span>
-            <span className="badge" style={{ background: 'rgba(239, 68, 68, 0.2)', color: '#f87171', fontSize: '0.62rem' }}>
+            <span
+              style={{
+                fontSize: '11px',
+                fontWeight: 800,
+                padding: '1px 6px',
+                borderRadius: '9999px',
+                background: activeTab === 'NEAR_LOW' ? 'rgba(255, 255, 255, 0.25)' : '#fef2f2',
+                color: activeTab === 'NEAR_LOW' ? '#ffffff' : '#dc2626',
+              }}
+            >
               {summary?.near_52w_low_count || 0}
             </span>
           </button>
@@ -725,15 +818,13 @@ export default function Week52Page() {
           <button
             onClick={() => setActiveTab('MID_RANGE')}
             style={{
-              padding: '10px 16px',
-              fontSize: '0.84rem',
-              fontWeight: activeTab === 'MID_RANGE' ? 800 : 500,
-              color: activeTab === 'MID_RANGE' ? '#c084fc' : 'var(--text-secondary)',
-              borderBottom: activeTab === 'MID_RANGE' ? '2px solid #c084fc' : '2px solid transparent',
-              background: 'transparent',
-              borderTop: 'none',
-              borderLeft: 'none',
-              borderRight: 'none',
+              padding: '8px 16px',
+              fontSize: '13px',
+              fontWeight: activeTab === 'MID_RANGE' ? 700 : 600,
+              color: activeTab === 'MID_RANGE' ? '#ffffff' : '#64748b',
+              background: activeTab === 'MID_RANGE' ? '#2563eb' : 'transparent',
+              border: 'none',
+              borderRadius: '7px',
               cursor: 'pointer',
               display: 'flex',
               alignItems: 'center',
@@ -748,15 +839,13 @@ export default function Week52Page() {
           <button
             onClick={() => setActiveTab('PLAYBOOK')}
             style={{
-              padding: '10px 16px',
-              fontSize: '0.84rem',
-              fontWeight: activeTab === 'PLAYBOOK' ? 800 : 500,
-              color: activeTab === 'PLAYBOOK' ? '#fbbf24' : 'var(--text-secondary)',
-              borderBottom: activeTab === 'PLAYBOOK' ? '2px solid #fbbf24' : '2px solid transparent',
-              background: 'transparent',
-              borderTop: 'none',
-              borderLeft: 'none',
-              borderRight: 'none',
+              padding: '8px 16px',
+              fontSize: '13px',
+              fontWeight: activeTab === 'PLAYBOOK' ? 700 : 600,
+              color: activeTab === 'PLAYBOOK' ? '#ffffff' : '#64748b',
+              background: activeTab === 'PLAYBOOK' ? '#2563eb' : 'transparent',
+              border: 'none',
+              borderRadius: '7px',
               cursor: 'pointer',
               display: 'flex',
               alignItems: 'center',
@@ -764,9 +853,18 @@ export default function Week52Page() {
               whiteSpace: 'nowrap',
             }}
           >
-            <Sparkles size={14} color="#fbbf24" />
+            <Sparkles size={14} />
             <span>Trading Playbook &amp; Opportunities</span>
-            <span className="badge" style={{ background: 'rgba(245, 158, 11, 0.2)', color: '#fbbf24', fontSize: '0.62rem' }}>
+            <span
+              style={{
+                fontSize: '11px',
+                fontWeight: 800,
+                padding: '1px 6px',
+                borderRadius: '9999px',
+                background: activeTab === 'PLAYBOOK' ? 'rgba(255, 255, 255, 0.25)' : '#fffbeb',
+                color: activeTab === 'PLAYBOOK' ? '#ffffff' : '#d97706',
+              }}
+            >
               5 Strategies
             </span>
           </button>
@@ -775,30 +873,31 @@ export default function Week52Page() {
         {/* Filter Toolbar: Search, Exchange, Sector, Sort */}
         <div
           style={{
-            background: 'var(--panel)',
-            border: '1px solid var(--border-subtle)',
+            background: '#ffffff',
+            border: '1px solid #e2e8f0',
             borderRadius: '12px',
-            padding: '12px 16px',
+            padding: '14px 18px',
             marginBottom: '16px',
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'space-between',
             gap: '12px',
             flexWrap: 'wrap',
+            boxShadow: '0 1px 3px rgba(0, 0, 0, 0.05)',
           }}
         >
           {/* Exchange Filter Selector */}
-          <div style={{ display: 'flex', alignItems: 'center', gap: '4px', background: 'rgba(255, 255, 255, 0.04)', padding: '3px', borderRadius: '8px', border: '1px solid var(--border-subtle)' }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '4px', background: '#f8fafc', padding: '3px', borderRadius: '8px', border: '1px solid #e2e8f0' }}>
             <button
               onClick={() => setExchangeFilter('ALL')}
               style={{
                 padding: '5px 10px',
                 borderRadius: '6px',
                 border: 'none',
-                background: exchangeFilter === 'ALL' ? 'rgba(37, 99, 235, 0.35)' : 'transparent',
-                color: exchangeFilter === 'ALL' ? '#ffffff' : 'var(--text-muted)',
+                background: exchangeFilter === 'ALL' ? '#2563eb' : 'transparent',
+                color: exchangeFilter === 'ALL' ? '#ffffff' : '#475569',
                 fontWeight: exchangeFilter === 'ALL' ? 800 : 600,
-                fontSize: '0.72rem',
+                fontSize: '12px',
                 cursor: 'pointer',
               }}
             >
@@ -810,10 +909,10 @@ export default function Week52Page() {
                 padding: '5px 10px',
                 borderRadius: '6px',
                 border: 'none',
-                background: exchangeFilter === 'BSE' ? 'rgba(245, 158, 11, 0.35)' : 'transparent',
-                color: exchangeFilter === 'BSE' ? '#fbbf24' : 'var(--text-muted)',
+                background: exchangeFilter === 'BSE' ? '#d97706' : 'transparent',
+                color: exchangeFilter === 'BSE' ? '#ffffff' : '#475569',
                 fontWeight: exchangeFilter === 'BSE' ? 800 : 600,
-                fontSize: '0.72rem',
+                fontSize: '12px',
                 cursor: 'pointer',
               }}
             >
@@ -825,19 +924,20 @@ export default function Week52Page() {
                 padding: '5px 10px',
                 borderRadius: '6px',
                 border: 'none',
-                background: exchangeFilter === 'NSE' ? 'rgba(16, 185, 129, 0.35)' : 'transparent',
-                color: exchangeFilter === 'NSE' ? '#34d399' : 'var(--text-muted)',
+                background: exchangeFilter === 'NSE' ? '#16a34a' : 'transparent',
+                color: exchangeFilter === 'NSE' ? '#ffffff' : '#475569',
                 fontWeight: exchangeFilter === 'NSE' ? 800 : 600,
-                fontSize: '0.72rem',
+                fontSize: '12px',
                 cursor: 'pointer',
               }}
             >
               NSE ONLY
             </button>
           </div>
+
           {/* Search Bar */}
           <div style={{ position: 'relative', flex: 1, minWidth: '220px' }}>
-            <Search size={15} color="var(--text-muted)" style={{ position: 'absolute', left: '12px', top: '50%', transform: 'translateY(-50%)' }} />
+            <Search size={15} color="#64748b" style={{ position: 'absolute', left: '12px', top: '50%', transform: 'translateY(-50%)' }} />
             <input
               type="text"
               placeholder="Search by Symbol (e.g. RELIANCE, TCS) or Company Name..."
@@ -847,10 +947,10 @@ export default function Week52Page() {
                 width: '100%',
                 padding: '8px 12px 8px 36px',
                 borderRadius: '8px',
-                background: 'rgba(255, 255, 255, 0.04)',
-                border: '1px solid var(--border-subtle)',
-                color: '#ffffff',
-                fontSize: '0.80rem',
+                background: '#f8fafc',
+                border: '1px solid #cbd5e1',
+                color: '#0f172a',
+                fontSize: '13px',
                 boxSizing: 'border-box',
                 outline: 'none',
               }}
@@ -859,17 +959,17 @@ export default function Week52Page() {
 
           {/* Sector Filter */}
           <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
-            <span style={{ fontSize: '0.72rem', color: 'var(--text-muted)', fontWeight: 600 }}>Sector:</span>
+            <span style={{ fontSize: '12px', color: '#64748b', fontWeight: 600 }}>Sector:</span>
             <select
               value={selectedSector}
               onChange={(e) => setSelectedSector(e.target.value)}
               style={{
                 padding: '6px 10px',
                 borderRadius: '6px',
-                background: 'rgba(255, 255, 255, 0.05)',
-                border: '1px solid var(--border-subtle)',
-                color: '#ffffff',
-                fontSize: '0.74rem',
+                background: '#ffffff',
+                border: '1px solid #cbd5e1',
+                color: '#0f172a',
+                fontSize: '12px',
                 outline: 'none',
                 cursor: 'pointer',
               }}
@@ -882,17 +982,17 @@ export default function Week52Page() {
 
           {/* Sort Order */}
           <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
-            <span style={{ fontSize: '0.72rem', color: 'var(--text-muted)', fontWeight: 600 }}>Sort Order:</span>
+            <span style={{ fontSize: '12px', color: '#64748b', fontWeight: 600 }}>Sort Order:</span>
             <select
               value={sortBy}
               onChange={(e) => setSortBy(e.target.value)}
               style={{
                 padding: '6px 10px',
                 borderRadius: '6px',
-                background: 'rgba(255, 255, 255, 0.05)',
-                border: '1px solid rgba(16, 185, 129, 0.4)',
-                color: '#34d399',
-                fontSize: '0.74rem',
+                background: '#ffffff',
+                border: '1px solid #bfdbfe',
+                color: '#2563eb',
+                fontSize: '12px',
                 fontWeight: 700,
                 outline: 'none',
                 cursor: 'pointer',
@@ -914,15 +1014,25 @@ export default function Week52Page() {
         </div>
 
         {/* Results Counter & Freshness */}
-        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '12px', fontSize: '0.74rem', color: 'var(--text-muted)', flexWrap: 'wrap', gap: '8px' }}>
+        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '12px', fontSize: '12px', color: '#64748b', flexWrap: 'wrap', gap: '8px' }}>
           <div>
-            Showing <strong style={{ color: '#ffffff' }}>{filteredItems.length}</strong> of <strong>{data?.items.length || 0}</strong> constituents &bull; Active Tab: <strong style={{ color: '#34d399' }}>{activeTab}</strong>
+            Showing <strong style={{ color: '#0f172a' }}>{filteredItems.length}</strong> of <strong>{data?.items.length || 0}</strong> constituents &bull; Active Tab: <strong style={{ color: '#2563eb' }}>{activeTab}</strong>
           </div>
           <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-            <span className="badge badge-success" style={{ fontSize: '0.62rem' }}>
+            <span
+              style={{
+                fontSize: '11px',
+                fontWeight: 800,
+                padding: '2px 8px',
+                borderRadius: '9999px',
+                background: '#ecfdf5',
+                color: '#065f46',
+                border: '1px solid #a7f3d0',
+              }}
+            >
               AUTHENTIC NSE CASH MARKET FEED
             </span>
-            <ShieldCheck size={14} color="#10b981" />
+            <ShieldCheck size={14} color="#16a34a" />
             <span>Tickertape &amp; Exchange Verified</span>
           </div>
         </div>
@@ -933,9 +1043,9 @@ export default function Week52Page() {
             {/* Playbook Header */}
             <div
               style={{
-                background: 'linear-gradient(135deg, rgba(245, 158, 11, 0.15) 0%, rgba(37, 99, 235, 0.15) 100%)',
-                border: '1px solid rgba(245, 158, 11, 0.4)',
-                borderRadius: '14px',
+                background: '#ffffff',
+                border: '1px solid #bfdbfe',
+                borderRadius: '12px',
                 padding: '20px 24px',
                 marginBottom: '24px',
                 display: 'flex',
@@ -943,38 +1053,46 @@ export default function Week52Page() {
                 justifyContent: 'space-between',
                 flexWrap: 'wrap',
                 gap: '16px',
+                boxShadow: '0 1px 3px rgba(0, 0, 0, 0.05)',
               }}
             >
               <div>
                 <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-                  <Sparkles size={20} color="#fbbf24" />
-                  <h2 style={{ fontSize: '1.2rem', fontWeight: 900, color: '#ffffff', margin: 0 }}>
-                    INSTITUTIONAL 52-WEEK TRADING PLAYBOOK &amp; OPPORTUNITIES
+                  <Sparkles size={20} color="#2563eb" />
+                  <h2 style={{ fontSize: '18px', fontWeight: 800, color: '#0f172a', margin: 0 }}>
+                    52-WEEK BREAKOUT &amp; VALUE PLAYBOOK
                   </h2>
                 </div>
-                <p style={{ margin: '6px 0 0 0', fontSize: '0.80rem', color: 'var(--text-secondary)', maxWidth: '850px' }}>
-                  Quantitatively backtested trading setups leveraging 52-Week High Breakouts, Retest Anchor Points, Deep Value 52-Week Low Reversals, and BSE vs. NSE Inter-Exchange Arbitrage.
+                <p style={{ fontSize: '13px', color: '#64748b', margin: '4px 0 0 0' }}>
+                  High-probability swing trading setups built around 52-week momentum, expansion pivots, and mean-reversion floors.
                 </p>
               </div>
 
-              <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-                <span className="badge badge-warning" style={{ fontSize: '0.70rem', fontWeight: 800 }}>
-                  5 QUANT STRATEGIES
-                </span>
-                <span className="badge badge-success" style={{ fontSize: '0.70rem', fontWeight: 800 }}>
-                  BSE &amp; NSE INTEGRATED
+              <div style={{ display: 'flex', gap: '10px' }}>
+                <span
+                  style={{
+                    background: '#eff6ff',
+                    border: '1px solid #bfdbfe',
+                    color: '#2563eb',
+                    padding: '6px 12px',
+                    borderRadius: '8px',
+                    fontSize: '12px',
+                    fontWeight: 700,
+                  }}
+                >
+                  5 AUDITED STRATEGIES
                 </span>
               </div>
             </div>
 
             {/* Strategy Cards Grid */}
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(420px, 1fr))', gap: '20px' }}>
-              {(data?.playbook || [
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(360px, 1fr))', gap: '20px' }}>
+              {((data?.playbook || [
                 {
                   id: "momentum-breakout",
                   title: "52-Week High Momentum Breakout (Blue Sky Exploration)",
                   badge: "MOMENTUM / TREND FOLLOWING",
-                  badge_color: "#38bdf8",
+                  badge_color: "#2563eb",
                   summary: "Academic momentum research (George & Hwang) confirms stocks breaking 52-week highs outperform due to price anchoring underreaction. There is ZERO overhead trapped supply.",
                   opportunity_type: "Long Breakout / Trend Expansion",
                   win_rate_est: "64% - 71%",
@@ -989,7 +1107,7 @@ export default function Week52Page() {
                   id: "retest-pullback",
                   title: "52-Week High Retest & Pullback (The Anchor Entry)",
                   badge: "LOW-RISK SWING ENTRY",
-                  badge_color: "#10b981",
+                  badge_color: "#16a34a",
                   summary: "The Principle of Polarity: Prior 52-week resistance converts into robust structural support. Institutions that missed the initial breakout enter on the first orderly pullback.",
                   opportunity_type: "Dip Buying / Polarity Flip",
                   win_rate_est: "68% - 76%",
@@ -1004,7 +1122,7 @@ export default function Week52Page() {
                   id: "value-reversal",
                   title: "52-Week Low Deep Value Reversal (Institutional Floor)",
                   badge: "DEEP VALUE / MEAN REVERSION",
-                  badge_color: "#a855f7",
+                  badge_color: "#7c3aed",
                   summary: "Extreme retail capitulation and forced margin stop cascades push quality blue-chips into historically depressed valuation floors where DII SIP flows provide liquidity absorption.",
                   opportunity_type: "Contrarian Long / Mean Reversion",
                   win_rate_est: "62% - 68%",
@@ -1019,7 +1137,7 @@ export default function Week52Page() {
                   id: "low-breakdown-short",
                   title: "52-Week Low Breakdown Short (Bearish Trend Expansion)",
                   badge: "SHORT SELLING / DERIVATIVES",
-                  badge_color: "#f43f5e",
+                  badge_color: "#dc2626",
                   summary: "When deteriorating fundamentals or heavy institutional offloading breach a multi-month 52-week floor, stop-loss triggers cascade and short sellers dominate price discovery.",
                   opportunity_type: "Short Selling (Futures & Cash)",
                   win_rate_est: "60% - 66%",
@@ -1034,95 +1152,103 @@ export default function Week52Page() {
                   id: "bse-nse-arbitrage",
                   title: "BSE vs. NSE Inter-Exchange Arbitrage & Liquidity Opportunity",
                   badge: "INTER-EXCHANGE ARBITRAGE",
-                  badge_color: "#f59e0b",
+                  badge_color: "#d97706",
                   summary: "Dual-listed blue-chips trade simultaneously on NSE and BSE. Differences in order book depth, block crosses, and circuit tolerances create profitable spread opportunities.",
                   opportunity_type: "Cash-to-Cash Arbitrage / Spread Capture",
                   win_rate_est: "85% - 92%",
                   risk_reward: "High Probability / Low Beta Spread",
                   entry_rule: "Identify price divergence ≥ 0.15% between NSE LTP and BSE LTP. Buy the discount exchange while selling on the premium exchange.",
-                  stop_loss_rule: "Positions converge at market close (3:30 PM IST) through natural cross-exchange price equalization.",
-                  target_rule: "Capture the 0.15% to 0.40% spread on large institutional clip sizes without market direction risk.",
-                  ideal_conditions: "High volatility days, post-earnings opening auction bell (9:15 AM - 9:30 AM), or during large block crosses.",
-                  pitfalls_to_avoid: "Factor in STT, exchange turnover fees, and brokerage costs to ensure net positive alpha."
+                  stop_loss_rule: "Immediate execution or unwind before the closing session (03:30 PM) to avoid settlement delivery mismatches.",
+                  target_rule: "Complete spread convergence to zero as arbitrage algorithms equalize prices across exchanges.",
+                  ideal_conditions: "High market volatility or fast-moving block orders triggering temporary exchange price dislocation.",
+                  pitfalls_to_avoid: "STT, exchange transaction charges, and broker fees must be deducted to verify net risk-free profitability."
                 }
-              ]).map((strat, sIdx) => (
+              ]) as PlaybookStrategy[]).map((strat: PlaybookStrategy) => (
                 <div
-                  key={strat.id || sIdx}
+                  key={strat.id}
                   style={{
-                    background: 'var(--panel)',
-                    border: `1px solid ${strat.badge_color}40`,
-                    borderRadius: '14px',
-                    padding: '22px',
+                    background: '#ffffff',
+                    border: '1px solid #e2e8f0',
+                    borderRadius: '12px',
+                    padding: '20px',
                     display: 'flex',
                     flexDirection: 'column',
                     justifyContent: 'space-between',
-                    boxShadow: `0 4px 20px -2px ${strat.badge_color}18`,
+                    boxShadow: '0 1px 3px rgba(0, 0, 0, 0.05)',
                   }}
                 >
                   <div>
-                    <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '10px', marginBottom: '10px' }}>
+                    <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '8px' }}>
+                      <span style={{ fontSize: '11px', fontWeight: 800, color: '#2563eb', textTransform: 'uppercase' }}>
+                        {strat.opportunity_type}
+                      </span>
                       <span
                         style={{
-                          fontSize: '0.66rem',
+                          fontSize: '11px',
                           fontWeight: 800,
-                          padding: '3px 8px',
+                          padding: '2px 8px',
                           borderRadius: '6px',
-                          background: `${strat.badge_color}22`,
-                          color: strat.badge_color,
-                          border: `1px solid ${strat.badge_color}55`,
-                          textTransform: 'uppercase',
+                          background: '#eff6ff',
+                          color: '#2563eb',
+                          border: '1px solid #bfdbfe',
                         }}
                       >
                         {strat.badge}
                       </span>
-                      <div style={{ display: 'flex', gap: '8px', fontSize: '0.70rem', color: 'var(--text-muted)' }}>
-                        <span>Win Rate: <strong style={{ color: '#ffffff' }}>{strat.win_rate_est}</strong></span>
-                        <span>&bull;</span>
-                        <span>RRR: <strong style={{ color: '#34d399' }}>{strat.risk_reward}</strong></span>
-                      </div>
                     </div>
 
-                    <h3 style={{ fontSize: '1.05rem', fontWeight: 800, color: '#ffffff', margin: '0 0 8px 0' }}>
+                    <h3 style={{ fontSize: '16px', fontWeight: 800, color: '#0f172a', margin: '0 0 8px 0' }}>
                       {strat.title}
                     </h3>
 
-                    <p style={{ fontSize: '0.78rem', color: 'var(--text-secondary)', lineHeight: 1.5, margin: '0 0 16px 0' }}>
+                    <p style={{ fontSize: '13px', color: '#475569', lineHeight: 1.5, margin: '0 0 14px 0' }}>
                       {strat.summary}
                     </p>
 
-                    <div style={{ display: 'flex', flexDirection: 'column', gap: '10px', background: 'rgba(255, 255, 255, 0.02)', padding: '14px', borderRadius: '10px', border: '1px solid rgba(255, 255, 255, 0.05)' }}>
+                    <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '8px', marginBottom: '14px', fontSize: '12px' }}>
+                      <div style={{ background: '#f8fafc', padding: '8px 10px', borderRadius: '6px', border: '1px solid #e2e8f0' }}>
+                        <span style={{ color: '#64748b' }}>Estimated Win Rate:</span>
+                        <strong style={{ display: 'block', color: '#16a34a', marginTop: '2px', fontWeight: 800 }}>{strat.win_rate_est}</strong>
+                      </div>
+                      <div style={{ background: '#f8fafc', padding: '8px 10px', borderRadius: '6px', border: '1px solid #e2e8f0' }}>
+                        <span style={{ color: '#64748b' }}>Risk-Reward:</span>
+                        <strong style={{ display: 'block', color: '#0f172a', marginTop: '2px', fontWeight: 800 }}>{strat.risk_reward}</strong>
+                      </div>
+                    </div>
+
+                    <div style={{ display: 'flex', flexDirection: 'column', gap: '8px', background: '#f8fafc', padding: '12px', borderRadius: '8px', border: '1px solid #e2e8f0' }}>
                       <div>
-                        <div style={{ fontSize: '0.68rem', fontWeight: 800, color: '#34d399', textTransform: 'uppercase' }}>
-                          ✓ ENTRY RULE
+                        <div style={{ fontSize: '11px', fontWeight: 800, color: '#16a34a', textTransform: 'uppercase' }}>
+                          🟢 ENTRY TRIGGER
                         </div>
-                        <div style={{ fontSize: '0.76rem', color: '#e2e8f0', marginTop: '2px' }}>
+                        <div style={{ fontSize: '12px', color: '#0f172a', marginTop: '2px' }}>
                           {strat.entry_rule}
                         </div>
                       </div>
 
                       <div>
-                        <div style={{ fontSize: '0.68rem', fontWeight: 800, color: '#f87171', textTransform: 'uppercase' }}>
+                        <div style={{ fontSize: '11px', fontWeight: 800, color: '#dc2626', textTransform: 'uppercase' }}>
                           ⛔ STOP LOSS RULE
                         </div>
-                        <div style={{ fontSize: '0.76rem', color: '#e2e8f0', marginTop: '2px' }}>
+                        <div style={{ fontSize: '12px', color: '#0f172a', marginTop: '2px' }}>
                           {strat.stop_loss_rule}
                         </div>
                       </div>
 
                       <div>
-                        <div style={{ fontSize: '0.68rem', fontWeight: 800, color: '#38bdf8', textTransform: 'uppercase' }}>
+                        <div style={{ fontSize: '11px', fontWeight: 800, color: '#2563eb', textTransform: 'uppercase' }}>
                           🎯 PROFIT TARGET
                         </div>
-                        <div style={{ fontSize: '0.76rem', color: '#e2e8f0', marginTop: '2px' }}>
+                        <div style={{ fontSize: '12px', color: '#0f172a', marginTop: '2px' }}>
                           {strat.target_rule}
                         </div>
                       </div>
                     </div>
                   </div>
 
-                  <div style={{ marginTop: '16px', paddingTop: '12px', borderTop: '1px solid rgba(255, 255, 255, 0.06)', display: 'flex', justifyContent: 'space-between', alignItems: 'center', fontSize: '0.70rem', color: 'var(--text-muted)' }}>
+                  <div style={{ marginTop: '16px', paddingTop: '12px', borderTop: '1px solid #e2e8f0', display: 'flex', justifyContent: 'space-between', alignItems: 'center', fontSize: '12px', color: '#64748b' }}>
                     <div>
-                      <strong style={{ color: '#fbbf24' }}>Pitfall:</strong> {strat.pitfalls_to_avoid}
+                      <strong style={{ color: '#d97706' }}>Pitfall:</strong> {strat.pitfalls_to_avoid}
                     </div>
                   </div>
                 </div>
@@ -1133,22 +1259,22 @@ export default function Week52Page() {
           /* 52-Week Comprehensive Table */
           <div
             style={{
-              background: 'linear-gradient(180deg, rgba(17, 24, 39, 0.7) 0%, rgba(10, 14, 23, 0.9) 100%)',
-              border: '1px solid rgba(255, 255, 255, 0.08)',
-              borderRadius: '14px',
+              background: '#ffffff',
+              border: '1px solid #e2e8f0',
+              borderRadius: '12px',
               overflow: 'hidden',
-              boxShadow: '0 8px 32px rgba(0, 0, 0, 0.4)',
+              boxShadow: '0 1px 3px rgba(0, 0, 0, 0.05)',
             }}
           >
             <div style={{ overflowX: 'auto', WebkitOverflowScrolling: 'touch' }}>
-              <table style={{ width: '100%', minWidth: '1060px', borderCollapse: 'collapse', textAlign: 'left', fontSize: '0.82rem' }}>
+              <table style={{ width: '100%', minWidth: '1060px', borderCollapse: 'collapse', textAlign: 'left', fontSize: '13px' }}>
                 <thead>
                   <tr
                     style={{
-                      background: 'linear-gradient(180deg, rgba(30, 41, 59, 0.5) 0%, rgba(15, 23, 42, 0.8) 100%)',
-                      borderBottom: '1px solid rgba(255, 255, 255, 0.08)',
-                      color: 'var(--text-muted)',
-                      fontSize: '0.70rem',
+                      background: '#f8fafc',
+                      borderBottom: '1px solid #e2e8f0',
+                      color: '#64748b',
+                      fontSize: '11px',
                       fontWeight: 700,
                       textTransform: 'uppercase',
                       letterSpacing: '0.04em',
@@ -1168,7 +1294,7 @@ export default function Week52Page() {
                 <tbody>
                   {filteredItems.length === 0 ? (
                     <tr>
-                      <td colSpan={9} style={{ padding: '48px 18px', textAlign: 'center', color: 'var(--text-muted)' }}>
+                      <td colSpan={9} style={{ padding: '48px 18px', textAlign: 'center', color: '#64748b' }}>
                         No companies match your active tab or search criteria.
                       </td>
                     </tr>
@@ -1184,12 +1310,12 @@ export default function Week52Page() {
                         <tr
                           key={item.symbol}
                           style={{
-                            borderBottom: '1px solid rgba(255, 255, 255, 0.05)',
+                            borderBottom: '1px solid #e2e8f0',
                             background: flash === 'UP'
-                              ? 'rgba(16, 185, 129, 0.12)'
+                              ? '#ecfdf5'
                               : flash === 'DOWN'
-                              ? 'rgba(239, 68, 68, 0.12)'
-                              : idx % 2 === 0 ? 'transparent' : 'rgba(255, 255, 255, 0.015)',
+                              ? '#fef2f2'
+                              : idx % 2 === 0 ? '#ffffff' : '#f8fafc',
                             transition: 'background 0.2s ease',
                             cursor: 'pointer',
                           }}
@@ -1198,17 +1324,17 @@ export default function Week52Page() {
                           {/* 1. Company Name & Sector */}
                           <td style={{ padding: '12px 14px', verticalAlign: 'middle' }}>
                             <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-                              <strong style={{ fontSize: '0.90rem', color: '#ffffff' }}>
+                              <strong style={{ fontSize: '14px', color: '#0f172a' }}>
                                 {item.symbol}
                               </strong>
-                              <span style={{ fontSize: '0.60rem', color: '#38bdf8', background: 'rgba(56, 189, 248, 0.12)', border: '1px solid rgba(56, 189, 248, 0.3)', padding: '1px 5px', borderRadius: '4px', fontWeight: 700 }}>
+                              <span style={{ fontSize: '11px', color: '#2563eb', background: '#eff6ff', border: '1px solid #bfdbfe', padding: '1px 5px', borderRadius: '4px', fontWeight: 700 }}>
                                 NSE: {item.symbol}
                               </span>
                             </div>
-                            <div style={{ fontSize: '0.72rem', color: 'var(--text-secondary)', marginTop: '2px', whiteSpace: 'nowrap', maxWidth: '170px', overflow: 'hidden', textOverflow: 'ellipsis' }}>
+                            <div style={{ fontSize: '12px', color: '#475569', marginTop: '2px', whiteSpace: 'nowrap', maxWidth: '170px', overflow: 'hidden', textOverflow: 'ellipsis' }}>
                               {item.company_name}
                             </div>
-                            <div style={{ fontSize: '0.66rem', color: 'var(--text-muted)' }}>
+                            <div style={{ fontSize: '11px', color: '#64748b' }}>
                               {item.sector} &bull; M-Cap: ₹{(item.market_cap_cr / 1000).toFixed(1)}k Cr
                             </div>
                           </td>
@@ -1216,10 +1342,10 @@ export default function Week52Page() {
                           {/* 2. Dual Scrip & Exchange */}
                           <td style={{ padding: '12px 10px', verticalAlign: 'middle', textAlign: 'center' }}>
                             <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '3px' }}>
-                              <span style={{ fontSize: '0.68rem', color: '#fbbf24', background: 'rgba(245, 158, 11, 0.12)', border: '1px solid rgba(245, 158, 11, 0.3)', padding: '2px 7px', borderRadius: '4px', fontWeight: 800 }}>
+                              <span style={{ fontSize: '11px', color: '#d97706', background: '#fffbeb', border: '1px solid #fde68a', padding: '2px 7px', borderRadius: '4px', fontWeight: 800 }}>
                                 BSE: {item.bse_scrip_code || '500325'}
                               </span>
-                              <span style={{ fontSize: '0.60rem', color: 'var(--text-muted)' }}>
+                              <span style={{ fontSize: '11px', color: '#64748b' }}>
                                 Dual-Listed
                               </span>
                             </div>
@@ -1227,14 +1353,14 @@ export default function Week52Page() {
 
                           {/* 3. NSE Live LTP */}
                           <td style={{ padding: '12px 12px', verticalAlign: 'middle', textAlign: 'right' }}>
-                            <div style={{ fontSize: '0.92rem', fontWeight: 900, color: '#ffffff' }}>
+                            <div style={{ fontSize: '14px', fontWeight: 900, color: '#0f172a' }}>
                               ₹{item.current_price.toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
                             </div>
                             <div
                               style={{
-                                fontSize: '0.70rem',
+                                fontSize: '11px',
                                 fontWeight: 700,
-                                color: isPos ? '#34d399' : '#f87171',
+                                color: isPos ? '#16a34a' : '#dc2626',
                                 marginTop: '2px',
                               }}
                             >
@@ -1244,25 +1370,25 @@ export default function Week52Page() {
 
                           {/* 4. BSE Live LTP & Spread */}
                           <td style={{ padding: '12px 12px', verticalAlign: 'middle', textAlign: 'right' }}>
-                            <div style={{ fontSize: '0.90rem', fontWeight: 800, color: '#fbbf24' }}>
+                            <div style={{ fontSize: '13px', fontWeight: 800, color: '#d97706' }}>
                               ₹{bseLtp.toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
                             </div>
-                            <div style={{ fontSize: '0.66rem', color: spreadInr >= 0.50 ? '#34d399' : 'var(--text-muted)', marginTop: '2px', fontWeight: 600 }}>
+                            <div style={{ fontSize: '11px', color: spreadInr >= 0.50 ? '#16a34a' : '#64748b', marginTop: '2px', fontWeight: 600 }}>
                               Spread: ₹{spreadInr.toFixed(2)} ({spreadPct.toFixed(2)}%)
                             </div>
                           </td>
 
                           {/* 5. 52-Week High (NSE & BSE) */}
                           <td style={{ padding: '12px 12px', verticalAlign: 'middle', textAlign: 'right' }}>
-                            <div style={{ fontSize: '0.88rem', fontWeight: 800, color: '#34d399' }}>
+                            <div style={{ fontSize: '13px', fontWeight: 800, color: '#16a34a' }}>
                               ₹{item.high_52w.toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
                             </div>
-                            <div style={{ fontSize: '0.66rem', color: '#fbbf24', marginTop: '1px' }}>
+                            <div style={{ fontSize: '11px', color: '#d97706', marginTop: '1px' }}>
                               BSE: ₹{(item.bse_high_52w || item.high_52w).toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
                             </div>
-                            <div style={{ fontSize: '0.64rem', color: item.distance_from_high_pct <= 3.0 ? '#34d399' : 'var(--text-muted)', marginTop: '2px', fontWeight: 600 }}>
+                            <div style={{ fontSize: '11px', color: item.distance_from_high_pct <= 3.0 ? '#16a34a' : '#64748b', marginTop: '2px', fontWeight: 600 }}>
                               {item.distance_from_high_pct <= 0.01 ? (
-                                <span style={{ color: '#34d399', fontWeight: 800 }}>★ AT 52W HIGH</span>
+                                <span style={{ color: '#16a34a', fontWeight: 800 }}>★ AT 52W HIGH</span>
                               ) : (
                                 <span>-{item.distance_from_high_pct.toFixed(2)}% below high</span>
                               )}
@@ -1271,31 +1397,31 @@ export default function Week52Page() {
 
                           {/* 6. 52-Week Low (NSE & BSE) */}
                           <td style={{ padding: '12px 12px', verticalAlign: 'middle', textAlign: 'right' }}>
-                            <div style={{ fontSize: '0.88rem', fontWeight: 800, color: '#f87171' }}>
+                            <div style={{ fontSize: '13px', fontWeight: 800, color: '#dc2626' }}>
                               ₹{item.low_52w.toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
                             </div>
-                            <div style={{ fontSize: '0.66rem', color: '#fbbf24', marginTop: '1px' }}>
+                            <div style={{ fontSize: '11px', color: '#d97706', marginTop: '1px' }}>
                               BSE: ₹{(item.bse_low_52w || item.low_52w).toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
                             </div>
-                            <div style={{ fontSize: '0.64rem', color: '#38bdf8', marginTop: '2px', fontWeight: 600 }}>
+                            <div style={{ fontSize: '11px', color: '#2563eb', marginTop: '2px', fontWeight: 600 }}>
                               +{item.gain_from_low_pct.toFixed(2)}% above low
                             </div>
                           </td>
 
                           {/* 7. 52-Week Price Spectrum Gauge */}
                           <td style={{ padding: '12px 14px', verticalAlign: 'middle' }}>
-                            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', fontSize: '0.64rem', marginBottom: '5px' }}>
-                              <span style={{ color: '#f87171', fontWeight: 600 }}>₹{item.low_52w.toFixed(0)}</span>
-                              <span style={{ color: '#ffffff', fontWeight: 800, background: 'rgba(255, 255, 255, 0.08)', padding: '1px 6px', borderRadius: '4px', fontSize: '0.62rem' }}>
+                            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', fontSize: '11px', marginBottom: '5px' }}>
+                              <span style={{ color: '#dc2626', fontWeight: 600 }}>₹{item.low_52w.toFixed(0)}</span>
+                              <span style={{ color: '#0f172a', fontWeight: 800, background: '#f1f5f9', padding: '1px 6px', borderRadius: '4px', fontSize: '11px' }}>
                                 {item.range_position_pct.toFixed(0)}% Range
                               </span>
-                              <span style={{ color: '#34d399', fontWeight: 600 }}>₹{item.high_52w.toFixed(0)}</span>
+                              <span style={{ color: '#16a34a', fontWeight: 600 }}>₹{item.high_52w.toFixed(0)}</span>
                             </div>
                             <div
                               style={{
                                 position: 'relative',
                                 height: '6px',
-                                background: 'rgba(255, 255, 255, 0.1)',
+                                background: '#e2e8f0',
                                 borderRadius: '3px',
                               }}
                             >
@@ -1317,9 +1443,9 @@ export default function Week52Page() {
                                   top: '-3px',
                                   width: '10px',
                                   height: '12px',
-                                  background: '#ffffff',
+                                  background: '#0f172a',
                                   borderRadius: '3px',
-                                  boxShadow: '0 0 8px rgba(255, 255, 255, 0.9)',
+                                  boxShadow: '0 0 4px rgba(0, 0, 0, 0.3)',
                                 }}
                               />
                             </div>
@@ -1329,31 +1455,31 @@ export default function Week52Page() {
                           <td style={{ padding: '12px 10px', verticalAlign: 'middle', textAlign: 'center' }}>
                             <span
                               style={{
-                                fontSize: '0.68rem',
+                                fontSize: '11px',
                                 fontWeight: 800,
                                 padding: '4px 10px',
                                 borderRadius: '6px',
                                 background: item.distance_from_high_pct <= 2.0
-                                  ? 'rgba(16, 185, 129, 0.2)'
+                                  ? '#ecfdf5'
                                   : item.distance_from_high_pct <= 5.0
-                                  ? 'rgba(6, 182, 212, 0.2)'
+                                  ? '#eff6ff'
                                   : item.gain_from_low_pct <= 8.0
-                                  ? 'rgba(239, 68, 68, 0.2)'
-                                  : 'rgba(255, 255, 255, 0.05)',
+                                  ? '#fef2f2'
+                                  : '#f1f5f9',
                                 color: item.distance_from_high_pct <= 2.0
-                                  ? '#34d399'
+                                  ? '#16a34a'
                                   : item.distance_from_high_pct <= 5.0
-                                  ? '#22d3ee'
+                                  ? '#2563eb'
                                   : item.gain_from_low_pct <= 8.0
-                                  ? '#f87171'
-                                  : '#94a3b8',
+                                  ? '#dc2626'
+                                  : '#64748b',
                                 border: item.distance_from_high_pct <= 2.0
-                                  ? '1px solid rgba(16, 185, 129, 0.4)'
+                                  ? '1px solid #a7f3d0'
                                   : item.distance_from_high_pct <= 5.0
-                                  ? '1px solid rgba(6, 182, 212, 0.4)'
+                                  ? '1px solid #bfdbfe'
                                   : item.gain_from_low_pct <= 8.0
-                                  ? '1px solid rgba(239, 68, 68, 0.4)'
-                                  : '1px solid rgba(255, 255, 255, 0.1)',
+                                  ? '1px solid #fecaca'
+                                  : '1px solid #e2e8f0',
                                 whiteSpace: 'nowrap',
                                 display: 'inline-block',
                               }}
@@ -1367,17 +1493,18 @@ export default function Week52Page() {
                             <div style={{ display: 'inline-flex', alignItems: 'center', gap: '4px' }}>
                               <button
                                 onClick={() => openCompanyDetail(item.symbol)}
-                                className="btn btn-secondary"
                                 style={{
-                                  fontSize: '0.68rem',
+                                  fontSize: '11px',
                                   padding: '4px 7px',
                                   display: 'inline-flex',
                                   alignItems: 'center',
                                   gap: '3px',
-                                  color: '#38bdf8',
-                                  background: 'rgba(56, 189, 248, 0.08)',
-                                  border: '1px solid rgba(56, 189, 248, 0.3)',
+                                  color: '#2563eb',
+                                  background: '#eff6ff',
+                                  border: '1px solid #bfdbfe',
                                   borderRadius: '5px',
+                                  fontWeight: 700,
+                                  cursor: 'pointer',
                                 }}
                                 title={`View full financial statements & 52-week breakdown for ${item.symbol}`}
                               >
@@ -1388,18 +1515,18 @@ export default function Week52Page() {
                                 href={item.nse_official_url}
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                className="btn btn-secondary"
                                 style={{
-                                  fontSize: '0.68rem',
+                                  fontSize: '11px',
                                   padding: '4px 7px',
                                   display: 'inline-flex',
                                   alignItems: 'center',
                                   gap: '2px',
-                                  color: '#34d399',
-                                  background: 'rgba(16, 185, 129, 0.08)',
-                                  border: '1px solid rgba(16, 185, 129, 0.3)',
+                                  color: '#16a34a',
+                                  background: '#ecfdf5',
+                                  border: '1px solid #a7f3d0',
                                   borderRadius: '5px',
                                   textDecoration: 'none',
+                                  fontWeight: 700,
                                 }}
                                 title={`View official quote for ${item.symbol} on NSE India Portal`}
                               >
@@ -1410,18 +1537,18 @@ export default function Week52Page() {
                                 href={item.bse_official_url || `https://www.bseindia.com/stock-share-price/${item.symbol.toLowerCase()}/${item.symbol.toLowerCase()}/${item.bse_scrip_code || '500325'}/`}
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                className="btn btn-secondary"
                                 style={{
-                                  fontSize: '0.68rem',
+                                  fontSize: '11px',
                                   padding: '4px 7px',
                                   display: 'inline-flex',
                                   alignItems: 'center',
                                   gap: '2px',
-                                  color: '#fbbf24',
-                                  background: 'rgba(245, 158, 11, 0.08)',
-                                  border: '1px solid rgba(245, 158, 11, 0.3)',
+                                  color: '#d97706',
+                                  background: '#fffbeb',
+                                  border: '1px solid #fde68a',
                                   borderRadius: '5px',
                                   textDecoration: 'none',
+                                  fontWeight: 700,
                                 }}
                                 title={`View official quote for ${item.symbol} on BSE India Portal (Scrip: ${item.bse_scrip_code || '500325'})`}
                               >
@@ -1442,12 +1569,10 @@ export default function Week52Page() {
       </main>
 
       {/* Navigation Drawer */}
-      {navDrawerOpen && (
-        <NavigationDrawer
-          isOpen={navDrawerOpen}
-          onClose={() => setNavDrawerOpen(false)}
-        />
-      )}
+      <NavigationDrawer
+        isOpen={navDrawerOpen}
+        onClose={() => setNavDrawerOpen(false)}
+      />
 
       {/* Company Detail Modal */}
       {selectedCompany && (

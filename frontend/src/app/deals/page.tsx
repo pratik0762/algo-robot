@@ -280,13 +280,12 @@ function DealsPageContent() {
   const strategies = dealsData?.strategies || [];
 
   return (
-    <div style={{ minHeight: '100vh', display: 'flex', flexDirection: 'column', background: '#0a0d14' }}>
+    <div style={{ minHeight: '100vh', display: 'flex', flexDirection: 'column', background: '#f8fafc', color: '#0f172a' }}>
       {/* Top Header */}
       <header
         style={{
-          borderBottom: '1px solid var(--border-subtle)',
-          background: 'rgba(15, 23, 42, 0.85)',
-          backdropFilter: 'blur(16px)',
+          borderBottom: '1px solid #e2e8f0',
+          background: '#ffffff',
           position: 'sticky',
           top: 0,
           zIndex: 40,
@@ -296,7 +295,7 @@ function DealsPageContent() {
           style={{
             maxWidth: '1440px',
             margin: '0 auto',
-            padding: '14px 24px',
+            padding: '12px 24px',
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'space-between',
@@ -304,16 +303,21 @@ function DealsPageContent() {
             flexWrap: 'wrap',
           }}
         >
-          <div style={{ display: 'flex', alignItems: 'center', gap: '14px' }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '14px', flexWrap: 'wrap' }}>
             <Link
               href="/"
-              className="btn btn-secondary"
               style={{
                 display: 'inline-flex',
                 alignItems: 'center',
                 gap: '6px',
-                fontSize: '0.8rem',
-                padding: '8px 12px',
+                fontSize: '13px',
+                padding: '7px 12px',
+                background: '#ffffff',
+                border: '1px solid #e2e8f0',
+                color: '#334155',
+                borderRadius: '8px',
+                fontWeight: 600,
+                textDecoration: 'none',
               }}
             >
               &larr; Back
@@ -321,16 +325,16 @@ function DealsPageContent() {
 
             <button
               onClick={() => setDrawerOpen(true)}
-              className="btn btn-secondary"
               style={{
                 display: 'inline-flex',
                 alignItems: 'center',
                 gap: '8px',
-                fontSize: '0.82rem',
-                padding: '8px 14px',
-                border: '1px solid rgba(16, 185, 129, 0.4)',
-                background: 'rgba(16, 185, 129, 0.1)',
-                color: '#34d399',
+                fontSize: '13px',
+                padding: '7px 14px',
+                border: '1px solid #a7f3d0',
+                background: '#ecfdf5',
+                color: '#065f46',
+                borderRadius: '8px',
                 fontWeight: 700,
                 cursor: 'pointer',
               }}
@@ -339,27 +343,55 @@ function DealsPageContent() {
               <span>Drawer</span>
             </button>
 
+            <div
+              style={{
+                width: '40px',
+                height: '40px',
+                borderRadius: '10px',
+                background: '#ffffff',
+                border: '1.5px solid #2563eb',
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+                flexShrink: 0,
+              }}
+            >
+              <Layers size={20} color="#2563eb" />
+            </div>
+
             <div>
-              <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-                <h1 style={{ fontSize: '1.25rem', fontWeight: 800, letterSpacing: '-0.02em', margin: 0, color: '#ffffff' }}>
+              <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap' }}>
+                <h1 style={{ fontSize: '18px', fontWeight: 800, letterSpacing: '-0.01em', margin: 0, color: '#0f172a' }}>
                   MARKET DEAL
                 </h1>
                 <span
                   style={{
-                    background: 'linear-gradient(135deg, rgba(6, 182, 212, 0.2) 0%, rgba(168, 85, 247, 0.2) 100%)',
-                    color: '#22d3ee',
-                    fontSize: '0.65rem',
-                    fontWeight: 800,
+                    background: '#eff6ff',
+                    color: '#1d4ed8',
+                    fontSize: '11px',
+                    fontWeight: 700,
                     padding: '2px 8px',
-                    borderRadius: '6px',
-                    border: '1px solid rgba(6, 182, 212, 0.3)',
-                    letterSpacing: '0.04em',
+                    borderRadius: '9999px',
+                    border: '1px solid #bfdbfe',
                   }}
                 >
                   BULK &bull; BLOCK &bull; SHORT SELLING
                 </span>
+                <span
+                  style={{
+                    background: '#ecfdf5',
+                    color: '#065f46',
+                    fontSize: '11px',
+                    fontWeight: 700,
+                    padding: '2px 8px',
+                    borderRadius: '9999px',
+                    border: '1px solid #a7f3d0',
+                  }}
+                >
+                  SEBI OFFICIAL DISCLOSURES
+                </span>
               </div>
-              <p style={{ fontSize: '0.78rem', color: 'var(--text-secondary)', margin: '2px 0 0 0' }}>
+              <p style={{ fontSize: '12px', color: '#64748b', margin: '2px 0 0 0' }}>
                 Track who is trading which companies, traded volume, short selling disclosures &amp; date-filtered institutional analytics
               </p>
             </div>
@@ -368,32 +400,47 @@ function DealsPageContent() {
           <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
             <button
               onClick={() => setActiveTab('playbook')}
-              className="btn btn-secondary"
               style={{
-                padding: '8px 14px',
-                fontSize: '0.8rem',
+                padding: '6px 14px',
+                minHeight: '34px',
+                fontSize: '13px',
+                fontWeight: 600,
                 display: 'flex',
                 alignItems: 'center',
                 gap: '6px',
-                background: activeTab === 'playbook' ? 'rgba(16, 185, 129, 0.2)' : 'rgba(255, 255, 255, 0.05)',
-                color: activeTab === 'playbook' ? '#34d399' : '#ffffff',
-                border: activeTab === 'playbook' ? '1px solid #10b981' : '1px solid var(--border-subtle)',
+                borderRadius: '8px',
+                cursor: 'pointer',
+                background: activeTab === 'playbook' ? '#eff6ff' : '#ffffff',
+                color: activeTab === 'playbook' ? '#2563eb' : '#334155',
+                border: activeTab === 'playbook' ? '1px solid #bfdbfe' : '1px solid #e2e8f0',
               }}
               title="View Institutional Trading Playbook & Short Squeeze Tactics"
             >
-              <BookOpen size={14} />
+              <BookOpen size={14} color={activeTab === 'playbook' ? '#2563eb' : '#64748b'} />
               <span>How to Trade Deals</span>
             </button>
 
             <button
               onClick={() => fetchDeals(true)}
               disabled={refreshing}
-              className="btn btn-secondary"
-              style={{ padding: '8px 14px', fontSize: '0.8rem', display: 'flex', alignItems: 'center', gap: '6px' }}
+              style={{
+                padding: '6px 14px',
+                minHeight: '34px',
+                fontSize: '13px',
+                fontWeight: 600,
+                display: 'flex',
+                alignItems: 'center',
+                gap: '6px',
+                borderRadius: '8px',
+                cursor: 'pointer',
+                background: '#ffffff',
+                border: '1px solid #e2e8f0',
+                color: '#334155',
+              }}
               title="Refresh latest deals feed"
             >
-              <RefreshCw size={14} className={refreshing ? 'pulse-indicator' : ''} />
-              {refreshing ? 'Updating...' : 'Refresh Feed'}
+              <RefreshCw size={13} color="#64748b" className={refreshing ? 'pulse-indicator' : ''} />
+              <span>{refreshing ? 'Updating...' : 'Refresh Feed'}</span>
             </button>
           </div>
         </div>
@@ -408,9 +455,9 @@ function DealsPageContent() {
         {/* Playbook Highlight Banner */}
         <div
           style={{
-            background: 'linear-gradient(135deg, rgba(6, 182, 212, 0.12) 0%, rgba(168, 85, 247, 0.12) 100%)',
-            border: '1px solid rgba(6, 182, 212, 0.35)',
-            borderRadius: '14px',
+            background: '#ffffff',
+            border: '1px solid #bfdbfe',
+            borderRadius: '12px',
             padding: '16px 20px',
             marginBottom: '20px',
             display: 'flex',
@@ -418,35 +465,46 @@ function DealsPageContent() {
             justifyContent: 'space-between',
             gap: '16px',
             flexWrap: 'wrap',
+            boxShadow: '0 1px 3px rgba(0, 0, 0, 0.05)',
           }}
         >
           <div style={{ display: 'flex', alignItems: 'center', gap: '14px', minWidth: 0, flex: 1 }}>
             <div
               style={{
-                width: '42px',
-                height: '42px',
-                borderRadius: '12px',
-                background: 'linear-gradient(135deg, #0891b2 0%, #a855f7 100%)',
+                width: '40px',
+                height: '40px',
+                borderRadius: '10px',
+                background: '#eff6ff',
+                border: '1px solid #bfdbfe',
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'center',
-                color: 'white',
-                boxShadow: '0 0 16px rgba(6, 182, 212, 0.4)',
+                color: '#2563eb',
                 flexShrink: 0,
               }}
             >
-              <Lightbulb size={22} />
+              <Lightbulb size={20} />
             </div>
             <div>
               <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap' }}>
-                <span style={{ fontSize: '0.92rem', fontWeight: 800, color: '#ffffff' }}>
+                <span style={{ fontSize: '15px', fontWeight: 800, color: '#0f172a' }}>
                   Institutional Strategy: How to Trade Bulk Deals, Block Windows &amp; Short Squeezes
                 </span>
-                <span className="badge badge-success" style={{ fontSize: '0.62rem' }}>
+                <span
+                  style={{
+                    background: '#ecfdf5',
+                    color: '#065f46',
+                    border: '1px solid #a7f3d0',
+                    padding: '2px 8px',
+                    borderRadius: '9999px',
+                    fontSize: '11px',
+                    fontWeight: 700,
+                  }}
+                >
                   TRADER&apos;S PLAYBOOK
                 </span>
               </div>
-              <p style={{ fontSize: '0.78rem', color: 'var(--text-secondary)', margin: '3px 0 0 0', lineHeight: 1.4 }}>
+              <p style={{ fontSize: '12.5px', color: '#475569', margin: '3px 0 0 0', lineHeight: 1.4 }}>
                 Discover how to exploit <strong>Floor Price Reversals</strong>, track <strong>Short Selling Traps &amp; Squeezes</strong>, and filter out HFT prop churn.
               </p>
             </div>
@@ -455,15 +513,18 @@ function DealsPageContent() {
           <div style={{ display: 'flex', gap: '8px' }}>
             <button
               onClick={() => setActiveTab('playbook')}
-              className="btn btn-primary"
               style={{
-                fontSize: '0.78rem',
-                padding: '8px 16px',
+                fontSize: '13px',
+                padding: '7px 14px',
                 display: 'inline-flex',
                 alignItems: 'center',
                 gap: '6px',
-                background: 'linear-gradient(135deg, #0891b2 0%, #a855f7 100%)',
+                background: '#2563eb',
+                color: '#ffffff',
+                fontWeight: 700,
                 border: 'none',
+                borderRadius: '8px',
+                cursor: 'pointer',
               }}
             >
               <Crosshair size={14} />
@@ -473,8 +534,19 @@ function DealsPageContent() {
               href="https://www.nseindia.com/report-detail/display-bulk-and-block-deals"
               target="_blank"
               rel="noopener noreferrer"
-              className="btn btn-secondary"
-              style={{ fontSize: '0.78rem', padding: '8px 14px', display: 'inline-flex', alignItems: 'center', gap: '6px' }}
+              style={{
+                fontSize: '13px',
+                padding: '7px 14px',
+                display: 'inline-flex',
+                alignItems: 'center',
+                gap: '6px',
+                background: '#ffffff',
+                border: '1px solid #cbd5e1',
+                color: '#0f172a',
+                borderRadius: '8px',
+                fontWeight: 600,
+                textDecoration: 'none',
+              }}
               title="Official NSE Bulk, Block Deals & Short Selling Reports"
             >
               <ExternalLink size={14} />
@@ -496,30 +568,31 @@ function DealsPageContent() {
             {/* Card 1: Bulk Deals Value */}
             <div
               style={{
-                background: 'var(--panel)',
-                border: '1px solid rgba(6, 182, 212, 0.3)',
-                borderRadius: '14px',
-                padding: '16px 18px',
+                background: '#ffffff',
+                border: '1px solid #e2e8f0',
+                borderRadius: '12px',
+                padding: '16px 20px',
                 display: 'flex',
                 flexDirection: 'column',
                 justifyContent: 'space-between',
+                boxShadow: '0 1px 3px rgba(0, 0, 0, 0.05)',
               }}
             >
-              <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', color: '#22d3ee' }}>
-                <span style={{ fontSize: '0.72rem', fontWeight: 800, textTransform: 'uppercase', letterSpacing: '0.04em' }}>
+              <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', color: '#2563eb' }}>
+                <span style={{ fontSize: '11px', fontWeight: 800, textTransform: 'uppercase', letterSpacing: '0.04em' }}>
                   BULK DEALS (SEBI &ge;0.5%)
                 </span>
                 <Layers size={16} />
               </div>
               <div style={{ margin: '8px 0 2px 0' }}>
-                <div style={{ fontSize: '1.5rem', fontWeight: 900, color: '#ffffff' }}>
+                <div style={{ fontSize: '24px', fontWeight: 900, color: '#0f172a' }}>
                   ₹{(summary?.total_bulk_deal_value_cr ?? 0).toLocaleString('en-IN', { maximumFractionDigits: 1 })} Cr
                 </div>
-                <div style={{ fontSize: '0.72rem', color: 'var(--text-muted)' }}>
+                <div style={{ fontSize: '12px', color: '#64748b' }}>
                   {summary?.bulk_deals_count ?? 0} Open-Market Transactions
                 </div>
               </div>
-              <div style={{ fontSize: '0.68rem', color: '#22d3ee', fontWeight: 600 }}>
+              <div style={{ fontSize: '11px', color: '#2563eb', fontWeight: 600, background: '#eff6ff', padding: '3px 8px', borderRadius: '4px', width: 'fit-content' }}>
                 Normal exchange trading hours
               </div>
             </div>
@@ -527,30 +600,31 @@ function DealsPageContent() {
             {/* Card 2: Block Deals Value */}
             <div
               style={{
-                background: 'var(--panel)',
-                border: '1px solid rgba(168, 85, 247, 0.3)',
-                borderRadius: '14px',
-                padding: '16px 18px',
+                background: '#ffffff',
+                border: '1px solid #e2e8f0',
+                borderRadius: '12px',
+                padding: '16px 20px',
                 display: 'flex',
                 flexDirection: 'column',
                 justifyContent: 'space-between',
+                boxShadow: '0 1px 3px rgba(0, 0, 0, 0.05)',
               }}
             >
-              <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', color: '#c084fc' }}>
-                <span style={{ fontSize: '0.72rem', fontWeight: 800, textTransform: 'uppercase', letterSpacing: '0.04em' }}>
+              <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', color: '#7c3aed' }}>
+                <span style={{ fontSize: '11px', fontWeight: 800, textTransform: 'uppercase', letterSpacing: '0.04em' }}>
                   BLOCK DEALS (&ge;₹10 CR)
                 </span>
                 <Boxes size={16} />
               </div>
               <div style={{ margin: '8px 0 2px 0' }}>
-                <div style={{ fontSize: '1.5rem', fontWeight: 900, color: '#ffffff' }}>
+                <div style={{ fontSize: '24px', fontWeight: 900, color: '#0f172a' }}>
                   ₹{(summary?.total_block_deal_value_cr ?? 0).toLocaleString('en-IN', { maximumFractionDigits: 1 })} Cr
                 </div>
-                <div style={{ fontSize: '0.72rem', color: 'var(--text-muted)' }}>
+                <div style={{ fontSize: '12px', color: '#64748b' }}>
                   {summary?.block_deals_count ?? 0} Dedicated Window Deals
                 </div>
               </div>
-              <div style={{ fontSize: '0.68rem', color: '#c084fc', fontWeight: 600 }}>
+              <div style={{ fontSize: '11px', color: '#7c3aed', fontWeight: 600, background: '#f5f3ff', padding: '3px 8px', borderRadius: '4px', width: 'fit-content' }}>
                 Concealed order book matching
               </div>
             </div>
@@ -558,30 +632,31 @@ function DealsPageContent() {
             {/* Card 3: Short Selling Disclosures Value */}
             <div
               style={{
-                background: 'var(--panel)',
-                border: '1px solid rgba(236, 72, 153, 0.3)',
-                borderRadius: '14px',
-                padding: '16px 18px',
+                background: '#ffffff',
+                border: '1px solid #e2e8f0',
+                borderRadius: '12px',
+                padding: '16px 20px',
                 display: 'flex',
                 flexDirection: 'column',
                 justifyContent: 'space-between',
+                boxShadow: '0 1px 3px rgba(0, 0, 0, 0.05)',
               }}
             >
-              <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', color: '#f472b6' }}>
-                <span style={{ fontSize: '0.72rem', fontWeight: 800, textTransform: 'uppercase', letterSpacing: '0.04em' }}>
+              <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', color: '#db2777' }}>
+                <span style={{ fontSize: '11px', fontWeight: 800, textTransform: 'uppercase', letterSpacing: '0.04em' }}>
                   SHORT SELLING DISCLOSURES
                 </span>
                 <ArrowDownRight size={16} />
               </div>
               <div style={{ margin: '8px 0 2px 0' }}>
-                <div style={{ fontSize: '1.5rem', fontWeight: 900, color: '#ffffff' }}>
+                <div style={{ fontSize: '24px', fontWeight: 900, color: '#0f172a' }}>
                   ₹{(summary?.total_short_selling_value_cr ?? 0).toLocaleString('en-IN', { maximumFractionDigits: 1 })} Cr
                 </div>
-                <div style={{ fontSize: '0.72rem', color: 'var(--text-muted)' }}>
+                <div style={{ fontSize: '12px', color: '#64748b' }}>
                   {summary?.short_selling_count ?? 0} Institutional Short Positions
                 </div>
               </div>
-              <div style={{ fontSize: '0.68rem', color: '#f472b6', fontWeight: 600 }}>
+              <div style={{ fontSize: '11px', color: '#db2777', fontWeight: 600, background: '#fdf2f8', padding: '3px 8px', borderRadius: '4px', width: 'fit-content' }}>
                 SEBI daily mandated institutional reporting
               </div>
             </div>
@@ -589,35 +664,46 @@ function DealsPageContent() {
             {/* Card 4: Institutional Bias & Net Buy/Sell */}
             <div
               style={{
-                background: 'var(--panel)',
-                border: '1px solid rgba(168, 85, 247, 0.3)',
-                borderRadius: '14px',
-                padding: '16px 18px',
+                background: '#ffffff',
+                border: '1px solid #e2e8f0',
+                borderRadius: '12px',
+                padding: '16px 20px',
                 display: 'flex',
                 flexDirection: 'column',
                 justifyContent: 'space-between',
+                boxShadow: '0 1px 3px rgba(0, 0, 0, 0.05)',
               }}
             >
-              <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', color: '#34d399' }}>
-                <span style={{ fontSize: '0.72rem', fontWeight: 800, textTransform: 'uppercase', letterSpacing: '0.04em' }}>
+              <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', color: '#16a34a' }}>
+                <span style={{ fontSize: '11px', fontWeight: 800, textTransform: 'uppercase', letterSpacing: '0.04em' }}>
                   NET INSTITUTIONAL BIAS
                 </span>
                 <TrendingUp size={16} />
               </div>
               <div style={{ margin: '8px 0 2px 0' }}>
                 <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-                  <span style={{ fontSize: '1.5rem', fontWeight: 900, color: (summary?.net_institutional_bias || 'BULLISH') === 'BULLISH' ? '#34d399' : '#f87171' }}>
+                  <span style={{ fontSize: '24px', fontWeight: 900, color: (summary?.net_institutional_bias || 'BULLISH') === 'BULLISH' ? '#16a34a' : '#dc2626' }}>
                     {summary?.net_institutional_bias || 'BULLISH'}
                   </span>
-                  <span className={`badge ${(summary?.net_institutional_bias || 'BULLISH') === 'BULLISH' ? 'badge-success' : 'badge-danger'}`} style={{ fontSize: '0.60rem' }}>
+                  <span
+                    style={{
+                      fontSize: '11px',
+                      fontWeight: 800,
+                      padding: '2px 8px',
+                      borderRadius: '4px',
+                      background: (summary?.net_institutional_bias || 'BULLISH') === 'BULLISH' ? '#ecfdf5' : '#fef2f2',
+                      color: (summary?.net_institutional_bias || 'BULLISH') === 'BULLISH' ? '#16a34a' : '#dc2626',
+                      border: `1px solid ${(summary?.net_institutional_bias || 'BULLISH') === 'BULLISH' ? '#a7f3d0' : '#fecaca'}`,
+                    }}
+                  >
                     ACCUMULATION
                   </span>
                 </div>
-                <div style={{ fontSize: '0.72rem', color: 'var(--text-muted)' }}>
-                  Buy: <strong style={{ color: '#34d399' }}>₹{(summary?.total_buy_value_cr ?? 0).toFixed(0)} Cr</strong> &bull; Sell: <strong style={{ color: '#f87171' }}>₹{(summary?.total_sell_value_cr ?? 0).toFixed(0)} Cr</strong>
+                <div style={{ fontSize: '12px', color: '#64748b' }}>
+                  Buy: <strong style={{ color: '#16a34a' }}>₹{(summary?.total_buy_value_cr ?? 0).toFixed(0)} Cr</strong> &bull; Sell: <strong style={{ color: '#dc2626' }}>₹{(summary?.total_sell_value_cr ?? 0).toFixed(0)} Cr</strong>
                 </div>
               </div>
-              <div style={{ fontSize: '0.68rem', color: 'var(--text-muted)' }}>
+              <div style={{ fontSize: '11px', color: '#475569', fontWeight: 600 }}>
                 {((summary?.total_buy_value_cr ?? 0) / Math.max(summary?.total_sell_value_cr ?? 1, 1)).toFixed(2)}x Absorption
               </div>
             </div>
@@ -630,23 +716,24 @@ function DealsPageContent() {
             display: 'flex',
             alignItems: 'center',
             gap: '8px',
-            borderBottom: '1px solid var(--border-subtle)',
             marginBottom: '16px',
             overflowX: 'auto',
+            background: '#ffffff',
+            padding: '6px',
+            borderRadius: '10px',
+            border: '1px solid #e2e8f0',
           }}
         >
           <button
             onClick={() => setActiveTab('all')}
             style={{
-              padding: '10px 16px',
-              fontSize: '0.84rem',
-              fontWeight: activeTab === 'all' ? 800 : 500,
-              color: activeTab === 'all' ? '#38bdf8' : 'var(--text-secondary)',
-              borderBottom: activeTab === 'all' ? '2px solid #38bdf8' : '2px solid transparent',
-              background: 'transparent',
-              borderTop: 'none',
-              borderLeft: 'none',
-              borderRight: 'none',
+              padding: '8px 16px',
+              fontSize: '13px',
+              fontWeight: activeTab === 'all' ? 700 : 600,
+              color: activeTab === 'all' ? '#ffffff' : '#64748b',
+              background: activeTab === 'all' ? '#2563eb' : 'transparent',
+              border: 'none',
+              borderRadius: '7px',
               cursor: 'pointer',
               display: 'flex',
               alignItems: 'center',
@@ -655,7 +742,16 @@ function DealsPageContent() {
             }}
           >
             <span>All Deals &amp; Disclosures</span>
-            <span className="badge badge-primary" style={{ fontSize: '0.62rem' }}>
+            <span
+              style={{
+                fontSize: '11px',
+                fontWeight: 800,
+                padding: '1px 6px',
+                borderRadius: '9999px',
+                background: activeTab === 'all' ? 'rgba(255, 255, 255, 0.25)' : '#f1f5f9',
+                color: activeTab === 'all' ? '#ffffff' : '#475569',
+              }}
+            >
               {dealsData?.items.length || 0}
             </span>
           </button>
@@ -663,15 +759,13 @@ function DealsPageContent() {
           <button
             onClick={() => setActiveTab('bulk')}
             style={{
-              padding: '10px 16px',
-              fontSize: '0.84rem',
-              fontWeight: activeTab === 'bulk' ? 800 : 500,
-              color: activeTab === 'bulk' ? '#06b6d4' : 'var(--text-secondary)',
-              borderBottom: activeTab === 'bulk' ? '2px solid #06b6d4' : '2px solid transparent',
-              background: 'transparent',
-              borderTop: 'none',
-              borderLeft: 'none',
-              borderRight: 'none',
+              padding: '8px 16px',
+              fontSize: '13px',
+              fontWeight: activeTab === 'bulk' ? 700 : 600,
+              color: activeTab === 'bulk' ? '#ffffff' : '#64748b',
+              background: activeTab === 'bulk' ? '#2563eb' : 'transparent',
+              border: 'none',
+              borderRadius: '7px',
               cursor: 'pointer',
               display: 'flex',
               alignItems: 'center',
@@ -681,7 +775,16 @@ function DealsPageContent() {
           >
             <Layers size={14} />
             <span>Bulk Deals (SEBI &ge;0.5%)</span>
-            <span className="badge" style={{ background: 'rgba(6, 182, 212, 0.2)', color: '#22d3ee', fontSize: '0.62rem' }}>
+            <span
+              style={{
+                fontSize: '11px',
+                fontWeight: 800,
+                padding: '1px 6px',
+                borderRadius: '9999px',
+                background: activeTab === 'bulk' ? 'rgba(255, 255, 255, 0.25)' : '#eff6ff',
+                color: activeTab === 'bulk' ? '#ffffff' : '#2563eb',
+              }}
+            >
               {dealsData?.items.filter((d) => d.deal_type === 'BULK').length || 0}
             </span>
           </button>
@@ -689,15 +792,13 @@ function DealsPageContent() {
           <button
             onClick={() => setActiveTab('block')}
             style={{
-              padding: '10px 16px',
-              fontSize: '0.84rem',
-              fontWeight: activeTab === 'block' ? 800 : 500,
-              color: activeTab === 'block' ? '#a855f7' : 'var(--text-secondary)',
-              borderBottom: activeTab === 'block' ? '2px solid #a855f7' : '2px solid transparent',
-              background: 'transparent',
-              borderTop: 'none',
-              borderLeft: 'none',
-              borderRight: 'none',
+              padding: '8px 16px',
+              fontSize: '13px',
+              fontWeight: activeTab === 'block' ? 700 : 600,
+              color: activeTab === 'block' ? '#ffffff' : '#64748b',
+              background: activeTab === 'block' ? '#2563eb' : 'transparent',
+              border: 'none',
+              borderRadius: '7px',
               cursor: 'pointer',
               display: 'flex',
               alignItems: 'center',
@@ -707,7 +808,16 @@ function DealsPageContent() {
           >
             <Boxes size={14} />
             <span>Block Deals (&ge;₹10 Cr Window)</span>
-            <span className="badge" style={{ background: 'rgba(168, 85, 247, 0.2)', color: '#c084fc', fontSize: '0.62rem' }}>
+            <span
+              style={{
+                fontSize: '11px',
+                fontWeight: 800,
+                padding: '1px 6px',
+                borderRadius: '9999px',
+                background: activeTab === 'block' ? 'rgba(255, 255, 255, 0.25)' : '#f5f3ff',
+                color: activeTab === 'block' ? '#ffffff' : '#7c3aed',
+              }}
+            >
               {dealsData?.items.filter((d) => d.deal_type === 'BLOCK').length || 0}
             </span>
           </button>
@@ -715,15 +825,13 @@ function DealsPageContent() {
           <button
             onClick={() => setActiveTab('short')}
             style={{
-              padding: '10px 16px',
-              fontSize: '0.84rem',
-              fontWeight: activeTab === 'short' ? 800 : 500,
-              color: activeTab === 'short' ? '#f472b6' : 'var(--text-secondary)',
-              borderBottom: activeTab === 'short' ? '2px solid #f472b6' : '2px solid transparent',
-              background: 'transparent',
-              borderTop: 'none',
-              borderLeft: 'none',
-              borderRight: 'none',
+              padding: '8px 16px',
+              fontSize: '13px',
+              fontWeight: activeTab === 'short' ? 700 : 600,
+              color: activeTab === 'short' ? '#ffffff' : '#64748b',
+              background: activeTab === 'short' ? '#2563eb' : 'transparent',
+              border: 'none',
+              borderRadius: '7px',
               cursor: 'pointer',
               display: 'flex',
               alignItems: 'center',
@@ -733,7 +841,16 @@ function DealsPageContent() {
           >
             <ArrowDownRight size={14} />
             <span>Short Selling Data</span>
-            <span className="badge" style={{ background: 'rgba(236, 72, 153, 0.2)', color: '#f472b6', fontSize: '0.62rem' }}>
+            <span
+              style={{
+                fontSize: '11px',
+                fontWeight: 800,
+                padding: '1px 6px',
+                borderRadius: '9999px',
+                background: activeTab === 'short' ? 'rgba(255, 255, 255, 0.25)' : '#fdf2f8',
+                color: activeTab === 'short' ? '#ffffff' : '#db2777',
+              }}
+            >
               {dealsData?.items.filter((d) => d.deal_type === 'SHORT_SELLING').length || 0}
             </span>
           </button>
@@ -741,15 +858,13 @@ function DealsPageContent() {
           <button
             onClick={() => setActiveTab('playbook')}
             style={{
-              padding: '10px 16px',
-              fontSize: '0.84rem',
-              fontWeight: activeTab === 'playbook' ? 800 : 500,
-              color: activeTab === 'playbook' ? '#34d399' : 'var(--text-secondary)',
-              borderBottom: activeTab === 'playbook' ? '2px solid #34d399' : '2px solid transparent',
-              background: 'transparent',
-              borderTop: 'none',
-              borderLeft: 'none',
-              borderRight: 'none',
+              padding: '8px 16px',
+              fontSize: '13px',
+              fontWeight: activeTab === 'playbook' ? 700 : 600,
+              color: activeTab === 'playbook' ? '#ffffff' : '#64748b',
+              background: activeTab === 'playbook' ? '#2563eb' : 'transparent',
+              border: 'none',
+              borderRadius: '7px',
               cursor: 'pointer',
               display: 'flex',
               alignItems: 'center',
@@ -759,7 +874,16 @@ function DealsPageContent() {
           >
             <BookOpen size={14} />
             <span>Trader&apos;s Playbook</span>
-            <span className="badge badge-success" style={{ fontSize: '0.62rem' }}>
+            <span
+              style={{
+                fontSize: '11px',
+                fontWeight: 800,
+                padding: '1px 6px',
+                borderRadius: '9999px',
+                background: activeTab === 'playbook' ? 'rgba(255, 255, 255, 0.25)' : '#ecfdf5',
+                color: activeTab === 'playbook' ? '#ffffff' : '#16a34a',
+              }}
+            >
               5 STRATEGIES
             </span>
           </button>
@@ -768,8 +892,8 @@ function DealsPageContent() {
         {/* DATE FILTERING SYSTEM (1D, 1W, 1M, 3M, 6M, 1Y, 'Custom', and 'Clear') */}
         <div
           style={{
-            background: 'var(--panel)',
-            border: '1px solid rgba(56, 189, 248, 0.2)',
+            background: '#ffffff',
+            border: '1px solid #e2e8f0',
             borderRadius: '12px',
             padding: '12px 18px',
             marginBottom: '16px',
@@ -778,121 +902,33 @@ function DealsPageContent() {
             justifyContent: 'space-between',
             gap: '12px',
             flexWrap: 'wrap',
+            boxShadow: '0 1px 3px rgba(0, 0, 0, 0.05)',
           }}
         >
           <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap' }}>
-            <span style={{ fontSize: '0.74rem', fontWeight: 800, color: '#38bdf8', textTransform: 'uppercase', display: 'flex', alignItems: 'center', gap: '5px' }}>
-              <Calendar size={14} />
+            <span style={{ fontSize: '12px', fontWeight: 800, color: '#0f172a', textTransform: 'uppercase', display: 'flex', alignItems: 'center', gap: '5px' }}>
+              <Calendar size={14} color="#2563eb" />
               Date Filter:
             </span>
 
-            {/* 1D */}
-            <button
-              onClick={() => { setDateFilter('1D'); setShowCustomInputs(false); }}
-              style={{
-                padding: '5px 12px',
-                borderRadius: '6px',
-                fontSize: '0.74rem',
-                fontWeight: 700,
-                cursor: 'pointer',
-                border: dateFilter === '1D' ? '1px solid #38bdf8' : '1px solid var(--border-subtle)',
-                background: dateFilter === '1D' ? 'rgba(56, 189, 248, 0.25)' : 'rgba(255, 255, 255, 0.04)',
-                color: dateFilter === '1D' ? '#38bdf8' : 'var(--text-secondary)',
-              }}
-              title="Filter entries within the last 1 day"
-            >
-              1D
-            </button>
-
-            {/* 1W */}
-            <button
-              onClick={() => { setDateFilter('1W'); setShowCustomInputs(false); }}
-              style={{
-                padding: '5px 12px',
-                borderRadius: '6px',
-                fontSize: '0.74rem',
-                fontWeight: 700,
-                cursor: 'pointer',
-                border: dateFilter === '1W' ? '1px solid #38bdf8' : '1px solid var(--border-subtle)',
-                background: dateFilter === '1W' ? 'rgba(56, 189, 248, 0.25)' : 'rgba(255, 255, 255, 0.04)',
-                color: dateFilter === '1W' ? '#38bdf8' : 'var(--text-secondary)',
-              }}
-              title="Filter entries within the last 1 week (7 days)"
-            >
-              1W
-            </button>
-
-            {/* 1M */}
-            <button
-              onClick={() => { setDateFilter('1M'); setShowCustomInputs(false); }}
-              style={{
-                padding: '5px 12px',
-                borderRadius: '6px',
-                fontSize: '0.74rem',
-                fontWeight: 700,
-                cursor: 'pointer',
-                border: dateFilter === '1M' ? '1px solid #38bdf8' : '1px solid var(--border-subtle)',
-                background: dateFilter === '1M' ? 'rgba(56, 189, 248, 0.25)' : 'rgba(255, 255, 255, 0.04)',
-                color: dateFilter === '1M' ? '#38bdf8' : 'var(--text-secondary)',
-              }}
-              title="Filter entries within the last 1 month (30 days)"
-            >
-              1M
-            </button>
-
-            {/* 3M */}
-            <button
-              onClick={() => { setDateFilter('3M'); setShowCustomInputs(false); }}
-              style={{
-                padding: '5px 12px',
-                borderRadius: '6px',
-                fontSize: '0.74rem',
-                fontWeight: 700,
-                cursor: 'pointer',
-                border: dateFilter === '3M' ? '1px solid #38bdf8' : '1px solid var(--border-subtle)',
-                background: dateFilter === '3M' ? 'rgba(56, 189, 248, 0.25)' : 'rgba(255, 255, 255, 0.04)',
-                color: dateFilter === '3M' ? '#38bdf8' : 'var(--text-secondary)',
-              }}
-              title="Filter entries within the last 3 months (90 days)"
-            >
-              3M
-            </button>
-
-            {/* 6M */}
-            <button
-              onClick={() => { setDateFilter('6M'); setShowCustomInputs(false); }}
-              style={{
-                padding: '5px 12px',
-                borderRadius: '6px',
-                fontSize: '0.74rem',
-                fontWeight: 700,
-                cursor: 'pointer',
-                border: dateFilter === '6M' ? '1px solid #38bdf8' : '1px solid var(--border-subtle)',
-                background: dateFilter === '6M' ? 'rgba(56, 189, 248, 0.25)' : 'rgba(255, 255, 255, 0.04)',
-                color: dateFilter === '6M' ? '#38bdf8' : 'var(--text-secondary)',
-              }}
-              title="Filter entries within the last 6 months (180 days)"
-            >
-              6M
-            </button>
-
-            {/* 1Y */}
-            <button
-              onClick={() => { setDateFilter('1Y'); setShowCustomInputs(false); }}
-              style={{
-                padding: '5px 12px',
-                borderRadius: '6px',
-                fontSize: '0.74rem',
-                fontWeight: 700,
-                cursor: 'pointer',
-                border: dateFilter === '1Y' ? '1px solid #38bdf8' : '1px solid var(--border-subtle)',
-                background: dateFilter === '1Y' ? 'rgba(56, 189, 248, 0.25)' : 'rgba(255, 255, 255, 0.04)',
-                color: dateFilter === '1Y' ? '#38bdf8' : 'var(--text-secondary)',
-              }}
-              title="Filter entries within the last 1 year (365 days)"
-            >
-              1Y
-            </button>
+            {(['1D', '1W', '1M', '3M', '6M', '1Y'] as const).map((opt) => (
+              <button
+                key={opt}
+                onClick={() => { setDateFilter(opt); setShowCustomInputs(false); }}
+                style={{
+                  padding: '5px 12px',
+                  borderRadius: '6px',
+                  fontSize: '12px',
+                  fontWeight: 700,
+                  cursor: 'pointer',
+                  border: dateFilter === opt ? '1px solid #2563eb' : '1px solid #e2e8f0',
+                  background: dateFilter === opt ? '#2563eb' : '#f8fafc',
+                  color: dateFilter === opt ? '#ffffff' : '#475569',
+                }}
+              >
+                {opt}
+              </button>
+            ))}
 
             {/* 'Custom' */}
             <button
@@ -903,12 +939,12 @@ function DealsPageContent() {
               style={{
                 padding: '5px 12px',
                 borderRadius: '6px',
-                fontSize: '0.74rem',
+                fontSize: '12px',
                 fontWeight: 700,
                 cursor: 'pointer',
-                border: dateFilter === 'CUSTOM' ? '1px solid #a855f7' : '1px solid var(--border-subtle)',
-                background: dateFilter === 'CUSTOM' ? 'rgba(168, 85, 247, 0.25)' : 'rgba(255, 255, 255, 0.04)',
-                color: dateFilter === 'CUSTOM' ? '#c084fc' : 'var(--text-secondary)',
+                border: dateFilter === 'CUSTOM' ? '1px solid #7c3aed' : '1px solid #e2e8f0',
+                background: dateFilter === 'CUSTOM' ? '#7c3aed' : '#f8fafc',
+                color: dateFilter === 'CUSTOM' ? '#ffffff' : '#475569',
               }}
               title="Pick a custom start and end date range"
             >
@@ -924,12 +960,12 @@ function DealsPageContent() {
               style={{
                 padding: '5px 12px',
                 borderRadius: '6px',
-                fontSize: '0.74rem',
+                fontSize: '12px',
                 fontWeight: 700,
                 cursor: 'pointer',
-                border: '1px solid rgba(239, 68, 68, 0.35)',
-                background: 'rgba(239, 68, 68, 0.1)',
-                color: '#f87171',
+                border: '1px solid #fecaca',
+                background: '#fef2f2',
+                color: '#dc2626',
                 display: 'inline-flex',
                 alignItems: 'center',
                 gap: '4px',
@@ -941,9 +977,9 @@ function DealsPageContent() {
             </button>
           </div>
 
-          <div style={{ fontSize: '0.72rem', color: 'var(--text-muted)', display: 'flex', alignItems: 'center', gap: '6px' }}>
-            <Clock size={13} color="#10b981" />
-            <span>Organized chronologically: <strong>Most recent entries on top</strong></span>
+          <div style={{ fontSize: '12px', color: '#64748b', display: 'flex', alignItems: 'center', gap: '6px' }}>
+            <Clock size={13} color="#16a34a" />
+            <span>Organized chronologically: <strong style={{ color: '#0f172a' }}>Most recent entries on top</strong></span>
           </div>
         </div>
 
@@ -951,8 +987,8 @@ function DealsPageContent() {
         {showCustomInputs && dateFilter === 'CUSTOM' && (
           <div
             style={{
-              background: 'rgba(168, 85, 247, 0.08)',
-              border: '1px solid rgba(168, 85, 247, 0.3)',
+              background: '#f8fafc',
+              border: '1px solid #e2e8f0',
               borderRadius: '10px',
               padding: '12px 18px',
               marginBottom: '16px',
@@ -963,7 +999,7 @@ function DealsPageContent() {
             }}
           >
             <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-              <span style={{ fontSize: '0.75rem', color: '#c084fc', fontWeight: 700 }}>From Date:</span>
+              <span style={{ fontSize: '12px', color: '#0f172a', fontWeight: 700 }}>From Date:</span>
               <input
                 type="date"
                 value={customStartDate}
@@ -971,17 +1007,17 @@ function DealsPageContent() {
                 style={{
                   padding: '6px 10px',
                   borderRadius: '6px',
-                  background: 'rgba(15, 23, 42, 0.8)',
-                  border: '1px solid rgba(168, 85, 247, 0.4)',
-                  color: '#ffffff',
-                  fontSize: '0.75rem',
+                  background: '#ffffff',
+                  border: '1px solid #cbd5e1',
+                  color: '#0f172a',
+                  fontSize: '12px',
                   outline: 'none',
                 }}
               />
             </div>
 
             <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-              <span style={{ fontSize: '0.75rem', color: '#c084fc', fontWeight: 700 }}>To Date:</span>
+              <span style={{ fontSize: '12px', color: '#0f172a', fontWeight: 700 }}>To Date:</span>
               <input
                 type="date"
                 value={customEndDate}
@@ -989,16 +1025,16 @@ function DealsPageContent() {
                 style={{
                   padding: '6px 10px',
                   borderRadius: '6px',
-                  background: 'rgba(15, 23, 42, 0.8)',
-                  border: '1px solid rgba(168, 85, 247, 0.4)',
-                  color: '#ffffff',
-                  fontSize: '0.75rem',
+                  background: '#ffffff',
+                  border: '1px solid #cbd5e1',
+                  color: '#0f172a',
+                  fontSize: '12px',
                   outline: 'none',
                 }}
               />
             </div>
 
-            <span style={{ fontSize: '0.72rem', color: 'var(--text-muted)' }}>
+            <span style={{ fontSize: '12px', color: '#64748b' }}>
               Filtering between {customStartDate} and {customEndDate}
             </span>
           </div>
@@ -1008,10 +1044,10 @@ function DealsPageContent() {
         {activeTab === 'playbook' ? (
           <div>
             <div style={{ marginBottom: '24px' }}>
-              <h2 style={{ fontSize: '1.25rem', fontWeight: 800, color: '#ffffff', letterSpacing: '-0.02em', margin: 0 }}>
+              <h2 style={{ fontSize: '18px', fontWeight: 800, color: '#0f172a', letterSpacing: '-0.01em', margin: 0 }}>
                 INSTITUTIONAL TRADER&apos;S PLAYBOOK: HOW TO TRADE MARKET DEALS &amp; SHORT SELLING
               </h2>
-              <p style={{ fontSize: '0.82rem', color: 'var(--text-secondary)', marginTop: '4px' }}>
+              <p style={{ fontSize: '13px', color: '#64748b', marginTop: '4px' }}>
                 A step-by-step masterclass on decoding institutional footprints, identifying floor prices, exploiting short squeezes, and protecting trading capital.
               </p>
             </div>
@@ -1019,48 +1055,49 @@ function DealsPageContent() {
             {/* SEBI Technical Distinction Box */}
             <div
               style={{
-                background: 'rgba(15, 23, 42, 0.7)',
-                border: '1px solid var(--border-subtle)',
-                borderRadius: '14px',
+                background: '#ffffff',
+                border: '1px solid #e2e8f0',
+                borderRadius: '12px',
                 padding: '20px',
-                marginBottom: '28px',
+                marginBottom: '24px',
+                boxShadow: '0 1px 3px rgba(0, 0, 0, 0.05)',
               }}
             >
-              <h3 style={{ fontSize: '0.95rem', fontWeight: 800, color: '#38bdf8', margin: '0 0 12px 0', display: 'flex', alignItems: 'center', gap: '8px' }}>
-                <HelpCircle size={18} />
+              <h3 style={{ fontSize: '15px', fontWeight: 800, color: '#0f172a', margin: '0 0 14px 0', display: 'flex', alignItems: 'center', gap: '8px' }}>
+                <HelpCircle size={18} color="#2563eb" />
                 Market Deals Architecture: Bulk Deals, Block Windows &amp; Short Selling
               </h3>
               <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: '16px' }}>
-                <div style={{ background: 'rgba(6, 182, 212, 0.06)', border: '1px solid rgba(6, 182, 212, 0.25)', borderRadius: '10px', padding: '14px' }}>
+                <div style={{ background: '#f8fafc', border: '1px solid #e2e8f0', borderRadius: '10px', padding: '14px' }}>
                   <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '6px' }}>
-                    <Layers size={16} color="#06b6d4" />
-                    <strong style={{ color: '#22d3ee', fontSize: '0.85rem' }}>BULK DEALS (SEBI LODR)</strong>
+                    <Layers size={16} color="#2563eb" />
+                    <strong style={{ color: '#0f172a', fontSize: '13px' }}>BULK DEALS (SEBI LODR)</strong>
                   </div>
-                  <ul style={{ margin: 0, paddingLeft: '18px', fontSize: '0.76rem', color: 'var(--text-secondary)', lineHeight: 1.55 }}>
+                  <ul style={{ margin: 0, paddingLeft: '18px', fontSize: '12px', color: '#475569', lineHeight: 1.55 }}>
                     <li><strong>Threshold:</strong> Single or aggregate trade &ge; <strong>0.5% of total listed equity shares</strong>.</li>
                     <li><strong>Execution Window:</strong> Traded during <strong>Normal Market Hours (09:15 AM - 03:30 PM)</strong>.</li>
                     <li><strong>Impact:</strong> Consumes regular exchange liquidity, causing immediate intraday volatility.</li>
                   </ul>
                 </div>
 
-                <div style={{ background: 'rgba(168, 85, 247, 0.06)', border: '1px solid rgba(168, 85, 247, 0.25)', borderRadius: '10px', padding: '14px' }}>
+                <div style={{ background: '#f8fafc', border: '1px solid #e2e8f0', borderRadius: '10px', padding: '14px' }}>
                   <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '6px' }}>
-                    <Boxes size={16} color="#a855f7" />
-                    <strong style={{ color: '#c084fc', fontSize: '0.85rem' }}>BLOCK DEALS (DEDICATED WINDOW)</strong>
+                    <Boxes size={16} color="#7c3aed" />
+                    <strong style={{ color: '#0f172a', fontSize: '13px' }}>BLOCK DEALS (DEDICATED WINDOW)</strong>
                   </div>
-                  <ul style={{ margin: 0, paddingLeft: '18px', fontSize: '0.76rem', color: 'var(--text-secondary)', lineHeight: 1.55 }}>
+                  <ul style={{ margin: 0, paddingLeft: '18px', fontSize: '12px', color: '#475569', lineHeight: 1.55 }}>
                     <li><strong>Threshold:</strong> Minimum transaction value of <strong>₹10 Crore</strong>.</li>
                     <li><strong>Execution Window:</strong> <strong>Morning (08:45 - 09:00 AM)</strong> and <strong>Afternoon (02:05 - 02:20 PM)</strong>.</li>
                     <li><strong>Impact:</strong> Matched within &plusmn;1% price band with concealed order book.</li>
                   </ul>
                 </div>
 
-                <div style={{ background: 'rgba(236, 72, 153, 0.06)', border: '1px solid rgba(236, 72, 153, 0.25)', borderRadius: '10px', padding: '14px' }}>
+                <div style={{ background: '#f8fafc', border: '1px solid #e2e8f0', borderRadius: '10px', padding: '14px' }}>
                   <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '6px' }}>
-                    <ArrowDownRight size={16} color="#ec4899" />
-                    <strong style={{ color: '#f472b6', fontSize: '0.85rem' }}>SHORT SELLING (SEBI MANDATE)</strong>
+                    <ArrowDownRight size={16} color="#db2777" />
+                    <strong style={{ color: '#0f172a', fontSize: '13px' }}>SHORT SELLING (SEBI MANDATE)</strong>
                   </div>
-                  <ul style={{ margin: 0, paddingLeft: '18px', fontSize: '0.76rem', color: 'var(--text-secondary)', lineHeight: 1.55 }}>
+                  <ul style={{ margin: 0, paddingLeft: '18px', fontSize: '12px', color: '#475569', lineHeight: 1.55 }}>
                     <li><strong>Threshold:</strong> Daily mandatory reporting of all institutional short sales.</li>
                     <li><strong>Mechanism:</strong> Borrowed shares sold to capture downside or hedge equity portfolios.</li>
                     <li><strong>Squeeze Potential:</strong> If price pushes above short level, forced buy-backs trigger explosive short squeezes.</li>
@@ -1075,48 +1112,49 @@ function DealsPageContent() {
                 <div
                   key={strat.id}
                   style={{
-                    background: 'var(--panel)',
-                    border: `1px solid ${strat.color}40`,
-                    borderRadius: '14px',
+                    background: '#ffffff',
+                    border: '1px solid #e2e8f0',
+                    borderRadius: '12px',
                     padding: '20px',
                     display: 'flex',
                     flexDirection: 'column',
                     justifyContent: 'space-between',
+                    boxShadow: '0 1px 3px rgba(0, 0, 0, 0.05)',
                   }}
                 >
                   <div>
                     <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '8px' }}>
-                      <span style={{ fontSize: '0.72rem', fontWeight: 800, color: strat.color, textTransform: 'uppercase' }}>
+                      <span style={{ fontSize: '11px', fontWeight: 800, color: '#2563eb', textTransform: 'uppercase' }}>
                         Strategy #{i + 1} &bull; {strat.category}
                       </span>
                       <span
                         style={{
-                          fontSize: '0.62rem',
+                          fontSize: '11px',
                           fontWeight: 800,
                           padding: '2px 8px',
                           borderRadius: '6px',
-                          background: `${strat.color}20`,
-                          color: strat.color,
-                          border: `1px solid ${strat.color}40`,
+                          background: '#eff6ff',
+                          color: '#2563eb',
+                          border: '1px solid #bfdbfe',
                         }}
                       >
                         {strat.badge}
                       </span>
                     </div>
 
-                    <h3 style={{ fontSize: '1.05rem', fontWeight: 800, color: '#ffffff', margin: '0 0 10px 0' }}>
+                    <h3 style={{ fontSize: '16px', fontWeight: 800, color: '#0f172a', margin: '0 0 10px 0' }}>
                       {strat.title}
                     </h3>
 
-                    <p style={{ fontSize: '0.80rem', color: 'var(--text-secondary)', lineHeight: 1.5, margin: '0 0 14px 0' }}>
+                    <p style={{ fontSize: '13px', color: '#475569', lineHeight: 1.5, margin: '0 0 14px 0' }}>
                       {strat.summary}
                     </p>
 
-                    <div style={{ background: 'rgba(255, 255, 255, 0.02)', border: '1px solid var(--border-subtle)', borderRadius: '8px', padding: '12px', marginBottom: '14px' }}>
-                      <div style={{ fontSize: '0.72rem', fontWeight: 800, color: '#38bdf8', textTransform: 'uppercase', marginBottom: '6px' }}>
+                    <div style={{ background: '#f8fafc', border: '1px solid #e2e8f0', borderRadius: '8px', padding: '12px', marginBottom: '14px' }}>
+                      <div style={{ fontSize: '11px', fontWeight: 800, color: '#2563eb', textTransform: 'uppercase', marginBottom: '6px' }}>
                         Institutional Rules of Engagement:
                       </div>
-                      <ul style={{ margin: 0, paddingLeft: '16px', fontSize: '0.76rem', color: '#e2e8f0', lineHeight: 1.55 }}>
+                      <ul style={{ margin: 0, paddingLeft: '16px', fontSize: '12px', color: '#334155', lineHeight: 1.55 }}>
                         {strat.rules.map((r, ri) => (
                           <li key={ri} style={{ marginBottom: '4px' }}>{r}</li>
                         ))}
@@ -1124,24 +1162,24 @@ function DealsPageContent() {
                     </div>
 
                     <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '10px', marginBottom: '12px' }}>
-                      <div style={{ background: 'rgba(16, 185, 129, 0.08)', border: '1px solid rgba(16, 185, 129, 0.25)', borderRadius: '8px', padding: '10px' }}>
-                        <div style={{ fontSize: '0.68rem', fontWeight: 800, color: '#34d399', textTransform: 'uppercase' }}>ENTRY SETUP</div>
-                        <div style={{ fontSize: '0.75rem', color: '#ffffff', marginTop: '3px', lineHeight: 1.4 }}>
+                      <div style={{ background: '#ecfdf5', border: '1px solid #a7f3d0', borderRadius: '8px', padding: '10px' }}>
+                        <div style={{ fontSize: '11px', fontWeight: 800, color: '#16a34a', textTransform: 'uppercase' }}>ENTRY SETUP</div>
+                        <div style={{ fontSize: '12px', color: '#065f46', marginTop: '3px', lineHeight: 1.4 }}>
                           {strat.entry_setup}
                         </div>
                       </div>
 
-                      <div style={{ background: 'rgba(239, 68, 68, 0.08)', border: '1px solid rgba(239, 68, 68, 0.25)', borderRadius: '8px', padding: '10px' }}>
-                        <div style={{ fontSize: '0.68rem', fontWeight: 800, color: '#f87171', textTransform: 'uppercase' }}>STOP-LOSS &amp; RISK</div>
-                        <div style={{ fontSize: '0.75rem', color: '#ffffff', marginTop: '3px', lineHeight: 1.4 }}>
+                      <div style={{ background: '#fef2f2', border: '1px solid #fecaca', borderRadius: '8px', padding: '10px' }}>
+                        <div style={{ fontSize: '11px', fontWeight: 800, color: '#dc2626', textTransform: 'uppercase' }}>STOP-LOSS &amp; RISK</div>
+                        <div style={{ fontSize: '12px', color: '#991b1b', marginTop: '3px', lineHeight: 1.4 }}>
                           {strat.stop_loss}
                         </div>
                       </div>
                     </div>
                   </div>
 
-                  <div style={{ borderTop: '1px solid var(--border-subtle)', paddingTop: '12px', marginTop: '8px' }}>
-                    <div style={{ display: 'flex', alignItems: 'center', gap: '6px', fontSize: '0.72rem', color: '#fbbf24' }}>
+                  <div style={{ borderTop: '1px solid #e2e8f0', paddingTop: '12px', marginTop: '8px' }}>
+                    <div style={{ display: 'flex', alignItems: 'center', gap: '6px', fontSize: '12px', color: '#d97706', background: '#fffbeb', padding: '6px 10px', borderRadius: '6px', border: '1px solid #fde68a' }}>
                       <AlertTriangle size={13} style={{ flexShrink: 0 }} />
                       <span><strong>Warning:</strong> {strat.caution}</span>
                     </div>
@@ -1154,53 +1192,33 @@ function DealsPageContent() {
             <div
               style={{
                 marginTop: '32px',
-                background: 'linear-gradient(135deg, rgba(16, 185, 129, 0.1) 0%, rgba(59, 130, 246, 0.1) 100%)',
-                border: '1px solid rgba(16, 185, 129, 0.35)',
-                borderRadius: '14px',
+                background: '#ffffff',
+                border: '1px solid #bfdbfe',
+                borderRadius: '12px',
                 padding: '24px',
+                boxShadow: '0 1px 3px rgba(0, 0, 0, 0.05)',
               }}
             >
-              <h3 style={{ fontSize: '1.05rem', fontWeight: 800, color: '#ffffff', margin: '0 0 14px 0', display: 'flex', alignItems: 'center', gap: '8px' }}>
-                <CheckCircle2 size={20} color="#10b981" />
+              <h3 style={{ fontSize: '16px', fontWeight: 800, color: '#0f172a', margin: '0 0 14px 0', display: 'flex', alignItems: 'center', gap: '8px' }}>
+                <CheckCircle2 size={20} color="#16a34a" />
                 The 6-Step Retail Trader Checklist Before Taking Any Deal Trade
               </h3>
               <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: '14px' }}>
-                <div style={{ background: 'rgba(15, 23, 42, 0.6)', padding: '12px 14px', borderRadius: '8px', border: '1px solid var(--border-subtle)' }}>
-                  <strong style={{ color: '#38bdf8', fontSize: '0.82rem' }}>1. Check Buyer Category</strong>
-                  <p style={{ margin: '4px 0 0 0', fontSize: '0.75rem', color: 'var(--text-secondary)' }}>
-                    Only trade with Long-Only Funds (Mutual Funds, FIIs, Sovereign Wealth). Ignore matched Buy+Sell prop churn.
-                  </p>
-                </div>
-                <div style={{ background: 'rgba(15, 23, 42, 0.6)', padding: '12px 14px', borderRadius: '8px', border: '1px solid var(--border-subtle)' }}>
-                  <strong style={{ color: '#38bdf8', fontSize: '0.82rem' }}>2. Verify Delivery Percentage</strong>
-                  <p style={{ margin: '4px 0 0 0', fontSize: '0.75rem', color: 'var(--text-secondary)' }}>
-                    Confirm that NSE Bhavcopy daily delivery volume is &gt;60%. Intraday volume without delivery is meaningless.
-                  </p>
-                </div>
-                <div style={{ background: 'rgba(15, 23, 42, 0.6)', padding: '12px 14px', borderRadius: '8px', border: '1px solid var(--border-subtle)' }}>
-                  <strong style={{ color: '#38bdf8', fontSize: '0.82rem' }}>3. Mark the Deal Price Pivot</strong>
-                  <p style={{ margin: '4px 0 0 0', fontSize: '0.75rem', color: 'var(--text-secondary)' }}>
-                    Plot the exact Deal Execution Price on your chart. This acts as the institutional support floor or resistance ceiling.
-                  </p>
-                </div>
-                <div style={{ background: 'rgba(15, 23, 42, 0.6)', padding: '12px 14px', borderRadius: '8px', border: '1px solid var(--border-subtle)' }}>
-                  <strong style={{ color: '#38bdf8', fontSize: '0.82rem' }}>4. Wait for Candle Confirmation</strong>
-                  <p style={{ margin: '4px 0 0 0', fontSize: '0.75rem', color: 'var(--text-secondary)' }}>
-                    Never blind-buy on the deal announcement. Wait for a bullish hammer or engulfing candle retesting the deal price.
-                  </p>
-                </div>
-                <div style={{ background: 'rgba(15, 23, 42, 0.6)', padding: '12px 14px', borderRadius: '8px', border: '1px solid var(--border-subtle)' }}>
-                  <strong style={{ color: '#38bdf8', fontSize: '0.82rem' }}>5. Position Size Against Stop-Loss</strong>
-                  <p style={{ margin: '4px 0 0 0', fontSize: '0.75rem', color: 'var(--text-secondary)' }}>
-                    Set your stop-loss strictly 1.5% to 2.5% below the deal price. If institutions cannot defend it, you must exit.
-                  </p>
-                </div>
-                <div style={{ background: 'rgba(15, 23, 42, 0.6)', padding: '12px 14px', borderRadius: '8px', border: '1px solid var(--border-subtle)' }}>
-                  <strong style={{ color: '#38bdf8', fontSize: '0.82rem' }}>6. Target 2R to 3R R:R</strong>
-                  <p style={{ margin: '4px 0 0 0', fontSize: '0.75rem', color: 'var(--text-secondary)' }}>
-                    Trail profits using the 20 EMA on the daily chart as institutional accumulation pushes price into momentum trends.
-                  </p>
-                </div>
+                {[
+                  { num: '1', title: 'Check Buyer Category', desc: 'Only trade with Long-Only Funds (Mutual Funds, FIIs, Sovereign Wealth). Ignore matched Buy+Sell prop churn.' },
+                  { num: '2', title: 'Verify Delivery Percentage', desc: 'Confirm that NSE Bhavcopy daily delivery volume is >60%. Intraday volume without delivery is meaningless.' },
+                  { num: '3', title: 'Mark the Deal Price Pivot', desc: 'Plot the exact Deal Execution Price on your chart. This acts as the institutional support floor or resistance ceiling.' },
+                  { num: '4', title: 'Wait for Candle Confirmation', desc: 'Never blind-buy on the deal announcement. Wait for a bullish hammer or engulfing candle retesting the deal price.' },
+                  { num: '5', title: 'Position Size Against Stop-Loss', desc: 'Set your stop-loss strictly 1.5% to 2.5% below the deal price. If institutions cannot defend it, you must exit.' },
+                  { num: '6', title: 'Target 2R to 3R R:R', desc: 'Trail profits using the 20 EMA on the daily chart as institutional accumulation pushes price into momentum trends.' }
+                ].map((step) => (
+                  <div key={step.num} style={{ background: '#f8fafc', padding: '12px 14px', borderRadius: '8px', border: '1px solid #e2e8f0' }}>
+                    <strong style={{ color: '#0f172a', fontSize: '13px' }}>{step.num}. {step.title}</strong>
+                    <p style={{ margin: '4px 0 0 0', fontSize: '12px', color: '#475569' }}>
+                      {step.desc}
+                    </p>
+                  </div>
+                ))}
               </div>
             </div>
           </div>
@@ -1210,9 +1228,9 @@ function DealsPageContent() {
             {/* Filter Toolbar */}
             <div
               style={{
-                background: 'var(--panel)',
-                border: '1px solid var(--border-subtle)',
-                borderRadius: '14px',
+                background: '#ffffff',
+                border: '1px solid #e2e8f0',
+                borderRadius: '12px',
                 padding: '14px 18px',
                 marginBottom: '16px',
                 display: 'flex',
@@ -1220,11 +1238,12 @@ function DealsPageContent() {
                 justifyContent: 'space-between',
                 gap: '12px',
                 flexWrap: 'wrap',
+                boxShadow: '0 1px 3px rgba(0, 0, 0, 0.05)',
               }}
             >
               {/* Search Bar */}
               <div style={{ position: 'relative', flex: 1, minWidth: '220px' }}>
-                <Search size={15} color="var(--text-muted)" style={{ position: 'absolute', left: '12px', top: '50%', transform: 'translateY(-50%)' }} />
+                <Search size={15} color="#64748b" style={{ position: 'absolute', left: '12px', top: '50%', transform: 'translateY(-50%)' }} />
                 <input
                   type="text"
                   placeholder="Search by symbol, company, investor or date (e.g. Citadel, Zomato, 30-Oct)..."
@@ -1234,10 +1253,10 @@ function DealsPageContent() {
                     width: '100%',
                     padding: '8px 12px 8px 36px',
                     borderRadius: '8px',
-                    background: 'rgba(255, 255, 255, 0.04)',
-                    border: '1px solid var(--border-subtle)',
-                    color: '#ffffff',
-                    fontSize: '0.80rem',
+                    background: '#f8fafc',
+                    border: '1px solid #cbd5e1',
+                    color: '#0f172a',
+                    fontSize: '13px',
                     boxSizing: 'border-box',
                     outline: 'none',
                   }}
@@ -1246,7 +1265,7 @@ function DealsPageContent() {
 
               {/* Action Filter (BUY vs SELL) */}
               <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
-                <span style={{ fontSize: '0.72rem', color: 'var(--text-muted)', fontWeight: 600 }}>Action:</span>
+                <span style={{ fontSize: '12px', color: '#64748b', fontWeight: 600 }}>Action:</span>
                 {(['ALL', 'BUY', 'SELL'] as const).map((act) => (
                   <button
                     key={act}
@@ -1254,16 +1273,16 @@ function DealsPageContent() {
                     style={{
                       padding: '5px 10px',
                       borderRadius: '6px',
-                      fontSize: '0.72rem',
+                      fontSize: '12px',
                       fontWeight: 700,
                       cursor: 'pointer',
-                      border: actionFilter === act ? '1px solid #38bdf8' : '1px solid var(--border-subtle)',
+                      border: actionFilter === act ? '1px solid #2563eb' : '1px solid #e2e8f0',
                       background: actionFilter === act
-                        ? (act === 'BUY' ? 'rgba(16, 185, 129, 0.25)' : act === 'SELL' ? 'rgba(239, 68, 68, 0.25)' : 'rgba(56, 189, 248, 0.25)')
-                        : 'rgba(255, 255, 255, 0.04)',
+                        ? (act === 'BUY' ? '#ecfdf5' : act === 'SELL' ? '#fef2f2' : '#eff6ff')
+                        : '#ffffff',
                       color: actionFilter === act
-                        ? (act === 'BUY' ? '#34d399' : act === 'SELL' ? '#f87171' : '#38bdf8')
-                        : 'var(--text-secondary)',
+                        ? (act === 'BUY' ? '#16a34a' : act === 'SELL' ? '#dc2626' : '#2563eb')
+                        : '#475569',
                     }}
                   >
                     {act === 'BUY' ? '🟢 BUY' : act === 'SELL' ? '🔴 SELL' : 'All'}
@@ -1273,17 +1292,17 @@ function DealsPageContent() {
 
               {/* Category Filter */}
               <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
-                <span style={{ fontSize: '0.72rem', color: 'var(--text-muted)', fontWeight: 600 }}>Investor:</span>
+                <span style={{ fontSize: '12px', color: '#64748b', fontWeight: 600 }}>Investor:</span>
                 <select
                   value={categoryFilter}
                   onChange={(e) => setCategoryFilter(e.target.value)}
                   style={{
                     padding: '6px 10px',
                     borderRadius: '6px',
-                    background: 'rgba(255, 255, 255, 0.05)',
-                    border: '1px solid var(--border-subtle)',
-                    color: '#ffffff',
-                    fontSize: '0.74rem',
+                    background: '#ffffff',
+                    border: '1px solid #cbd5e1',
+                    color: '#0f172a',
+                    fontSize: '12px',
                     outline: 'none',
                     cursor: 'pointer',
                   }}
@@ -1300,17 +1319,17 @@ function DealsPageContent() {
 
               {/* Sort By: Default is strictly Newest Date First */}
               <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
-                <span style={{ fontSize: '0.72rem', color: 'var(--text-muted)', fontWeight: 600 }}>Sort Order:</span>
+                <span style={{ fontSize: '12px', color: '#64748b', fontWeight: 600 }}>Sort Order:</span>
                 <select
                   value={sortBy}
                   onChange={(e) => setSortBy(e.target.value)}
                   style={{
                     padding: '6px 10px',
                     borderRadius: '6px',
-                    background: 'rgba(255, 255, 255, 0.05)',
-                    border: '1px solid rgba(56, 189, 248, 0.4)',
-                    color: '#38bdf8',
-                    fontSize: '0.74rem',
+                    background: '#ffffff',
+                    border: '1px solid #bfdbfe',
+                    color: '#2563eb',
+                    fontSize: '12px',
                     fontWeight: 700,
                     outline: 'none',
                     cursor: 'pointer',
@@ -1328,15 +1347,25 @@ function DealsPageContent() {
             </div>
 
             {/* Results count & chronological order notice */}
-            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '10px', fontSize: '0.74rem', color: 'var(--text-muted)', flexWrap: 'wrap', gap: '8px' }}>
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '10px', fontSize: '12px', color: '#64748b', flexWrap: 'wrap', gap: '8px' }}>
               <div>
-                Showing <strong style={{ color: '#ffffff' }}>{filteredDeals.length}</strong> entries &bull; Active Date Filter: <strong style={{ color: '#38bdf8' }}>{dateFilter}</strong>
+                Showing <strong style={{ color: '#0f172a' }}>{filteredDeals.length}</strong> entries &bull; Active Date Filter: <strong style={{ color: '#2563eb' }}>{dateFilter}</strong>
               </div>
               <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-                <span className="badge badge-success" style={{ fontSize: '0.62rem' }}>
+                <span
+                  style={{
+                    fontSize: '11px',
+                    fontWeight: 800,
+                    padding: '2px 8px',
+                    borderRadius: '9999px',
+                    background: '#ecfdf5',
+                    color: '#065f46',
+                    border: '1px solid #a7f3d0',
+                  }}
+                >
                   CHRONOLOGICAL ORDER: MOST RECENT AT TOP
                 </span>
-                <ShieldCheck size={14} color="#10b981" />
+                <ShieldCheck size={14} color="#16a34a" />
                 <span>Audited SEBI &bull; NSE Disclosures</span>
               </div>
             </div>
@@ -1344,28 +1373,28 @@ function DealsPageContent() {
             {/* Detailed Table with Date Display */}
             <div
               style={{
-                background: 'linear-gradient(180deg, rgba(17, 24, 39, 0.7) 0%, rgba(10, 14, 23, 0.9) 100%)',
-                border: '1px solid rgba(255, 255, 255, 0.08)',
-                borderRadius: '14px',
+                background: '#ffffff',
+                border: '1px solid #e2e8f0',
+                borderRadius: '12px',
                 overflow: 'hidden',
-                boxShadow: '0 8px 32px rgba(0, 0, 0, 0.4)',
+                boxShadow: '0 1px 3px rgba(0, 0, 0, 0.05)',
               }}
             >
               <div style={{ overflowX: 'auto', WebkitOverflowScrolling: 'touch' }}>
-                <table style={{ width: '100%', minWidth: '1080px', borderCollapse: 'collapse', textAlign: 'left', fontSize: '0.82rem' }}>
+                <table style={{ width: '100%', minWidth: '1080px', borderCollapse: 'collapse', textAlign: 'left', fontSize: '13px' }}>
                   <thead>
                     <tr
                       style={{
-                        background: 'linear-gradient(180deg, rgba(30, 41, 59, 0.5) 0%, rgba(15, 23, 42, 0.8) 100%)',
-                        borderBottom: '1px solid rgba(255, 255, 255, 0.08)',
-                        color: 'var(--text-muted)',
-                        fontSize: '0.70rem',
+                        background: '#f8fafc',
+                        borderBottom: '1px solid #e2e8f0',
+                        color: '#64748b',
+                        fontSize: '11px',
                         fontWeight: 700,
                         textTransform: 'uppercase',
                         letterSpacing: '0.04em',
                       }}
                     >
-                      <th style={{ padding: '12px 10px', width: '110px', color: '#38bdf8' }}>DATE &amp; TIME</th>
+                      <th style={{ padding: '12px 10px', width: '110px', color: '#2563eb' }}>DATE &amp; TIME</th>
                       <th style={{ padding: '12px 10px', width: '145px' }}>COMPANY &amp; SECTOR</th>
                       <th style={{ padding: '12px 10px', width: '165px' }}>CLIENT / TRADER NAME</th>
                       <th style={{ padding: '12px 8px', width: '115px', textAlign: 'center' }}>DEAL TYPE &amp; ACTION</th>
@@ -1380,7 +1409,7 @@ function DealsPageContent() {
                   <tbody>
                     {filteredDeals.length === 0 ? (
                       <tr>
-                        <td colSpan={10} style={{ padding: '48px 18px', textAlign: 'center', color: 'var(--text-muted)' }}>
+                        <td colSpan={10} style={{ padding: '48px 18px', textAlign: 'center', color: '#64748b' }}>
                           No transactions matching your active date or filter criteria. Click <strong>&quot;Clear&quot;</strong> in the Date Filter bar to reset.
                         </td>
                       </tr>
@@ -1396,24 +1425,24 @@ function DealsPageContent() {
                           <tr
                             key={item.id}
                             style={{
-                              borderBottom: '1px solid rgba(255, 255, 255, 0.05)',
-                              background: idx % 2 === 0 ? 'transparent' : 'rgba(255, 255, 255, 0.015)',
+                              borderBottom: '1px solid #e2e8f0',
+                              background: idx % 2 === 0 ? '#ffffff' : '#f8fafc',
                               transition: 'background 0.15s ease',
                             }}
                           >
                             {/* 1. Explicit DATE & TIME */}
                             <td style={{ padding: '12px 14px', verticalAlign: 'middle', whiteSpace: 'nowrap' }}>
                               <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
-                                <Calendar size={13} color="#38bdf8" />
-                                <strong style={{ color: '#ffffff', fontSize: '0.82rem' }}>
+                                <Calendar size={13} color="#2563eb" />
+                                <strong style={{ color: '#0f172a', fontSize: '13px' }}>
                                   {item.trade_date}
                                 </strong>
                               </div>
-                              <div style={{ fontSize: '0.68rem', color: 'var(--text-muted)', marginTop: '3px', display: 'flex', alignItems: 'center', gap: '4px' }}>
+                              <div style={{ fontSize: '11px', color: '#64748b', marginTop: '3px', display: 'flex', alignItems: 'center', gap: '4px' }}>
                                 <Clock size={11} />
                                 <span>{item.trade_time}</span>
                                 {item.days_ago !== undefined && (
-                                  <span style={{ color: item.days_ago === 0 ? '#34d399' : item.days_ago === 1 ? '#38bdf8' : 'var(--text-muted)', fontWeight: 600 }}>
+                                  <span style={{ color: item.days_ago === 0 ? '#16a34a' : item.days_ago === 1 ? '#2563eb' : '#64748b', fontWeight: 600 }}>
                                     &bull; {item.days_ago === 0 ? 'Today' : item.days_ago === 1 ? 'Yesterday' : `${item.days_ago}d ago`}
                                   </span>
                                 )}
@@ -1423,46 +1452,46 @@ function DealsPageContent() {
                             {/* 2. Company Name & Sector */}
                             <td style={{ padding: '12px 14px', verticalAlign: 'middle' }}>
                               <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
-                                <div style={{ fontWeight: 800, color: '#ffffff', fontSize: '0.90rem' }}>
+                                <div style={{ fontWeight: 800, color: '#0f172a', fontSize: '14px' }}>
                                   {item.symbol}
                                 </div>
                                 {item.live_change !== undefined && (
-                                  <span style={{ fontSize: '0.70rem', color: (item.live_change || 0) >= 0 ? '#34d399' : '#f87171', fontWeight: 700, padding: '1px 5px', borderRadius: '4px', background: (item.live_change || 0) >= 0 ? 'rgba(16, 185, 129, 0.12)' : 'rgba(239, 68, 68, 0.12)' }}>
+                                  <span style={{ fontSize: '11px', color: (item.live_change || 0) >= 0 ? '#16a34a' : '#dc2626', fontWeight: 700, padding: '1px 5px', borderRadius: '4px', background: (item.live_change || 0) >= 0 ? '#ecfdf5' : '#fef2f2' }}>
                                     {(item.live_change || 0) >= 0 ? '+' : ''}{(item.live_percent_change || 0).toFixed(2)}%
                                   </span>
                                 )}
                               </div>
-                              <div style={{ fontSize: '0.70rem', color: 'var(--text-secondary)', marginTop: '2px', maxWidth: '160px', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }} title={item.company_name}>
+                              <div style={{ fontSize: '12px', color: '#475569', marginTop: '2px', maxWidth: '160px', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }} title={item.company_name}>
                                 {item.company_name}
                               </div>
-                              <div style={{ fontSize: '0.64rem', color: 'var(--text-muted)', marginTop: '1px' }}>
+                              <div style={{ fontSize: '11px', color: '#64748b', marginTop: '1px' }}>
                                 {item.sector}
                               </div>
                             </td>
 
                             {/* 3. Client Name & Category */}
                             <td style={{ padding: '12px 14px', verticalAlign: 'middle' }}>
-                              <div style={{ fontWeight: 700, color: '#f8fafc', fontSize: '0.82rem', lineHeight: 1.3, maxWidth: '200px' }}>
+                              <div style={{ fontWeight: 700, color: '#0f172a', fontSize: '13px', lineHeight: 1.3, maxWidth: '200px' }}>
                                 {item.client_name}
                               </div>
                               <div style={{ display: 'flex', alignItems: 'center', gap: '6px', marginTop: '4px' }}>
                                 <span
                                   style={{
-                                    fontSize: '0.60rem',
+                                    fontSize: '11px',
                                     fontWeight: 800,
                                     padding: '2px 6px',
                                     borderRadius: '4px',
-                                    background: item.client_category === 'FII' ? 'rgba(56, 189, 248, 0.15)' :
-                                      item.client_category === 'MUTUAL_FUND' ? 'rgba(168, 85, 247, 0.15)' :
-                                      item.client_category === 'PROMOTER' ? 'rgba(245, 158, 11, 0.15)' :
-                                      item.client_category === 'HNI' ? 'rgba(236, 72, 153, 0.15)' :
-                                      item.client_category === 'PROP_DESK' ? 'rgba(244, 63, 94, 0.15)' : 'rgba(16, 185, 129, 0.15)',
-                                    color: item.client_category === 'FII' ? '#38bdf8' :
-                                      item.client_category === 'MUTUAL_FUND' ? '#c084fc' :
-                                      item.client_category === 'PROMOTER' ? '#fbbf24' :
-                                      item.client_category === 'HNI' ? '#f472b6' :
-                                      item.client_category === 'PROP_DESK' ? '#fb7185' : '#34d399',
-                                    border: '1px solid rgba(255, 255, 255, 0.1)',
+                                    background: item.client_category === 'FII' ? '#eff6ff' :
+                                      item.client_category === 'MUTUAL_FUND' ? '#f5f3ff' :
+                                      item.client_category === 'PROMOTER' ? '#fffbeb' :
+                                      item.client_category === 'HNI' ? '#fdf2f8' :
+                                      item.client_category === 'PROP_DESK' ? '#fff1f2' : '#ecfdf5',
+                                    color: item.client_category === 'FII' ? '#2563eb' :
+                                      item.client_category === 'MUTUAL_FUND' ? '#7c3aed' :
+                                      item.client_category === 'PROMOTER' ? '#d97706' :
+                                      item.client_category === 'HNI' ? '#db2777' :
+                                      item.client_category === 'PROP_DESK' ? '#e11d48' : '#16a34a',
+                                    border: '1px solid #e2e8f0',
                                     letterSpacing: '0.02em',
                                   }}
                                 >
@@ -1477,13 +1506,13 @@ function DealsPageContent() {
                                 {/* Deal Type Badge */}
                                 <span
                                   style={{
-                                    fontSize: '0.66rem',
+                                    fontSize: '11px',
                                     fontWeight: 800,
                                     padding: '3px 8px',
                                     borderRadius: '6px',
-                                    background: isBulk ? 'rgba(6, 182, 212, 0.15)' : isBlock ? 'rgba(168, 85, 247, 0.15)' : 'rgba(236, 72, 153, 0.15)',
-                                    color: isBulk ? '#22d3ee' : isBlock ? '#c084fc' : '#f472b6',
-                                    border: isBulk ? '1px solid rgba(6, 182, 212, 0.35)' : isBlock ? '1px solid rgba(168, 85, 247, 0.35)' : '1px solid rgba(236, 72, 153, 0.35)',
+                                    background: isBulk ? '#eff6ff' : isBlock ? '#f5f3ff' : '#fdf2f8',
+                                    color: isBulk ? '#2563eb' : isBlock ? '#7c3aed' : '#db2777',
+                                    border: isBulk ? '1px solid #bfdbfe' : isBlock ? '1px solid #ddd6fe' : '1px solid #fbcfe8',
                                     letterSpacing: '0.02em',
                                   }}
                                 >
@@ -1493,13 +1522,13 @@ function DealsPageContent() {
                                 {/* Action Badge */}
                                 <span
                                   style={{
-                                    fontSize: '0.68rem',
+                                    fontSize: '11px',
                                     fontWeight: 900,
                                     padding: '3px 8px',
                                     borderRadius: '6px',
-                                    background: isBuy ? 'rgba(16, 185, 129, 0.2)' : 'rgba(239, 68, 68, 0.2)',
-                                    color: isBuy ? '#34d399' : '#f87171',
-                                    border: isBuy ? '1px solid rgba(16, 185, 129, 0.4)' : '1px solid rgba(239, 68, 68, 0.4)',
+                                    background: isBuy ? '#ecfdf5' : '#fef2f2',
+                                    color: isBuy ? '#16a34a' : '#dc2626',
+                                    border: isBuy ? '1px solid #a7f3d0' : '1px solid #fecaca',
                                     display: 'inline-flex',
                                     alignItems: 'center',
                                     gap: '3px',
@@ -1509,28 +1538,28 @@ function DealsPageContent() {
                                   {isShort ? 'SHORT' : item.action}
                                 </span>
                               </div>
-                              <div style={{ fontSize: '0.62rem', color: 'var(--text-muted)', marginTop: '3px' }}>
+                              <div style={{ fontSize: '11px', color: '#64748b', marginTop: '3px' }}>
                                 {isBulk ? 'Normal Market' : isBlock ? 'Block Window' : 'Daily Mandate'}
                               </div>
                             </td>
 
                             {/* 5. Traded Volume (Shares) */}
                             <td style={{ padding: '12px 14px', verticalAlign: 'middle', textAlign: 'right' }}>
-                              <div style={{ fontWeight: 800, color: '#ffffff', fontSize: '0.84rem' }}>
+                              <div style={{ fontWeight: 800, color: '#0f172a', fontSize: '13px' }}>
                                 {(item.quantity ?? 0).toLocaleString('en-IN')}
                               </div>
-                              <div style={{ fontSize: '0.66rem', color: 'var(--text-muted)', marginTop: '2px' }}>
+                              <div style={{ fontSize: '11px', color: '#64748b', marginTop: '2px' }}>
                                 {((item.quantity ?? 0) / 100000).toFixed(2)} Lakh Shares
                               </div>
                             </td>
 
                             {/* 6. Deal Price vs Current LTP */}
                             <td style={{ padding: '12px 14px', verticalAlign: 'middle', textAlign: 'right' }}>
-                              <div style={{ fontWeight: 800, color: '#38bdf8', fontSize: '0.85rem' }}>
+                              <div style={{ fontWeight: 800, color: '#2563eb', fontSize: '13px' }}>
                                 ₹{(item.trade_price ?? 0).toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
                               </div>
                               {item.current_market_price && (
-                                <div style={{ fontSize: '0.68rem', color: diffPct >= 0 ? '#34d399' : '#f87171', marginTop: '2px', fontWeight: 600 }}>
+                                <div style={{ fontSize: '11px', color: diffPct >= 0 ? '#16a34a' : '#dc2626', marginTop: '2px', fontWeight: 600 }}>
                                   LTP: ₹{item.current_market_price.toLocaleString('en-IN', { maximumFractionDigits: 1 })} ({diffPct >= 0 ? '+' : ''}{diffPct.toFixed(1)}%)
                                 </div>
                               )}
@@ -1538,10 +1567,10 @@ function DealsPageContent() {
 
                             {/* 7. Total Deal Value (Crores) */}
                             <td style={{ padding: '12px 14px', verticalAlign: 'middle', textAlign: 'right' }}>
-                              <div style={{ fontWeight: 900, color: '#ffffff', fontSize: '0.92rem', letterSpacing: '-0.01em' }}>
+                              <div style={{ fontWeight: 900, color: '#0f172a', fontSize: '14px', letterSpacing: '-0.01em' }}>
                                 ₹{(item.deal_value_cr ?? 0).toLocaleString('en-IN', { minimumFractionDigits: 1, maximumFractionDigits: 1 })} Cr
                               </div>
-                              <div style={{ fontSize: '0.64rem', color: 'var(--text-muted)', marginTop: '2px' }}>
+                              <div style={{ fontSize: '11px', color: '#64748b', marginTop: '2px' }}>
                                 Transaction Size
                               </div>
                             </td>
@@ -1550,18 +1579,18 @@ function DealsPageContent() {
                             <td style={{ padding: '12px 14px', verticalAlign: 'middle', textAlign: 'center' }}>
                               <span
                                 style={{
-                                  fontSize: '0.76rem',
+                                  fontSize: '12px',
                                   fontWeight: 800,
-                                  color: item.equity_percentage >= 1.0 ? '#fbbf24' : '#ffffff',
-                                  background: item.equity_percentage >= 1.0 ? 'rgba(245, 158, 11, 0.12)' : 'rgba(255, 255, 255, 0.05)',
+                                  color: item.equity_percentage >= 1.0 ? '#d97706' : '#0f172a',
+                                  background: item.equity_percentage >= 1.0 ? '#fffbeb' : '#f1f5f9',
                                   padding: '2px 7px',
                                   borderRadius: '5px',
-                                  border: item.equity_percentage >= 1.0 ? '1px solid rgba(245, 158, 11, 0.3)' : '1px solid rgba(255, 255, 255, 0.08)',
+                                  border: item.equity_percentage >= 1.0 ? '1px solid #fde68a' : '1px solid #e2e8f0',
                                 }}
                               >
                                 {item.equity_percentage.toFixed(2)}%
                               </span>
-                              <div style={{ fontSize: '0.64rem', color: 'var(--text-muted)', marginTop: '3px' }}>
+                              <div style={{ fontSize: '11px', color: '#64748b', marginTop: '3px' }}>
                                 of Capital
                               </div>
                             </td>
@@ -1570,18 +1599,18 @@ function DealsPageContent() {
                             <td style={{ padding: '12px 14px', verticalAlign: 'middle' }}>
                               <div
                                 style={{
-                                  background: 'rgba(255, 255, 255, 0.03)',
-                                  border: '1px solid rgba(255, 255, 255, 0.07)',
-                                  borderRadius: '8px',
+                                  background: '#f8fafc',
+                                  border: '1px solid #e2e8f0',
+                                  borderRadius: '6px',
                                   padding: '7px 10px',
                                 }}
                               >
                                 <div style={{ display: 'flex', alignItems: 'center', gap: '5px', marginBottom: '3px' }}>
-                                  <span style={{ fontWeight: 800, fontSize: '0.73rem', color: '#ffffff' }}>
+                                  <span style={{ fontWeight: 800, fontSize: '12px', color: '#0f172a' }}>
                                     {item.actionable_signal}
                                   </span>
                                 </div>
-                                <div style={{ fontSize: '0.69rem', color: 'var(--text-secondary)', lineHeight: 1.35 }}>
+                                <div style={{ fontSize: '11.5px', color: '#475569', lineHeight: 1.35 }}>
                                   {item.strategy_takeaway}
                                 </div>
                               </div>
@@ -1594,18 +1623,19 @@ function DealsPageContent() {
                                 target="_blank"
                                 rel="noopener noreferrer"
                                 style={{
-                                  fontSize: '0.70rem',
+                                  fontSize: '11.5px',
                                   padding: '5px 9px',
+                                  minHeight: '30px',
                                   display: 'inline-flex',
                                   alignItems: 'center',
                                   gap: '4px',
                                   whiteSpace: 'nowrap',
-                                  color: '#38bdf8',
-                                  background: 'rgba(56, 189, 248, 0.08)',
-                                  border: '1px solid rgba(56, 189, 248, 0.3)',
+                                  color: '#2563eb',
+                                  background: '#eff6ff',
+                                  border: '1px solid #bfdbfe',
                                   borderRadius: '6px',
                                   textDecoration: 'none',
-                                  fontWeight: 600,
+                                  fontWeight: 700,
                                   transition: 'all 0.15s ease',
                                 }}
                                 title={`Open ${item.symbol} quote & official disclosures on NSE India`}
@@ -1627,7 +1657,7 @@ function DealsPageContent() {
       </main>
 
       {/* Navigation Hub Drawer */}
-      {drawerOpen && <NavigationDrawer onClose={() => setDrawerOpen(false)} />}
+      <NavigationDrawer isOpen={drawerOpen} onClose={() => setDrawerOpen(false)} />
     </div>
   );
 }
@@ -1636,8 +1666,8 @@ export default function DealsPage() {
   return (
     <Suspense
       fallback={
-        <div style={{ minHeight: '100vh', display: 'flex', alignItems: 'center', justifyContent: 'center', background: '#0a0d14' }}>
-          <RefreshCw size={32} className="pulse-indicator" color="#06b6d4" />
+        <div style={{ minHeight: '100vh', display: 'flex', alignItems: 'center', justifyContent: 'center', background: '#f8fafc' }}>
+          <RefreshCw size={32} className="pulse-indicator" color="#2563eb" />
         </div>
       }
     >
