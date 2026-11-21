@@ -558,8 +558,6 @@ export default function MarketDataCenterPage() {
           </div>
 
           <div style={{ display: "flex", alignItems: "center", gap: "12px" }}>
-            <ThemeToggle showLabel={true} />
-
             <Link
               href="/historical-data"
               style={{

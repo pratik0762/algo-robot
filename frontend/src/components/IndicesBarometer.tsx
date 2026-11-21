@@ -456,9 +456,8 @@ export default function IndicesBarometer({ onOpenAllIndices, onSelectIndex }: In
           </button>
         </div>
 
-        {/* Timestamp, Theme Toggle & Refresh Button */}
+        {/* Timestamp & Refresh Button */}
         <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexShrink: 0 }}>
-          <ThemeToggle showLabel={false} />
           <button
             onClick={fetchLiveTicker}
             style={{
