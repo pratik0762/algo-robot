@@ -1158,7 +1158,7 @@ export default function StrategyPage() {
                     borderRadius: 'var(--radius-md)',
                     border: '1px solid #cbd5e1',
                     background: '#f8fafc',
-                    color: '#ffffff',
+                    color: '#0f172a',
                     fontSize: '0.8rem',
                     outline: 'none'
                   }}
@@ -1426,7 +1426,7 @@ export default function StrategyPage() {
                       background: '#f8fafc',
                       border: '1px solid #cbd5e1',
                       borderRadius: 'var(--radius-md)',
-                      color: '#ffffff',
+                      color: '#0f172a',
                       fontSize: '0.85rem',
                       outline: 'none'
                     }}
@@ -1447,7 +1447,7 @@ export default function StrategyPage() {
                         background: '#f8fafc',
                         border: '1px solid #cbd5e1',
                         borderRadius: 'var(--radius-md)',
-                        color: '#ffffff',
+                        color: '#0f172a',
                         fontSize: '0.85rem'
                       }}
                     >
@@ -1476,7 +1476,7 @@ export default function StrategyPage() {
                         background: '#f8fafc',
                         border: '1px solid #cbd5e1',
                         borderRadius: 'var(--radius-md)',
-                        color: '#ffffff',
+                        color: '#0f172a',
                         fontSize: '0.85rem'
                       }}
                     >
@@ -1503,7 +1503,7 @@ export default function StrategyPage() {
                       background: '#f8fafc',
                       border: '1px solid #cbd5e1',
                       borderRadius: 'var(--radius-md)',
-                      color: '#ffffff',
+                      color: '#0f172a',
                       fontSize: '0.82rem',
                       outline: 'none',
                       resize: 'vertical'
@@ -1564,7 +1564,7 @@ export default function StrategyPage() {
                       background: 'rgba(16, 185, 129, 0.05)',
                       border: '1px solid rgba(16, 185, 129, 0.3)',
                       borderRadius: 'var(--radius-md)',
-                      color: '#ffffff',
+                      color: '#0f172a',
                       fontSize: '0.82rem',
                       outline: 'none',
                       fontFamily: 'monospace'
@@ -1586,7 +1586,7 @@ export default function StrategyPage() {
                       background: 'rgba(239, 68, 68, 0.05)',
                       border: '1px solid rgba(239, 68, 68, 0.3)',
                       borderRadius: 'var(--radius-md)',
-                      color: '#ffffff',
+                      color: '#0f172a',
                       fontSize: '0.82rem',
                       outline: 'none',
                       fontFamily: 'monospace'
@@ -1612,7 +1612,7 @@ export default function StrategyPage() {
                         background: '#f8fafc',
                         border: '1px solid #cbd5e1',
                         borderRadius: 'var(--radius-md)',
-                        color: '#ffffff',
+                        color: '#0f172a',
                         fontSize: '0.85rem'
                       }}
                     />
@@ -1635,7 +1635,7 @@ export default function StrategyPage() {
                         background: '#f8fafc',
                         border: '1px solid #cbd5e1',
                         borderRadius: 'var(--radius-md)',
-                        color: '#ffffff',
+                        color: '#0f172a',
                         fontSize: '0.85rem'
                       }}
                     />
@@ -1728,7 +1728,7 @@ export default function StrategyPage() {
                       background: '#f8fafc',
                       border: '1px solid #cbd5e1',
                       borderRadius: 'var(--radius-md)',
-                      color: '#ffffff',
+                      color: '#0f172a',
                       fontSize: '0.82rem'
                     }}
                   >
@@ -1753,7 +1753,7 @@ export default function StrategyPage() {
                       background: '#f8fafc',
                       border: '1px solid #cbd5e1',
                       borderRadius: 'var(--radius-md)',
-                      color: '#ffffff',
+                      color: '#0f172a',
                       fontSize: '0.82rem'
                     }}
                   >
@@ -1776,7 +1776,7 @@ export default function StrategyPage() {
                       background: '#f8fafc',
                       border: '1px solid #cbd5e1',
                       borderRadius: 'var(--radius-md)',
-                      color: '#ffffff',
+                      color: '#0f172a',
                       fontSize: '0.82rem'
                     }}
                   >
@@ -1801,7 +1801,7 @@ export default function StrategyPage() {
                       background: '#f8fafc',
                       border: '1px solid #cbd5e1',
                       borderRadius: 'var(--radius-md)',
-                      color: '#ffffff',
+                      color: '#0f172a',
                       fontSize: '0.82rem'
                     }}
                   />
@@ -1822,7 +1822,7 @@ export default function StrategyPage() {
                       background: '#f8fafc',
                       border: '1px solid #cbd5e1',
                       borderRadius: 'var(--radius-md)',
-                      color: '#ffffff',
+                      color: '#0f172a',
                       fontSize: '0.82rem'
                     }}
                   />
@@ -1844,7 +1844,7 @@ export default function StrategyPage() {
                     background: '#f8fafc',
                     border: '1px solid #cbd5e1',
                     borderRadius: 'var(--radius-md)',
-                    color: '#ffffff',
+                    color: '#0f172a',
                     fontSize: '0.82rem'
                   }}
                 />
@@ -2097,12 +2097,12 @@ export default function StrategyPage() {
             style={{
               width: '100%',
               maxWidth: '500px',
-              background: 'linear-gradient(180deg, #131a2e 0%, #0c101d 100%)',
-              border: '1px solid #fecaca',
+              background: '#ffffff',
+              border: '1px solid #e2e8f0',
               borderRadius: '16px',
               padding: '24px',
               boxShadow: '0 20px 25px -5px rgba(0, 0, 0, 0.1)',
-              color: '#ffffff'
+              color: '#0f172a'
             }}
             onClick={(e) => e.stopPropagation()}
           >
@@ -2115,7 +2115,7 @@ export default function StrategyPage() {
                   borderRadius: '12px',
                   background: 'rgba(239, 68, 68, 0.15)',
                   border: '1px solid #fecaca',
-                  color: '#f87171',
+                  color: '#dc2626',
                   display: 'flex',
                   alignItems: 'center',
                   justifyContent: 'center',
@@ -2128,7 +2128,7 @@ export default function StrategyPage() {
                 <h3 style={{ margin: 0, fontSize: '1.1rem', fontWeight: 800, color: '#0f172a' }}>
                   Delete Strategy
                 </h3>
-                <span style={{ fontSize: '0.74rem', color: '#94a3b8' }}>
+                <span style={{ fontSize: '0.74rem', color: '#64748b' }}>
                   Safe archive and referential integrity check
                 </span>
               </div>
@@ -2137,8 +2137,8 @@ export default function StrategyPage() {
             {/* Strategy Card Preview */}
             <div
               style={{
-                background: 'rgba(255, 255, 255, 0.03)',
-                border: '1px solid rgba(255, 255, 255, 0.08)',
+                background: '#f8fafc',
+                border: '1px solid #e2e8f0',
                 borderRadius: '10px',
                 padding: '14px 16px',
                 marginBottom: '16px'
@@ -2147,9 +2147,9 @@ export default function StrategyPage() {
               <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '6px' }}>
                 <span
                   style={{
-                    background: 'rgba(37, 99, 235, 0.2)',
-                    color: '#a5b4fc',
-                    border: '1px solid rgba(37, 99, 235, 0.4)',
+                    background: '#eff6ff',
+                    color: '#2563eb',
+                    border: '1px solid #bfdbfe',
                     padding: '2px 8px',
                     borderRadius: '4px',
                     fontSize: '0.64rem',
@@ -2162,10 +2162,10 @@ export default function StrategyPage() {
                   v{strategyToDelete.version || '1.0.0'}
                 </span>
               </div>
-              <div style={{ fontSize: '0.96rem', fontWeight: 800, color: '#f8fafc', marginBottom: '4px' }}>
+              <div style={{ fontSize: '0.96rem', fontWeight: 800, color: '#0f172a', marginBottom: '4px' }}>
                 {strategyToDelete.name}
               </div>
-              <div style={{ fontSize: '0.74rem', color: '#94a3b8', lineHeight: 1.4 }}>
+              <div style={{ fontSize: '0.74rem', color: '#64748b', lineHeight: 1.4 }}>
                 {strategyToDelete.description || 'Algorithmic trading strategy configuration.'}
               </div>
             </div>
@@ -2173,8 +2173,8 @@ export default function StrategyPage() {
             {/* Advisory Notice */}
             <div
               style={{
-                background: 'rgba(245, 158, 11, 0.1)',
-                border: '1px solid rgba(245, 158, 11, 0.25)',
+                background: '#fffbeb',
+                border: '1px solid #fde68a',
                 borderRadius: '8px',
                 padding: '10px 14px',
                 marginBottom: '16px',
@@ -2183,8 +2183,8 @@ export default function StrategyPage() {
                 alignItems: 'flex-start'
               }}
             >
-              <AlertTriangle size={18} color="#f59e0b" style={{ flexShrink: 0, marginTop: '2px' }} />
-              <div style={{ fontSize: '0.74rem', color: '#fcd34d', lineHeight: 1.45 }}>
+              <AlertTriangle size={18} color="#d97706" style={{ flexShrink: 0, marginTop: '2px' }} />
+              <div style={{ fontSize: '0.74rem', color: '#92400e', lineHeight: 1.45 }}>
                 Historical signals and backtest simulations linked to this strategy will be safely preserved in database ledgers.
                 If open paper trading positions exist, deletion will be blocked until positions are closed.
               </div>
@@ -2194,13 +2194,13 @@ export default function StrategyPage() {
             {deleteError && (
               <div
                 style={{
-                  background: 'rgba(239, 68, 68, 0.15)',
+                  background: '#fef2f2',
                   border: '1px solid #fecaca',
                   borderRadius: '8px',
                   padding: '10px 14px',
                   marginBottom: '16px',
                   fontSize: '0.76rem',
-                  color: '#fca5a5'
+                  color: '#dc2626'
                 }}
               >
                 ⚠️ {deleteError}
@@ -2211,13 +2211,13 @@ export default function StrategyPage() {
             {deleteSuccessMsg && (
               <div
                 style={{
-                  background: 'rgba(16, 185, 129, 0.15)',
-                  border: '1px solid rgba(16, 185, 129, 0.35)',
+                  background: '#f0fdf4',
+                  border: '1px solid #bbf7d0',
                   borderRadius: '8px',
                   padding: '10px 14px',
                   marginBottom: '16px',
                   fontSize: '0.76rem',
-                  color: '#6ee7b7'
+                  color: '#16a34a'
                 }}
               >
                 ✓ {deleteSuccessMsg}
@@ -2231,9 +2231,9 @@ export default function StrategyPage() {
                 onClick={() => setStrategyToDelete(null)}
                 disabled={deleteLoading}
                 style={{
-                  background: 'transparent',
-                  border: '1px solid #334155',
-                  color: '#94a3b8',
+                  background: '#f8fafc',
+                  border: '1px solid #cbd5e1',
+                  color: '#475569',
                   borderRadius: '8px',
                   padding: '8px 16px',
                   fontSize: '0.78rem',
