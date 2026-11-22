@@ -263,13 +263,6 @@ export const PORTALS: PortalItem[] = [
     prefetchEndpoint: '/api/order-block/scan'
   },
   {
-    id: 'terminal-chart',
-    name: 'TRADING TERMINAL',
-    route: '/chart',
-    icon: Zap,
-    color: '#2563eb'
-  },
-  {
     id: 'terminal',
     name: 'TRADING TERMINAL',
     route: '/terminal',
