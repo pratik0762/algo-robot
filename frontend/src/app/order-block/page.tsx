@@ -300,7 +300,7 @@ export default function OrderBlockPage() {
       <header
         style={{
           borderBottom: '1px solid var(--border-subtle)',
-          background: 'rgba(15, 23, 42, 0.95)',
+          background: '#ffffff',
           backdropFilter: 'blur(16px)',
           position: 'sticky',
           top: 0,
@@ -674,11 +674,11 @@ export default function OrderBlockPage() {
         {/* TAB 1: BULLISH BOARD                                                      */}
         {/* ========================================================================= */}
         {activeTab === 'bullish' && (
-          <div style={{ background: 'linear-gradient(180deg, rgba(17, 24, 39, 0.7) 0%, rgba(10, 14, 23, 0.9) 100%)', border: '1px solid rgba(255, 255, 255, 0.08)', borderRadius: '14px', overflow: 'hidden' }}>
+          <div style={{ background: '#ffffff', border: '1px solid #e2e8f0', boxShadow: '0 1px 3px rgba(0, 0, 0, 0.05)', borderRadius: '14px', overflow: 'hidden' }}>
             <div style={{ overflowX: 'auto', WebkitOverflowScrolling: 'touch' }}>
               <table style={{ width: '100%', minWidth: '1080px', borderCollapse: 'collapse', textAlign: 'left', fontSize: '0.80rem' }}>
                 <thead>
-                  <tr style={{ background: 'linear-gradient(180deg, rgba(30, 41, 59, 0.5) 0%, rgba(15, 23, 42, 0.8) 100%)', borderBottom: '1px solid rgba(255, 255, 255, 0.08)', color: 'var(--text-muted)', fontSize: '0.68rem', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.04em' }}>
+                  <tr style={{ background: '#f8fafc', borderBottom: '1px solid #e2e8f0', color: 'var(--text-muted)', fontSize: '0.68rem', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.04em' }}>
                     <th style={{ padding: '12px 10px', width: '50px', textAlign: 'center' }}>RANK</th>
                     <th style={{ padding: '12px 12px', width: '160px' }}>SYMBOL &amp; COMPANY</th>
                     <th style={{ padding: '12px 10px', width: '110px', textAlign: 'right' }}>LTP &amp; CHG</th>
@@ -704,8 +704,8 @@ export default function OrderBlockPage() {
                       <tr
                         key={item.symbol}
                         onClick={() => openStockModal(item.symbol)}
-                        style={{ borderBottom: '1px solid rgba(255, 255, 255, 0.05)', cursor: 'pointer', transition: 'background 0.15s ease' }}
-                        onMouseEnter={(e) => (e.currentTarget.style.background = 'rgba(16, 185, 129, 0.04)')}
+                        style={{ borderBottom: '1px solid #e2e8f0', cursor: 'pointer', transition: 'background 0.15s ease' }}
+                        onMouseEnter={(e) => (e.currentTarget.style.background = '#f8fafc')}
                         onMouseLeave={(e) => (e.currentTarget.style.background = 'transparent')}
                       >
                         <td style={{ padding: '10px 10px', textAlign: 'center', fontWeight: 800, color: item.rank <= 3 ? '#fbbf24' : 'var(--text-muted)' }}>
@@ -783,11 +783,11 @@ export default function OrderBlockPage() {
         {/* TAB 2: BEARISH BOARD                                                      */}
         {/* ========================================================================= */}
         {activeTab === 'bearish' && (
-          <div style={{ background: 'linear-gradient(180deg, rgba(17, 24, 39, 0.7) 0%, rgba(10, 14, 23, 0.9) 100%)', border: '1px solid rgba(255, 255, 255, 0.08)', borderRadius: '14px', overflow: 'hidden' }}>
+          <div style={{ background: '#ffffff', border: '1px solid #e2e8f0', boxShadow: '0 1px 3px rgba(0, 0, 0, 0.05)', borderRadius: '14px', overflow: 'hidden' }}>
             <div style={{ overflowX: 'auto', WebkitOverflowScrolling: 'touch' }}>
               <table style={{ width: '100%', minWidth: '1080px', borderCollapse: 'collapse', textAlign: 'left', fontSize: '0.80rem' }}>
                 <thead>
-                  <tr style={{ background: 'linear-gradient(180deg, rgba(30, 41, 59, 0.5) 0%, rgba(15, 23, 42, 0.8) 100%)', borderBottom: '1px solid rgba(255, 255, 255, 0.08)', color: 'var(--text-muted)', fontSize: '0.68rem', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.04em' }}>
+                  <tr style={{ background: '#f8fafc', borderBottom: '1px solid #e2e8f0', color: 'var(--text-muted)', fontSize: '0.68rem', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.04em' }}>
                     <th style={{ padding: '12px 10px', width: '50px', textAlign: 'center' }}>RANK</th>
                     <th style={{ padding: '12px 12px', width: '160px' }}>SYMBOL &amp; COMPANY</th>
                     <th style={{ padding: '12px 10px', width: '110px', textAlign: 'right' }}>LTP &amp; CHG</th>
@@ -813,7 +813,7 @@ export default function OrderBlockPage() {
                       <tr
                         key={item.symbol}
                         onClick={() => openStockModal(item.symbol)}
-                        style={{ borderBottom: '1px solid rgba(255, 255, 255, 0.05)', cursor: 'pointer', transition: 'background 0.15s ease' }}
+                        style={{ borderBottom: '1px solid #e2e8f0', cursor: 'pointer', transition: 'background 0.15s ease' }}
                         onMouseEnter={(e) => (e.currentTarget.style.background = 'rgba(239, 68, 68, 0.04)')}
                         onMouseLeave={(e) => (e.currentTarget.style.background = 'transparent')}
                       >
@@ -900,8 +900,9 @@ export default function OrderBlockPage() {
                   key={item.symbol}
                   onClick={() => openStockModal(item.symbol)}
                   style={{
-                    background: 'rgba(15, 23, 42, 0.75)',
+                    background: '#ffffff',
                     border: isBull ? '1px solid rgba(16, 185, 129, 0.3)' : '1px solid rgba(239, 68, 68, 0.3)',
+                    boxShadow: '0 1px 3px rgba(0, 0, 0, 0.05)',
                     borderRadius: '12px',
                     padding: '16px',
                     cursor: 'pointer',
@@ -972,7 +973,7 @@ export default function OrderBlockPage() {
         {/* TAB 4: LIQUIDITY BOARD                                                    */}
         {/* ========================================================================= */}
         {activeTab === 'liquidity' && (
-          <div style={{ background: 'linear-gradient(180deg, rgba(17, 24, 39, 0.7) 0%, rgba(10, 14, 23, 0.9) 100%)', border: '1px solid rgba(255, 255, 255, 0.08)', borderRadius: '14px', overflow: 'hidden' }}>
+          <div style={{ background: '#ffffff', border: '1px solid #e2e8f0', boxShadow: '0 1px 3px rgba(0, 0, 0, 0.05)', borderRadius: '14px', overflow: 'hidden' }}>
             <div style={{ padding: '16px 18px', borderBottom: '1px solid var(--border-subtle)', display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
               <div>
                 <h3 style={{ fontSize: '0.96rem', fontWeight: 800, margin: 0, color: '#38bdf8' }}>
@@ -990,7 +991,7 @@ export default function OrderBlockPage() {
             <div style={{ overflowX: 'auto', WebkitOverflowScrolling: 'touch' }}>
               <table style={{ width: '100%', minWidth: '980px', borderCollapse: 'collapse', textAlign: 'left', fontSize: '0.80rem' }}>
                 <thead>
-                  <tr style={{ background: '#ffffff', borderBottom: '1px solid rgba(255, 255, 255, 0.08)', color: 'var(--text-muted)', fontSize: '0.68rem', fontWeight: 700, textTransform: 'uppercase' }}>
+                  <tr style={{ background: '#ffffff', borderBottom: '1px solid #e2e8f0', color: 'var(--text-muted)', fontSize: '0.68rem', fontWeight: 700, textTransform: 'uppercase' }}>
                     <th style={{ padding: '10px 14px' }}>SYMBOL</th>
                     <th style={{ padding: '10px 10px', textAlign: 'right' }}>PRICE &amp; CHG</th>
                     <th style={{ padding: '10px 10px' }}>EVENT TYPE</th>
@@ -1007,7 +1008,7 @@ export default function OrderBlockPage() {
                     <tr
                       key={`${item.symbol}_${idx}`}
                       onClick={() => openStockModal(item.symbol)}
-                      style={{ borderBottom: '1px solid rgba(255, 255, 255, 0.05)', cursor: 'pointer' }}
+                      style={{ borderBottom: '1px solid #e2e8f0', cursor: 'pointer' }}
                     >
                       <td style={{ padding: '10px 14px' }}>
                         <div style={{ fontWeight: 800, color: '#0f172a' }}>{item.symbol}</div>
@@ -1074,8 +1075,9 @@ export default function OrderBlockPage() {
                 <div
                   key={sec.sector}
                   style={{
-                    background: 'rgba(15, 23, 42, 0.75)',
-                    border: '1px solid var(--border-subtle)',
+                    background: '#ffffff',
+                    border: '1px solid #e2e8f0',
+                    boxShadow: '0 1px 3px rgba(0, 0, 0, 0.05)',
                     borderRadius: '12px',
                     padding: '16px',
                   }}
@@ -1110,7 +1112,7 @@ export default function OrderBlockPage() {
         {/* ========================================================================= */}
         {activeTab === 'xray' && overview && (
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))', gap: '16px' }}>
-            <div style={{ background: 'rgba(15, 23, 42, 0.75)', border: '1px solid var(--border-subtle)', borderRadius: '14px', padding: '20px' }}>
+            <div style={{ background: '#ffffff', border: '1px solid #e2e8f0', boxShadow: '0 1px 3px rgba(0, 0, 0, 0.05)', borderRadius: '14px', padding: '20px' }}>
               <h3 style={{ fontSize: '0.98rem', fontWeight: 800, color: '#38bdf8', margin: '0 0 12px 0' }}>
                 Advance / Decline Participation Ratio
               </h3>
@@ -1129,7 +1131,7 @@ export default function OrderBlockPage() {
               </div>
             </div>
 
-            <div style={{ background: 'rgba(15, 23, 42, 0.75)', border: '1px solid var(--border-subtle)', borderRadius: '14px', padding: '20px' }}>
+            <div style={{ background: '#ffffff', border: '1px solid #e2e8f0', boxShadow: '0 1px 3px rgba(0, 0, 0, 0.05)', borderRadius: '14px', padding: '20px' }}>
               <h3 style={{ fontSize: '0.98rem', fontWeight: 800, color: '#38bdf8', margin: '0 0 12px 0' }}>
                 Trend Breadth: % Above 20 EMA
               </h3>
@@ -1144,7 +1146,7 @@ export default function OrderBlockPage() {
               </div>
             </div>
 
-            <div style={{ background: 'rgba(15, 23, 42, 0.75)', border: '1px solid var(--border-subtle)', borderRadius: '14px', padding: '20px' }}>
+            <div style={{ background: '#ffffff', border: '1px solid #e2e8f0', boxShadow: '0 1px 3px rgba(0, 0, 0, 0.05)', borderRadius: '14px', padding: '20px' }}>
               <h3 style={{ fontSize: '0.98rem', fontWeight: 800, color: '#38bdf8', margin: '0 0 12px 0' }}>
                 Market Regime Classification
               </h3>
@@ -1165,7 +1167,7 @@ export default function OrderBlockPage() {
         {/* TAB 7: PLAYBOOK & DOCUMENTATION                                           */}
         {/* ========================================================================= */}
         {activeTab === 'playbook' && (
-          <div style={{ background: 'rgba(15, 23, 42, 0.75)', border: '1px solid var(--border-subtle)', borderRadius: '14px', padding: '24px' }}>
+          <div style={{ background: '#ffffff', border: '1px solid #e2e8f0', boxShadow: '0 1px 3px rgba(0, 0, 0, 0.05)', borderRadius: '14px', padding: '24px' }}>
             <h2 style={{ fontSize: '1.25rem', fontWeight: 900, color: '#0f172a', margin: '0 0 8px 0' }}>
               Order Block &amp; Smart Money Trading Playbook
             </h2>
@@ -1234,7 +1236,7 @@ export default function OrderBlockPage() {
         >
           <div
             style={{
-              background: '#0e1422',
+              background: '#ffffff',
               border: '1px solid var(--border-subtle)',
               borderRadius: '16px',
               maxWidth: '920px',
@@ -1281,7 +1283,7 @@ export default function OrderBlockPage() {
                     </div>
                     <button
                       onClick={() => setSelectedStock(null)}
-                      style={{ background: 'rgba(255, 255, 255, 0.06)', border: '1px solid var(--border-subtle)', color: '#0f172a', borderRadius: '50%', width: '32px', height: '32px', cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center' }}
+                      style={{ background: '#f8fafc', border: '1px solid var(--border-subtle)', color: '#0f172a', borderRadius: '50%', width: '32px', height: '32px', cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center' }}
                     >
                       &times;
                     </button>

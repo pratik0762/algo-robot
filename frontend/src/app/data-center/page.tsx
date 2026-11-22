@@ -847,8 +847,8 @@ export default function MarketDataCenterPage() {
             {/* Panel 1: Live WebSocket Stream */}
             <div
               style={{
-                background: "rgba(0, 0, 0, 0.3)",
-                border: "1px solid rgba(255, 255, 255, 0.08)",
+                background: "#f8fafc",
+                border: "1px solid #e2e8f0",
                 borderRadius: "10px",
                 padding: "14px 16px"
               }}
@@ -882,8 +882,8 @@ export default function MarketDataCenterPage() {
             {/* Panel 2: Security Master */}
             <div
               style={{
-                background: "rgba(0, 0, 0, 0.3)",
-                border: "1px solid rgba(255, 255, 255, 0.08)",
+                background: "#f8fafc",
+                border: "1px solid #e2e8f0",
                 borderRadius: "10px",
                 padding: "14px 16px"
               }}
@@ -917,8 +917,8 @@ export default function MarketDataCenterPage() {
             {/* Panel 3: Batch Persistence */}
             <div
               style={{
-                background: "rgba(0, 0, 0, 0.3)",
-                border: "1px solid rgba(255, 255, 255, 0.08)",
+                background: "#f8fafc",
+                border: "1px solid #e2e8f0",
                 borderRadius: "10px",
                 padding: "14px 16px"
               }}
@@ -952,8 +952,8 @@ export default function MarketDataCenterPage() {
             {/* Panel 4: OAuth Session & Security */}
             <div
               style={{
-                background: "rgba(0, 0, 0, 0.3)",
-                border: "1px solid rgba(255, 255, 255, 0.08)",
+                background: "#f8fafc",
+                border: "1px solid #e2e8f0",
                 borderRadius: "10px",
                 padding: "14px 16px"
               }}
@@ -1025,7 +1025,7 @@ export default function MarketDataCenterPage() {
             marginBottom: "28px"
           }}
         >
-          <div style={{ background: "#131b2e", border: "1px solid rgba(255,255,255,0.06)", borderRadius: "12px", padding: "18px" }}>
+          <div style={{ background: "#ffffff", boxShadow: "0 1px 3px rgba(0, 0, 0, 0.05)", border: "1px solid #e2e8f0", borderRadius: "12px", padding: "18px" }}>
             <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "8px" }}>
               <span style={{ fontSize: "0.78rem", color: "#64748b", fontWeight: 600 }}>TOTAL LISTED COMPANIES</span>
               <Database size={18} color="#60a5fa" />
@@ -1038,7 +1038,7 @@ export default function MarketDataCenterPage() {
             </div>
           </div>
 
-          <div style={{ background: "#131b2e", border: "1px solid rgba(255,255,255,0.06)", borderRadius: "12px", padding: "18px" }}>
+          <div style={{ background: "#ffffff", boxShadow: "0 1px 3px rgba(0, 0, 0, 0.05)", border: "1px solid #e2e8f0", borderRadius: "12px", padding: "18px" }}>
             <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "8px" }}>
               <span style={{ fontSize: "0.78rem", color: "#64748b", fontWeight: 600 }}>EXCHANGE INSTRUMENTS</span>
               <Layers size={18} color="#a855f7" />
@@ -1053,7 +1053,7 @@ export default function MarketDataCenterPage() {
             </div>
           </div>
 
-          <div style={{ background: "#131b2e", border: "1px solid rgba(255,255,255,0.06)", borderRadius: "12px", padding: "18px" }}>
+          <div style={{ background: "#ffffff", boxShadow: "0 1px 3px rgba(0, 0, 0, 0.05)", border: "1px solid #e2e8f0", borderRadius: "12px", padding: "18px" }}>
             <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "8px" }}>
               <span style={{ fontSize: "0.78rem", color: "#64748b", fontWeight: 600 }}>BOARD TYPE BREAKDOWN</span>
               <Cpu size={18} color="#34d399" />
@@ -1067,7 +1067,7 @@ export default function MarketDataCenterPage() {
             </div>
           </div>
 
-          <div style={{ background: "#131b2e", border: "1px solid rgba(255,255,255,0.06)", borderRadius: "12px", padding: "18px" }}>
+          <div style={{ background: "#ffffff", boxShadow: "0 1px 3px rgba(0, 0, 0, 0.05)", border: "1px solid #e2e8f0", borderRadius: "12px", padding: "18px" }}>
             <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "8px" }}>
               <span style={{ fontSize: "0.78rem", color: "#64748b", fontWeight: 600 }}>MARKET SESSION (IST)</span>
               <Clock size={18} color="#f59e0b" />
@@ -1095,7 +1095,7 @@ export default function MarketDataCenterPage() {
         {/* 2-Column Section: 5-Tier Manager & Provider Status Grid */}
         <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "24px", marginBottom: "32px" }}>
           {/* 5-Tier Data Subscription Manager */}
-          <div style={{ background: "#111827", border: "1px solid rgba(255,255,255,0.06)", borderRadius: "12px", padding: "20px" }}>
+          <div style={{ background: "#ffffff", boxShadow: "0 1px 3px rgba(0, 0, 0, 0.05)", border: "1px solid #e2e8f0", borderRadius: "12px", padding: "20px" }}>
             <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: "16px" }}>
               <div style={{ display: "flex", alignItems: "center", gap: "8px" }}>
                 <Sliders size={18} color="#38bdf8" />
@@ -1183,7 +1183,7 @@ export default function MarketDataCenterPage() {
           </div>
 
           {/* Provider Status Grid */}
-          <div style={{ background: "#111827", border: "1px solid rgba(255,255,255,0.06)", borderRadius: "12px", padding: "20px" }}>
+          <div style={{ background: "#ffffff", boxShadow: "0 1px 3px rgba(0, 0, 0, 0.05)", border: "1px solid #e2e8f0", borderRadius: "12px", padding: "20px" }}>
             <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: "16px" }}>
               <div style={{ display: "flex", alignItems: "center", gap: "8px" }}>
                 <Server size={18} color="#a855f7" />
@@ -1201,7 +1201,7 @@ export default function MarketDataCenterPage() {
                     key={p.provider_id}
                     style={{
                       background: "#f8fafc",
-                      border: "1px solid rgba(255,255,255,0.06)",
+                      border: "1px solid #e2e8f0",
                       borderRadius: "8px",
                       padding: "12px 14px",
                       display: "flex",
@@ -1234,20 +1234,20 @@ export default function MarketDataCenterPage() {
 
                     <div style={{ display: "flex", gap: "6px" }}>
                       {p.capabilities.live_quotes && (
-                        <span style={{ fontSize: "0.6rem", background: "#1e293b", padding: "2px 6px", borderRadius: "3px", color: "#38bdf8" }}>Quote</span>
+                        <span style={{ fontSize: "0.6rem", background: "#ffffff", padding: "2px 6px", borderRadius: "3px", color: "#38bdf8" }}>Quote</span>
                       )}
                       {p.capabilities.historical_candles && (
-                        <span style={{ fontSize: "0.6rem", background: "#1e293b", padding: "2px 6px", borderRadius: "3px", color: "#a855f7" }}>History</span>
+                        <span style={{ fontSize: "0.6rem", background: "#ffffff", padding: "2px 6px", borderRadius: "3px", color: "#a855f7" }}>History</span>
                       )}
                       {p.capabilities.websockets && (
-                        <span style={{ fontSize: "0.6rem", background: "#1e293b", padding: "2px 6px", borderRadius: "3px", color: "#34d399" }}>WS</span>
+                        <span style={{ fontSize: "0.6rem", background: "#ffffff", padding: "2px 6px", borderRadius: "3px", color: "#34d399" }}>WS</span>
                       )}
                     </div>
                   </div>
                 ))
               ) : (
                 <>
-                  <div style={{ background: "#f8fafc", border: "1px solid rgba(255,255,255,0.06)", borderRadius: "8px", padding: "12px 14px", display: "flex", justifyContent: "space-between", alignItems: "center" }}>
+                  <div style={{ background: "#f8fafc", border: "1px solid #e2e8f0", borderRadius: "8px", padding: "12px 14px", display: "flex", justifyContent: "space-between", alignItems: "center" }}>
                     <div>
                       <div style={{ fontWeight: 700, fontSize: "0.85rem", color: "#0f172a" }}>Zerodha Kite Connect</div>
                       <div style={{ fontSize: "0.7rem", color: "#64748b", marginTop: "2px" }}>Kite Connect WebSocket &amp; Quote API • Quota: 3,000 Instruments</div>
@@ -1255,7 +1255,7 @@ export default function MarketDataCenterPage() {
                     <span style={{ fontSize: "0.65rem", fontWeight: 800, padding: "2px 8px", borderRadius: "4px", background: "rgba(16, 185, 129, 0.15)", color: "#34d399" }}>ACTIVE</span>
                   </div>
 
-                  <div style={{ background: "#f8fafc", border: "1px solid rgba(255,255,255,0.06)", borderRadius: "8px", padding: "12px 14px", display: "flex", justifyContent: "space-between", alignItems: "center" }}>
+                  <div style={{ background: "#f8fafc", border: "1px solid #e2e8f0", borderRadius: "8px", padding: "12px 14px", display: "flex", justifyContent: "space-between", alignItems: "center" }}>
                     <div>
                       <div style={{ fontWeight: 700, fontSize: "0.85rem", color: "#0f172a" }}>Angel One SmartAPI</div>
                       <div style={{ fontSize: "0.7rem", color: "#64748b", marginTop: "2px" }}>SmartAPI SmartStream WebSocket • Quota: 500 Instruments</div>
@@ -1263,7 +1263,7 @@ export default function MarketDataCenterPage() {
                     <span style={{ fontSize: "0.65rem", fontWeight: 800, padding: "2px 8px", borderRadius: "4px", background: "rgba(16, 185, 129, 0.15)", color: "#34d399" }}>ACTIVE</span>
                   </div>
 
-                  <div style={{ background: "#f8fafc", border: "1px solid rgba(255,255,255,0.06)", borderRadius: "8px", padding: "12px 14px", display: "flex", justifyContent: "space-between", alignItems: "center" }}>
+                  <div style={{ background: "#f8fafc", border: "1px solid #e2e8f0", borderRadius: "8px", padding: "12px 14px", display: "flex", justifyContent: "space-between", alignItems: "center" }}>
                     <div>
                       <div style={{ fontWeight: 700, fontSize: "0.85rem", color: "#0f172a" }}>Upstox Data API</div>
                       <div style={{ fontSize: "0.7rem", color: "#64748b", marginTop: "2px" }}>Protobuf Feeder Feed • Quota: 100 Instruments</div>
@@ -1271,7 +1271,7 @@ export default function MarketDataCenterPage() {
                     <span style={{ fontSize: "0.65rem", fontWeight: 800, padding: "2px 8px", borderRadius: "4px", background: "rgba(16, 185, 129, 0.15)", color: "#34d399" }}>ACTIVE</span>
                   </div>
 
-                  <div style={{ background: "#f8fafc", border: "1px solid rgba(255,255,255,0.06)", borderRadius: "8px", padding: "12px 14px", display: "flex", justifyContent: "space-between", alignItems: "center" }}>
+                  <div style={{ background: "#f8fafc", border: "1px solid #e2e8f0", borderRadius: "8px", padding: "12px 14px", display: "flex", justifyContent: "space-between", alignItems: "center" }}>
                     <div>
                       <div style={{ fontWeight: 700, fontSize: "0.85rem", color: "#0f172a" }}>DhanHQ Data Stream</div>
                       <div style={{ fontSize: "0.7rem", color: "#64748b", marginTop: "2px" }}>Dhan Live Market Feed • Quota: 1,000 Instruments</div>
@@ -1279,7 +1279,7 @@ export default function MarketDataCenterPage() {
                     <span style={{ fontSize: "0.65rem", fontWeight: 800, padding: "2px 8px", borderRadius: "4px", background: "rgba(16, 185, 129, 0.15)", color: "#34d399" }}>ACTIVE</span>
                   </div>
 
-                  <div style={{ background: "#f8fafc", border: "1px solid rgba(255,255,255,0.06)", borderRadius: "8px", padding: "12px 14px", display: "flex", justifyContent: "space-between", alignItems: "center" }}>
+                  <div style={{ background: "#f8fafc", border: "1px solid #e2e8f0", borderRadius: "8px", padding: "12px 14px", display: "flex", justifyContent: "space-between", alignItems: "center" }}>
                     <div>
                       <div style={{ fontWeight: 700, fontSize: "0.85rem", color: "#0f172a" }}>Official NSE Security Master Adapter</div>
                       <div style={{ fontSize: "0.7rem", color: "#64748b", marginTop: "2px" }}>EQUITY_L.csv &amp; SME_EQUITY_L.csv Daily Circulars</div>
@@ -1287,7 +1287,7 @@ export default function MarketDataCenterPage() {
                     <span style={{ fontSize: "0.65rem", fontWeight: 800, padding: "2px 8px", borderRadius: "4px", background: "rgba(59, 130, 246, 0.15)", color: "#60a5fa" }}>SEEDED</span>
                   </div>
 
-                  <div style={{ background: "#f8fafc", border: "1px solid rgba(255,255,255,0.06)", borderRadius: "8px", padding: "12px 14px", display: "flex", justifyContent: "space-between", alignItems: "center" }}>
+                  <div style={{ background: "#f8fafc", border: "1px solid #e2e8f0", borderRadius: "8px", padding: "12px 14px", display: "flex", justifyContent: "space-between", alignItems: "center" }}>
                     <div>
                       <div style={{ fontWeight: 700, fontSize: "0.85rem", color: "#0f172a" }}>Official BSE Security Master Adapter</div>
                       <div style={{ fontSize: "0.7rem", color: "#64748b", marginTop: "2px" }}>BSE Scrip Master (Groups A, B, T, M/SME)</div>
@@ -1303,8 +1303,8 @@ export default function MarketDataCenterPage() {
         {/* Security Master Diagnostic & Resolver Console */}
         <section
           style={{
-            background: "#111827",
-            border: "1px solid rgba(255,255,255,0.06)",
+            background: "#ffffff", boxShadow: "0 1px 3px rgba(0, 0, 0, 0.05)",
+            border: "1px solid #e2e8f0",
             borderRadius: "12px",
             padding: "24px",
             marginBottom: "32px"
@@ -1352,7 +1352,7 @@ export default function MarketDataCenterPage() {
                 style={{
                   width: "100%",
                   padding: "12px 16px",
-                  background: "#1e293b",
+                  background: "#ffffff",
                   border: "1px solid rgba(255,255,255,0.12)",
                   borderRadius: "8px",
                   color: "#0f172a",
@@ -1452,8 +1452,8 @@ export default function MarketDataCenterPage() {
         {/* Security Master Ingestion Jobs Table */}
         <section
           style={{
-            background: "#111827",
-            border: "1px solid rgba(255,255,255,0.06)",
+            background: "#ffffff", boxShadow: "0 1px 3px rgba(0, 0, 0, 0.05)",
+            border: "1px solid #e2e8f0",
             borderRadius: "12px",
             padding: "20px"
           }}
@@ -1471,7 +1471,7 @@ export default function MarketDataCenterPage() {
           <div style={{ overflowX: "auto" }}>
             <table style={{ width: "100%", borderCollapse: "collapse", fontSize: "0.8rem", textAlign: "left" }}>
               <thead>
-                <tr style={{ borderBottom: "1px solid rgba(255,255,255,0.08)", color: "#64748b" }}>
+                <tr style={{ borderBottom: "1px solid #e2e8f0", color: "#64748b" }}>
                   <th style={{ padding: "10px 12px" }}>JOB ID</th>
                   <th style={{ padding: "10px 12px" }}>SOURCE</th>
                   <th style={{ padding: "10px 12px" }}>TYPE</th>

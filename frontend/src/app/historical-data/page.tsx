@@ -501,7 +501,7 @@ export default function HistoricalDataCenterPage() {
             </div>
 
             {/* Controls Bar */}
-            <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(200px, 1fr))", gap: "14px", background: "rgba(0, 0, 0, 0.25)", padding: "16px", borderRadius: "10px", marginBottom: "20px", border: "1px solid #e2e8f0" }}>
+            <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(200px, 1fr))", gap: "14px", background: "#f8fafc", padding: "16px", borderRadius: "10px", marginBottom: "20px", border: "1px solid #e2e8f0" }}>
               {/* Symbol Input */}
               <div>
                 <label style={{ display: "block", fontSize: "0.75rem", fontWeight: 700, color: "#64748b", marginBottom: "6px" }}>Symbol / Contract</label>
@@ -514,9 +514,9 @@ export default function HistoricalDataCenterPage() {
                     width: "100%",
                     padding: "8px 12px",
                     borderRadius: "6px",
-                    background: "#0b0f19",
-                    border: "1px solid rgba(255, 255, 255, 0.12)",
-                    color: "#ffffff",
+                    background: "#ffffff",
+                    border: "1px solid #cbd5e1",
+                    color: "#0f172a",
                     fontSize: "0.85rem",
                     fontWeight: 700,
                   }}
@@ -533,9 +533,9 @@ export default function HistoricalDataCenterPage() {
                     width: "100%",
                     padding: "8px 12px",
                     borderRadius: "6px",
-                    background: "#0b0f19",
-                    border: "1px solid rgba(255, 255, 255, 0.12)",
-                    color: "#ffffff",
+                    background: "#ffffff",
+                    border: "1px solid #cbd5e1",
+                    color: "#0f172a",
                     fontSize: "0.85rem",
                   }}
                 >
@@ -559,9 +559,9 @@ export default function HistoricalDataCenterPage() {
                         borderRadius: "6px",
                         fontSize: "0.75rem",
                         fontWeight: 800,
-                        border: inspectTimeframe === tf ? "1px solid #38bdf8" : "1px solid rgba(255, 255, 255, 0.08)",
-                        background: inspectTimeframe === tf ? "#0284c7" : "rgba(255, 255, 255, 0.04)",
-                        color: "#ffffff",
+                        border: inspectTimeframe === tf ? "1px solid #2563eb" : "1px solid #cbd5e1",
+                        background: inspectTimeframe === tf ? "#2563eb" : "#ffffff",
+                        color: inspectTimeframe === tf ? "#ffffff" : "#334155",
                         cursor: "pointer",
                       }}
                     >
@@ -581,9 +581,9 @@ export default function HistoricalDataCenterPage() {
                     width: "100%",
                     padding: "8px 12px",
                     borderRadius: "6px",
-                    background: "#0b0f19",
-                    border: "1px solid rgba(255, 255, 255, 0.12)",
-                    color: "#ffffff",
+                    background: "#ffffff",
+                    border: "1px solid #cbd5e1",
+                    color: "#0f172a",
                     fontSize: "0.85rem",
                   }}
                 >
@@ -693,15 +693,15 @@ export default function HistoricalDataCenterPage() {
                               {tfVal}
                             </span>
                           </td>
-                          <td style={{ padding: "10px 12px", color: "#cbd5e1" }}>{Number(c.open).toFixed(2)}</td>
+                          <td style={{ padding: "10px 12px", color: "#475569" }}>{Number(c.open).toFixed(2)}</td>
                           <td style={{ padding: "10px 12px", color: "#34d399" }}>{Number(c.high).toFixed(2)}</td>
                           <td style={{ padding: "10px 12px", color: "#f87171" }}>{Number(c.low).toFixed(2)}</td>
                           <td style={{ padding: "10px 12px", fontWeight: 800, color: isUp ? "#34d399" : "#f87171" }}>
                             {Number(c.close).toFixed(2)}
                           </td>
-                          <td style={{ padding: "10px 12px", color: "#cbd5e1" }}>{c.volume ? Number(c.volume).toLocaleString() : "—"}</td>
+                          <td style={{ padding: "10px 12px", color: "#475569" }}>{c.volume ? Number(c.volume).toLocaleString() : "—"}</td>
                           <td style={{ padding: "10px 12px", color: "#64748b" }}>{c.turnover ? Number(c.turnover).toLocaleString() : "—"}</td>
-                          <td style={{ padding: "10px 12px", color: "#cbd5e1" }}>{c.vwap ? Number(c.vwap).toFixed(2) : Number(c.close).toFixed(2)}</td>
+                          <td style={{ padding: "10px 12px", color: "#475569" }}>{c.vwap ? Number(c.vwap).toFixed(2) : Number(c.close).toFixed(2)}</td>
                           <td style={{ padding: "10px 12px" }}>
                             <span style={{ padding: "2px 6px", borderRadius: "4px", background: "rgba(16, 185, 129, 0.15)", color: "#34d399", fontSize: "0.75rem", fontWeight: 700 }}>
                               VALID
@@ -795,7 +795,7 @@ export default function HistoricalDataCenterPage() {
         {activeTab === "coverage" && (
           <div style={{ background: "#ffffff", boxShadow: "0 1px 3px rgba(0, 0, 0, 0.05)", padding: "20px", borderRadius: "12px", border: "1px solid #e2e8f0" }}>
             <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: "12px", marginBottom: "16px" }}>
-              <div style={{ display: "flex", alignItems: "center", gap: "8px", background: "rgba(0,0,0,0.2)", padding: "6px 12px", borderRadius: "8px", border: "1px solid #e2e8f0" }}>
+              <div style={{ display: "flex", alignItems: "center", gap: "8px", background: "#f8fafc", padding: "6px 12px", borderRadius: "8px", border: "1px solid #e2e8f0" }}>
                 <Search size={16} color="#64748b" />
                 <input
                   type="text"
@@ -860,8 +860,8 @@ export default function HistoricalDataCenterPage() {
                             {c.timeframe.toUpperCase()}
                           </span>
                         </td>
-                        <td style={{ padding: "10px 12px", color: "#cbd5e1" }}>{c.earliest_date || "—"}</td>
-                        <td style={{ padding: "10px 12px", color: "#cbd5e1" }}>{c.latest_date || "—"}</td>
+                        <td style={{ padding: "10px 12px", color: "#475569" }}>{c.earliest_date || "—"}</td>
+                        <td style={{ padding: "10px 12px", color: "#475569" }}>{c.latest_date || "—"}</td>
                         <td style={{ padding: "10px 12px", fontWeight: 700 }}>{c.total_candles.toLocaleString()}</td>
                         <td style={{ padding: "10px 12px" }}>
                           <span
@@ -900,7 +900,7 @@ export default function HistoricalDataCenterPage() {
 
               <form onSubmit={handleFileUpload}>
                 <div style={{ marginBottom: "16px" }}>
-                  <label style={{ display: "block", fontSize: "0.8rem", fontWeight: 700, color: "#cbd5e1", marginBottom: "6px" }}>
+                  <label style={{ display: "block", fontSize: "0.8rem", fontWeight: 700, color: "#475569", marginBottom: "6px" }}>
                     Select Target Source Adapter
                   </label>
                   <select
@@ -924,7 +924,7 @@ export default function HistoricalDataCenterPage() {
                 </div>
 
                 <div style={{ marginBottom: "20px" }}>
-                  <label style={{ display: "block", fontSize: "0.8rem", fontWeight: 700, color: "#cbd5e1", marginBottom: "6px" }}>
+                  <label style={{ display: "block", fontSize: "0.8rem", fontWeight: 700, color: "#475569", marginBottom: "6px" }}>
                     Choose Archive File (.csv or .zip)
                   </label>
                   <input
@@ -935,8 +935,8 @@ export default function HistoricalDataCenterPage() {
                       width: "100%",
                       padding: "10px",
                       borderRadius: "8px",
-                      background: "#0b0f19",
-                      border: "1px dashed rgba(255, 255, 255, 0.2)",
+                      background: "#ffffff",
+                      border: "1px dashed #cbd5e1",
                       color: "#64748b",
                       fontSize: "0.85rem",
                     }}
@@ -990,7 +990,7 @@ export default function HistoricalDataCenterPage() {
                 Triggers incremental sync with official public exchange Bhavcopy releases published every evening at 18:30 IST.
               </p>
 
-              <div style={{ padding: "16px", borderRadius: "8px", background: "rgba(0,0,0,0.2)", marginBottom: "20px", border: "1px solid #e2e8f0" }}>
+              <div style={{ padding: "16px", borderRadius: "8px", background: "#f8fafc", marginBottom: "20px", border: "1px solid #e2e8f0" }}>
                 <div style={{ fontSize: "0.85rem", fontWeight: 700, marginBottom: "4px" }}>Schedule: Daily at 18:45 IST</div>
                 <div style={{ fontSize: "0.8rem", color: "#64748b" }}>
                   Validates file hashes, verifies zero duplicate timestamps, and calculates corporate actions before committing.
@@ -1056,7 +1056,7 @@ export default function HistoricalDataCenterPage() {
                         <td style={{ padding: "10px", color: "#818cf8" }}>{j.source_code}</td>
                         <td style={{ padding: "10px", fontWeight: 700 }}>{j.exchange}</td>
                         <td style={{ padding: "10px", color: "#64748b" }}>{j.segment}</td>
-                        <td style={{ padding: "10px", color: "#cbd5e1" }}>{j.source_file_ref || "Direct Stream"}</td>
+                        <td style={{ padding: "10px", color: "#475569" }}>{j.source_file_ref || "Direct Stream"}</td>
                         <td style={{ padding: "10px", color: "#34d399", fontWeight: 700 }}>{j.records_imported.toLocaleString()}</td>
                         <td style={{ padding: "10px", color: j.records_rejected > 0 ? "#f87171" : "#64748b" }}>{j.records_rejected}</td>
                         <td style={{ padding: "10px" }}>
@@ -1138,7 +1138,7 @@ export default function HistoricalDataCenterPage() {
                             {iss.severity}
                           </span>
                         </td>
-                        <td style={{ padding: "10px", color: "#cbd5e1" }}>{iss.description}</td>
+                        <td style={{ padding: "10px", color: "#475569" }}>{iss.description}</td>
                         <td style={{ padding: "10px", color: "#64748b" }}>{iss.status}</td>
                         <td style={{ padding: "10px", color: "#64748b" }}>
                           {iss.detected_at ? new Date(iss.detected_at).toLocaleString() : "—"}

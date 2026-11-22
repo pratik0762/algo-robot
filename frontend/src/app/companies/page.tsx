@@ -268,8 +268,9 @@ export default function AllListedCompaniesPage() {
       {/* Top Header Banner */}
       <header
         style={{
-          borderBottom: "1px solid rgba(255, 255, 255, 0.08)",
-          background: "rgba(15, 21, 35, 0.85)",
+          borderBottom: "1px solid #e2e8f0",
+          background: "#ffffff",
+          boxShadow: "0 1px 3px rgba(0, 0, 0, 0.05)",
           backdropFilter: "blur(16px)",
           position: "sticky",
           top: 0,
@@ -452,7 +453,7 @@ export default function AllListedCompaniesPage() {
             <div
               style={{
                 background: "rgba(18, 24, 38, 0.75)",
-                border: "1px solid rgba(255, 255, 255, 0.08)",
+                border: "1px solid #e2e8f0",
                 borderRadius: "12px",
                 padding: "16px 18px",
                 backdropFilter: "blur(12px)"
@@ -461,7 +462,7 @@ export default function AllListedCompaniesPage() {
               <div style={{ fontSize: "0.72rem", color: "#64748b", fontWeight: 700, textTransform: "uppercase" }}>
                 Total Listed Companies
               </div>
-              <div style={{ fontSize: "1.6rem", fontWeight: 800, color: "#ffffff", marginTop: "4px" }}>
+              <div style={{ fontSize: "1.6rem", fontWeight: 800, color: "#0f172a", marginTop: "4px" }}>
                 {metrics.total_listed_companies.toLocaleString()}
               </div>
               <div style={{ fontSize: "0.72rem", color: "#34d399", marginTop: "3px" }}>
@@ -472,7 +473,7 @@ export default function AllListedCompaniesPage() {
             <div
               style={{
                 background: "rgba(18, 24, 38, 0.75)",
-                border: "1px solid rgba(255, 255, 255, 0.08)",
+                border: "1px solid #e2e8f0",
                 borderRadius: "12px",
                 padding: "16px 18px",
                 backdropFilter: "blur(12px)"
@@ -492,7 +493,7 @@ export default function AllListedCompaniesPage() {
             <div
               style={{
                 background: "rgba(18, 24, 38, 0.75)",
-                border: "1px solid rgba(255, 255, 255, 0.08)",
+                border: "1px solid #e2e8f0",
                 borderRadius: "12px",
                 padding: "16px 18px",
                 backdropFilter: "blur(12px)"
@@ -512,7 +513,7 @@ export default function AllListedCompaniesPage() {
             <div
               style={{
                 background: "rgba(18, 24, 38, 0.75)",
-                border: "1px solid rgba(255, 255, 255, 0.08)",
+                border: "1px solid #e2e8f0",
                 borderRadius: "12px",
                 padding: "16px 18px",
                 backdropFilter: "blur(12px)"
@@ -532,7 +533,7 @@ export default function AllListedCompaniesPage() {
             <div
               style={{
                 background: "rgba(18, 24, 38, 0.75)",
-                border: "1px solid rgba(255, 255, 255, 0.08)",
+                border: "1px solid #e2e8f0",
                 borderRadius: "12px",
                 padding: "16px 18px",
                 backdropFilter: "blur(12px)"
@@ -552,7 +553,7 @@ export default function AllListedCompaniesPage() {
             <div
               style={{
                 background: "rgba(18, 24, 38, 0.75)",
-                border: "1px solid rgba(255, 255, 255, 0.08)",
+                border: "1px solid #e2e8f0",
                 borderRadius: "12px",
                 padding: "16px 18px",
                 backdropFilter: "blur(12px)"
@@ -575,7 +576,7 @@ export default function AllListedCompaniesPage() {
         <div
           style={{
             background: "rgba(18, 24, 38, 0.8)",
-            border: "1px solid rgba(255, 255, 255, 0.08)",
+            border: "1px solid #e2e8f0",
             borderRadius: "12px",
             padding: "16px 18px",
             display: "flex",
@@ -609,10 +610,10 @@ export default function AllListedCompaniesPage() {
               style={{
                 width: "100%",
                 padding: "10px 16px 10px 40px",
-                background: "#0b0f19",
-                border: "1px solid rgba(255, 255, 255, 0.12)",
+                background: "#ffffff",
+                border: "1px solid #cbd5e1",
                 borderRadius: "8px",
-                color: "#ffffff",
+                color: "#0f172a",
                 fontSize: "0.85rem",
                 outline: "none"
               }}
@@ -629,9 +630,9 @@ export default function AllListedCompaniesPage() {
                 setPage(1);
               }}
               style={{
-                background: "#0b0f19",
-                border: "1px solid rgba(255, 255, 255, 0.12)",
-                color: "#f1f5f9",
+                background: "#ffffff",
+                border: "1px solid #cbd5e1",
+                color: "#0f172a",
                 fontSize: "0.82rem",
                 borderRadius: "8px",
                 padding: "9px 12px",
@@ -653,9 +654,9 @@ export default function AllListedCompaniesPage() {
                 setPage(1);
               }}
               style={{
-                background: "#0b0f19",
-                border: "1px solid rgba(255, 255, 255, 0.12)",
-                color: "#f1f5f9",
+                background: "#ffffff",
+                border: "1px solid #cbd5e1",
+                color: "#0f172a",
                 fontSize: "0.82rem",
                 borderRadius: "8px",
                 padding: "9px 12px",
@@ -676,9 +677,9 @@ export default function AllListedCompaniesPage() {
                 setPage(1);
               }}
               style={{
-                background: "#0b0f19",
-                border: "1px solid rgba(255, 255, 255, 0.12)",
-                color: "#f1f5f9",
+                background: "#ffffff",
+                border: "1px solid #cbd5e1",
+                color: "#0f172a",
                 fontSize: "0.82rem",
                 borderRadius: "8px",
                 padding: "9px 12px",
@@ -719,7 +720,7 @@ export default function AllListedCompaniesPage() {
         <div
           style={{
             background: "rgba(18, 24, 38, 0.75)",
-            border: "1px solid rgba(255, 255, 255, 0.08)",
+            border: "1px solid #e2e8f0",
             borderRadius: "12px",
             overflow: "hidden",
             boxShadow: "0 8px 32px rgba(0, 0, 0, 0.4)",
@@ -732,8 +733,8 @@ export default function AllListedCompaniesPage() {
               <thead>
                 <tr
                   style={{
-                    background: "#0c111d",
-                    borderBottom: "1px solid rgba(255, 255, 255, 0.08)",
+                    background: "#f8fafc",
+                    borderBottom: "1px solid #e2e8f0",
                     color: "#64748b",
                     fontSize: "0.72rem",
                     fontWeight: 700,
@@ -772,7 +773,7 @@ export default function AllListedCompaniesPage() {
                   <tr>
                     <td colSpan={8} style={{ padding: "60px 20px", textAlign: "center", color: "#64748b" }}>
                       <RefreshCw size={26} className="animate-spin" color="#10b981" style={{ margin: "0 auto 10px auto" }} />
-                      <div style={{ fontSize: "0.9rem", fontWeight: 600, color: "#f1f5f9" }}>
+                      <div style={{ fontSize: "0.9rem", fontWeight: 600, color: "#0f172a" }}>
                         Loading securities from All-India universe...
                       </div>
                     </td>
@@ -781,7 +782,7 @@ export default function AllListedCompaniesPage() {
                   <tr>
                     <td colSpan={8} style={{ padding: "60px 20px", textAlign: "center", color: "#64748b" }}>
                       <AlertTriangle size={26} color="#fbbf24" style={{ margin: "0 auto 10px auto" }} />
-                      <div style={{ fontSize: "0.9rem", fontWeight: 600, color: "#f1f5f9" }}>
+                      <div style={{ fontSize: "0.9rem", fontWeight: 600, color: "#0f172a" }}>
                         No securities matching your search criteria.
                       </div>
                       <div style={{ fontSize: "0.78rem", color: "#64748b", marginTop: "4px" }}>
@@ -806,10 +807,10 @@ export default function AllListedCompaniesPage() {
                     >
                       {/* Legal Name & ISIN */}
                       <td style={{ padding: "14px 16px" }}>
-                        <div style={{ fontWeight: 700, fontSize: "0.88rem", color: "#ffffff" }}>
+                        <div style={{ fontWeight: 700, fontSize: "0.88rem", color: "#0f172a" }}>
                           <Link
                             href={`/company/${item.nse_symbol || item.bse_code || item.company_id}`}
-                            style={{ color: "#ffffff", textDecoration: "none" }}
+                            style={{ color: "#0f172a", textDecoration: "none" }}
                             onMouseEnter={(e) => (e.currentTarget.style.color = "#34d399")}
                             onMouseLeave={(e) => (e.currentTarget.style.color = "#ffffff")}
                           >
@@ -902,7 +903,7 @@ export default function AllListedCompaniesPage() {
 
                       {/* Market Cap */}
                       <td style={{ padding: "14px 12px", textAlign: "right" }}>
-                        <div style={{ fontWeight: 700, color: "#ffffff", fontFamily: "var(--font-mono, monospace)" }}>
+                        <div style={{ fontWeight: 700, color: "#0f172a", fontFamily: "var(--font-mono, monospace)" }}>
                           {item.market_cap_cr > 0
                             ? `₹${item.market_cap_cr.toLocaleString("en-IN", { maximumFractionDigits: 1 })} Cr`
                             : "—"}
@@ -913,7 +914,7 @@ export default function AllListedCompaniesPage() {
                       </td>
 
                       {/* LTP */}
-                      <td style={{ padding: "14px 12px", textAlign: "right", fontFamily: "var(--font-mono, monospace)", fontWeight: 800, fontSize: "0.9rem", color: "#ffffff" }}>
+                      <td style={{ padding: "14px 12px", textAlign: "right", fontFamily: "var(--font-mono, monospace)", fontWeight: 800, fontSize: "0.9rem", color: "#0f172a" }}>
                         {item.ltp > 0
                           ? `₹${item.ltp.toLocaleString("en-IN", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`
                           : "—"}
@@ -1003,8 +1004,8 @@ export default function AllListedCompaniesPage() {
           <div
             style={{
               padding: "14px 18px",
-              background: "#0c111d",
-              borderTop: "1px solid rgba(255, 255, 255, 0.08)",
+              background: "#f8fafc",
+              borderTop: "1px solid #e2e8f0",
               display: "flex",
               alignItems: "center",
               justifyContent: "space-between",
@@ -1015,9 +1016,9 @@ export default function AllListedCompaniesPage() {
             }}
           >
             <div>
-              Showing <span style={{ color: "#ffffff", fontWeight: 700 }}>{total === 0 ? 0 : (page - 1) * limit + 1}</span> to{" "}
-              <span style={{ color: "#ffffff", fontWeight: 700 }}>{Math.min(total, page * limit)}</span> of{" "}
-              <span style={{ color: "#ffffff", fontWeight: 700 }}>{total.toLocaleString()}</span> securities
+              Showing <span style={{ color: "#0f172a", fontWeight: 700 }}>{total === 0 ? 0 : (page - 1) * limit + 1}</span> to{" "}
+              <span style={{ color: "#0f172a", fontWeight: 700 }}>{Math.min(total, page * limit)}</span> of{" "}
+              <span style={{ color: "#0f172a", fontWeight: 700 }}>{total.toLocaleString()}</span> securities
             </div>
 
             <div style={{ display: "flex", alignItems: "center", gap: "8px" }}>
