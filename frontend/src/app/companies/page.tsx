@@ -452,7 +452,7 @@ export default function AllListedCompaniesPage() {
           >
             <div
               style={{
-                background: "rgba(18, 24, 38, 0.75)",
+                background: "#ffffff", boxShadow: "0 1px 3px rgba(0, 0, 0, 0.05)",
                 border: "1px solid #e2e8f0",
                 borderRadius: "12px",
                 padding: "16px 18px",
@@ -472,7 +472,7 @@ export default function AllListedCompaniesPage() {
 
             <div
               style={{
-                background: "rgba(18, 24, 38, 0.75)",
+                background: "#ffffff", boxShadow: "0 1px 3px rgba(0, 0, 0, 0.05)",
                 border: "1px solid #e2e8f0",
                 borderRadius: "12px",
                 padding: "16px 18px",
@@ -492,7 +492,7 @@ export default function AllListedCompaniesPage() {
 
             <div
               style={{
-                background: "rgba(18, 24, 38, 0.75)",
+                background: "#ffffff", boxShadow: "0 1px 3px rgba(0, 0, 0, 0.05)",
                 border: "1px solid #e2e8f0",
                 borderRadius: "12px",
                 padding: "16px 18px",
@@ -512,7 +512,7 @@ export default function AllListedCompaniesPage() {
 
             <div
               style={{
-                background: "rgba(18, 24, 38, 0.75)",
+                background: "#ffffff", boxShadow: "0 1px 3px rgba(0, 0, 0, 0.05)",
                 border: "1px solid #e2e8f0",
                 borderRadius: "12px",
                 padding: "16px 18px",
@@ -532,7 +532,7 @@ export default function AllListedCompaniesPage() {
 
             <div
               style={{
-                background: "rgba(18, 24, 38, 0.75)",
+                background: "#ffffff", boxShadow: "0 1px 3px rgba(0, 0, 0, 0.05)",
                 border: "1px solid #e2e8f0",
                 borderRadius: "12px",
                 padding: "16px 18px",
@@ -552,7 +552,7 @@ export default function AllListedCompaniesPage() {
 
             <div
               style={{
-                background: "rgba(18, 24, 38, 0.75)",
+                background: "#ffffff", boxShadow: "0 1px 3px rgba(0, 0, 0, 0.05)",
                 border: "1px solid #e2e8f0",
                 borderRadius: "12px",
                 padding: "16px 18px",
@@ -575,7 +575,7 @@ export default function AllListedCompaniesPage() {
         {/* Filter & Search Toolbar */}
         <div
           style={{
-            background: "rgba(18, 24, 38, 0.8)",
+            background: "#ffffff", boxShadow: "0 1px 3px rgba(0, 0, 0, 0.05)",
             border: "1px solid #e2e8f0",
             borderRadius: "12px",
             padding: "16px 18px",
@@ -719,11 +719,11 @@ export default function AllListedCompaniesPage() {
         {/* Company Universe Data Table */}
         <div
           style={{
-            background: "rgba(18, 24, 38, 0.75)",
+            background: "#ffffff",
             border: "1px solid #e2e8f0",
             borderRadius: "12px",
             overflow: "hidden",
-            boxShadow: "0 8px 32px rgba(0, 0, 0, 0.4)",
+            boxShadow: "0 1px 3px rgba(0, 0, 0, 0.05)",
             display: "flex",
             flexDirection: "column"
           }}
@@ -795,11 +795,11 @@ export default function AllListedCompaniesPage() {
                     <tr
                       key={item.company_id}
                       style={{
-                        borderBottom: "1px solid rgba(255, 255, 255, 0.04)",
+                        borderBottom: "1px solid #e2e8f0",
                         transition: "background 0.15s ease"
                       }}
                       onMouseEnter={(e) => {
-                        e.currentTarget.style.background = "rgba(255, 255, 255, 0.03)";
+                        e.currentTarget.style.background = "#f8fafc";
                       }}
                       onMouseLeave={(e) => {
                         e.currentTarget.style.background = "transparent";
@@ -812,7 +812,7 @@ export default function AllListedCompaniesPage() {
                             href={`/company/${item.nse_symbol || item.bse_code || item.company_id}`}
                             style={{ color: "#0f172a", textDecoration: "none" }}
                             onMouseEnter={(e) => (e.currentTarget.style.color = "#34d399")}
-                            onMouseLeave={(e) => (e.currentTarget.style.color = "#ffffff")}
+                            onMouseLeave={(e) => (e.currentTarget.style.color = "#0f172a")}
                           >
                             {item.legal_name}
                           </Link>
