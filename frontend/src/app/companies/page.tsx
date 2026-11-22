@@ -207,7 +207,7 @@ export default function AllListedCompaniesPage() {
               fontSize: "0.68rem",
               fontWeight: 700,
               background: "rgba(100, 116, 139, 0.15)",
-              color: "#94a3b8",
+              color: "#64748b",
               border: "1px solid rgba(100, 116, 139, 0.3)"
             }}
           >
@@ -258,8 +258,8 @@ export default function AllListedCompaniesPage() {
     <div
       style={{
         minHeight: "100vh",
-        background: "#080b12",
-        color: "#f8fafc",
+        background: "#f8fafc",
+        color: "#0f172a",
         fontFamily: "var(--font-sans, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif)",
         display: "flex",
         flexDirection: "column"
@@ -312,9 +312,9 @@ export default function AllListedCompaniesPage() {
                 gap: "8px",
                 fontSize: "0.82rem",
                 padding: "8px 14px",
-                border: "1px solid rgba(16, 185, 129, 0.4)",
-                background: "rgba(16, 185, 129, 0.1)",
-                color: "#34d399",
+                border: "1px solid #a7f3d0",
+                background: "#ecfdf5",
+                color: "#065f46",
                 fontWeight: 700,
                 cursor: "pointer",
               }}
@@ -345,7 +345,7 @@ export default function AllListedCompaniesPage() {
                   style={{
                     fontSize: "0.68rem",
                     fontWeight: 800,
-                    color: "#34d399",
+                    color: "#059669",
                     textTransform: "uppercase",
                     letterSpacing: "0.08em",
                     display: "flex",
@@ -358,14 +358,14 @@ export default function AllListedCompaniesPage() {
                 </span>
               </div>
               <div style={{ display: "flex", alignItems: "center", gap: "10px", flexWrap: "wrap" }}>
-                <h1 style={{ margin: 0, fontSize: "1.35rem", fontWeight: 800, letterSpacing: "-0.01em" }}>
+                <h1 style={{ margin: 0, fontSize: "1.35rem", fontWeight: 800, color: "#0f172a", letterSpacing: "-0.01em" }}>
                   All Listed Companies
                 </h1>
                 <span
                   style={{
-                    background: "rgba(16, 185, 129, 0.15)",
-                    border: "1px solid rgba(16, 185, 129, 0.4)",
-                    color: "#34d399",
+                    background: "#ecfdf5",
+                    border: "1px solid #a7f3d0",
+                    color: "#059669",
                     fontSize: "0.72rem",
                     fontWeight: 800,
                     padding: "3px 10px",
@@ -386,9 +386,9 @@ export default function AllListedCompaniesPage() {
                 display: "inline-flex",
                 alignItems: "center",
                 gap: "7px",
-                background: "rgba(255, 255, 255, 0.05)",
-                border: "1px solid rgba(255, 255, 255, 0.12)",
-                color: "#e2e8f0",
+                background: "#ffffff",
+                border: "1px solid #cbd5e1",
+                color: "#334155",
                 padding: "8px 14px",
                 borderRadius: "8px",
                 fontSize: "0.82rem",
@@ -458,7 +458,7 @@ export default function AllListedCompaniesPage() {
                 backdropFilter: "blur(12px)"
               }}
             >
-              <div style={{ fontSize: "0.72rem", color: "#94a3b8", fontWeight: 700, textTransform: "uppercase" }}>
+              <div style={{ fontSize: "0.72rem", color: "#64748b", fontWeight: 700, textTransform: "uppercase" }}>
                 Total Listed Companies
               </div>
               <div style={{ fontSize: "1.6rem", fontWeight: 800, color: "#ffffff", marginTop: "4px" }}>
@@ -478,7 +478,7 @@ export default function AllListedCompaniesPage() {
                 backdropFilter: "blur(12px)"
               }}
             >
-              <div style={{ fontSize: "0.72rem", color: "#94a3b8", fontWeight: 700, textTransform: "uppercase" }}>
+              <div style={{ fontSize: "0.72rem", color: "#64748b", fontWeight: 700, textTransform: "uppercase" }}>
                 NSE Instruments
               </div>
               <div style={{ fontSize: "1.6rem", fontWeight: 800, color: "#38bdf8", marginTop: "4px" }}>
@@ -498,7 +498,7 @@ export default function AllListedCompaniesPage() {
                 backdropFilter: "blur(12px)"
               }}
             >
-              <div style={{ fontSize: "0.72rem", color: "#94a3b8", fontWeight: 700, textTransform: "uppercase" }}>
+              <div style={{ fontSize: "0.72rem", color: "#64748b", fontWeight: 700, textTransform: "uppercase" }}>
                 BSE Instruments
               </div>
               <div style={{ fontSize: "1.6rem", fontWeight: 800, color: "#c084fc", marginTop: "4px" }}>
@@ -518,7 +518,7 @@ export default function AllListedCompaniesPage() {
                 backdropFilter: "blur(12px)"
               }}
             >
-              <div style={{ fontSize: "0.72rem", color: "#94a3b8", fontWeight: 700, textTransform: "uppercase" }}>
+              <div style={{ fontSize: "0.72rem", color: "#64748b", fontWeight: 700, textTransform: "uppercase" }}>
                 Mainboard Equities
               </div>
               <div style={{ fontSize: "1.6rem", fontWeight: 800, color: "#fbbf24", marginTop: "4px" }}>
@@ -538,7 +538,7 @@ export default function AllListedCompaniesPage() {
                 backdropFilter: "blur(12px)"
               }}
             >
-              <div style={{ fontSize: "0.72rem", color: "#94a3b8", fontWeight: 700, textTransform: "uppercase" }}>
+              <div style={{ fontSize: "0.72rem", color: "#64748b", fontWeight: 700, textTransform: "uppercase" }}>
                 SME Equities
               </div>
               <div style={{ fontSize: "1.6rem", fontWeight: 800, color: "#f472b6", marginTop: "4px" }}>
@@ -558,7 +558,7 @@ export default function AllListedCompaniesPage() {
                 backdropFilter: "blur(12px)"
               }}
             >
-              <div style={{ fontSize: "0.72rem", color: "#94a3b8", fontWeight: 700, textTransform: "uppercase" }}>
+              <div style={{ fontSize: "0.72rem", color: "#64748b", fontWeight: 700, textTransform: "uppercase" }}>
                 Active Securities
               </div>
               <div style={{ fontSize: "1.6rem", fontWeight: 800, color: "#34d399", marginTop: "4px" }}>
@@ -734,7 +734,7 @@ export default function AllListedCompaniesPage() {
                   style={{
                     background: "#0c111d",
                     borderBottom: "1px solid rgba(255, 255, 255, 0.08)",
-                    color: "#94a3b8",
+                    color: "#64748b",
                     fontSize: "0.72rem",
                     fontWeight: 700,
                     textTransform: "uppercase",
@@ -770,7 +770,7 @@ export default function AllListedCompaniesPage() {
               <tbody>
                 {loading && items.length === 0 ? (
                   <tr>
-                    <td colSpan={8} style={{ padding: "60px 20px", textAlign: "center", color: "#94a3b8" }}>
+                    <td colSpan={8} style={{ padding: "60px 20px", textAlign: "center", color: "#64748b" }}>
                       <RefreshCw size={26} className="animate-spin" color="#10b981" style={{ margin: "0 auto 10px auto" }} />
                       <div style={{ fontSize: "0.9rem", fontWeight: 600, color: "#f1f5f9" }}>
                         Loading securities from All-India universe...
@@ -779,7 +779,7 @@ export default function AllListedCompaniesPage() {
                   </tr>
                 ) : items.length === 0 ? (
                   <tr>
-                    <td colSpan={8} style={{ padding: "60px 20px", textAlign: "center", color: "#94a3b8" }}>
+                    <td colSpan={8} style={{ padding: "60px 20px", textAlign: "center", color: "#64748b" }}>
                       <AlertTriangle size={26} color="#fbbf24" style={{ margin: "0 auto 10px auto" }} />
                       <div style={{ fontSize: "0.9rem", fontWeight: 600, color: "#f1f5f9" }}>
                         No securities matching your search criteria.
@@ -819,7 +819,7 @@ export default function AllListedCompaniesPage() {
                         <div
                           style={{
                             fontSize: "0.72rem",
-                            color: "#94a3b8",
+                            color: "#64748b",
                             fontFamily: "var(--font-mono, monospace)",
                             marginTop: "3px",
                             display: "flex",
@@ -907,7 +907,7 @@ export default function AllListedCompaniesPage() {
                             ? `₹${item.market_cap_cr.toLocaleString("en-IN", { maximumFractionDigits: 1 })} Cr`
                             : "—"}
                         </div>
-                        <div style={{ fontSize: "0.7rem", color: "#94a3b8", marginTop: "2px" }}>
+                        <div style={{ fontSize: "0.7rem", color: "#64748b", marginTop: "2px" }}>
                           {item.market_cap_category.replace("_", " ")}
                         </div>
                       </td>
@@ -948,7 +948,7 @@ export default function AllListedCompaniesPage() {
                             style={{
                               padding: "6px 8px",
                               borderRadius: "6px",
-                              background: "rgba(255, 255, 255, 0.05)",
+                              background: "#f8fafc",
                               color: "#38bdf8",
                               display: "inline-flex",
                               alignItems: "center"
@@ -963,7 +963,7 @@ export default function AllListedCompaniesPage() {
                             style={{
                               padding: "6px 8px",
                               borderRadius: "6px",
-                              background: "rgba(255, 255, 255, 0.05)",
+                              background: "#f8fafc",
                               color: "#cbd5e1",
                               display: "inline-flex",
                               alignItems: "center"
@@ -1011,7 +1011,7 @@ export default function AllListedCompaniesPage() {
               flexWrap: "wrap",
               gap: "12px",
               fontSize: "0.8rem",
-              color: "#94a3b8"
+              color: "#64748b"
             }}
           >
             <div>

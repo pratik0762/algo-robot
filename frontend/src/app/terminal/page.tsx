@@ -33,7 +33,7 @@ import { useLiveStockTicks } from '@/hooks/useLiveStockTicks';
 // Dynamically import client components to prevent SSR canvas mismatch
 const TradingViewLightweightChart = dynamic(
   () => import('@/components/TradingViewLightweightChart'),
-  { ssr: false, loading: () => <div style={{ height: '520px', background: '#090d16', borderRadius: '16px', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#94a3b8' }}>Loading Institutional TradingView Canvas...</div> }
+  { ssr: false, loading: () => <div style={{ height: '520px', background: '#ffffff', borderRadius: '12px', border: '1px solid #e2e8f0', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#94a3b8' }}>Loading Institutional TradingView Canvas...</div> }
 );
 
 const PaperOrderModal = dynamic(
@@ -182,7 +182,7 @@ function TerminalInner() {
   const currentChangePct = activeLiveTick?.percent_change ?? stockDetail?.percent_change ?? 0;
 
   return (
-    <div style={{ minHeight: '100vh', background: '#030712', color: '#f8fafc', display: 'flex', flexDirection: 'column' }}>
+    <div style={{ minHeight: '100vh', background: '#f8fafc', color: '#0f172a', display: 'flex', flexDirection: 'column' }}>
       {/* 1. Indices Barometer */}
       <IndicesBarometer />
 
@@ -192,9 +192,12 @@ function TerminalInner() {
       {/* 3. Terminal Navigation & Symbol Header */}
       <header
         style={{
-          padding: '10px 20px',
-          background: 'rgba(15, 23, 42, 0.95)',
-          borderBottom: '1px solid rgba(51, 65, 85, 0.5)',
+          margin: '16px 20px 0 20px',
+          padding: '16px 24px',
+          background: '#ffffff',
+          border: '1px solid #e2e8f0',
+          borderRadius: '12px',
+          boxShadow: '0 1px 3px rgba(0, 0, 0, 0.05)',
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'space-between',
@@ -205,13 +208,18 @@ function TerminalInner() {
         <div style={{ display: 'flex', alignItems: 'center', gap: '14px' }}>
           <Link
             href="/"
-            className="btn btn-secondary"
             style={{
               display: 'inline-flex',
               alignItems: 'center',
               gap: '6px',
               fontSize: '0.8rem',
               padding: '8px 12px',
+              background: '#ffffff',
+              border: '1px solid #e2e8f0',
+              borderRadius: '8px',
+              color: '#334155',
+              fontWeight: 600,
+              textDecoration: 'none'
             }}
           >
             &larr; Back
@@ -219,16 +227,16 @@ function TerminalInner() {
 
           <button
             onClick={() => setDrawerOpen(true)}
-            className="btn btn-secondary"
             style={{
               display: 'inline-flex',
               alignItems: 'center',
               gap: '8px',
               fontSize: '0.82rem',
               padding: '8px 14px',
-              border: '1px solid rgba(16, 185, 129, 0.4)',
-              background: 'rgba(16, 185, 129, 0.1)',
-              color: '#34d399',
+              border: '1px solid #a7f3d0',
+              background: '#ecfdf5',
+              color: '#065f46',
+              borderRadius: '8px',
               fontWeight: 700,
               cursor: 'pointer',
             }}
@@ -239,7 +247,7 @@ function TerminalInner() {
 
           <div>
             <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-              <span style={{ fontSize: '1.05rem', fontWeight: 900, letterSpacing: '-0.02em' }}>
+              <span style={{ fontSize: '1.05rem', fontWeight: 900, color: '#0f172a', letterSpacing: '-0.02em' }}>
                 ALGO ROBOT TERMINAL
               </span>
               <span
@@ -248,15 +256,15 @@ function TerminalInner() {
                   fontWeight: 800,
                   padding: '2px 8px',
                   borderRadius: '4px',
-                  background: wsConnected ? 'rgba(16, 185, 129, 0.2)' : 'rgba(245, 158, 11, 0.2)',
-                  color: wsConnected ? '#34d399' : '#fbbf24',
-                  border: `1px solid ${wsConnected ? 'rgba(16, 185, 129, 0.3)' : 'rgba(245, 158, 11, 0.3)'}`,
+                  background: wsConnected ? '#ecfdf5' : '#fffbeb',
+                  color: wsConnected ? '#059669' : '#d97706',
+                  border: `1px solid ${wsConnected ? '#a7f3d0' : '#fde68a'}`,
                 }}
               >
                 {wsConnected ? 'LIVE FEED CONNECTED' : 'CACHED / CONNECTING'}
               </span>
             </div>
-            <div style={{ fontSize: '0.70rem', color: '#94a3b8' }}>
+            <div style={{ fontSize: '0.74rem', color: '#64748b' }}>
               Real-Time Tick Scanning &bull; TradingView Canvas &bull; Multi-Broker OMS
             </div>
           </div>
@@ -269,10 +277,10 @@ function TerminalInner() {
               value={activeSymbol}
               onChange={(e) => setActiveSymbol(e.target.value)}
               style={{
-                background: 'rgba(30, 41, 59, 0.8)',
-                border: '1px solid rgba(51, 65, 85, 0.8)',
+                background: '#ffffff',
+                border: '1px solid #cbd5e1',
                 borderRadius: '8px',
-                color: '#f8fafc',
+                color: '#0f172a',
                 padding: '8px 32px 8px 12px',
                 fontSize: '0.84rem',
                 fontWeight: 800,
@@ -282,7 +290,7 @@ function TerminalInner() {
               }}
             >
               {SYMBOL_LIST.map((s) => (
-                <option key={s.symbol} value={s.symbol} style={{ background: '#0f172a', color: '#f8fafc' }}>
+                <option key={s.symbol} value={s.symbol} style={{ background: '#ffffff', color: '#0f172a' }}>
                   {s.symbol} — {s.name.slice(0, 24)}
                 </option>
               ))}
@@ -353,33 +361,34 @@ function TerminalInner() {
                 display: 'grid',
                 gridTemplateColumns: 'repeat(4, 1fr)',
                 gap: '8px',
-                background: 'rgba(15, 23, 42, 0.7)',
-                padding: '10px 14px',
+                background: '#ffffff',
+                padding: '14px 18px',
                 borderRadius: '12px',
-                border: '1px solid rgba(51, 65, 85, 0.4)',
+                border: '1px solid #e2e8f0',
+                boxShadow: '0 1px 3px rgba(0, 0, 0, 0.05)',
               }}
             >
               <div>
-                <div style={{ fontSize: '0.66rem', color: '#fbbf24', fontWeight: 800 }}>Z — ORDER BLOCK ZONE</div>
-                <div style={{ fontSize: '0.90rem', fontWeight: 900, color: '#f8fafc', marginTop: '2px' }}>
+                <div style={{ fontSize: '0.66rem', color: '#d97706', fontWeight: 800 }}>Z — ORDER BLOCK ZONE</div>
+                <div style={{ fontSize: '0.90rem', fontWeight: 900, color: '#0f172a', marginTop: '2px' }}>
                   {stockDetail.four_critical_levels.Z_order_block_zone.display}
                 </div>
               </div>
               <div>
-                <div style={{ fontSize: '0.66rem', color: '#f87171', fontWeight: 800 }}>S1 — SETUP INVALIDATION</div>
-                <div style={{ fontSize: '0.90rem', fontWeight: 900, color: '#f8fafc', marginTop: '2px' }}>
+                <div style={{ fontSize: '0.66rem', color: '#dc2626', fontWeight: 800 }}>S1 — SETUP INVALIDATION</div>
+                <div style={{ fontSize: '0.90rem', fontWeight: 900, color: '#0f172a', marginTop: '2px' }}>
                   {stockDetail.four_critical_levels.S1_invalidation.display}
                 </div>
               </div>
               <div>
-                <div style={{ fontSize: '0.66rem', color: '#34d399', fontWeight: 800 }}>R1 — LIQUIDITY TARGET 1</div>
-                <div style={{ fontSize: '0.90rem', fontWeight: 900, color: '#f8fafc', marginTop: '2px' }}>
+                <div style={{ fontSize: '0.66rem', color: '#059669', fontWeight: 800 }}>R1 — LIQUIDITY TARGET 1</div>
+                <div style={{ fontSize: '0.90rem', fontWeight: 900, color: '#0f172a', marginTop: '2px' }}>
                   {stockDetail.four_critical_levels.R1_first_target.display}
                 </div>
               </div>
               <div>
-                <div style={{ fontSize: '0.66rem', color: '#38bdf8', fontWeight: 800 }}>R2 — MOMENTUM TARGET 2</div>
-                <div style={{ fontSize: '0.90rem', fontWeight: 900, color: '#f8fafc', marginTop: '2px' }}>
+                <div style={{ fontSize: '0.66rem', color: '#0284c7', fontWeight: 800 }}>R2 — MOMENTUM TARGET 2</div>
+                <div style={{ fontSize: '0.90rem', fontWeight: 900, color: '#0f172a', marginTop: '2px' }}>
                   {stockDetail.four_critical_levels.R2_second_target.display}
                 </div>
               </div>
@@ -410,14 +419,15 @@ function TerminalInner() {
           {/* Bottom Tabs: Positions, Orders, Trades, SMC Levels */}
           <div
             style={{
-              background: '#090d16',
-              borderRadius: '16px',
-              border: '1px solid rgba(51, 65, 85, 0.4)',
-              padding: '16px',
+              background: '#ffffff',
+              borderRadius: '12px',
+              border: '1px solid #e2e8f0',
+              boxShadow: '0 1px 3px rgba(0, 0, 0, 0.05)',
+              padding: '18px',
             }}
           >
             {/* Tab Buttons */}
-            <div style={{ display: 'flex', gap: '8px', borderBottom: '1px solid rgba(51, 65, 85, 0.4)', paddingBottom: '10px' }}>
+            <div style={{ display: 'flex', gap: '8px', borderBottom: '1px solid #e2e8f0', paddingBottom: '10px' }}>
               {[
                 { id: 'positions', label: `Open Positions (${positions.length})`, count: positions.length },
                 { id: 'orders', label: `Working Orders (${orders.length})`, count: orders.length },
@@ -432,9 +442,9 @@ function TerminalInner() {
                     fontSize: '0.80rem',
                     fontWeight: bottomTab === t.id ? 800 : 600,
                     borderRadius: '6px',
-                    background: bottomTab === t.id ? 'rgba(37, 99, 235, 0.25)' : 'transparent',
-                    color: bottomTab === t.id ? '#60a5fa' : '#94a3b8',
-                    border: `1px solid ${bottomTab === t.id ? '#3b82f6' : 'transparent'}`,
+                    background: bottomTab === t.id ? '#eff6ff' : '#f8fafc',
+                    color: bottomTab === t.id ? '#2563eb' : '#64748b',
+                    border: `1px solid ${bottomTab === t.id ? '#bfdbfe' : '#e2e8f0'}`,
                     cursor: 'pointer',
                   }}
                 >
@@ -454,7 +464,7 @@ function TerminalInner() {
                   ) : (
                     <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '0.80rem' }}>
                       <thead>
-                        <tr style={{ color: '#94a3b8', borderBottom: '1px solid rgba(51, 65, 85, 0.4)', textAlign: 'left' }}>
+                        <tr style={{ color: '#475569', background: '#f8fafc', borderBottom: '1px solid #e2e8f0', textAlign: 'left' }}>
                           <th style={{ padding: '8px' }}>Symbol</th>
                           <th style={{ padding: '8px' }}>Side</th>
                           <th style={{ padding: '8px' }}>Qty</th>
@@ -466,8 +476,8 @@ function TerminalInner() {
                       </thead>
                       <tbody>
                         {positions.map((p, idx) => (
-                          <tr key={idx} style={{ borderBottom: '1px solid rgba(51, 65, 85, 0.2)' }}>
-                            <td style={{ padding: '8px', fontWeight: 800 }}>{p.symbol}</td>
+                          <tr key={idx} style={{ borderBottom: '1px solid #e2e8f0' }}>
+                            <td style={{ padding: '8px', fontWeight: 800, color: '#0f172a' }}>{p.symbol}</td>
                             <td style={{ padding: '8px', color: p.side === 'BUY' ? '#34d399' : '#f87171', fontWeight: 800 }}>
                               {p.side}
                             </td>
@@ -495,7 +505,7 @@ function TerminalInner() {
                   ) : (
                     <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '0.80rem' }}>
                       <thead>
-                        <tr style={{ color: '#94a3b8', borderBottom: '1px solid rgba(51, 65, 85, 0.4)', textAlign: 'left' }}>
+                        <tr style={{ color: '#475569', background: '#f8fafc', borderBottom: '1px solid #e2e8f0', textAlign: 'left' }}>
                           <th style={{ padding: '8px' }}>Order ID</th>
                           <th style={{ padding: '8px' }}>Symbol</th>
                           <th style={{ padding: '8px' }}>Side</th>
@@ -507,9 +517,9 @@ function TerminalInner() {
                       </thead>
                       <tbody>
                         {orders.map((o) => (
-                          <tr key={o.order_id} style={{ borderBottom: '1px solid rgba(51, 65, 85, 0.2)' }}>
+                          <tr key={o.order_id} style={{ borderBottom: '1px solid #e2e8f0' }}>
                             <td style={{ padding: '8px', fontFamily: 'monospace', color: '#94a3b8' }}>{o.order_id}</td>
-                            <td style={{ padding: '8px', fontWeight: 800 }}>{o.symbol}</td>
+                            <td style={{ padding: '8px', fontWeight: 800, color: '#0f172a' }}>{o.symbol}</td>
                             <td style={{ padding: '8px', color: o.transaction_type === 'BUY' ? '#34d399' : '#f87171', fontWeight: 800 }}>
                               {o.transaction_type}
                             </td>
@@ -547,7 +557,7 @@ function TerminalInner() {
                   ) : (
                     <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '0.80rem' }}>
                       <thead>
-                        <tr style={{ color: '#94a3b8', borderBottom: '1px solid rgba(51, 65, 85, 0.4)', textAlign: 'left' }}>
+                        <tr style={{ color: '#475569', background: '#f8fafc', borderBottom: '1px solid #e2e8f0', textAlign: 'left' }}>
                           <th style={{ padding: '8px' }}>Trade ID</th>
                           <th style={{ padding: '8px' }}>Symbol</th>
                           <th style={{ padding: '8px' }}>Side</th>
@@ -558,9 +568,9 @@ function TerminalInner() {
                       </thead>
                       <tbody>
                         {trades.map((t, idx) => (
-                          <tr key={idx} style={{ borderBottom: '1px solid rgba(51, 65, 85, 0.2)' }}>
+                          <tr key={idx} style={{ borderBottom: '1px solid #e2e8f0' }}>
                             <td style={{ padding: '8px', fontFamily: 'monospace', color: '#94a3b8' }}>{t.trade_id || t.fill_id}</td>
-                            <td style={{ padding: '8px', fontWeight: 800 }}>{t.symbol}</td>
+                            <td style={{ padding: '8px', fontWeight: 800, color: '#0f172a' }}>{t.symbol}</td>
                             <td style={{ padding: '8px', color: t.side === 'BUY' ? '#34d399' : '#f87171', fontWeight: 800 }}>{t.side}</td>
                             <td style={{ padding: '8px' }}>{t.quantity}</td>
                             <td style={{ padding: '8px', fontWeight: 800 }}>₹{t.price?.toFixed(2)}</td>
@@ -575,13 +585,13 @@ function TerminalInner() {
 
               {bottomTab === 'levels' && (
                 <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: '12px' }}>
-                  <div style={{ background: 'rgba(15, 23, 42, 0.6)', padding: '12px', borderRadius: '8px', border: '1px solid rgba(51, 65, 85, 0.4)' }}>
+                  <div style={{ background: '#f8fafc', padding: '14px', borderRadius: '8px', border: '1px solid #e2e8f0' }}>
                     <div style={{ color: '#fbbf24', fontWeight: 800 }}>Bullish Order Blocks Detected</div>
                     <div style={{ fontSize: '0.74rem', color: '#94a3b8', marginTop: '6px' }}>
                       {stockDetail?.all_bullish_obs?.length || 0} institutional demand origins.
                     </div>
                   </div>
-                  <div style={{ background: 'rgba(15, 23, 42, 0.6)', padding: '12px', borderRadius: '8px', border: '1px solid rgba(51, 65, 85, 0.4)' }}>
+                  <div style={{ background: '#f8fafc', padding: '14px', borderRadius: '8px', border: '1px solid #e2e8f0' }}>
                     <div style={{ color: '#f87171', fontWeight: 800 }}>Bearish Order Blocks Detected</div>
                     <div style={{ fontSize: '0.74rem', color: '#94a3b8', marginTop: '6px' }}>
                       {stockDetail?.all_bearish_obs?.length || 0} institutional supply crests.
@@ -598,16 +608,17 @@ function TerminalInner() {
           {/* Portfolio Equity & Margin Card */}
           <div
             style={{
-              background: '#090d16',
-              borderRadius: '16px',
-              border: '1px solid rgba(51, 65, 85, 0.4)',
-              padding: '16px',
+              background: '#ffffff',
+              borderRadius: '12px',
+              border: '1px solid #e2e8f0',
+              boxShadow: '0 1px 3px rgba(0, 0, 0, 0.05)',
+              padding: '18px',
             }}
           >
-            <div style={{ fontSize: '0.70rem', color: '#94a3b8', fontWeight: 800, textTransform: 'uppercase' }}>
+            <div style={{ fontSize: '0.70rem', color: '#64748b', fontWeight: 800, textTransform: 'uppercase' }}>
               PORTFOLIO DESK EQUITY
             </div>
-            <div style={{ fontSize: '1.4rem', fontWeight: 900, color: '#f8fafc', marginTop: '4px' }}>
+            <div style={{ fontSize: '1.4rem', fontWeight: 900, color: '#0f172a', marginTop: '4px' }}>
               ₹{portfolioSummary?.total_equity ? portfolioSummary.total_equity.toLocaleString('en-IN', { minimumFractionDigits: 2 }) : '1,000,000.00'}
             </div>
             <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '8px', marginTop: '12px', fontSize: '0.74rem' }}>
@@ -629,17 +640,17 @@ function TerminalInner() {
           {/* Pre-Trade Risk Guardian Status */}
           <div
             style={{
-              background: 'rgba(16, 185, 129, 0.08)',
-              borderRadius: '14px',
-              border: '1px solid rgba(16, 185, 129, 0.3)',
-              padding: '14px',
+              background: '#ecfdf5',
+              borderRadius: '12px',
+              border: '1px solid #a7f3d0',
+              padding: '16px',
             }}
           >
-            <div style={{ display: 'flex', alignItems: 'center', gap: '8px', color: '#34d399', fontWeight: 800, fontSize: '0.84rem' }}>
+            <div style={{ display: 'flex', alignItems: 'center', gap: '8px', color: '#065f46', fontWeight: 800, fontSize: '0.84rem' }}>
               <ShieldCheck size={18} />
               <span>Risk Guardian: ARMED (8 Gates)</span>
             </div>
-            <div style={{ fontSize: '0.70rem', color: '#94a3b8', marginTop: '6px', lineHeight: 1.5 }}>
+            <div style={{ fontSize: '0.74rem', color: '#047857', marginTop: '6px', lineHeight: 1.5 }}>
               All orders verified against Fat-Finger Collar (3%), Exchange Freeze, Max Daily Loss (₹50k), and Capital Risk (5%).
             </div>
           </div>
@@ -647,21 +658,22 @@ function TerminalInner() {
           {/* Quick Action Order Card */}
           <div
             style={{
-              background: '#090d16',
-              borderRadius: '16px',
-              border: '1px solid rgba(51, 65, 85, 0.4)',
-              padding: '16px',
+              background: '#ffffff',
+              borderRadius: '12px',
+              border: '1px solid #e2e8f0',
+              boxShadow: '0 1px 3px rgba(0, 0, 0, 0.05)',
+              padding: '18px',
               display: 'flex',
               flexDirection: 'column',
               gap: '12px',
             }}
           >
-            <div style={{ fontSize: '0.72rem', color: '#94a3b8', fontWeight: 800, textTransform: 'uppercase' }}>
+            <div style={{ fontSize: '0.72rem', color: '#64748b', fontWeight: 800, textTransform: 'uppercase' }}>
               FAST ORDER ENTRY
             </div>
 
             <div style={{ display: 'flex', alignItems: 'baseline', justifyContent: 'space-between' }}>
-              <span style={{ fontSize: '1.1rem', fontWeight: 900 }}>{activeSymbol}</span>
+              <span style={{ fontSize: '1.1rem', fontWeight: 900, color: '#0f172a' }}>{activeSymbol}</span>
               <span style={{ fontSize: '1.1rem', fontWeight: 900, color: currentChangePct >= 0 ? '#34d399' : '#f87171' }}>
                 ₹{currentPrice.toFixed(2)}
               </span>
@@ -739,7 +751,7 @@ export default function TerminalPage() {
   return (
     <Suspense
       fallback={
-        <div style={{ minHeight: '100vh', background: '#020617', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#94a3b8' }}>
+        <div style={{ minHeight: '100vh', background: '#f8fafc', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#94a3b8' }}>
           Loading Institutional TradingView Canvas...
         </div>
       }

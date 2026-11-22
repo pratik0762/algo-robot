@@ -43,7 +43,7 @@ import dynamic from 'next/dynamic';
 
 const TradingViewLightweightChart = dynamic(
   () => import('@/components/TradingViewLightweightChart'),
-  { ssr: false, loading: () => <div style={{ height: '420px', background: '#090d16', borderRadius: '12px', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#94a3b8' }}>Loading Institutional TradingView Canvas...</div> }
+  { ssr: false, loading: () => <div style={{ height: '420px', background: '#ffffff', borderRadius: '12px', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#64748b' }}>Loading Institutional TradingView Canvas...</div> }
 );
 
 const PaperOrderModal = dynamic(
@@ -295,7 +295,7 @@ export default function OrderBlockPage() {
   }, [bullishBoard, bearishBoard]);
 
   return (
-    <div style={{ minHeight: '100vh', background: '#0a0d14', color: '#ffffff', display: 'flex', flexDirection: 'column' }}>
+    <div style={{ minHeight: '100vh', background: '#f8fafc', color: '#0f172a', display: 'flex', flexDirection: 'column' }}>
       {/* Top Navigation & Status */}
       <header
         style={{
@@ -332,9 +332,9 @@ export default function OrderBlockPage() {
                 gap: '8px',
                 fontSize: '0.82rem',
                 padding: '8px 14px',
-                border: '1px solid rgba(16, 185, 129, 0.4)',
-                background: 'rgba(16, 185, 129, 0.1)',
-                color: '#34d399',
+                border: '1px solid #a7f3d0',
+                background: '#ecfdf5',
+                color: '#065f46',
                 fontWeight: 700,
                 cursor: 'pointer',
               }}
@@ -377,7 +377,7 @@ export default function OrderBlockPage() {
               onClick={() => fetchData(true)}
               disabled={refreshing}
               style={{
-                background: 'rgba(255, 255, 255, 0.05)',
+                background: '#ffffff',
                 border: '1px solid var(--border-subtle)',
                 color: 'var(--text-secondary)',
                 padding: '6px 12px',
@@ -395,7 +395,7 @@ export default function OrderBlockPage() {
             </button>
 
             <div style={{ fontSize: '0.68rem', color: 'var(--text-muted)', textAlign: 'right' }}>
-              <span>Feed Updated:</span> <strong style={{ color: '#ffffff' }}>{lastScanTime || 'Active'}</strong>
+              <span>Feed Updated:</span> <strong style={{ color: '#0f172a' }}>{lastScanTime || 'Active'}</strong>
             </div>
           </div>
         </div>
@@ -420,7 +420,7 @@ export default function OrderBlockPage() {
             }}
           >
             {/* 1. NIFTY 50 Benchmark */}
-            <div style={{ background: 'rgba(15, 23, 42, 0.7)', border: '1px solid var(--border-subtle)', borderRadius: '12px', padding: '12px 14px' }}>
+            <div style={{ background: '#ffffff', border: '1px solid var(--border-subtle)', borderRadius: '12px', padding: '12px 14px' }}>
               <div style={{ fontSize: '0.68rem', color: 'var(--text-muted)', fontWeight: 700, textTransform: 'uppercase' }}>
                 NIFTY 50 BENCHMARK
               </div>
@@ -436,7 +436,7 @@ export default function OrderBlockPage() {
             </div>
 
             {/* 2. Advance / Decline Ratio */}
-            <div style={{ background: 'rgba(15, 23, 42, 0.7)', border: '1px solid var(--border-subtle)', borderRadius: '12px', padding: '12px 14px' }}>
+            <div style={{ background: '#ffffff', border: '1px solid var(--border-subtle)', borderRadius: '12px', padding: '12px 14px' }}>
               <div style={{ fontSize: '0.68rem', color: 'var(--text-muted)', fontWeight: 700, textTransform: 'uppercase' }}>
                 ADVANCE / DECLINE BREADTH
               </div>
@@ -454,7 +454,7 @@ export default function OrderBlockPage() {
             </div>
 
             {/* 3. INDIA VIX Volatility */}
-            <div style={{ background: 'rgba(15, 23, 42, 0.7)', border: '1px solid var(--border-subtle)', borderRadius: '12px', padding: '12px 14px' }}>
+            <div style={{ background: '#ffffff', border: '1px solid var(--border-subtle)', borderRadius: '12px', padding: '12px 14px' }}>
               <div style={{ fontSize: '0.68rem', color: 'var(--text-muted)', fontWeight: 700, textTransform: 'uppercase' }}>
                 INDIA VIX VOLATILITY
               </div>
@@ -472,7 +472,7 @@ export default function OrderBlockPage() {
             </div>
 
             {/* 4. Sector Rotation Summary */}
-            <div style={{ background: 'rgba(15, 23, 42, 0.7)', border: '1px solid var(--border-subtle)', borderRadius: '12px', padding: '12px 14px' }}>
+            <div style={{ background: '#ffffff', border: '1px solid var(--border-subtle)', borderRadius: '12px', padding: '12px 14px' }}>
               <div style={{ fontSize: '0.68rem', color: 'var(--text-muted)', fontWeight: 700, textTransform: 'uppercase' }}>
                 SECTOR ROTATION LEADERS
               </div>
@@ -580,7 +580,7 @@ export default function OrderBlockPage() {
                 borderRadius: '7px',
                 background: 'rgba(255, 255, 255, 0.04)',
                 border: '1px solid var(--border-subtle)',
-                color: '#ffffff',
+                color: '#0f172a',
                 fontSize: '0.78rem',
                 outline: 'none',
                 boxSizing: 'border-box',
@@ -597,9 +597,9 @@ export default function OrderBlockPage() {
               style={{
                 padding: '6px 10px',
                 borderRadius: '6px',
-                background: 'rgba(255, 255, 255, 0.05)',
+                background: '#ffffff',
                 border: '1px solid var(--border-subtle)',
-                color: '#ffffff',
+                color: '#0f172a',
                 fontSize: '0.74rem',
                 outline: 'none',
                 cursor: 'pointer',
@@ -620,9 +620,9 @@ export default function OrderBlockPage() {
               style={{
                 padding: '6px 10px',
                 borderRadius: '6px',
-                background: 'rgba(255, 255, 255, 0.05)',
+                background: '#ffffff',
                 border: '1px solid var(--border-subtle)',
-                color: '#ffffff',
+                color: '#0f172a',
                 fontSize: '0.74rem',
                 outline: 'none',
                 cursor: 'pointer',
@@ -644,9 +644,9 @@ export default function OrderBlockPage() {
               style={{
                 padding: '6px 10px',
                 borderRadius: '6px',
-                background: 'rgba(255, 255, 255, 0.05)',
+                background: '#ffffff',
                 border: '1px solid var(--border-subtle)',
-                color: '#ffffff',
+                color: '#0f172a',
                 fontSize: '0.74rem',
                 outline: 'none',
                 cursor: 'pointer',
@@ -712,7 +712,7 @@ export default function OrderBlockPage() {
                           #{item.rank}
                         </td>
                         <td style={{ padding: '10px 12px' }}>
-                          <div style={{ fontWeight: 800, color: '#ffffff', fontSize: '0.86rem' }}>{item.symbol}</div>
+                          <div style={{ fontWeight: 800, color: '#0f172a', fontSize: '0.86rem' }}>{item.symbol}</div>
                           <div style={{ fontSize: '0.66rem', color: 'var(--text-secondary)', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap', maxWidth: '140px' }}>
                             {item.company_name}
                           </div>
@@ -821,7 +821,7 @@ export default function OrderBlockPage() {
                           #{item.rank}
                         </td>
                         <td style={{ padding: '10px 12px' }}>
-                          <div style={{ fontWeight: 800, color: '#ffffff', fontSize: '0.86rem' }}>{item.symbol}</div>
+                          <div style={{ fontWeight: 800, color: '#0f172a', fontSize: '0.86rem' }}>{item.symbol}</div>
                           <div style={{ fontSize: '0.66rem', color: 'var(--text-secondary)', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap', maxWidth: '140px' }}>
                             {item.company_name}
                           </div>
@@ -915,7 +915,7 @@ export default function OrderBlockPage() {
                       <span style={{ fontSize: '0.74rem', fontWeight: 900, color: idx < 3 ? '#fbbf24' : 'var(--text-muted)' }}>
                         #{idx + 1}
                       </span>
-                      <strong style={{ fontSize: '0.98rem', color: '#ffffff' }}>{item.symbol}</strong>
+                      <strong style={{ fontSize: '0.98rem', color: '#0f172a' }}>{item.symbol}</strong>
                       <span style={{ fontSize: '0.64rem', padding: '2px 6px', borderRadius: '4px', background: isBull ? 'rgba(16, 185, 129, 0.15)' : 'rgba(239, 68, 68, 0.15)', color: isBull ? '#34d399' : '#f87171', fontWeight: 800 }}>
                         {item.trend_direction}
                       </span>
@@ -946,15 +946,15 @@ export default function OrderBlockPage() {
 
                   {/* Four Critical Levels Preview */}
                   <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '6px', fontSize: '0.66rem', textAlign: 'center' }}>
-                    <div style={{ background: 'rgba(255, 255, 255, 0.03)', padding: '6px', borderRadius: '6px' }}>
+                    <div style={{ background: '#f8fafc', padding: '6px', borderRadius: '6px' }}>
                       <div style={{ color: 'var(--text-muted)' }}>Zone (Z)</div>
-                      <strong style={{ color: '#ffffff' }}>{item.order_block_zone}</strong>
+                      <strong style={{ color: '#0f172a' }}>{item.order_block_zone}</strong>
                     </div>
-                    <div style={{ background: 'rgba(255, 255, 255, 0.03)', padding: '6px', borderRadius: '6px' }}>
+                    <div style={{ background: '#f8fafc', padding: '6px', borderRadius: '6px' }}>
                       <div style={{ color: 'var(--text-muted)' }}>Invalidation (S1)</div>
                       <strong style={{ color: '#f87171' }}>₹{item.support_s1.toFixed(2)}</strong>
                     </div>
-                    <div style={{ background: 'rgba(255, 255, 255, 0.03)', padding: '6px', borderRadius: '6px' }}>
+                    <div style={{ background: '#f8fafc', padding: '6px', borderRadius: '6px' }}>
                       <div style={{ color: 'var(--text-muted)' }}>Target (R1)</div>
                       <strong style={{ color: '#34d399' }}>₹{item.target_r1.toFixed(2)}</strong>
                     </div>
@@ -990,7 +990,7 @@ export default function OrderBlockPage() {
             <div style={{ overflowX: 'auto', WebkitOverflowScrolling: 'touch' }}>
               <table style={{ width: '100%', minWidth: '980px', borderCollapse: 'collapse', textAlign: 'left', fontSize: '0.80rem' }}>
                 <thead>
-                  <tr style={{ background: 'rgba(15, 23, 42, 0.8)', borderBottom: '1px solid rgba(255, 255, 255, 0.08)', color: 'var(--text-muted)', fontSize: '0.68rem', fontWeight: 700, textTransform: 'uppercase' }}>
+                  <tr style={{ background: '#ffffff', borderBottom: '1px solid rgba(255, 255, 255, 0.08)', color: 'var(--text-muted)', fontSize: '0.68rem', fontWeight: 700, textTransform: 'uppercase' }}>
                     <th style={{ padding: '10px 14px' }}>SYMBOL</th>
                     <th style={{ padding: '10px 10px', textAlign: 'right' }}>PRICE &amp; CHG</th>
                     <th style={{ padding: '10px 10px' }}>EVENT TYPE</th>
@@ -1010,7 +1010,7 @@ export default function OrderBlockPage() {
                       style={{ borderBottom: '1px solid rgba(255, 255, 255, 0.05)', cursor: 'pointer' }}
                     >
                       <td style={{ padding: '10px 14px' }}>
-                        <div style={{ fontWeight: 800, color: '#ffffff' }}>{item.symbol}</div>
+                        <div style={{ fontWeight: 800, color: '#0f172a' }}>{item.symbol}</div>
                         <div style={{ fontSize: '0.66rem', color: 'var(--text-secondary)' }}>{item.sector}</div>
                       </td>
                       <td style={{ padding: '10px 10px', textAlign: 'right' }}>
@@ -1035,7 +1035,7 @@ export default function OrderBlockPage() {
                       <td style={{ padding: '10px 10px', textAlign: 'center', color: '#c084fc', fontSize: '0.72rem', fontWeight: 700 }}>
                         {item.confluence}
                       </td>
-                      <td style={{ padding: '10px 10px', textAlign: 'center', fontWeight: 800, color: '#ffffff' }}>
+                      <td style={{ padding: '10px 10px', textAlign: 'center', fontWeight: 800, color: '#0f172a' }}>
                         {item.score}
                       </td>
                       <td style={{ padding: '10px 10px', textAlign: 'center', color: 'var(--text-muted)', fontSize: '0.70rem' }}>
@@ -1081,7 +1081,7 @@ export default function OrderBlockPage() {
                   }}
                 >
                   <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '8px' }}>
-                    <strong style={{ fontSize: '0.94rem', color: '#ffffff' }}>{sec.sector}</strong>
+                    <strong style={{ fontSize: '0.94rem', color: '#0f172a' }}>{sec.sector}</strong>
                     <span style={{ fontSize: '0.84rem', fontWeight: 800, color: isBull ? '#34d399' : '#f87171' }}>
                       {isBull ? '+' : ''}{sec.percent_change.toFixed(2)}%
                     </span>
@@ -1092,7 +1092,7 @@ export default function OrderBlockPage() {
                     <span>{sec.advances} Adv &bull; {sec.declines} Dec</span>
                   </div>
 
-                  <div style={{ background: 'rgba(255, 255, 255, 0.03)', padding: '8px 10px', borderRadius: '7px', fontSize: '0.72rem', display: 'flex', justifyContent: 'space-between' }}>
+                  <div style={{ background: '#f8fafc', padding: '8px 10px', borderRadius: '7px', fontSize: '0.72rem', display: 'flex', justifyContent: 'space-between' }}>
                     <div>Leader: <strong style={{ color: '#34d399' }}>{sec.top_leader}</strong></div>
                     <div>Laggard: <strong style={{ color: '#f87171' }}>{sec.top_laggard}</strong></div>
                   </div>
@@ -1166,7 +1166,7 @@ export default function OrderBlockPage() {
         {/* ========================================================================= */}
         {activeTab === 'playbook' && (
           <div style={{ background: 'rgba(15, 23, 42, 0.75)', border: '1px solid var(--border-subtle)', borderRadius: '14px', padding: '24px' }}>
-            <h2 style={{ fontSize: '1.25rem', fontWeight: 900, color: '#ffffff', margin: '0 0 8px 0' }}>
+            <h2 style={{ fontSize: '1.25rem', fontWeight: 900, color: '#0f172a', margin: '0 0 8px 0' }}>
               Order Block &amp; Smart Money Trading Playbook
             </h2>
             <p style={{ fontSize: '0.80rem', color: 'var(--text-secondary)', margin: '0 0 20px 0' }}>
@@ -1281,7 +1281,7 @@ export default function OrderBlockPage() {
                     </div>
                     <button
                       onClick={() => setSelectedStock(null)}
-                      style={{ background: 'rgba(255, 255, 255, 0.06)', border: '1px solid var(--border-subtle)', color: '#ffffff', borderRadius: '50%', width: '32px', height: '32px', cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center' }}
+                      style={{ background: 'rgba(255, 255, 255, 0.06)', border: '1px solid var(--border-subtle)', color: '#0f172a', borderRadius: '50%', width: '32px', height: '32px', cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center' }}
                     >
                       &times;
                     </button>
@@ -1322,7 +1322,7 @@ export default function OrderBlockPage() {
                       <div style={{ fontSize: '0.68rem', fontWeight: 800, color: '#38bdf8' }}>
                         {selectedStockDetail.four_critical_levels.Z_order_block_zone.label}
                       </div>
-                      <div style={{ fontSize: '1.05rem', fontWeight: 900, color: '#ffffff', marginTop: '4px' }}>
+                      <div style={{ fontSize: '1.05rem', fontWeight: 900, color: '#0f172a', marginTop: '4px' }}>
                         {selectedStockDetail.four_critical_levels.Z_order_block_zone.display}
                       </div>
                       <div style={{ fontSize: '0.64rem', color: 'var(--text-muted)', marginTop: '4px' }}>
@@ -1372,7 +1372,7 @@ export default function OrderBlockPage() {
                 </div>
 
                 {/* Intraday Strength Metrics Strip */}
-                <div style={{ background: 'rgba(255, 255, 255, 0.03)', borderRadius: '10px', padding: '14px', marginBottom: '20px', border: '1px solid rgba(255, 255, 255, 0.06)' }}>
+                <div style={{ background: '#f8fafc', borderRadius: '10px', padding: '14px', marginBottom: '20px', border: '1px solid rgba(255, 255, 255, 0.06)' }}>
                   <div style={{ fontSize: '0.72rem', fontWeight: 800, color: '#38bdf8', marginBottom: '8px' }}>
                     INTRADAY STRENGTH &amp; VOLATILITY NORMALIZATION
                   </div>
@@ -1422,7 +1422,7 @@ export default function OrderBlockPage() {
                         padding: '12px',
                         borderRadius: '8px',
                         background: 'linear-gradient(135deg, #10b981 0%, #059669 100%)',
-                        color: '#ffffff',
+                        color: '#0f172a',
                         fontWeight: 900,
                         fontSize: '0.84rem',
                         border: 'none',
@@ -1446,7 +1446,7 @@ export default function OrderBlockPage() {
                         padding: '12px',
                         borderRadius: '8px',
                         background: 'linear-gradient(135deg, #ef4444 0%, #dc2626 100%)',
-                        color: '#ffffff',
+                        color: '#0f172a',
                         fontWeight: 900,
                         fontSize: '0.84rem',
                         border: 'none',

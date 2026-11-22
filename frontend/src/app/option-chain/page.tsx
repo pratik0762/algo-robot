@@ -1289,18 +1289,18 @@ export default function OptionChainPage() {
   }, [builderLegs]);
 
   return (
-    <div style={{ minHeight: '100vh', background: 'var(--bg-main, #050811)', color: 'var(--text-primary, #ffffff)', paddingBottom: '60px' }}>
+    <div style={{ minHeight: '100vh', background: '#f8fafc', color: '#0f172a', paddingBottom: '60px' }}>
       <NavigationDrawer isOpen={navDrawerOpen} onClose={() => setNavDrawerOpen(false)} />
 
       {/* Top Barometer */}
-      <div style={{ borderBottom: '1px solid var(--border-subtle, rgba(255, 255, 255, 0.08))', background: 'rgba(5, 8, 17, 0.95)', position: 'sticky', top: 0, zIndex: 40 }}>
+      <div style={{ borderBottom: '1px solid var(--border-subtle, rgba(255, 255, 255, 0.08))', background: '#ffffff', position: 'sticky', top: 0, zIndex: 40 }}>
         <IndicesBarometer />
       </div>
 
       <div style={{ maxWidth: '1800px', margin: '0 auto', padding: '16px 20px' }}>
 
         {/* Top Header & Navigation Drawer Trigger */}
-        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '14px', flexWrap: 'wrap', gap: '10px' }}>
+        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '18px', flexWrap: 'wrap', gap: '10px', background: '#ffffff', border: '1px solid #e2e8f0', borderRadius: '12px', boxShadow: '0 1px 3px rgba(0, 0, 0, 0.05)', padding: '16px 20px' }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
             <Link
               href="/"
@@ -1366,14 +1366,14 @@ export default function OptionChainPage() {
               <button
                 onClick={() => setSymbolDropdownOpen(!symbolDropdownOpen)}
                 style={{
-                  background: 'rgba(15, 23, 42, 0.9)',
+                  background: '#ffffff',
                   border: '1px solid rgba(37, 99, 235, 0.4)',
                   borderRadius: '8px',
                   padding: '7px 14px',
                   display: 'flex',
                   alignItems: 'center',
                   gap: '10px',
-                  color: '#ffffff',
+                  color: '#0f172a',
                   fontSize: '0.9rem',
                   fontWeight: 800,
                   cursor: 'pointer'
@@ -1397,7 +1397,7 @@ export default function OptionChainPage() {
                   top: '110%',
                   left: 0,
                   width: '320px',
-                  background: '#0a0f1d',
+                  background: '#ffffff',
                   border: '1px solid rgba(37, 99, 235, 0.35)',
                   borderRadius: '10px',
                   boxShadow: '0 12px 36px rgba(0, 0, 0, 0.6)',
@@ -1412,11 +1412,11 @@ export default function OptionChainPage() {
                     autoFocus
                     style={{
                       width: '100%',
-                      background: 'rgba(15, 23, 42, 0.8)',
+                      background: '#ffffff',
                       border: '1px solid var(--border-subtle)',
                       borderRadius: '6px',
                       padding: '8px 10px',
-                      color: '#ffffff',
+                      color: '#0f172a',
                       fontSize: '0.8rem',
                       outline: 'none',
                       marginBottom: '8px'
@@ -1435,7 +1435,7 @@ export default function OptionChainPage() {
                           borderRadius: '4px',
                           background: instrumentCategory === cat ? '#2563eb' : 'rgba(255, 255, 255, 0.05)',
                           border: 'none',
-                          color: '#ffffff',
+                          color: '#0f172a',
                           cursor: 'pointer'
                         }}
                       >
@@ -1468,7 +1468,7 @@ export default function OptionChainPage() {
                         onMouseLeave={e => (e.currentTarget.style.background = selectedSymbol === inst.symbol ? 'rgba(37, 99, 235, 0.2)' : 'transparent')}
                       >
                         <div>
-                          <strong style={{ color: '#ffffff' }}>{inst.symbol}</strong>
+                          <strong style={{ color: '#0f172a' }}>{inst.symbol}</strong>
                           <span style={{ fontSize: '0.7rem', color: 'var(--text-muted)', marginLeft: '6px' }}>{inst.name}</span>
                         </div>
                         <span style={{ fontSize: '0.65rem', color: '#a5b4fc', background: 'rgba(37, 99, 235, 0.15)', padding: '2px 5px', borderRadius: '4px' }}>
@@ -1488,11 +1488,11 @@ export default function OptionChainPage() {
                 value={selectedExpiry}
                 onChange={e => setSelectedExpiry(e.target.value)}
                 style={{
-                  background: 'rgba(15, 23, 42, 0.9)',
+                  background: '#ffffff',
                   border: '1px solid var(--border-subtle)',
                   borderRadius: '6px',
                   padding: '6px 12px',
-                  color: '#ffffff',
+                  color: '#0f172a',
                   fontSize: '0.8rem',
                   fontWeight: 600,
                   outline: 'none',
@@ -1513,7 +1513,7 @@ export default function OptionChainPage() {
 
           {/* Right: View Mode Toggle */}
           <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-            <div style={{ display: 'inline-flex', background: 'rgba(15, 23, 42, 0.9)', padding: '3px', borderRadius: '8px', border: '1px solid var(--border-subtle)' }}>
+            <div style={{ display: 'inline-flex', background: '#ffffff', padding: '3px', borderRadius: '8px', border: '1px solid var(--border-subtle)' }}>
               <button
                 onClick={() => setViewMode('workstation')}
                 style={{
@@ -1581,7 +1581,7 @@ export default function OptionChainPage() {
               onClick={() => fetchOptionChain(false)}
               disabled={isRefreshing}
               style={{
-                background: 'rgba(255, 255, 255, 0.05)',
+                background: '#ffffff',
                 border: '1px solid var(--border-subtle)',
                 borderRadius: '8px',
                 padding: '6px 10px',
@@ -1623,7 +1623,7 @@ export default function OptionChainPage() {
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '12px', borderBottom: '1px solid rgba(255, 255, 255, 0.06)', paddingBottom: '10px' }}>
                   <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
                     <Sliders size={16} color="#818cf8" />
-                    <span style={{ fontSize: '0.88rem', fontWeight: 800, color: '#ffffff' }}>
+                    <span style={{ fontSize: '0.88rem', fontWeight: 800, color: '#0f172a' }}>
                       {builderLegs.filter(l => !l.disabled).length} Selected - {activeStrategyTitle}
                     </span>
                   </div>
@@ -1679,7 +1679,7 @@ export default function OptionChainPage() {
                           style={{
                             background: leg.action === 'BUY' ? '#2563eb' : '#dc2626',
                             border: 'none',
-                            color: '#ffffff',
+                            color: '#0f172a',
                             borderRadius: '4px',
                             padding: '3px 8px',
                             fontSize: '0.72rem',
@@ -1697,14 +1697,14 @@ export default function OptionChainPage() {
                         </span>
 
                         {/* Strike Price Stepper */}
-                        <div style={{ display: 'inline-flex', alignItems: 'center', background: 'rgba(0, 0, 0, 0.4)', borderRadius: '6px', border: '1px solid var(--border-subtle)', padding: '1px 3px' }}>
+                        <div style={{ display: 'inline-flex', alignItems: 'center', background: '#f8fafc', borderRadius: '6px', border: '1px solid var(--border-subtle)', padding: '1px 3px' }}>
                           <button
                             onClick={() => handleUpdateLeg(idx, { strike: leg.strike - (chainData?.interval || 50) })}
                             style={{ background: 'transparent', border: 'none', color: 'var(--text-secondary)', cursor: 'pointer', padding: '0 4px', fontWeight: 800, fontSize: '0.75rem' }}
                           >
                             -
                           </button>
-                          <span style={{ fontSize: '0.78rem', fontWeight: 800, color: '#ffffff', minWidth: '48px', textAlign: 'center' }}>
+                          <span style={{ fontSize: '0.78rem', fontWeight: 800, color: '#0f172a', minWidth: '48px', textAlign: 'center' }}>
                             {leg.strike}
                           </span>
                           <button
@@ -1733,14 +1733,14 @@ export default function OptionChainPage() {
                         </button>
 
                         {/* Lots Stepper */}
-                        <div style={{ display: 'inline-flex', alignItems: 'center', background: 'rgba(0, 0, 0, 0.4)', borderRadius: '6px', border: '1px solid var(--border-subtle)', padding: '1px 3px' }}>
+                        <div style={{ display: 'inline-flex', alignItems: 'center', background: '#f8fafc', borderRadius: '6px', border: '1px solid var(--border-subtle)', padding: '1px 3px' }}>
                           <button
                             onClick={() => handleUpdateLeg(idx, { lots: Math.max(1, leg.lots - 1) })}
                             style={{ background: 'transparent', border: 'none', color: 'var(--text-secondary)', cursor: 'pointer', padding: '0 3px', fontWeight: 800 }}
                           >
                             -
                           </button>
-                          <span style={{ fontSize: '0.74rem', fontWeight: 700, minWidth: '16px', textAlign: 'center', color: '#ffffff' }}>
+                          <span style={{ fontSize: '0.74rem', fontWeight: 700, minWidth: '16px', textAlign: 'center', color: '#0f172a' }}>
                             {leg.lots}
                           </span>
                           <button
@@ -1758,11 +1758,11 @@ export default function OptionChainPage() {
                           value={leg.premium}
                           onChange={e => handleUpdateLeg(idx, { premium: Number(e.target.value) })}
                           style={{
-                            background: 'rgba(0, 0, 0, 0.4)',
+                            background: '#f8fafc',
                             border: '1px solid var(--border-subtle)',
                             borderRadius: '4px',
                             padding: '3px 6px',
-                            color: '#ffffff',
+                            color: '#0f172a',
                             fontSize: '0.74rem',
                             fontWeight: 700,
                             width: '64px',
@@ -1808,13 +1808,13 @@ export default function OptionChainPage() {
                     <span style={{ fontSize: '0.72rem', color: 'var(--text-muted)' }}>Shift:</span>
                     <button
                       onClick={() => handleShiftStrikes('DOWN')}
-                      style={{ background: 'rgba(255, 255, 255, 0.05)', border: '1px solid var(--border-subtle)', color: '#ffffff', borderRadius: '4px', padding: '1px 6px', fontSize: '0.72rem', cursor: 'pointer' }}
+                      style={{ background: '#ffffff', border: '1px solid var(--border-subtle)', color: '#0f172a', borderRadius: '4px', padding: '1px 6px', fontSize: '0.72rem', cursor: 'pointer' }}
                     >
                       -
                     </button>
                     <button
                       onClick={() => handleShiftStrikes('UP')}
-                      style={{ background: 'rgba(255, 255, 255, 0.05)', border: '1px solid var(--border-subtle)', color: '#ffffff', borderRadius: '4px', padding: '1px 6px', fontSize: '0.72rem', cursor: 'pointer' }}
+                      style={{ background: '#ffffff', border: '1px solid var(--border-subtle)', color: '#0f172a', borderRadius: '4px', padding: '1px 6px', fontSize: '0.72rem', cursor: 'pointer' }}
                     >
                       +
                     </button>
@@ -1825,13 +1825,13 @@ export default function OptionChainPage() {
                     <span style={{ fontSize: '0.72rem', color: 'var(--text-muted)' }}>Width:</span>
                     <button
                       onClick={() => handleAdjustWidth('NARROWER')}
-                      style={{ background: 'rgba(255, 255, 255, 0.05)', border: '1px solid var(--border-subtle)', color: '#ffffff', borderRadius: '4px', padding: '1px 6px', fontSize: '0.72rem', cursor: 'pointer' }}
+                      style={{ background: '#ffffff', border: '1px solid var(--border-subtle)', color: '#0f172a', borderRadius: '4px', padding: '1px 6px', fontSize: '0.72rem', cursor: 'pointer' }}
                     >
                       -
                     </button>
                     <button
                       onClick={() => handleAdjustWidth('WIDER')}
-                      style={{ background: 'rgba(255, 255, 255, 0.05)', border: '1px solid var(--border-subtle)', color: '#ffffff', borderRadius: '4px', padding: '1px 6px', fontSize: '0.72rem', cursor: 'pointer' }}
+                      style={{ background: '#ffffff', border: '1px solid var(--border-subtle)', color: '#0f172a', borderRadius: '4px', padding: '1px 6px', fontSize: '0.72rem', cursor: 'pointer' }}
                     >
                       +
                     </button>
@@ -1842,14 +1842,14 @@ export default function OptionChainPage() {
                     <span style={{ fontSize: '0.72rem', color: 'var(--text-muted)' }}>Hedge:</span>
                     <button
                       onClick={() => handleAdjustHedge('DOWN')}
-                      style={{ background: 'rgba(255, 255, 255, 0.05)', border: '1px solid var(--border-subtle)', color: '#ffffff', borderRadius: '4px', padding: '1px 6px', fontSize: '0.72rem', cursor: 'pointer' }}
+                      style={{ background: '#ffffff', border: '1px solid var(--border-subtle)', color: '#0f172a', borderRadius: '4px', padding: '1px 6px', fontSize: '0.72rem', cursor: 'pointer' }}
                     >
                       -
                     </button>
                     <span style={{ fontSize: '0.72rem', color: '#818cf8', fontWeight: 700 }}>{hedgeDistance}</span>
                     <button
                       onClick={() => handleAdjustHedge('UP')}
-                      style={{ background: 'rgba(255, 255, 255, 0.05)', border: '1px solid var(--border-subtle)', color: '#ffffff', borderRadius: '4px', padding: '1px 6px', fontSize: '0.72rem', cursor: 'pointer' }}
+                      style={{ background: '#ffffff', border: '1px solid var(--border-subtle)', color: '#0f172a', borderRadius: '4px', padding: '1px 6px', fontSize: '0.72rem', cursor: 'pointer' }}
                     >
                       +
                     </button>
@@ -1872,7 +1872,7 @@ export default function OptionChainPage() {
                     <select
                       value={multiplier}
                       onChange={e => setMultiplier(Number(e.target.value))}
-                      style={{ background: 'rgba(15, 23, 42, 0.9)', border: '1px solid var(--border-subtle)', borderRadius: '4px', color: '#ffffff', fontSize: '0.72rem', padding: '2px 6px' }}
+                      style={{ background: '#ffffff', border: '1px solid var(--border-subtle)', borderRadius: '4px', color: '#0f172a', fontSize: '0.72rem', padding: '2px 6px' }}
                     >
                       {[1, 2, 3, 5, 10].map(m => (
                         <option key={m} value={m}>{m}</option>
@@ -1883,7 +1883,7 @@ export default function OptionChainPage() {
                   <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
                     <div>
                       <span style={{ color: 'var(--text-muted)', marginRight: '4px' }}>Price Pay:</span>
-                      <strong style={{ color: '#ffffff' }}>₹{netPricePoints.toFixed(2)}</strong>
+                      <strong style={{ color: '#0f172a' }}>₹{netPricePoints.toFixed(2)}</strong>
                     </div>
                     <div>
                       <span style={{ color: 'var(--text-muted)', marginRight: '4px' }}>Premium Pay:</span>
@@ -1923,11 +1923,11 @@ export default function OptionChainPage() {
                     disabled={builderLegs.length === 0}
                     style={{
                       flex: 1,
-                      background: 'rgba(255, 255, 255, 0.05)',
+                      background: '#ffffff',
                       border: '1px solid var(--border-subtle)',
                       borderRadius: '6px',
                       padding: '7px 12px',
-                      color: '#ffffff',
+                      color: '#0f172a',
                       fontSize: '0.76rem',
                       fontWeight: 700,
                       cursor: builderLegs.length === 0 ? 'not-allowed' : 'pointer',
@@ -1951,7 +1951,7 @@ export default function OptionChainPage() {
                       border: 'none',
                       borderRadius: '6px',
                       padding: '7px 12px',
-                      color: '#ffffff',
+                      color: '#0f172a',
                       fontSize: '0.76rem',
                       fontWeight: 800,
                       cursor: builderLegs.length === 0 ? 'not-allowed' : 'pointer',
@@ -2055,7 +2055,7 @@ export default function OptionChainPage() {
                             style={{
                               background: selectedTemplateCategory.toLowerCase() === cat.toLowerCase() ? '#2563eb' : 'rgba(255, 255, 255, 0.05)',
                               border: `1px solid ${selectedTemplateCategory.toLowerCase() === cat.toLowerCase() ? '#2563eb' : 'var(--border-subtle)'}`,
-                              color: '#ffffff',
+                              color: '#0f172a',
                               borderRadius: '6px',
                               padding: '3px 10px',
                               fontSize: '0.72rem',
@@ -2072,7 +2072,7 @@ export default function OptionChainPage() {
                       <select
                         value={selectedExpiry}
                         onChange={e => setSelectedExpiry(e.target.value)}
-                        style={{ background: 'rgba(15, 23, 42, 0.9)', border: '1px solid var(--border-subtle)', borderRadius: '4px', color: '#ffffff', fontSize: '0.72rem', padding: '2px 8px' }}
+                        style={{ background: '#ffffff', border: '1px solid var(--border-subtle)', borderRadius: '4px', color: '#0f172a', fontSize: '0.72rem', padding: '2px 8px' }}
                       >
                         {expiries.slice(0, 6).map(exp => (
                           <option key={exp} value={exp}>{exp.split('-').slice(0, 2).join(' ')}</option>
@@ -2093,7 +2093,7 @@ export default function OptionChainPage() {
                           key={t.id}
                           onClick={() => handleSelectTemplateUpgraded(t.id)}
                           style={{
-                            background: 'rgba(15, 23, 42, 0.6)',
+                            background: '#f8fafc',
                             border: '1px solid rgba(37, 99, 235, 0.25)',
                             borderRadius: '8px',
                             padding: '8px 6px',
@@ -2111,7 +2111,7 @@ export default function OptionChainPage() {
                           }}
                         >
                           <StrategyMiniThumbnail type={t.id} />
-                          <div style={{ fontSize: '0.74rem', fontWeight: 800, color: '#ffffff', lineHeight: 1.2, marginTop: '4px' }}>
+                          <div style={{ fontSize: '0.74rem', fontWeight: 800, color: '#0f172a', lineHeight: 1.2, marginTop: '4px' }}>
                             {t.name}
                           </div>
                           <span style={{
@@ -2140,7 +2140,7 @@ export default function OptionChainPage() {
                         Important info {importantInfoOpen ? <ChevronUp size={12} /> : <ChevronDown size={12} />}
                       </button>
                       {importantInfoOpen && (
-                        <div style={{ marginTop: '6px', background: 'rgba(0, 0, 0, 0.3)', padding: '8px', borderRadius: '6px', fontSize: '0.68rem', color: 'var(--text-secondary)', lineHeight: 1.4 }}>
+                        <div style={{ marginTop: '6px', background: '#f8fafc', padding: '8px', borderRadius: '6px', fontSize: '0.68rem', color: 'var(--text-secondary)', lineHeight: 1.4 }}>
                           • Margin benefits apply automatically on multi-leg hedged positions.<br />
                           • Physical settlement applies on in-the-money stock options expiring on monthly settlement.<br />
                           • Payoff lines include real-time volatility smile and cost-of-carry adjustments.
@@ -2172,7 +2172,7 @@ export default function OptionChainPage() {
                           <div
                             key={s.id}
                             style={{
-                              background: 'rgba(15, 23, 42, 0.6)',
+                              background: '#f8fafc',
                               border: '1px solid var(--border-subtle)',
                               borderRadius: '8px',
                               padding: '10px',
@@ -2182,7 +2182,7 @@ export default function OptionChainPage() {
                             }}
                           >
                             <div>
-                              <div style={{ fontSize: '0.82rem', fontWeight: 800, color: '#ffffff' }}>{s.name}</div>
+                              <div style={{ fontSize: '0.82rem', fontWeight: 800, color: '#0f172a' }}>{s.name}</div>
                               <div style={{ fontSize: '0.7rem', color: 'var(--text-muted)', marginTop: '2px' }}>
                                 {s.symbol} • {s.legs.length} legs • {s.created_at ? s.created_at.split('T')[0] : 'Saved'}
                               </div>
@@ -2223,7 +2223,7 @@ export default function OptionChainPage() {
                     <div style={{ maxHeight: '360px', overflowY: 'auto', border: '1px solid var(--border-subtle)', borderRadius: '8px' }}>
                       <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '0.74rem' }}>
                         <thead>
-                          <tr style={{ background: '#090d16', borderBottom: '1px solid var(--border-subtle)', color: 'var(--text-muted)', position: 'sticky', top: 0, zIndex: 10 }}>
+                          <tr style={{ background: '#ffffff', borderBottom: '1px solid var(--border-subtle)', color: 'var(--text-muted)', position: 'sticky', top: 0, zIndex: 10 }}>
                             <th style={{ padding: '6px 4px', textAlign: 'center', color: '#10b981' }}>+ Call</th>
                             <th style={{ padding: '6px 4px', textAlign: 'right' }}>CE LTP</th>
                             <th style={{ padding: '6px 4px', textAlign: 'right' }}>OI</th>
@@ -2321,7 +2321,7 @@ export default function OptionChainPage() {
                 alignItems: 'center'
               }}>
                 <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-                  <span style={{ fontSize: '1.05rem', fontWeight: 900, color: '#ffffff' }}>{selectedSymbol}</span>
+                  <span style={{ fontSize: '1.05rem', fontWeight: 900, color: '#0f172a' }}>{selectedSymbol}</span>
                   <span style={{ fontSize: '1.05rem', fontWeight: 800, color: '#38bdf8' }}>₹{spot.toLocaleString()}</span>
                   <span style={{ fontSize: '0.78rem', fontWeight: 700, color: (chainData?.change_pct || -0.41) >= 0 ? '#10b981' : '#ef4444' }}>
                     {(chainData?.change_pct || -0.41) >= 0 ? '+' : ''}{(chainData?.change_pct || -0.41).toFixed(2)}%
@@ -2335,7 +2335,7 @@ export default function OptionChainPage() {
                   </Link>
                   <button
                     onClick={() => setInfoModalOpen(true)}
-                    style={{ background: 'rgba(255, 255, 255, 0.05)', border: '1px solid var(--border-subtle)', color: 'var(--text-secondary)', borderRadius: '4px', padding: '3px 6px', fontSize: '0.7rem', cursor: 'pointer', display: 'inline-flex', alignItems: 'center', gap: '3px' }}
+                    style={{ background: '#ffffff', border: '1px solid var(--border-subtle)', color: 'var(--text-secondary)', borderRadius: '4px', padding: '3px 6px', fontSize: '0.7rem', cursor: 'pointer', display: 'inline-flex', alignItems: 'center', gap: '3px' }}
                   >
                     <Info size={12} />
                     Info
@@ -2345,7 +2345,7 @@ export default function OptionChainPage() {
                 <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
                   <button
                     onClick={() => {}}
-                    style={{ background: 'rgba(255, 255, 255, 0.05)', border: '1px solid var(--border-subtle)', color: 'var(--text-secondary)', borderRadius: '6px', padding: '4px 10px', fontSize: '0.74rem', cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '5px' }}
+                    style={{ background: '#ffffff', border: '1px solid var(--border-subtle)', color: 'var(--text-secondary)', borderRadius: '6px', padding: '4px 10px', fontSize: '0.74rem', cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '5px' }}
                   >
                     <Settings size={13} />
                     Settings
@@ -2378,7 +2378,7 @@ export default function OptionChainPage() {
                 {/* Risk / Reward & POP */}
                 <div style={{ background: 'var(--bg-card, #0d131f)', border: '1px solid var(--border-subtle)', borderRadius: '10px', padding: '8px 12px' }}>
                   <div style={{ fontSize: '0.64rem', color: 'var(--text-muted)', fontWeight: 700 }}>REWARD / RISK</div>
-                  <div style={{ fontSize: '1.05rem', fontWeight: 800, color: '#ffffff', marginTop: '2px' }}>
+                  <div style={{ fontSize: '1.05rem', fontWeight: 800, color: '#0f172a', marginTop: '2px' }}>
                     {analysis?.risk_reward_ratio || '1 : 1.6'}
                   </div>
                   <div style={{ fontSize: '0.64rem', color: '#38bdf8', marginTop: '2px' }}>
@@ -2390,22 +2390,22 @@ export default function OptionChainPage() {
                 <div style={{ background: 'var(--bg-card, #0d131f)', border: '1px solid var(--border-subtle)', borderRadius: '10px', padding: '8px 12px' }}>
                   <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
                     <span style={{ fontSize: '0.64rem', color: 'var(--text-muted)', fontWeight: 700 }}>BREAKEVEN</span>
-                    <div style={{ display: 'inline-flex', gap: '2px', background: 'rgba(0, 0, 0, 0.4)', borderRadius: '3px', padding: '1px' }}>
+                    <div style={{ display: 'inline-flex', gap: '2px', background: '#f8fafc', borderRadius: '3px', padding: '1px' }}>
                       <button
                         onClick={() => setBreakevenMode('target')}
-                        style={{ background: breakevenMode === 'target' ? '#2563eb' : 'transparent', border: 'none', color: '#ffffff', fontSize: '0.58rem', padding: '1px 4px', borderRadius: '2px', cursor: 'pointer' }}
+                        style={{ background: breakevenMode === 'target' ? '#2563eb' : 'transparent', border: 'none', color: '#0f172a', fontSize: '0.58rem', padding: '1px 4px', borderRadius: '2px', cursor: 'pointer' }}
                       >
                         Target
                       </button>
                       <button
                         onClick={() => setBreakevenMode('expiry')}
-                        style={{ background: breakevenMode === 'expiry' ? '#2563eb' : 'transparent', border: 'none', color: '#ffffff', fontSize: '0.58rem', padding: '1px 4px', borderRadius: '2px', cursor: 'pointer' }}
+                        style={{ background: breakevenMode === 'expiry' ? '#2563eb' : 'transparent', border: 'none', color: '#0f172a', fontSize: '0.58rem', padding: '1px 4px', borderRadius: '2px', cursor: 'pointer' }}
                       >
                         Expiry
                       </button>
                     </div>
                   </div>
-                  <div style={{ fontSize: '0.92rem', fontWeight: 800, color: '#ffffff', marginTop: '3px' }}>
+                  <div style={{ fontSize: '0.92rem', fontWeight: 800, color: '#0f172a', marginTop: '3px' }}>
                     {analysis?.breakevens && analysis.breakevens.length > 0
                       ? `₹${Math.round(analysis.breakevens[0]).toLocaleString()} (+0.3%)`
                       : `₹25,226 (+0.3%)`}
@@ -2555,7 +2555,7 @@ export default function OptionChainPage() {
 
                     <button
                       onClick={() => { setTargetPrice(spot); setTargetDteOffset(0); }}
-                      style={{ background: 'rgba(255, 255, 255, 0.05)', border: '1px solid var(--border-subtle)', color: 'var(--text-secondary)', borderRadius: '4px', padding: '2px 8px', fontSize: '0.7rem', cursor: 'pointer' }}
+                      style={{ background: '#ffffff', border: '1px solid var(--border-subtle)', color: 'var(--text-secondary)', borderRadius: '4px', padding: '2px 8px', fontSize: '0.7rem', cursor: 'pointer' }}
                     >
                       Zoom Out
                     </button>
@@ -2563,7 +2563,7 @@ export default function OptionChainPage() {
                 </div>
 
                 {/* SVG Payoff Curve Container */}
-                <div style={{ width: '100%', height: '330px', position: 'relative', background: '#070a12', borderRadius: '8px', border: '1px solid rgba(255, 255, 255, 0.05)', overflow: 'hidden' }}>
+                <div style={{ width: '100%', height: '330px', position: 'relative', background: '#070a12', borderRadius: '8px', border: '1px solid #e2e8f0', overflow: 'hidden' }}>
                   {dualPayoffData.points.length > 0 && (() => {
                     const width = 800;
                     const height = 330;
@@ -2686,7 +2686,7 @@ export default function OptionChainPage() {
                       <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
                         <button
                           onClick={() => setTargetPrice(prev => Math.round(prev - (chainData?.interval || 50)))}
-                          style={{ background: 'rgba(255, 255, 255, 0.05)', border: '1px solid var(--border-subtle)', borderRadius: '3px', color: '#ffffff', padding: '1px 6px', fontSize: '0.7rem', cursor: 'pointer' }}
+                          style={{ background: '#ffffff', border: '1px solid var(--border-subtle)', borderRadius: '3px', color: '#0f172a', padding: '1px 6px', fontSize: '0.7rem', cursor: 'pointer' }}
                         >
                           -
                         </button>
@@ -2695,7 +2695,7 @@ export default function OptionChainPage() {
                         </span>
                         <button
                           onClick={() => setTargetPrice(prev => Math.round(prev + (chainData?.interval || 50)))}
-                          style={{ background: 'rgba(255, 255, 255, 0.05)', border: '1px solid var(--border-subtle)', borderRadius: '3px', color: '#ffffff', padding: '1px 6px', fontSize: '0.7rem', cursor: 'pointer' }}
+                          style={{ background: '#ffffff', border: '1px solid var(--border-subtle)', borderRadius: '3px', color: '#0f172a', padding: '1px 6px', fontSize: '0.7rem', cursor: 'pointer' }}
                         >
                           +
                         </button>
@@ -2762,7 +2762,7 @@ export default function OptionChainPage() {
                 {/* 1. Strikewise IVs */}
                 <div>
                   <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '8px' }}>
-                    <span style={{ fontSize: '0.78rem', fontWeight: 700, color: '#ffffff' }}>Strikewise IVs</span>
+                    <span style={{ fontSize: '0.78rem', fontWeight: 700, color: '#0f172a' }}>Strikewise IVs</span>
                     <button onClick={() => setIvOffset(0)} style={{ background: 'transparent', border: 'none', color: '#818cf8', fontSize: '0.68rem', cursor: 'pointer' }}>
                       Reset IVs
                     </button>
@@ -2772,9 +2772,9 @@ export default function OptionChainPage() {
                       <div key={i} style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', borderBottom: '1px solid rgba(255,255,255,0.04)', paddingBottom: '3px' }}>
                         <span>{l.strike} {l.option_type}</span>
                         <div style={{ display: 'flex', alignItems: 'center', gap: '4px' }}>
-                          <button onClick={() => setIvOffset(p => p - 0.5)} style={{ background: 'rgba(255,255,255,0.05)', border: '1px solid var(--border-subtle)', color: '#ffffff', borderRadius: '2px', padding: '0 4px', fontSize: '0.64rem' }}>-</button>
+                          <button onClick={() => setIvOffset(p => p - 0.5)} style={{ background: '#ffffff', border: '1px solid var(--border-subtle)', color: '#0f172a', borderRadius: '2px', padding: '0 4px', fontSize: '0.64rem' }}>-</button>
                           <span style={{ color: '#a5b4fc', fontWeight: 700 }}>{(13.5 + ivOffset).toFixed(1)}%</span>
-                          <button onClick={() => setIvOffset(p => p + 0.5)} style={{ background: 'rgba(255,255,255,0.05)', border: '1px solid var(--border-subtle)', color: '#ffffff', borderRadius: '2px', padding: '0 4px', fontSize: '0.64rem' }}>+</button>
+                          <button onClick={() => setIvOffset(p => p + 0.5)} style={{ background: '#ffffff', border: '1px solid var(--border-subtle)', color: '#0f172a', borderRadius: '2px', padding: '0 4px', fontSize: '0.64rem' }}>+</button>
                         </div>
                       </div>
                     ))}
@@ -2784,7 +2784,7 @@ export default function OptionChainPage() {
                 {/* 2. Greeks */}
                 <div>
                   <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '8px' }}>
-                    <span style={{ fontSize: '0.78rem', fontWeight: 700, color: '#ffffff' }}>Greeks</span>
+                    <span style={{ fontSize: '0.78rem', fontWeight: 700, color: '#0f172a' }}>Greeks</span>
                     <div style={{ display: 'flex', alignItems: 'center', gap: '8px', fontSize: '0.64rem', color: 'var(--text-muted)' }}>
                       <label style={{ display: 'flex', alignItems: 'center', gap: '3px', cursor: 'pointer' }}>
                         <input type="checkbox" checked={greeksMultiplyByLot} onChange={e => setGreeksMultiplyByLot(e.target.checked)} style={{ cursor: 'pointer', accentColor: '#2563eb' }} />
@@ -2797,19 +2797,19 @@ export default function OptionChainPage() {
                     </div>
                   </div>
                   <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '6px', fontSize: '0.72rem' }}>
-                    <div style={{ background: 'rgba(0, 0, 0, 0.3)', padding: '5px 8px', borderRadius: '6px' }}>
+                    <div style={{ background: '#f8fafc', padding: '5px 8px', borderRadius: '6px' }}>
                       <span style={{ color: 'var(--text-muted)' }}>Delta: </span>
                       <strong style={{ color: portfolioGreeks.delta >= 0 ? '#10b981' : '#ef4444' }}>{portfolioGreeks.delta}</strong>
                     </div>
-                    <div style={{ background: 'rgba(0, 0, 0, 0.3)', padding: '5px 8px', borderRadius: '6px' }}>
+                    <div style={{ background: '#f8fafc', padding: '5px 8px', borderRadius: '6px' }}>
                       <span style={{ color: 'var(--text-muted)' }}>Theta: </span>
                       <strong style={{ color: portfolioGreeks.theta >= 0 ? '#10b981' : '#ef4444' }}>₹{portfolioGreeks.theta}</strong>
                     </div>
-                    <div style={{ background: 'rgba(0, 0, 0, 0.3)', padding: '5px 8px', borderRadius: '6px' }}>
+                    <div style={{ background: '#f8fafc', padding: '5px 8px', borderRadius: '6px' }}>
                       <span style={{ color: 'var(--text-muted)' }}>Gamma: </span>
                       <strong style={{ color: '#38bdf8' }}>{portfolioGreeks.gamma}</strong>
                     </div>
-                    <div style={{ background: 'rgba(0, 0, 0, 0.3)', padding: '5px 8px', borderRadius: '6px' }}>
+                    <div style={{ background: '#f8fafc', padding: '5px 8px', borderRadius: '6px' }}>
                       <span style={{ color: 'var(--text-muted)' }}>Vega: </span>
                       <strong style={{ color: '#c084fc' }}>₹{portfolioGreeks.vega}</strong>
                     </div>
@@ -2818,8 +2818,8 @@ export default function OptionChainPage() {
 
                 {/* 3. Target Day Futures Prices */}
                 <div>
-                  <span style={{ fontSize: '0.78rem', fontWeight: 700, color: '#ffffff', display: 'block', marginBottom: '8px' }}>Target Day Futures Prices</span>
-                  <div style={{ background: 'rgba(0, 0, 0, 0.3)', padding: '8px', borderRadius: '6px', fontSize: '0.72rem' }}>
+                  <span style={{ fontSize: '0.78rem', fontWeight: 700, color: '#0f172a', display: 'block', marginBottom: '8px' }}>Target Day Futures Prices</span>
+                  <div style={{ background: '#f8fafc', padding: '8px', borderRadius: '6px', fontSize: '0.72rem' }}>
                     <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '4px' }}>
                       <span style={{ color: 'var(--text-muted)' }}>{selectedExpiry.split('-').slice(0, 2).join(' ')} FUT:</span>
                       <strong style={{ color: '#38bdf8' }}>₹{targetFuturesPrice.toLocaleString()}</strong>
@@ -2832,17 +2832,17 @@ export default function OptionChainPage() {
 
                 {/* 4. Standard Deviation Table */}
                 <div>
-                  <span style={{ fontSize: '0.78rem', fontWeight: 700, color: '#ffffff', display: 'block', marginBottom: '8px' }}>Standard Deviation</span>
+                  <span style={{ fontSize: '0.78rem', fontWeight: 700, color: '#0f172a', display: 'block', marginBottom: '8px' }}>Standard Deviation</span>
                   <div style={{ fontSize: '0.72rem', display: 'flex', flexDirection: 'column', gap: '4px' }}>
                     <div style={{ display: 'flex', justifyContent: 'space-between', borderBottom: '1px solid rgba(255,255,255,0.04)', paddingBottom: '2px' }}>
                       <span style={{ color: '#34d399' }}>1.00 SD:</span>
                       <span style={{ color: 'var(--text-muted)' }}>{standardDeviations.oneSd.points} ({standardDeviations.oneSd.pct}%)</span>
-                      <strong style={{ color: '#ffffff' }}>{standardDeviations.oneSd.low} - {standardDeviations.oneSd.high}</strong>
+                      <strong style={{ color: '#0f172a' }}>{standardDeviations.oneSd.low} - {standardDeviations.oneSd.high}</strong>
                     </div>
                     <div style={{ display: 'flex', justifyContent: 'space-between', borderBottom: '1px solid rgba(255,255,255,0.04)', paddingBottom: '2px' }}>
                       <span style={{ color: '#818cf8' }}>2.00 SD:</span>
                       <span style={{ color: 'var(--text-muted)' }}>{standardDeviations.twoSd.points} ({standardDeviations.twoSd.pct}%)</span>
-                      <strong style={{ color: '#ffffff' }}>{standardDeviations.twoSd.low} - {standardDeviations.twoSd.high}</strong>
+                      <strong style={{ color: '#0f172a' }}>{standardDeviations.twoSd.low} - {standardDeviations.twoSd.high}</strong>
                     </div>
                   </div>
                 </div>
@@ -2875,7 +2875,7 @@ export default function OptionChainPage() {
               <div style={{ display: 'flex', alignItems: 'center', gap: '14px', flexWrap: 'wrap' }}>
                 <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
                   <span style={{ fontSize: '0.78rem', color: 'var(--text-muted)', fontWeight: 700 }}>ANALYSIS MODE:</span>
-                  <div style={{ display: 'inline-flex', background: 'rgba(15, 23, 42, 0.9)', padding: '2px', borderRadius: '6px', border: '1px solid var(--border-subtle)' }}>
+                  <div style={{ display: 'inline-flex', background: '#ffffff', padding: '2px', borderRadius: '6px', border: '1px solid var(--border-subtle)' }}>
                     <button
                       onClick={() => {
                         setSmartSelectorMode('auto');
@@ -2921,7 +2921,7 @@ export default function OptionChainPage() {
                       <select
                         value={smartDirection}
                         onChange={e => setSmartDirection(e.target.value as any)}
-                        style={{ background: 'rgba(15, 23, 42, 0.9)', border: '1px solid var(--border-subtle)', borderRadius: '4px', color: '#ffffff', fontSize: '0.72rem', padding: '3px 8px' }}
+                        style={{ background: '#ffffff', border: '1px solid var(--border-subtle)', borderRadius: '4px', color: '#0f172a', fontSize: '0.72rem', padding: '3px 8px' }}
                       >
                         <option value="AUTO">Auto Detect</option>
                         <option value="BULLISH">Bullish</option>
@@ -2936,7 +2936,7 @@ export default function OptionChainPage() {
                       <select
                         value={smartDeltaStyle}
                         onChange={e => setSmartDeltaStyle(e.target.value as any)}
-                        style={{ background: 'rgba(15, 23, 42, 0.9)', border: '1px solid var(--border-subtle)', borderRadius: '4px', color: '#ffffff', fontSize: '0.72rem', padding: '3px 8px' }}
+                        style={{ background: '#ffffff', border: '1px solid var(--border-subtle)', borderRadius: '4px', color: '#0f172a', fontSize: '0.72rem', padding: '3px 8px' }}
                       >
                         <option value="MODERATE">Moderate (0.45-0.65)</option>
                         <option value="CONSERVATIVE">Conservative (0.65-0.80)</option>
@@ -2953,7 +2953,7 @@ export default function OptionChainPage() {
                         step="50000"
                         value={smartCapital}
                         onChange={e => setSmartCapital(Number(e.target.value))}
-                        style={{ background: 'rgba(15, 23, 42, 0.9)', border: '1px solid var(--border-subtle)', borderRadius: '4px', color: '#ffffff', fontSize: '0.72rem', padding: '3px 6px', width: '85px' }}
+                        style={{ background: '#ffffff', border: '1px solid var(--border-subtle)', borderRadius: '4px', color: '#0f172a', fontSize: '0.72rem', padding: '3px 6px', width: '85px' }}
                       />
                     </div>
 
@@ -2967,7 +2967,7 @@ export default function OptionChainPage() {
                         max="10"
                         value={smartRiskPct}
                         onChange={e => setSmartRiskPct(Number(e.target.value))}
-                        style={{ background: 'rgba(15, 23, 42, 0.9)', border: '1px solid var(--border-subtle)', borderRadius: '4px', color: '#ffffff', fontSize: '0.72rem', padding: '3px 6px', width: '50px' }}
+                        style={{ background: '#ffffff', border: '1px solid var(--border-subtle)', borderRadius: '4px', color: '#0f172a', fontSize: '0.72rem', padding: '3px 6px', width: '50px' }}
                       />
                     </div>
                   </div>
@@ -2983,7 +2983,7 @@ export default function OptionChainPage() {
                   border: 'none',
                   borderRadius: '8px',
                   padding: '7px 16px',
-                  color: '#ffffff',
+                  color: '#0f172a',
                   fontSize: '0.78rem',
                   fontWeight: 800,
                   cursor: 'pointer',
@@ -3037,14 +3037,14 @@ export default function OptionChainPage() {
                       </span>
                     </div>
                     <div style={{ fontSize: '0.72rem', color: 'var(--text-muted)', marginTop: '4px' }}>
-                      Trend Strength: <strong style={{ color: '#ffffff' }}>{smartAnalysis.market_analysis?.trend_strength}%</strong>
+                      Trend Strength: <strong style={{ color: '#0f172a' }}>{smartAnalysis.market_analysis?.trend_strength}%</strong>
                     </div>
                   </div>
 
                   {/* Spot & VWAP */}
                   <div>
                     <span style={{ fontSize: '0.68rem', color: 'var(--text-muted)', fontWeight: 700, letterSpacing: '0.04em' }}>SPOT VS VWAP</span>
-                    <div style={{ fontSize: '1.2rem', fontWeight: 800, color: '#ffffff', marginTop: '2px' }}>
+                    <div style={{ fontSize: '1.2rem', fontWeight: 800, color: '#0f172a', marginTop: '2px' }}>
                       ₹{smartAnalysis.market_analysis?.spot_price?.toLocaleString()}
                     </div>
                     <div style={{ fontSize: '0.72rem', color: 'var(--text-secondary)' }}>
@@ -3066,10 +3066,10 @@ export default function OptionChainPage() {
                   {/* Key S/R Zones */}
                   <div>
                     <span style={{ fontSize: '0.68rem', color: 'var(--text-muted)', fontWeight: 700, letterSpacing: '0.04em' }}>SUPPORT & RESISTANCE</span>
-                    <div style={{ fontSize: '0.76rem', color: '#ffffff', marginTop: '4px' }}>
+                    <div style={{ fontSize: '0.76rem', color: '#0f172a', marginTop: '4px' }}>
                       Res: <strong style={{ color: '#f87171' }}>₹{smartAnalysis.market_analysis?.resistance_levels?.[0]?.toLocaleString()}</strong>
                     </div>
-                    <div style={{ fontSize: '0.76rem', color: '#ffffff', marginTop: '2px' }}>
+                    <div style={{ fontSize: '0.76rem', color: '#0f172a', marginTop: '2px' }}>
                       Sup: <strong style={{ color: '#34d399' }}>₹{smartAnalysis.market_analysis?.support_levels?.[0]?.toLocaleString()}</strong>
                     </div>
                   </div>
@@ -3077,7 +3077,7 @@ export default function OptionChainPage() {
 
                 {/* 2. Candidate Strikes Grid */}
                 <div>
-                  <h3 style={{ fontSize: '0.9rem', fontWeight: 800, margin: '0 0 10px 0', color: '#ffffff', display: 'flex', alignItems: 'center', gap: '8px' }}>
+                  <h3 style={{ fontSize: '0.9rem', fontWeight: 800, margin: '0 0 10px 0', color: '#0f172a', display: 'flex', alignItems: 'center', gap: '8px' }}>
                     <Target size={15} color="#818cf8" />
                     Optimal Strike Candidates (Delta & Liquidity Filtered)
                   </h3>
@@ -3105,14 +3105,14 @@ export default function OptionChainPage() {
                         >
                           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '4px' }}>
                             <span style={{ fontSize: '0.68rem', fontWeight: 800, color: item.color }}>{item.label}</span>
-                            <span style={{ fontSize: '0.64rem', color: 'var(--text-muted)', background: 'rgba(255, 255, 255, 0.05)', padding: '1px 5px', borderRadius: '3px' }}>
+                            <span style={{ fontSize: '0.64rem', color: 'var(--text-muted)', background: '#ffffff', padding: '1px 5px', borderRadius: '3px' }}>
                               {c.moneyness}
                             </span>
                           </div>
-                          <div style={{ fontSize: '1.15rem', fontWeight: 800, color: '#ffffff' }}>
+                          <div style={{ fontSize: '1.15rem', fontWeight: 800, color: '#0f172a' }}>
                             {c.strike} {c.option_type}
                           </div>
-                          <div style={{ fontSize: '0.74rem', color: '#ffffff', marginTop: '2px' }}>
+                          <div style={{ fontSize: '0.74rem', color: '#0f172a', marginTop: '2px' }}>
                             LTP: <strong style={{ color: item.color }}>₹{c.ltp?.toFixed(2)}</strong> | Delta: {c.delta}
                           </div>
                           <div style={{ fontSize: '0.68rem', color: 'var(--text-muted)', marginTop: '2px' }}>
@@ -3153,7 +3153,7 @@ export default function OptionChainPage() {
                   padding: '16px 20px',
                   boxShadow: '0 8px 32px rgba(0, 0, 0, 0.35)'
                 }}>
-                  <h3 style={{ fontSize: '0.92rem', fontWeight: 800, margin: '0 0 12px 0', color: '#ffffff', display: 'flex', alignItems: 'center', gap: '8px' }}>
+                  <h3 style={{ fontSize: '0.92rem', fontWeight: 800, margin: '0 0 12px 0', color: '#0f172a', display: 'flex', alignItems: 'center', gap: '8px' }}>
                     <BarChart2 size={16} color="#10b981" />
                     Top Ranked Strategies (Scored 0–100 by Multi-Factor Model)
                   </h3>
@@ -3161,7 +3161,7 @@ export default function OptionChainPage() {
                   <div style={{ overflowX: 'auto' }}>
                     <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '0.76rem', whiteSpace: 'nowrap' }}>
                       <thead>
-                        <tr style={{ background: '#090d16', borderBottom: '1px solid var(--border-subtle)', color: 'var(--text-muted)' }}>
+                        <tr style={{ background: '#ffffff', borderBottom: '1px solid var(--border-subtle)', color: 'var(--text-muted)' }}>
                           <th style={{ padding: '8px 10px', textAlign: 'left' }}>Strategy</th>
                           <th style={{ padding: '8px 10px', textAlign: 'center' }}>Outlook</th>
                           <th style={{ padding: '8px 10px', textAlign: 'center' }}>Score</th>
@@ -3185,7 +3185,7 @@ export default function OptionChainPage() {
                                 background: isSelected ? 'rgba(37, 99, 235, 0.15)' : 'transparent'
                               }}
                             >
-                              <td style={{ padding: '8px 10px', fontWeight: 800, color: '#ffffff' }}>
+                              <td style={{ padding: '8px 10px', fontWeight: 800, color: '#0f172a' }}>
                                 {st.strategy_name}
                               </td>
                               <td style={{ padding: '8px 10px', textAlign: 'center' }}>
@@ -3218,7 +3218,7 @@ export default function OptionChainPage() {
                               <td style={{ padding: '8px 10px', textAlign: 'right', color: '#ef4444', fontWeight: 700 }}>
                                 {st.max_loss}
                               </td>
-                              <td style={{ padding: '8px 10px', textAlign: 'right', color: '#ffffff' }}>
+                              <td style={{ padding: '8px 10px', textAlign: 'right', color: '#0f172a' }}>
                                 ₹{st.breakeven?.toLocaleString()}
                               </td>
                               <td style={{ padding: '8px 10px', textAlign: 'center', color: '#a5b4fc', fontWeight: 700 }}>
@@ -3233,7 +3233,7 @@ export default function OptionChainPage() {
                                   style={{
                                     background: isSelected ? '#2563eb' : 'rgba(255, 255, 255, 0.05)',
                                     border: `1px solid ${isSelected ? '#2563eb' : 'var(--border-subtle)'}`,
-                                    color: '#ffffff',
+                                    color: '#0f172a',
                                     borderRadius: '4px',
                                     padding: '3px 8px',
                                     fontSize: '0.7rem',
@@ -3318,7 +3318,7 @@ export default function OptionChainPage() {
                             border: 'none',
                             borderRadius: '6px',
                             padding: '8px 16px',
-                            color: '#ffffff',
+                            color: '#0f172a',
                             fontSize: '0.8rem',
                             fontWeight: 800,
                             cursor: 'pointer',
@@ -3336,12 +3336,12 @@ export default function OptionChainPage() {
                       {/* Complete Trading Plan Sections */}
                       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: '16px' }}>
                         {/* A. Entry Conditions */}
-                        <div style={{ background: 'rgba(15, 23, 42, 0.7)', padding: '14px', borderRadius: '8px', border: '1px solid var(--border-subtle)' }}>
+                        <div style={{ background: '#ffffff', padding: '14px', borderRadius: '8px', border: '1px solid var(--border-subtle)' }}>
                           <span style={{ fontSize: '0.74rem', fontWeight: 800, color: '#38bdf8', display: 'flex', alignItems: 'center', gap: '6px', marginBottom: '8px' }}>
                             <Compass size={14} />
                             ENTRY CONDITIONS
                           </span>
-                          <div style={{ fontSize: '0.74rem', color: '#ffffff', lineHeight: 1.5 }}>
+                          <div style={{ fontSize: '0.74rem', color: '#0f172a', lineHeight: 1.5 }}>
                             <div>• <strong>Ideal Zone:</strong> {plan.entry_conditions?.ideal_entry_zone}</div>
                             <div style={{ marginTop: '4px' }}>• <strong>Technical Trigger:</strong> {plan.entry_conditions?.technical_confirmation}</div>
                             <div style={{ marginTop: '4px' }}>• <strong>Volume:</strong> {plan.entry_conditions?.volume_confirmation}</div>
@@ -3350,12 +3350,12 @@ export default function OptionChainPage() {
                         </div>
 
                         {/* B. Stop Loss & Risk Management */}
-                        <div style={{ background: 'rgba(15, 23, 42, 0.7)', padding: '14px', borderRadius: '8px', border: '1px solid var(--border-subtle)' }}>
+                        <div style={{ background: '#ffffff', padding: '14px', borderRadius: '8px', border: '1px solid var(--border-subtle)' }}>
                           <span style={{ fontSize: '0.74rem', fontWeight: 800, color: '#ef4444', display: 'flex', alignItems: 'center', gap: '6px', marginBottom: '8px' }}>
                             <ShieldCheck size={14} />
                             STOP LOSS & RISK BUDGET
                           </span>
-                          <div style={{ fontSize: '0.74rem', color: '#ffffff', lineHeight: 1.5 }}>
+                          <div style={{ fontSize: '0.74rem', color: '#0f172a', lineHeight: 1.5 }}>
                             <div>• <strong>Loss Limit:</strong> <span style={{ color: '#ef4444', fontWeight: 700 }}>{plan.stop_loss?.strategy_loss_limit}</span></div>
                             <div style={{ marginTop: '4px' }}>• <strong>Underlying Level:</strong> ₹{plan.stop_loss?.underlying_invalidation_level?.toLocaleString()}</div>
                             <div style={{ marginTop: '4px' }}>• <strong>Position Sizing:</strong> <strong style={{ color: '#10b981' }}>{plan.position_sizing?.recommended_lots} Lots</strong> ({plan.position_sizing?.total_contracts} contracts) based on ₹{plan.position_sizing?.allocated_risk_budget?.toLocaleString()} risk budget.</div>
@@ -3364,12 +3364,12 @@ export default function OptionChainPage() {
                         </div>
 
                         {/* C. Target Levels & Partial Booking */}
-                        <div style={{ background: 'rgba(15, 23, 42, 0.7)', padding: '14px', borderRadius: '8px', border: '1px solid var(--border-subtle)' }}>
+                        <div style={{ background: '#ffffff', padding: '14px', borderRadius: '8px', border: '1px solid var(--border-subtle)' }}>
                           <span style={{ fontSize: '0.74rem', fontWeight: 800, color: '#10b981', display: 'flex', alignItems: 'center', gap: '6px', marginBottom: '8px' }}>
                             <Target size={14} />
                             TARGET LEVELS & EXITS
                           </span>
-                          <div style={{ fontSize: '0.74rem', color: '#ffffff', lineHeight: 1.5 }}>
+                          <div style={{ fontSize: '0.74rem', color: '#0f172a', lineHeight: 1.5 }}>
                             <div>• <strong>Target 1:</strong> {plan.target_levels?.target_1?.level_pct} (Spot: ₹{plan.target_levels?.target_1?.underlying_price?.toLocaleString()})</div>
                             <div style={{ color: 'var(--text-secondary)', marginLeft: '8px' }}>{plan.target_levels?.target_1?.action}</div>
                             <div style={{ marginTop: '6px' }}>• <strong>Target 2:</strong> {plan.target_levels?.target_2?.level_pct} (Spot: ₹{plan.target_levels?.target_2?.underlying_price?.toLocaleString()})</div>
@@ -3390,29 +3390,29 @@ export default function OptionChainPage() {
                     borderRadius: '12px',
                     padding: '16px 20px'
                   }}>
-                    <h3 style={{ fontSize: '0.88rem', fontWeight: 800, margin: '0 0 10px 0', color: '#ffffff', display: 'flex', alignItems: 'center', gap: '8px' }}>
+                    <h3 style={{ fontSize: '0.88rem', fontWeight: 800, margin: '0 0 10px 0', color: '#0f172a', display: 'flex', alignItems: 'center', gap: '8px' }}>
                       <HelpCircle size={15} color="#c084fc" />
                       AI Decision Logic & Plan Explanation
                     </h3>
 
                     <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: '12px', fontSize: '0.74rem', color: 'var(--text-secondary)' }}>
-                      <div style={{ background: 'rgba(0, 0, 0, 0.3)', padding: '10px 12px', borderRadius: '6px' }}>
-                        <strong style={{ color: '#ffffff', display: 'block', marginBottom: '3px' }}>1. Market Structure Analysis</strong>
+                      <div style={{ background: '#f8fafc', padding: '10px 12px', borderRadius: '6px' }}>
+                        <strong style={{ color: '#0f172a', display: 'block', marginBottom: '3px' }}>1. Market Structure Analysis</strong>
                         {smartAnalysis.ai_explanation?.market_analysis}
                       </div>
 
-                      <div style={{ background: 'rgba(0, 0, 0, 0.3)', padding: '10px 12px', borderRadius: '6px' }}>
-                        <strong style={{ color: '#ffffff', display: 'block', marginBottom: '3px' }}>2. Strike Selection Logic</strong>
+                      <div style={{ background: '#f8fafc', padding: '10px 12px', borderRadius: '6px' }}>
+                        <strong style={{ color: '#0f172a', display: 'block', marginBottom: '3px' }}>2. Strike Selection Logic</strong>
                         {smartAnalysis.ai_explanation?.strike_selection}
                       </div>
 
-                      <div style={{ background: 'rgba(0, 0, 0, 0.3)', padding: '10px 12px', borderRadius: '6px' }}>
-                        <strong style={{ color: '#ffffff', display: 'block', marginBottom: '3px' }}>3. Strategy Selection Edge</strong>
+                      <div style={{ background: '#f8fafc', padding: '10px 12px', borderRadius: '6px' }}>
+                        <strong style={{ color: '#0f172a', display: 'block', marginBottom: '3px' }}>3. Strategy Selection Edge</strong>
                         {smartAnalysis.ai_explanation?.strategy_selection}
                       </div>
 
-                      <div style={{ background: 'rgba(0, 0, 0, 0.3)', padding: '10px 12px', borderRadius: '6px' }}>
-                        <strong style={{ color: '#ffffff', display: 'block', marginBottom: '3px' }}>4. Risk & Capital Sizing</strong>
+                      <div style={{ background: '#f8fafc', padding: '10px 12px', borderRadius: '6px' }}>
+                        <strong style={{ color: '#0f172a', display: 'block', marginBottom: '3px' }}>4. Risk & Capital Sizing</strong>
                         {smartAnalysis.ai_explanation?.risk_assessment}
                       </div>
                     </div>
@@ -3438,7 +3438,7 @@ export default function OptionChainPage() {
           }}>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '14px', flexWrap: 'wrap', gap: '10px' }}>
               <div>
-                <h2 style={{ fontSize: '1.1rem', fontWeight: 800, margin: 0, color: '#ffffff' }}>
+                <h2 style={{ fontSize: '1.1rem', fontWeight: 800, margin: 0, color: '#0f172a' }}>
                   Full Option Chain ({selectedSymbol})
                 </h2>
                 <span style={{ fontSize: '0.74rem', color: 'var(--text-muted)' }}>
@@ -3460,7 +3460,7 @@ export default function OptionChainPage() {
                       cursor: 'pointer',
                       background: sideFilter === side ? '#2563eb' : 'rgba(255, 255, 255, 0.05)',
                       border: 'none',
-                      color: '#ffffff'
+                      color: '#0f172a'
                     }}
                   >
                     {side}
@@ -3473,7 +3473,7 @@ export default function OptionChainPage() {
             <div style={{ overflowX: 'auto', maxHeight: '720px' }}>
               <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '0.76rem', whiteSpace: 'nowrap' }}>
                 <thead>
-                  <tr style={{ background: '#090d16', borderBottom: '1px solid var(--border-subtle)', position: 'sticky', top: 0, zIndex: 10 }}>
+                  <tr style={{ background: '#ffffff', borderBottom: '1px solid var(--border-subtle)', position: 'sticky', top: 0, zIndex: 10 }}>
                     {(sideFilter === 'BOTH' || sideFilter === 'CALLS') && (
                       <th style={{ padding: '10px 8px', color: '#34d399', textAlign: 'center', borderRight: '1px solid var(--border-subtle)' }} colSpan={11}>
                         CALL OPTIONS (CE)
@@ -3505,7 +3505,7 @@ export default function OptionChainPage() {
                         <th style={{ padding: '8px 6px', textAlign: 'right', color: '#ef4444', borderRight: '1px solid var(--border-subtle)' }}>Ask Qty</th>
                       </>
                     )}
-                    <th style={{ padding: '8px 12px', textAlign: 'center', background: '#0f172a', color: '#ffffff', fontWeight: 800, borderLeft: '1px solid var(--border-subtle)', borderRight: '1px solid var(--border-subtle)' }}>
+                    <th style={{ padding: '8px 12px', textAlign: 'center', background: '#0f172a', color: '#0f172a', fontWeight: 800, borderLeft: '1px solid var(--border-subtle)', borderRight: '1px solid var(--border-subtle)' }}>
                       Strike Price
                     </th>
                     {(sideFilter === 'BOTH' || sideFilter === 'PUTS') && (
@@ -3545,7 +3545,7 @@ export default function OptionChainPage() {
                             <td style={{ padding: '5px 8px', textAlign: 'right', background: callBg, color: row.call.change_oi >= 0 ? '#10b981' : '#ef4444' }}>{row.call.change_oi > 0 ? `+${row.call.change_oi.toLocaleString()}` : row.call.change_oi.toLocaleString()}</td>
                             <td style={{ padding: '5px 8px', textAlign: 'right', background: callBg, color: 'var(--text-secondary)' }}>{row.call.volume.toLocaleString()}</td>
                             <td style={{ padding: '5px 8px', textAlign: 'right', background: callBg, color: 'var(--text-muted)' }}>{row.call.iv}%</td>
-                            <td style={{ padding: '5px 8px', textAlign: 'right', background: callBg, fontWeight: 700, color: '#ffffff' }}>₹{row.call.ltp.toFixed(2)}</td>
+                            <td style={{ padding: '5px 8px', textAlign: 'right', background: callBg, fontWeight: 700, color: '#0f172a' }}>₹{row.call.ltp.toFixed(2)}</td>
                             <td style={{ padding: '5px 8px', textAlign: 'right', background: callBg, color: row.call.change_pct >= 0 ? '#10b981' : '#ef4444' }}>{row.call.change_pct >= 0 ? '+' : ''}{row.call.change_pct}%</td>
                             <td style={{ padding: '5px 8px', textAlign: 'right', background: callBg, color: '#a7f3d0', fontFamily: 'monospace' }}>{(row.call.bid_qty || 0).toLocaleString()}</td>
                             <td style={{ padding: '5px 8px', textAlign: 'right', background: callBg, color: '#34d399', fontWeight: 600 }}>₹{(row.call.bid || 0).toFixed(2)}</td>
@@ -3553,7 +3553,7 @@ export default function OptionChainPage() {
                             <td style={{ padding: '5px 8px', textAlign: 'right', background: callBg, color: '#fca5a5', fontFamily: 'monospace', borderRight: '1px solid var(--border-subtle)' }}>{(row.call.ask_qty || 0).toLocaleString()}</td>
                           </>
                         )}
-                        <td style={{ padding: '5px 12px', textAlign: 'center', background: isAtm ? '#9333ea' : '#0f172a', fontWeight: 800, color: '#ffffff', borderLeft: '1px solid var(--border-subtle)', borderRight: '1px solid var(--border-subtle)' }}>
+                        <td style={{ padding: '5px 12px', textAlign: 'center', background: isAtm ? '#9333ea' : '#0f172a', fontWeight: 800, color: '#0f172a', borderLeft: '1px solid var(--border-subtle)', borderRight: '1px solid var(--border-subtle)' }}>
                           {row.strike}
                         </td>
                         {(sideFilter === 'BOTH' || sideFilter === 'PUTS') && (
@@ -3562,7 +3562,7 @@ export default function OptionChainPage() {
                             <td style={{ padding: '5px 8px', textAlign: 'left', background: putBg, color: '#34d399', fontWeight: 600 }}>₹{(row.put.bid || 0).toFixed(2)}</td>
                             <td style={{ padding: '5px 8px', textAlign: 'left', background: putBg, color: '#f87171', fontWeight: 600 }}>₹{(row.put.ask || 0).toFixed(2)}</td>
                             <td style={{ padding: '5px 8px', textAlign: 'left', background: putBg, color: '#fca5a5', fontFamily: 'monospace' }}>{(row.put.ask_qty || 0).toLocaleString()}</td>
-                            <td style={{ padding: '5px 8px', textAlign: 'left', background: putBg, fontWeight: 700, color: '#ffffff' }}>₹{row.put.ltp.toFixed(2)}</td>
+                            <td style={{ padding: '5px 8px', textAlign: 'left', background: putBg, fontWeight: 700, color: '#0f172a' }}>₹{row.put.ltp.toFixed(2)}</td>
                             <td style={{ padding: '5px 8px', textAlign: 'left', background: putBg, color: row.put.change_pct >= 0 ? '#10b981' : '#ef4444' }}>{row.put.change_pct >= 0 ? '+' : ''}{row.put.change_pct}%</td>
                             <td style={{ padding: '5px 8px', textAlign: 'left', background: putBg, color: 'var(--text-muted)' }}>{row.put.iv}%</td>
                             <td style={{ padding: '5px 8px', textAlign: 'left', background: putBg, color: 'var(--text-secondary)' }}>{row.put.volume.toLocaleString()}</td>
@@ -3607,7 +3607,7 @@ export default function OptionChainPage() {
               boxShadow: '0 16px 48px rgba(0, 0, 0, 0.8)'
             }}>
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '16px' }}>
-                <h3 style={{ margin: 0, fontSize: '1rem', fontWeight: 800, color: '#ffffff' }}>Save Multi-Leg Strategy</h3>
+                <h3 style={{ margin: 0, fontSize: '1rem', fontWeight: 800, color: '#0f172a' }}>Save Multi-Leg Strategy</h3>
                 <button onClick={() => setSaveModalOpen(false)} style={{ background: 'transparent', border: 'none', color: 'var(--text-muted)', cursor: 'pointer' }}>
                   <X size={16} />
                 </button>
@@ -3630,11 +3630,11 @@ export default function OptionChainPage() {
                   onChange={e => setNewStrategyName(e.target.value)}
                   style={{
                     width: '100%',
-                    background: 'rgba(15, 23, 42, 0.9)',
+                    background: '#ffffff',
                     border: '1px solid var(--border-subtle)',
                     borderRadius: '6px',
                     padding: '8px 10px',
-                    color: '#ffffff',
+                    color: '#0f172a',
                     fontSize: '0.82rem',
                     outline: 'none'
                   }}
@@ -3652,11 +3652,11 @@ export default function OptionChainPage() {
                   rows={3}
                   style={{
                     width: '100%',
-                    background: 'rgba(15, 23, 42, 0.9)',
+                    background: '#ffffff',
                     border: '1px solid var(--border-subtle)',
                     borderRadius: '6px',
                     padding: '8px 10px',
-                    color: '#ffffff',
+                    color: '#0f172a',
                     fontSize: '0.8rem',
                     outline: 'none',
                     resize: 'none'
@@ -3667,13 +3667,13 @@ export default function OptionChainPage() {
               <div style={{ display: 'flex', justifyContent: 'flex-end', gap: '8px' }}>
                 <button
                   onClick={() => setSaveModalOpen(false)}
-                  style={{ background: 'rgba(255, 255, 255, 0.05)', border: '1px solid var(--border-subtle)', color: 'var(--text-secondary)', borderRadius: '6px', padding: '6px 14px', fontSize: '0.78rem', cursor: 'pointer' }}
+                  style={{ background: '#ffffff', border: '1px solid var(--border-subtle)', color: 'var(--text-secondary)', borderRadius: '6px', padding: '6px 14px', fontSize: '0.78rem', cursor: 'pointer' }}
                 >
                   Cancel
                 </button>
                 <button
                   onClick={handleSaveStrategy}
-                  style={{ background: 'linear-gradient(135deg, #10b981 0%, #059669 100%)', border: 'none', color: '#ffffff', borderRadius: '6px', padding: '6px 16px', fontSize: '0.78rem', fontWeight: 700, cursor: 'pointer' }}
+                  style={{ background: 'linear-gradient(135deg, #10b981 0%, #059669 100%)', border: 'none', color: '#0f172a', borderRadius: '6px', padding: '6px 16px', fontSize: '0.78rem', fontWeight: 700, cursor: 'pointer' }}
                 >
                   Confirm & Save
                 </button>
