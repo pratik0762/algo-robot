@@ -1654,15 +1654,16 @@ export default function OptionChainPage() {
                       <div
                         key={leg.id || idx}
                         style={{
-                          background: leg.disabled ? 'rgba(255, 255, 255, 0.02)' : 'rgba(15, 23, 42, 0.75)',
-                          border: `1px solid ${leg.disabled ? 'rgba(255, 255, 255, 0.04)' : 'rgba(37, 99, 235, 0.25)'}`,
+                          background: leg.disabled ? '#f1f5f9' : '#ffffff',
+                          border: `1px solid ${leg.disabled ? '#e2e8f0' : '#cbd5e1'}`,
+                          boxShadow: '0 1px 2px rgba(0, 0, 0, 0.04)',
                           borderRadius: '8px',
                           padding: '8px 10px',
                           display: 'flex',
                           alignItems: 'center',
                           justifyContent: 'space-between',
                           gap: '8px',
-                          opacity: leg.disabled ? 0.5 : 1
+                          opacity: leg.disabled ? 0.6 : 1
                         }}
                       >
                         {/* Checkbox */}
@@ -1679,7 +1680,7 @@ export default function OptionChainPage() {
                           style={{
                             background: leg.action === 'BUY' ? '#2563eb' : '#dc2626',
                             border: 'none',
-                            color: '#0f172a',
+                            color: '#ffffff',
                             borderRadius: '4px',
                             padding: '3px 8px',
                             fontSize: '0.72rem',
@@ -1697,7 +1698,7 @@ export default function OptionChainPage() {
                         </span>
 
                         {/* Strike Price Stepper */}
-                        <div style={{ display: 'inline-flex', alignItems: 'center', background: '#f8fafc', borderRadius: '6px', border: '1px solid var(--border-subtle)', padding: '1px 3px' }}>
+                        <div style={{ display: 'inline-flex', alignItems: 'center', background: '#f8fafc', borderRadius: '6px', border: '1px solid #cbd5e1', padding: '1px 3px' }}>
                           <button
                             onClick={() => handleUpdateLeg(idx, { strike: leg.strike - (chainData?.interval || 50) })}
                             style={{ background: 'transparent', border: 'none', color: 'var(--text-secondary)', cursor: 'pointer', padding: '0 4px', fontWeight: 800, fontSize: '0.75rem' }}
@@ -1733,7 +1734,7 @@ export default function OptionChainPage() {
                         </button>
 
                         {/* Lots Stepper */}
-                        <div style={{ display: 'inline-flex', alignItems: 'center', background: '#f8fafc', borderRadius: '6px', border: '1px solid var(--border-subtle)', padding: '1px 3px' }}>
+                        <div style={{ display: 'inline-flex', alignItems: 'center', background: '#f8fafc', borderRadius: '6px', border: '1px solid #cbd5e1', padding: '1px 3px' }}>
                           <button
                             onClick={() => handleUpdateLeg(idx, { lots: Math.max(1, leg.lots - 1) })}
                             style={{ background: 'transparent', border: 'none', color: 'var(--text-secondary)', cursor: 'pointer', padding: '0 3px', fontWeight: 800 }}
@@ -1759,7 +1760,7 @@ export default function OptionChainPage() {
                           onChange={e => handleUpdateLeg(idx, { premium: Number(e.target.value) })}
                           style={{
                             background: '#f8fafc',
-                            border: '1px solid var(--border-subtle)',
+                            border: '1px solid #cbd5e1',
                             borderRadius: '4px',
                             padding: '3px 6px',
                             color: '#0f172a',
@@ -2269,7 +2270,7 @@ export default function OptionChainPage() {
                                 <td style={{ padding: '4px 6px', textAlign: 'right', color: 'var(--text-muted)', fontSize: '0.7rem' }}>
                                   {(row.call.oi / 100000).toFixed(1)}L
                                 </td>
-                                <td style={{ padding: '4px 6px', textAlign: 'center', fontWeight: 800, color: isAtm ? '#c084fc' : '#ffffff', background: isAtm ? 'rgba(168, 85, 247, 0.25)' : 'rgba(0, 0, 0, 0.2)' }}>
+                                <td style={{ padding: '4px 6px', textAlign: 'center', fontWeight: 800, color: isAtm ? '#7c3aed' : '#0f172a', background: isAtm ? '#f3e8ff' : '#f8fafc' }}>
                                   {row.strike}
                                 </td>
                                 <td style={{ padding: '4px 6px', textAlign: 'left', color: 'var(--text-muted)', fontSize: '0.7rem' }}>
@@ -2393,13 +2394,13 @@ export default function OptionChainPage() {
                     <div style={{ display: 'inline-flex', gap: '2px', background: '#f8fafc', borderRadius: '3px', padding: '1px' }}>
                       <button
                         onClick={() => setBreakevenMode('target')}
-                        style={{ background: breakevenMode === 'target' ? '#2563eb' : 'transparent', border: 'none', color: '#0f172a', fontSize: '0.58rem', padding: '1px 4px', borderRadius: '2px', cursor: 'pointer' }}
+                        style={{ background: breakevenMode === 'target' ? '#2563eb' : 'transparent', border: 'none', color: breakevenMode === 'target' ? '#ffffff' : '#64748b', fontSize: '0.58rem', padding: '1px 4px', borderRadius: '2px', cursor: 'pointer' }}
                       >
                         Target
                       </button>
                       <button
                         onClick={() => setBreakevenMode('expiry')}
-                        style={{ background: breakevenMode === 'expiry' ? '#2563eb' : 'transparent', border: 'none', color: '#0f172a', fontSize: '0.58rem', padding: '1px 4px', borderRadius: '2px', cursor: 'pointer' }}
+                        style={{ background: breakevenMode === 'expiry' ? '#2563eb' : 'transparent', border: 'none', color: breakevenMode === 'expiry' ? '#ffffff' : '#64748b', fontSize: '0.58rem', padding: '1px 4px', borderRadius: '2px', cursor: 'pointer' }}
                       >
                         Expiry
                       </button>
@@ -2563,7 +2564,7 @@ export default function OptionChainPage() {
                 </div>
 
                 {/* SVG Payoff Curve Container */}
-                <div style={{ width: '100%', height: '330px', position: 'relative', background: '#070a12', borderRadius: '8px', border: '1px solid #e2e8f0', overflow: 'hidden' }}>
+                <div style={{ width: '100%', height: '330px', position: 'relative', background: '#ffffff', borderRadius: '8px', border: '1px solid #e2e8f0', boxShadow: '0 1px 3px rgba(0, 0, 0, 0.04)', overflow: 'hidden' }}>
                   {dualPayoffData.points.length > 0 && (() => {
                     const width = 800;
                     const height = 330;
@@ -2626,26 +2627,26 @@ export default function OptionChainPage() {
                         )}
 
                         {/* Zero P&L horizontal axis */}
-                        <line x1={padX} y1={zeroY} x2={width - padX} y2={zeroY} stroke="rgba(255, 255, 255, 0.2)" strokeWidth="1" strokeDasharray="2,2" />
-                        <text x={padX - 8} y={zeroY + 4} fill="var(--text-muted)" fontSize="9" textAnchor="end">₹0</text>
+                        <line x1={padX} y1={zeroY} x2={width - padX} y2={zeroY} stroke="#cbd5e1" strokeWidth="1" strokeDasharray="2,2" />
+                        <text x={padX - 8} y={zeroY + 4} fill="#64748b" fontSize="9" textAnchor="end">₹0</text>
 
                         {/* Current Spot Vertical Line */}
-                        <line x1={spotX} y1={padY} x2={spotX} y2={height - padY} stroke="#ffffff" strokeWidth="1.5" strokeDasharray="4,4" />
-                        <text x={spotX} y={padY - 8} fill="#ffffff" fontSize="10" fontWeight="700" textAnchor="middle">
+                        <line x1={spotX} y1={padY} x2={spotX} y2={height - padY} stroke="#0f172a" strokeWidth="1.5" strokeDasharray="4,4" />
+                        <text x={spotX} y={padY - 8} fill="#0f172a" fontSize="10" fontWeight="700" textAnchor="middle">
                           Current price: {spot.toFixed(2)}
                         </text>
 
                         {/* Target Price Vertical Line */}
-                        <line x1={targetSpotX} y1={padY} x2={targetSpotX} y2={height - padY} stroke="#38bdf8" strokeWidth="1.5" strokeDasharray="2,2" />
-                        <text x={targetSpotX} y={height - padY + 16} fill="#38bdf8" fontSize="10" fontWeight="800" textAnchor="middle">
+                        <line x1={targetSpotX} y1={padY} x2={targetSpotX} y2={height - padY} stroke="#0284c7" strokeWidth="1.5" strokeDasharray="2,2" />
+                        <text x={targetSpotX} y={height - padY + 16} fill="#0284c7" fontSize="10" fontWeight="800" textAnchor="middle">
                           Target: {targetPrice}
                         </text>
 
                         {/* On Expiry Curve */}
-                        <polyline points={pathExpiry} fill="none" stroke="#10b981" strokeWidth="2.5" />
+                        <polyline points={pathExpiry} fill="none" stroke="#059669" strokeWidth="2.5" />
 
                         {/* On Target Date Curve */}
-                        <polyline points={pathTarget} fill="none" stroke="#38bdf8" strokeWidth="2" strokeDasharray="4,2" />
+                        <polyline points={pathTarget} fill="none" stroke="#2563eb" strokeWidth="2" strokeDasharray="4,2" />
 
                         {/* Active Legs Strike Markers */}
                         {builderLegs.filter(l => !l.disabled).map((leg, idx) => {
@@ -3479,7 +3480,7 @@ export default function OptionChainPage() {
                         CALL OPTIONS (CE)
                       </th>
                     )}
-                    <th style={{ padding: '10px 14px', color: '#c084fc', textAlign: 'center', background: '#0f172a', borderLeft: '1px solid var(--border-subtle)', borderRight: '1px solid var(--border-subtle)' }}>
+                    <th style={{ padding: '10px 14px', color: '#7c3aed', textAlign: 'center', background: '#f8fafc', borderLeft: '1px solid #e2e8f0', borderRight: '1px solid #e2e8f0', borderBottom: '1px solid #e2e8f0' }}>
                       STRIKE
                     </th>
                     {(sideFilter === 'BOTH' || sideFilter === 'PUTS') && (
@@ -3505,7 +3506,7 @@ export default function OptionChainPage() {
                         <th style={{ padding: '8px 6px', textAlign: 'right', color: '#ef4444', borderRight: '1px solid var(--border-subtle)' }}>Ask Qty</th>
                       </>
                     )}
-                    <th style={{ padding: '8px 12px', textAlign: 'center', background: '#0f172a', color: '#0f172a', fontWeight: 800, borderLeft: '1px solid var(--border-subtle)', borderRight: '1px solid var(--border-subtle)' }}>
+                    <th style={{ padding: '8px 12px', textAlign: 'center', background: '#f8fafc', color: '#0f172a', fontWeight: 800, borderLeft: '1px solid #e2e8f0', borderRight: '1px solid #e2e8f0', borderBottom: '1px solid #e2e8f0' }}>
                       Strike Price
                     </th>
                     {(sideFilter === 'BOTH' || sideFilter === 'PUTS') && (
@@ -3553,7 +3554,7 @@ export default function OptionChainPage() {
                             <td style={{ padding: '5px 8px', textAlign: 'right', background: callBg, color: '#fca5a5', fontFamily: 'monospace', borderRight: '1px solid var(--border-subtle)' }}>{(row.call.ask_qty || 0).toLocaleString()}</td>
                           </>
                         )}
-                        <td style={{ padding: '5px 12px', textAlign: 'center', background: isAtm ? '#9333ea' : '#0f172a', fontWeight: 800, color: '#0f172a', borderLeft: '1px solid var(--border-subtle)', borderRight: '1px solid var(--border-subtle)' }}>
+                        <td style={{ padding: '5px 12px', textAlign: 'center', background: isAtm ? '#f3e8ff' : '#f8fafc', fontWeight: 800, color: isAtm ? '#7c3aed' : '#0f172a', borderLeft: '1px solid #e2e8f0', borderRight: '1px solid #e2e8f0' }}>
                           {row.strike}
                         </td>
                         {(sideFilter === 'BOTH' || sideFilter === 'PUTS') && (
@@ -3673,7 +3674,7 @@ export default function OptionChainPage() {
                 </button>
                 <button
                   onClick={handleSaveStrategy}
-                  style={{ background: 'linear-gradient(135deg, #10b981 0%, #059669 100%)', border: 'none', color: '#0f172a', borderRadius: '6px', padding: '6px 16px', fontSize: '0.78rem', fontWeight: 700, cursor: 'pointer' }}
+                  style={{ background: 'linear-gradient(135deg, #10b981 0%, #059669 100%)', border: 'none', color: '#ffffff', borderRadius: '6px', padding: '6px 16px', fontSize: '0.78rem', fontWeight: 700, cursor: 'pointer' }}
                 >
                   Confirm & Save
                 </button>
