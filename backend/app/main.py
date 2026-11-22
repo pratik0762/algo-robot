@@ -2694,6 +2694,98 @@ async def api_delete_backtest_run(backtest_id: str):
         "message": f"Backtest '{backtest_id}' successfully deleted."
     }
 
+_AVAILABLE_DATA_SYMBOLS_CACHE = None
+
+def get_all_available_data_symbols() -> List[Dict[str, Any]]:
+    """Scan OHLCV cache and cross-reference master universe & database for available company data."""
+    import glob
+    from app.trade_signals_engine import COMPANIES_UNIVERSE
+    from app.instrument_adapters import NSE_FO_LOT_SIZES
+
+    cache_dir = os.path.join(os.path.dirname(__file__), "data", "ohlcv_cache")
+    cache_files = glob.glob(os.path.join(cache_dir, "*.json"))
+
+    symbol_timeframes = {}
+    for f in cache_files:
+        fname = os.path.basename(f).replace(".json", "")
+        if fname.startswith("PAYTM_NSE_"):
+            fname = fname[len("PAYTM_NSE_"):]
+        elif fname.startswith("PAYTM_BSE_"):
+            fname = fname[len("PAYTM_BSE_"):]
+        parts = fname.rsplit("_", 1)
+        if len(parts) == 2:
+            sym, tf = parts[0].upper(), parts[1]
+            symbol_timeframes.setdefault(sym, set()).add(tf)
+        else:
+            symbol_timeframes.setdefault(fname.upper(), set()).add("1d")
+
+    cu_map = {c["symbol"]: c for c in COMPANIES_UNIVERSE}
+
+    db_inst_map = {}
+    try:
+        from app.db.session import SessionLocal
+        from app.db.models import Instrument
+        db = SessionLocal()
+        try:
+            instruments = db.query(Instrument).all()
+            for inst in instruments:
+                sym = inst.trading_symbol.upper() if inst.trading_symbol else ""
+                if sym and sym not in db_inst_map:
+                    comp_name = inst.company.legal_name if inst.company else sym
+                    sector = inst.company.sector if inst.company else "Equities"
+                    db_inst_map[sym] = {"name": comp_name, "sector": sector}
+        finally:
+            db.close()
+    except Exception:
+        pass
+
+    special_names = {
+        "NIFTY": ("NIFTY 50 Benchmark Index", "Benchmark Index"),
+        "BANKNIFTY": ("NIFTY Bank Index", "Banking & Financials"),
+        "500325": ("Reliance Industries Limited (BSE)", "Energy & Petrochemicals")
+    }
+
+    result = []
+    for sym, tfs in sorted(symbol_timeframes.items()):
+        if sym in special_names:
+            name, sector = special_names[sym]
+        elif sym in cu_map:
+            name = cu_map[sym].get("name", sym)
+            sector = cu_map[sym].get("sector", "Equities")
+        elif sym in db_inst_map:
+            name = db_inst_map[sym]["name"]
+            sector = db_inst_map[sym]["sector"]
+        else:
+            name = f"{sym} Limited"
+            sector = "Equities"
+
+        result.append({
+            "symbol": sym,
+            "name": name,
+            "sector": sector,
+            "cap": cu_map.get(sym, {}).get("cap", "EQUITY"),
+            "lot_size": NSE_FO_LOT_SIZES.get(sym, 1),
+            "timeframes": sorted(list(tfs)),
+            "has_data": True
+        })
+    return result
+
+def get_cached_available_data_symbols() -> List[Dict[str, Any]]:
+    global _AVAILABLE_DATA_SYMBOLS_CACHE
+    if _AVAILABLE_DATA_SYMBOLS_CACHE is None:
+        _AVAILABLE_DATA_SYMBOLS_CACHE = get_all_available_data_symbols()
+    return _AVAILABLE_DATA_SYMBOLS_CACHE
+
+@app.get("/api/backtest/available-symbols")
+async def api_get_backtest_available_symbols():
+    """Returns all companies and instruments for which genuine historical OHLCV data exists in cache."""
+    symbols = get_cached_available_data_symbols()
+    return {
+        "status": "success",
+        "count": len(symbols),
+        "symbols": symbols
+    }
+
 @app.get("/api/backtest/config")
 async def api_get_backtest_config():
     """Returns available strategies, instruments, timeframes, and universe for backtesting."""
@@ -2707,7 +2799,8 @@ async def api_get_backtest_config():
         for cs in custom_strats
     ]
 
-    symbols_list = [
+    available_symbols = get_cached_available_data_symbols()
+    symbols_list = available_symbols if available_symbols else [
         {"symbol": c["symbol"], "name": c["name"], "cap": c["cap"], "lot_size": NSE_FO_LOT_SIZES.get(c["symbol"], 1)}
         for c in COMPANIES_UNIVERSE
     ]

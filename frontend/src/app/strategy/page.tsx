@@ -43,6 +43,7 @@ import StrategyOptimizerDesk from '@/components/StrategyOptimizerDesk';
 import PaperTradingDesk from '@/components/PaperTradingDesk';
 import AlertsNotificationDesk from '@/components/AlertsNotificationDesk';
 import SupplyDemandStrategyDesk from '@/components/SupplyDemandStrategyDesk';
+import CompanyDataDropdown from '@/components/CompanyDataDropdown';
 
 const NavigationDrawer = dynamic(() => import('@/components/NavigationDrawer'), {
   ssr: false,
@@ -1829,24 +1830,12 @@ export default function StrategyPage() {
                 </div>
               </div>
 
-              {/* Symbols Row */}
+              {/* Symbols Universe Dropdown with Search & Authentic Data */}
               <div style={{ marginBottom: '16px' }}>
-                <label style={{ display: 'block', fontSize: '0.72rem', color: 'var(--text-muted)', fontWeight: 700, marginBottom: '6px' }}>
-                  SYMBOLS UNIVERSE (COMMA SEPARATED)
-                </label>
-                <input
-                  type="text"
+                <CompanyDataDropdown
                   value={btCustomSymbols}
-                  onChange={(e) => setBtCustomSymbols(e.target.value)}
-                  style={{
-                    width: '100%',
-                    padding: '9px 12px',
-                    background: '#f8fafc',
-                    border: '1px solid #cbd5e1',
-                    borderRadius: 'var(--radius-md)',
-                    color: '#0f172a',
-                    fontSize: '0.82rem'
-                  }}
+                  onChange={(val) => setBtCustomSymbols(val)}
+                  disabled={btRunning}
                 />
               </div>
 
