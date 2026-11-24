@@ -155,6 +155,20 @@ async def lifespan(app: FastAPI):
                 paytm_auth_service.restore_session_from_db(db=db)
             except Exception as e:
                 logger.debug("Paytm Money session restore on reboot: %s", e)
+
+            # Pre-warm Paytm Security Master mapping for all 5,000+ companies
+            try:
+                from app.market_data.paytm_security_master import paytm_security_master
+                paytm_security_master.map_to_canonical_universe(db=db)
+            except Exception as e:
+                logger.debug("Paytm Money security master mapping on boot: %s", e)
+
+            # Pre-warm Paytm Money F&O Universe (all 228 indices + companies)
+            try:
+                from app.option_chain_engine import load_paytm_fo_universe
+                load_paytm_fo_universe()
+            except Exception as e:
+                logger.debug("Paytm Money F&O universe pre-warm on boot: %s", e)
     except Exception as e:
         logger.error("Database initialization failed: %s", e)
 

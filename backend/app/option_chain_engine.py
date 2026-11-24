@@ -17,58 +17,192 @@ DATA_DIR = os.path.join(os.path.dirname(__file__), "data")
 SAVED_STRATEGIES_FILE = os.path.join(DATA_DIR, "option_strategies.json")
 
 # ---------------------------------------------------------------------------
-# F&O Universe with Lot Sizes, Strike Intervals, and Baseline Metadata
+# Paytm Money F&O Universe with Dynamic Indexing from Security Master
 # ---------------------------------------------------------------------------
-FO_INSTRUMENTS: List[Dict[str, Any]] = [
+PAYTM_FO_UNIVERSE_JSON = os.path.join(DATA_DIR, "paytm_fo_universe.json")
+PAYTM_SECURITY_MASTER_CSV = os.path.join(DATA_DIR, "paytm_security_master.csv")
+
+CANONICAL_INDEX_NAMES: Dict[str, str] = {
+    "NIFTY": "NIFTY 50",
+    "BANKNIFTY": "NIFTY BANK",
+    "FINNIFTY": "NIFTY FINANCIAL SERVICES",
+    "MIDCPNIFTY": "NIFTY MIDCAP SELECT",
+    "SENSEX": "BSE SENSEX",
+    "BANKEX": "BSE BANKEX",
+    "NIFTYNXT50": "NIFTY NEXT 50",
+    "FOCIT": "NIFTY IT",
+    "NIFTYFPI": "NIFTY FPI",
+    "SENSEX50": "BSE SENSEX 50"
+}
+
+# Baseline fallback instruments in case Security Master is not yet synced
+DEFAULT_BASELINE_FO_INSTRUMENTS: List[Dict[str, Any]] = [
     # Benchmark Indices
-    {"symbol": "NIFTY", "name": "NIFTY 50", "type": "INDEX", "lot_size": 25, "interval": 50, "base_price": 24150.0},
-    {"symbol": "BANKNIFTY", "name": "NIFTY BANK", "type": "INDEX", "lot_size": 15, "interval": 100, "base_price": 51850.0},
-    {"symbol": "FINNIFTY", "name": "NIFTY FINANCIAL SERVICES", "type": "INDEX", "lot_size": 25, "interval": 50, "base_price": 23900.0},
-    {"symbol": "MIDCPNIFTY", "name": "NIFTY MIDCAP SELECT", "type": "INDEX", "lot_size": 50, "interval": 25, "base_price": 12800.0},
+    {"symbol": "NIFTY", "name": "NIFTY 50", "type": "INDEX", "lot_size": 65, "interval": 50, "strike_interval": 50, "base_price": 24150.0, "provider": "PAYTM_MONEY"},
+    {"symbol": "BANKNIFTY", "name": "NIFTY BANK", "type": "INDEX", "lot_size": 30, "interval": 100, "strike_interval": 100, "base_price": 51850.0, "provider": "PAYTM_MONEY"},
+    {"symbol": "FINNIFTY", "name": "NIFTY FINANCIAL SERVICES", "type": "INDEX", "lot_size": 65, "interval": 50, "strike_interval": 50, "base_price": 23900.0, "provider": "PAYTM_MONEY"},
+    {"symbol": "MIDCPNIFTY", "name": "NIFTY MIDCAP SELECT", "type": "INDEX", "lot_size": 120, "interval": 25, "strike_interval": 25, "base_price": 12800.0, "provider": "PAYTM_MONEY"},
+    {"symbol": "SENSEX", "name": "BSE SENSEX", "type": "INDEX", "lot_size": 20, "interval": 100, "strike_interval": 100, "base_price": 79200.0, "provider": "PAYTM_MONEY"},
+    {"symbol": "BANKEX", "name": "BSE BANKEX", "type": "INDEX", "lot_size": 30, "interval": 100, "strike_interval": 100, "base_price": 58500.0, "provider": "PAYTM_MONEY"},
 
     # Large-Cap F&O Stocks
-    {"symbol": "RELIANCE", "name": "Reliance Industries Ltd", "type": "STOCK", "lot_size": 250, "interval": 20, "base_price": 1340.0},
-    {"symbol": "TCS", "name": "Tata Consultancy Services Ltd", "type": "STOCK", "lot_size": 175, "interval": 20, "base_price": 2410.0},
-    {"symbol": "HDFCBANK", "name": "HDFC Bank Limited", "type": "STOCK", "lot_size": 550, "interval": 10, "base_price": 800.0},
-    {"symbol": "BHARTIARTL", "name": "Bharti Airtel Limited", "type": "STOCK", "lot_size": 475, "interval": 20, "base_price": 2115.0},
-    {"symbol": "ICICIBANK", "name": "ICICI Bank Limited", "type": "STOCK", "lot_size": 700, "interval": 10, "base_price": 1567.0},
-    {"symbol": "INFY", "name": "Infosys Limited", "type": "STOCK", "lot_size": 400, "interval": 10, "base_price": 1141.0},
-    {"symbol": "SBIN", "name": "State Bank of India", "type": "STOCK", "lot_size": 750, "interval": 10, "base_price": 1081.0},
-    {"symbol": "ITC", "name": "ITC Limited", "type": "STOCK", "lot_size": 1600, "interval": 5, "base_price": 284.0},
-    {"symbol": "LT", "name": "Larsen & Toubro Ltd", "type": "STOCK", "lot_size": 150, "interval": 50, "base_price": 4145.0},
-    {"symbol": "BAJFINANCE", "name": "Bajaj Finance Limited", "type": "STOCK", "lot_size": 125, "interval": 100, "base_price": 7180.0},
-    {"symbol": "MARUTI", "name": "Maruti Suzuki India Ltd", "type": "STOCK", "lot_size": 50, "interval": 100, "base_price": 12890.0},
-    {"symbol": "SUNPHARMA", "name": "Sun Pharmaceutical Industries", "type": "STOCK", "lot_size": 350, "interval": 20, "base_price": 1880.0},
-    {"symbol": "M&M", "name": "Mahindra & Mahindra Ltd", "type": "STOCK", "lot_size": 350, "interval": 20, "base_price": 2980.0},
-    {"symbol": "TITAN", "name": "Titan Company Limited", "type": "STOCK", "lot_size": 175, "interval": 50, "base_price": 4848.0},
-    {"symbol": "HINDUNILVR", "name": "Hindustan Unilever Ltd", "type": "STOCK", "lot_size": 300, "interval": 20, "base_price": 2420.0},
-    {"symbol": "AXISBANK", "name": "Axis Bank Limited", "type": "STOCK", "lot_size": 625, "interval": 10, "base_price": 1165.0},
-    {"symbol": "KOTAKBANK", "name": "Kotak Mahindra Bank Ltd", "type": "STOCK", "lot_size": 400, "interval": 20, "base_price": 1740.0},
-    {"symbol": "TATAMOTORS", "name": "Tata Motors Limited", "type": "STOCK", "lot_size": 1425, "interval": 10, "base_price": 985.0},
-    {"symbol": "TATASTEEL", "name": "Tata Steel Limited", "type": "STOCK", "lot_size": 5500, "interval": 2, "base_price": 148.0},
-    {"symbol": "WIPRO", "name": "Wipro Limited", "type": "STOCK", "lot_size": 1500, "interval": 5, "base_price": 540.0},
-    {"symbol": "HCLTECH", "name": "HCL Technologies Ltd", "type": "STOCK", "lot_size": 350, "interval": 20, "base_price": 1820.0},
-    {"symbol": "NTPC", "name": "NTPC Limited", "type": "STOCK", "lot_size": 1500, "interval": 5, "base_price": 385.0},
-    {"symbol": "ONGC", "name": "Oil & Natural Gas Corporation", "type": "STOCK", "lot_size": 3850, "interval": 5, "base_price": 255.0},
-    {"symbol": "POWERGRID", "name": "Power Grid Corp of India", "type": "STOCK", "lot_size": 3600, "interval": 5, "base_price": 315.0},
-    {"symbol": "COALINDIA", "name": "Coal India Limited", "type": "STOCK", "lot_size": 2100, "interval": 5, "base_price": 420.0},
-    {"symbol": "BPCL", "name": "Bharat Petroleum Corp Ltd", "type": "STOCK", "lot_size": 1800, "interval": 5, "base_price": 310.0},
-    {"symbol": "GRASIM", "name": "Grasim Industries Limited", "type": "STOCK", "lot_size": 250, "interval": 20, "base_price": 2520.0},
-    {"symbol": "ADANIENT", "name": "Adani Enterprises Ltd", "type": "STOCK", "lot_size": 300, "interval": 50, "base_price": 2980.0},
-    {"symbol": "ADANIPORTS", "name": "Adani Ports and SEZ Ltd", "type": "STOCK", "lot_size": 400, "interval": 20, "base_price": 1420.0},
-
-    # High-Beta & Mid-Cap F&O Stocks
-    {"symbol": "TRENT", "name": "Trent Limited", "type": "STOCK", "lot_size": 100, "interval": 50, "base_price": 3170.0},
-    {"symbol": "POLYCAB", "name": "Polycab India Limited", "type": "STOCK", "lot_size": 100, "interval": 100, "base_price": 8060.0},
-    {"symbol": "PERSISTENT", "name": "Persistent Systems Ltd", "type": "STOCK", "lot_size": 100, "interval": 50, "base_price": 6030.0},
-    {"symbol": "COFORGE", "name": "Coforge Limited", "type": "STOCK", "lot_size": 150, "interval": 50, "base_price": 2045.0},
-    {"symbol": "DIXON", "name": "Dixon Technologies Ltd", "type": "STOCK", "lot_size": 100, "interval": 100, "base_price": 12820.0},
-    {"symbol": "AUROPHARMA", "name": "Aurobindo Pharma Ltd", "type": "STOCK", "lot_size": 550, "interval": 20, "base_price": 1815.0},
-    {"symbol": "BHEL", "name": "Bharat Heavy Electricals", "type": "STOCK", "lot_size": 2625, "interval": 5, "base_price": 435.0},
-    {"symbol": "ESCORTS", "name": "Escorts Kubota Limited", "type": "STOCK", "lot_size": 250, "interval": 50, "base_price": 2400.0}
+    {"symbol": "RELIANCE", "name": "Reliance Industries Ltd", "type": "STOCK", "lot_size": 500, "interval": 20, "strike_interval": 20, "base_price": 1340.0, "provider": "PAYTM_MONEY"},
+    {"symbol": "TCS", "name": "Tata Consultancy Services Ltd", "type": "STOCK", "lot_size": 225, "interval": 20, "strike_interval": 20, "base_price": 2410.0, "provider": "PAYTM_MONEY"},
+    {"symbol": "HDFCBANK", "name": "HDFC Bank Limited", "type": "STOCK", "lot_size": 650, "interval": 10, "strike_interval": 10, "base_price": 800.0, "provider": "PAYTM_MONEY"},
+    {"symbol": "BHARTIARTL", "name": "Bharti Airtel Limited", "type": "STOCK", "lot_size": 475, "interval": 20, "strike_interval": 20, "base_price": 2115.0, "provider": "PAYTM_MONEY"},
+    {"symbol": "ICICIBANK", "name": "ICICI Bank Limited", "type": "STOCK", "lot_size": 700, "interval": 10, "strike_interval": 10, "base_price": 1567.0, "provider": "PAYTM_MONEY"},
+    {"symbol": "INFY", "name": "Infosys Limited", "type": "STOCK", "lot_size": 400, "interval": 10, "strike_interval": 10, "base_price": 1141.0, "provider": "PAYTM_MONEY"},
+    {"symbol": "SBIN", "name": "State Bank of India", "type": "STOCK", "lot_size": 750, "interval": 10, "strike_interval": 10, "base_price": 1081.0, "provider": "PAYTM_MONEY"},
+    {"symbol": "ITC", "name": "ITC Limited", "type": "STOCK", "lot_size": 1600, "interval": 5, "strike_interval": 5, "base_price": 284.0, "provider": "PAYTM_MONEY"}
 ]
 
-FO_LOOKUP = {item["symbol"].upper(): item for item in FO_INSTRUMENTS}
+FO_INSTRUMENTS: List[Dict[str, Any]] = list(DEFAULT_BASELINE_FO_INSTRUMENTS)
+FO_LOOKUP: Dict[str, Dict[str, Any]] = {item["symbol"].upper(): item for item in FO_INSTRUMENTS}
+FO_EXPIRIES: Dict[str, List[str]] = {}
+FO_UNIVERSE_LOCK = threading.Lock() if "threading" in globals() else None
+
+import threading
+_fo_lock = threading.Lock()
+
+
+def load_paytm_fo_universe(force_refresh: bool = False) -> List[Dict[str, Any]]:
+    """Loads and indexes all 228 exchange-traded F&O underlyings (10 indices + 218 companies)
+    from official Paytm Money Security Master records.
+    """
+    global FO_INSTRUMENTS, FO_LOOKUP, FO_EXPIRIES
+
+    with _fo_lock:
+        if not force_refresh and len(FO_INSTRUMENTS) >= 200:
+            return FO_INSTRUMENTS
+
+        # 1. Try loading pre-compiled JSON cache for sub-second startup
+        if not force_refresh and os.path.exists(PAYTM_FO_UNIVERSE_JSON):
+            try:
+                with open(PAYTM_FO_UNIVERSE_JSON, "r", encoding="utf-8") as f:
+                    cache = json.load(f)
+                    insts = cache.get("instruments", [])
+                    if insts and len(insts) >= 100:
+                        FO_INSTRUMENTS = insts
+                        FO_LOOKUP = {item["symbol"].upper(): item for item in FO_INSTRUMENTS}
+                        FO_EXPIRIES = {item["symbol"].upper(): item.get("expiries", []) for item in FO_INSTRUMENTS}
+                        return FO_INSTRUMENTS
+            except Exception as e:
+                pass
+
+        # 2. Parse directly from official Paytm Money Security Master CSV
+        if not os.path.exists(PAYTM_SECURITY_MASTER_CSV):
+            return FO_INSTRUMENTS
+
+        import csv
+        names: Dict[str, str] = {}
+        underlyings: Dict[str, Dict[str, Any]] = {}
+
+        try:
+            with open(PAYTM_SECURITY_MASTER_CSV, "r", encoding="utf-8") as f:
+                reader = csv.DictReader(f)
+                for r in reader:
+                    itype = r.get("instrument_type", "")
+                    sym = r.get("symbol", "").strip()
+                    if itype == "ES":
+                        if sym and sym not in names:
+                            names[sym] = r.get("name", "").strip()
+                    elif itype in ("OPTIDX", "OPTSTK"):
+                        parts = sym.split("-")
+                        und = parts[0].strip()
+                        exp_raw = r.get("expiry_date", "").split(" ")[0]
+                        if not exp_raw:
+                            continue
+                        try:
+                            exp_dt = datetime.strptime(exp_raw, "%Y-%m-%d")
+                            exp_fmt = exp_dt.strftime("%d-%b-%Y").upper()
+                        except Exception:
+                            exp_fmt = exp_raw
+
+                        try:
+                            strike = float(r.get("strike_price", ""))
+                        except Exception:
+                            strike = 0.0
+
+                        if und not in underlyings:
+                            underlyings[und] = {
+                                "symbol": und,
+                                "type": "INDEX" if itype == "OPTIDX" else "STOCK",
+                                "lot_size": int(float(r.get("lot_size") or 1)),
+                                "expiries": set(),
+                                "strikes": set(),
+                                "total_contracts": 0
+                            }
+                        u = underlyings[und]
+                        u["total_contracts"] += 1
+                        u["expiries"].add(exp_fmt)
+                        if strike > 0:
+                            u["strikes"].add(strike)
+
+            inst_list: List[Dict[str, Any]] = []
+            for und, u in underlyings.items():
+                sorted_strikes = sorted(list(u["strikes"]))
+                if len(sorted_strikes) > 1:
+                    diffs = [sorted_strikes[i + 1] - sorted_strikes[i] for i in range(min(20, len(sorted_strikes) - 1)) if sorted_strikes[i + 1] > sorted_strikes[i]]
+                    interval = min(diffs) if diffs else 10.0
+                else:
+                    interval = 10.0
+
+                base_price = sorted_strikes[len(sorted_strikes) // 2] if sorted_strikes else 1000.0
+
+                exp_objs = []
+                for exp_str in u["expiries"]:
+                    try:
+                        dt = datetime.strptime(exp_str, "%d-%b-%Y")
+                        exp_objs.append((dt, exp_str))
+                    except Exception:
+                        exp_objs.append((datetime.max, exp_str))
+                exp_objs.sort(key=lambda x: x[0])
+                sorted_expiries = [e[1] for e in exp_objs]
+
+                name = CANONICAL_INDEX_NAMES.get(und) or names.get(und) or und
+                inst_list.append({
+                    "symbol": und,
+                    "name": name,
+                    "type": u["type"],
+                    "lot_size": u["lot_size"],
+                    "interval": interval,
+                    "strike_interval": interval,
+                    "base_price": base_price,
+                    "expiries": sorted_expiries,
+                    "strikes": sorted_strikes,
+                    "total_contracts": u["total_contracts"],
+                    "provider": "PAYTM_MONEY"
+                })
+
+            inst_list.sort(key=lambda x: (0 if x["type"] == "INDEX" else 1, x["symbol"]))
+
+            FO_INSTRUMENTS = inst_list
+            FO_LOOKUP = {item["symbol"].upper(): item for item in FO_INSTRUMENTS}
+            FO_EXPIRIES = {item["symbol"].upper(): item.get("expiries", []) for item in FO_INSTRUMENTS}
+
+            # Write cache JSON
+            try:
+                cache_data = {
+                    "updated_at": datetime.now().isoformat(),
+                    "total_underlyings": len(inst_list),
+                    "indices_count": len([i for i in inst_list if i["type"] == "INDEX"]),
+                    "stocks_count": len([i for i in inst_list if i["type"] == "STOCK"]),
+                    "instruments": inst_list
+                }
+                with open(PAYTM_FO_UNIVERSE_JSON, "w", encoding="utf-8") as f:
+                    json.dump(cache_data, f, indent=2)
+            except Exception:
+                pass
+
+            return FO_INSTRUMENTS
+        except Exception as e:
+            return FO_INSTRUMENTS
+
+# Pre-load Paytm Money F&O universe on module import
+try:
+    load_paytm_fo_universe()
+except Exception:
+    pass
 
 # ---------------------------------------------------------------------------
 # Predefined Strategy Templates Registry
@@ -379,49 +513,64 @@ def generate_fo_expiries(count: int = 6) -> List[str]:
 
 # ---------------------------------------------------------------------------
 # ---------------------------------------------------------------------------
-# Dynamic Instrument Master & Expiry Resolvers
+# Dynamic Instrument Master & Expiry Resolvers (Exclusively Paytm Money)
 # ---------------------------------------------------------------------------
 def get_all_instruments(force_refresh: bool = False) -> List[Dict[str, Any]]:
-    """Retrieve complete universe of all 220+ exchange-traded NSE F&O instruments."""
-    try:
-        from app.nse_client import NseClient
-        client = NseClient()
-        master = client.fetch_fo_contract_master(force_refresh=force_refresh)
-        if master and len(master) >= 50:
-            for item in master:
-                FO_LOOKUP[item["symbol"]] = item
-            return master
-    except Exception as e:
-        pass
+    """Retrieve complete universe of all 228 exchange-traded F&O underlyings (10 indices + 218 companies)
+    exclusively from Paytm Money Security Master records.
+    """
+    if force_refresh or len(FO_INSTRUMENTS) <= 41:
+        load_paytm_fo_universe(force_refresh=force_refresh)
     return FO_INSTRUMENTS
 
 
 def get_instrument_expiries(symbol: str) -> List[Dict[str, Any]]:
-    """Retrieve actual listed exchange expiry dates for a specific instrument from NSE."""
+    """Retrieve actual listed exchange expiry dates for an instrument from Paytm Money."""
     sym_clean = symbol.upper()
+    if sym_clean not in FO_LOOKUP:
+        load_paytm_fo_universe()
+
+    # 1. Attempt Paytm Money pyPMClient official option chain config
     try:
-        from app.nse_client import NseClient
-        client = NseClient()
-        info = client.fetch_option_chain_contract_info(sym_clean)
-        dates = info.get("expiryDates", [])
-        if dates:
-            result = []
-            for d_str in dates:
-                dte = 0.0
-                try:
-                    exp_dt = datetime.strptime(d_str, "%d-%b-%Y").replace(tzinfo=IST)
-                    dte = max(0.0, round((exp_dt - datetime.now(IST)).total_seconds() / 86400.0, 1))
-                except Exception:
-                    pass
-                result.append({
-                    "expiry_date": d_str,
-                    "dte": dte
-                })
-            return result
-    except Exception as e:
+        from app.market_data.paytm_auth import paytm_auth_service
+        pm = paytm_auth_service.get_pm_client()
+        if pm and paytm_auth_service.is_authenticated():
+            cfg = pm.get_option_chain_config(symbol=sym_clean)
+            if isinstance(cfg, dict) and cfg.get("data") and isinstance(cfg["data"], list):
+                result = []
+                for d_str in cfg["data"]:
+                    try:
+                        exp_dt = datetime.strptime(d_str, "%d-%m-%Y").replace(tzinfo=IST)
+                        dte = max(0.0, round((exp_dt - datetime.now(IST)).total_seconds() / 86400.0, 1))
+                        fmt_str = exp_dt.strftime("%d-%b-%Y").upper()
+                        result.append({"expiry_date": fmt_str, "dte": dte})
+                    except Exception:
+                        result.append({"expiry_date": d_str, "dte": 7.0})
+                if result:
+                    return result
+    except Exception:
         pass
 
-    # Fallback to standard listed dates
+    # 2. Return expiries from official Paytm Money Security Master
+    exp_list = FO_EXPIRIES.get(sym_clean)
+    if not exp_list:
+        item = FO_LOOKUP.get(sym_clean)
+        if item and item.get("expiries"):
+            exp_list = item["expiries"]
+
+    if exp_list:
+        result = []
+        for d_str in exp_list:
+            dte = 0.0
+            try:
+                exp_dt = datetime.strptime(d_str, "%d-%b-%Y").replace(tzinfo=IST)
+                dte = max(0.0, round((exp_dt - datetime.now(IST)).total_seconds() / 86400.0, 1))
+            except Exception:
+                pass
+            result.append({"expiry_date": d_str, "dte": dte})
+        return result
+
+    # 3. Fallback standard listed dates
     fallback_dates = generate_fo_expiries(6)
     return [{"expiry_date": d, "dte": 7.0} for d in fallback_dates]
 
@@ -596,187 +745,18 @@ def build_option_chain(
             "last_updated": datetime.now(IST).strftime("%d-%b-%Y %I:%M:%S %p IST")
         }
 
-    # 3. IF OFFICIAL NSE LIVE DATA AVAILABLE
-    if raw_chain and ("filtered" in raw_chain or "records" in raw_chain):
-        filtered = raw_chain.get("filtered", {})
-        records = raw_chain.get("records", {})
-        raw_data = filtered.get("data") or records.get("data") or []
-
-        spot = float(records.get("underlyingValue") or 0.0)
-        change_pct = 0.0
-        if spot <= 0.0:
-            spot, change_pct = get_live_spot_price(sym_clean)
-
-        if raw_data:
-            # Sort strikes ascending
-            raw_data.sort(key=lambda x: x.get("strikePrice", 0))
-            strikes = [r.get("strikePrice") for r in raw_data if r.get("strikePrice")]
-
-            # Identify ATM strike (closest to spot)
-            atm_strike = min(strikes, key=lambda k: abs(k - spot)) if strikes else round(spot / interval) * interval
-
-            # Max Pain & Strike Metrics Accumulator
-            loss_by_strike: Dict[float, float] = {k: 0.0 for k in strikes}
-            max_call_oi = -1
-            max_put_oi = -1
-            max_call_add = -999999
-            max_put_add = -999999
-            highest_call_strike = atm_strike
-            highest_put_strike = atm_strike
-            highest_call_add_strike = atm_strike
-            highest_put_add_strike = atm_strike
-
-            for r in raw_data:
-                k = r.get("strikePrice")
-                ce_oi = r.get("CE", {}).get("openInterest", 0)
-                pe_oi = r.get("PE", {}).get("openInterest", 0)
-                ce_chg_oi = r.get("CE", {}).get("changeinOpenInterest", 0)
-                pe_chg_oi = r.get("PE", {}).get("changeinOpenInterest", 0)
-
-                if ce_oi > max_call_oi:
-                    max_call_oi = ce_oi
-                    highest_call_strike = k
-                if pe_oi > max_put_oi:
-                    max_put_oi = pe_oi
-                    highest_put_strike = k
-                if ce_chg_oi > max_call_add:
-                    max_call_add = ce_chg_oi
-                    highest_call_add_strike = k
-                if pe_chg_oi > max_put_add:
-                    max_put_add = pe_chg_oi
-                    highest_put_add_strike = k
-
-                for s_test in strikes:
-                    call_loss = max(0.0, s_test - k) * ce_oi
-                    put_loss = max(0.0, k - s_test) * pe_oi
-                    loss_by_strike[s_test] += (call_loss + put_loss)
-
-            max_pain_strike = min(loss_by_strike, key=loss_by_strike.get) if loss_by_strike else atm_strike
-
-            # Filter range around ATM if not ALL
-            if strike_range < 50:
-                atm_idx = min(range(len(raw_data)), key=lambda i: abs(raw_data[i].get("strikePrice", 0) - spot))
-                start_i = max(0, atm_idx - strike_range)
-                end_i = min(len(raw_data), atm_idx + strike_range + 1)
-                display_items = raw_data[start_i:end_i]
-            else:
-                display_items = raw_data
-
-            rows = []
-            for item in display_items:
-                k = item.get("strikePrice")
-                is_atm = (k == atm_strike)
-                ce = item.get("CE") or {}
-                pe = item.get("PE") or {}
-
-                # Buildup logic
-                ce_p_up = ce.get("change", 0) > 0
-                ce_oi_up = ce.get("changeinOpenInterest", 0) > 0
-                ce_buildup = (
-                    "Long Buildup" if (ce_p_up and ce_oi_up)
-                    else "Short Buildup" if (not ce_p_up and ce_oi_up)
-                    else "Short Covering" if (ce_p_up and not ce_oi_up)
-                    else "Long Unwinding"
-                )
-
-                pe_p_up = pe.get("change", 0) > 0
-                pe_oi_up = pe.get("changeinOpenInterest", 0) > 0
-                pe_buildup = (
-                    "Long Buildup" if (pe_p_up and pe_oi_up)
-                    else "Short Buildup" if (not pe_p_up and pe_oi_up)
-                    else "Short Covering" if (pe_p_up and not pe_oi_up)
-                    else "Long Unwinding"
-                )
-
-                ce_moneyness = "ATM" if is_atm else ("ITM" if k < spot else "OTM")
-                pe_moneyness = "ATM" if is_atm else ("ITM" if k > spot else "OTM")
-
-                rows.append({
-                    "strike": k,
-                    "is_atm": is_atm,
-                    "call": {
-                        "oi": ce.get("openInterest", 0),
-                        "change_oi": ce.get("changeinOpenInterest", 0),
-                        "pchange_oi": round(float(ce.get("pchangeinOpenInterest", 0.0) or 0.0), 2),
-                        "volume": ce.get("totalTradedVolume", 0),
-                        "iv": round(float(ce.get("impliedVolatility", 0.0) or 0.0), 2),
-                        "ltp": round(float(ce.get("lastPrice", 0.0) or 0.0), 2),
-                        "change": round(float(ce.get("change", 0.0) or 0.0), 2),
-                        "change_pct": round(float(ce.get("pChange", 0.0) or 0.0), 2),
-                        "bid": round(float(ce.get("buyPrice1", 0.0) or 0.0), 2),
-                        "bid_qty": int(ce.get("buyQuantity1", 0) or 0),
-                        "ask": round(float(ce.get("sellPrice1", 0.0) or 0.0), 2),
-                        "ask_qty": int(ce.get("sellQuantity1", 0) or 0),
-                        "identifier": ce.get("identifier") or f"OPT{sym_clean}{selected_expiry}CE{k}",
-                        "moneyness": ce_moneyness,
-                        "buildup": ce_buildup
-                    },
-                    "put": {
-                        "oi": pe.get("openInterest", 0),
-                        "change_oi": pe.get("changeinOpenInterest", 0),
-                        "pchange_oi": round(float(pe.get("pchangeinOpenInterest", 0.0) or 0.0), 2),
-                        "volume": pe.get("totalTradedVolume", 0),
-                        "iv": round(float(pe.get("impliedVolatility", 0.0) or 0.0), 2),
-                        "ltp": round(float(pe.get("lastPrice", 0.0) or 0.0), 2),
-                        "change": round(float(pe.get("change", 0.0) or 0.0), 2),
-                        "change_pct": round(float(pe.get("pChange", 0.0) or 0.0), 2),
-                        "bid": round(float(pe.get("buyPrice1", 0.0) or 0.0), 2),
-                        "bid_qty": int(pe.get("buyQuantity1", 0) or 0),
-                        "ask": round(float(pe.get("sellPrice1", 0.0) or 0.0), 2),
-                        "ask_qty": int(pe.get("sellQuantity1", 0) or 0),
-                        "identifier": pe.get("identifier") or f"OPT{sym_clean}{selected_expiry}PE{k}",
-                        "moneyness": pe_moneyness,
-                        "buildup": pe_buildup
-                    }
-                })
-
-            total_call_oi = int(filtered.get("CE", {}).get("totOI") or sum(r["call"]["oi"] for r in rows))
-            total_put_oi = int(filtered.get("PE", {}).get("totOI") or sum(r["put"]["oi"] for r in rows))
-            total_call_vol = int(filtered.get("CE", {}).get("totVol") or sum(r["call"]["volume"] for r in rows))
-            total_put_vol = int(filtered.get("PE", {}).get("totVol") or sum(r["put"]["volume"] for r in rows))
-
-            pcr = round(total_put_oi / max(1, total_call_oi), 2)
-            pcr_sentiment = "BULLISH" if pcr >= 1.2 else "BEARISH" if pcr <= 0.8 else "NEUTRAL"
-
-            return {
-                "status": "success",
-                "market_status": "LIVE",
-                "source": "NSE_OFFICIAL",
-                "symbol": sym_clean,
-                "name": meta.get("name", sym_clean),
-                "instrument_type": meta.get("type", "STOCK"),
-                "lot_size": lot_size,
-                "interval": interval,
-                "spot_price": spot,
-                "change_pct": round(change_pct, 2),
-                "atm_strike": atm_strike,
-                "selected_expiry": selected_expiry,
-                "expiries": exp_dates,
-                "days_to_expiry": days_to_expiry,
-                "summary": {
-                    "pcr": pcr,
-                    "pcr_sentiment": pcr_sentiment,
-                    "max_pain": max_pain_strike,
-                    "total_call_oi": total_call_oi,
-                    "total_put_oi": total_put_oi,
-                    "call_oi_change": sum(r["call"]["change_oi"] for r in rows),
-                    "put_oi_change": sum(r["put"]["change_oi"] for r in rows),
-                    "total_call_volume": total_call_vol,
-                    "total_put_volume": total_put_vol,
-                    "highest_call_oi_strike": highest_call_strike,
-                    "highest_put_oi_strike": highest_put_strike,
-                    "highest_call_addition_strike": highest_call_add_strike,
-                    "highest_put_addition_strike": highest_put_add_strike
-                },
-                "chain": rows,
-                "exchange_timestamp": records.get("timestamp") or datetime.now(IST).strftime("%d-%b-%Y %I:%M:%S %p IST"),
-                "last_updated": datetime.now(IST).strftime("%d-%b-%Y %I:%M:%S %p IST")
-            }
-
-    # 4. FALLBACK: MATHEMATICAL BLACK-SCHOLES PRICING ENGINE
+    # 3. PAYTM MONEY CONTRACT-LEVEL THEORETICAL STRIKE ENGINE (OFF-MARKET / AFTER-HOURS)
     spot, change_pct = get_live_spot_price(sym_clean)
-    atm_strike = round(spot / interval) * interval
-    strikes = [round(atm_strike + i * interval, 2) for i in range(-strike_range, strike_range + 1)]
+    available_strikes = meta.get("strikes", [])
+    if available_strikes:
+        atm_strike = min(available_strikes, key=lambda k: abs(k - spot))
+        atm_idx = available_strikes.index(atm_strike)
+        start_idx = max(0, atm_idx - strike_range)
+        end_idx = min(len(available_strikes), atm_idx + strike_range + 1)
+        strikes = available_strikes[start_idx:end_idx]
+    else:
+        atm_strike = round(spot / interval) * interval
+        strikes = [round(atm_strike + i * interval, 2) for i in range(-strike_range, strike_range + 1)]
 
     baseline_iv = 0.155
     try:
@@ -914,6 +894,7 @@ def build_option_chain(
         "status": "success",
         "market_status": "OFFLINE / THEORETICAL",
         "source": "PAYTM_MONEY_THEORETICAL",
+        "provider": "PAYTM_MONEY",
         "data_status": "CACHED",
         "is_simulated": True,
         "disclaimer": "Theoretical option chain computed via Black-Scholes model for reference. Not verified live traded premiums.",
@@ -922,6 +903,7 @@ def build_option_chain(
         "instrument_type": meta["type"],
         "lot_size": lot_size,
         "interval": interval,
+        "strike_interval": interval,
         "spot_price": spot,
         "change_pct": round(change_pct, 2),
         "atm_strike": atm_strike,

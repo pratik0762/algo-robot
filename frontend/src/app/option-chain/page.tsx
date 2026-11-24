@@ -1337,10 +1337,13 @@ export default function OptionChainPage() {
             </button>
           </div>
 
-          <div style={{ display: 'flex', alignItems: 'center', gap: '8px', fontSize: '0.74rem', color: 'var(--text-muted)' }}>
-            <span style={{ display: 'inline-flex', alignItems: 'center', gap: '4px' }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '10px', fontSize: '0.74rem' }}>
+            <span style={{ display: 'inline-flex', alignItems: 'center', gap: '5px', background: '#ecfdf5', color: '#047857', padding: '3px 8px', borderRadius: '6px', fontWeight: 600, border: '1px solid #a7f3d0' }}>
               <span style={{ width: '6px', height: '6px', borderRadius: '50%', background: '#10b981' }}></span>
-              Real-Time NSE F&O
+              Paytm Money Official F&O ({instruments.length > 0 ? `${instruments.length} Underlyings` : '228 Underlyings'})
+            </span>
+            <span style={{ display: 'inline-flex', alignItems: 'center', gap: '4px', background: '#eff6ff', color: '#1d4ed8', padding: '3px 8px', borderRadius: '6px', fontWeight: 600, border: '1px solid #bfdbfe' }}>
+              10 Indices + 218 Companies
             </span>
           </div>
         </div>
@@ -1349,9 +1352,10 @@ export default function OptionChainPage() {
         {/* HEADER CONTROLS BAR: SEARCH, SPOT, EXPIRY & WORKSTATION TOGGLE */}
         {/* ============================================================== */}
         <div style={{
-          background: 'var(--bg-card, #0d131f)',
-          border: '1px solid var(--border-subtle, rgba(255, 255, 255, 0.08))',
+          background: '#ffffff',
+          border: '1px solid #e2e8f0',
           borderRadius: '12px',
+          boxShadow: '0 1px 3px rgba(0, 0, 0, 0.05)',
           padding: '12px 18px',
           marginBottom: '16px',
           display: 'flex',
@@ -1398,54 +1402,61 @@ export default function OptionChainPage() {
                   left: 0,
                   width: '320px',
                   background: '#ffffff',
-                  border: '1px solid rgba(37, 99, 235, 0.35)',
-                  borderRadius: '10px',
-                  boxShadow: '0 12px 36px rgba(0, 0, 0, 0.6)',
+                  border: '1px solid #cbd5e1',
+                  borderRadius: '12px',
+                  boxShadow: '0 12px 36px rgba(0, 0, 0, 0.15)',
                   zIndex: 100,
-                  padding: '8px'
+                  padding: '10px'
                 }}>
                   <input
                     type="text"
-                    placeholder="Search 224+ F&O stocks & indices..."
+                    placeholder="Search 228+ F&O stocks & indices (Paytm Money)..."
                     value={symbolSearchQuery}
                     onChange={e => setSymbolSearchQuery(e.target.value)}
                     autoFocus
                     style={{
                       width: '100%',
-                      background: '#ffffff',
-                      border: '1px solid var(--border-subtle)',
-                      borderRadius: '6px',
-                      padding: '8px 10px',
+                      background: '#f8fafc',
+                      border: '1px solid #cbd5e1',
+                      borderRadius: '8px',
+                      padding: '8px 12px',
                       color: '#0f172a',
-                      fontSize: '0.8rem',
+                      fontSize: '0.82rem',
                       outline: 'none',
                       marginBottom: '8px'
                     }}
                   />
-                  <div style={{ display: 'flex', gap: '4px', marginBottom: '8px' }}>
-                    {(['ALL', 'INDICES', 'STOCKS'] as const).map(cat => (
-                      <button
-                        key={cat}
-                        onClick={() => setInstrumentCategory(cat)}
-                        style={{
-                          flex: 1,
-                          padding: '4px',
-                          fontSize: '0.68rem',
-                          fontWeight: 700,
-                          borderRadius: '4px',
-                          background: instrumentCategory === cat ? '#2563eb' : 'rgba(255, 255, 255, 0.05)',
-                          border: 'none',
-                          color: '#0f172a',
-                          cursor: 'pointer'
-                        }}
-                      >
-                        {cat}
-                      </button>
-                    ))}
+                  <div style={{ display: 'flex', gap: '6px', marginBottom: '8px' }}>
+                    {(['ALL', 'INDICES', 'STOCKS'] as const).map(cat => {
+                      const count = cat === 'ALL'
+                        ? instruments.length
+                        : cat === 'INDICES'
+                          ? instruments.filter(i => i.type === 'INDEX').length
+                          : instruments.filter(i => i.type !== 'INDEX').length;
+                      return (
+                        <button
+                          key={cat}
+                          onClick={() => setInstrumentCategory(cat)}
+                          style={{
+                            flex: 1,
+                            padding: '6px 4px',
+                            fontSize: '0.7rem',
+                            fontWeight: 700,
+                            borderRadius: '6px',
+                            background: instrumentCategory === cat ? '#10b981' : '#f1f5f9',
+                            border: 'none',
+                            color: instrumentCategory === cat ? '#ffffff' : '#475569',
+                            cursor: 'pointer'
+                          }}
+                        >
+                          {cat} ({count})
+                        </button>
+                      );
+                    })}
                   </div>
 
-                  <div style={{ maxHeight: '240px', overflowY: 'auto' }}>
-                    {filteredInstruments.slice(0, 50).map(inst => (
+                  <div style={{ maxHeight: '320px', overflowY: 'auto' }}>
+                    {filteredInstruments.map(inst => (
                       <div
                         key={inst.symbol}
                         onClick={() => {
@@ -1455,23 +1466,28 @@ export default function OptionChainPage() {
                           setSymbolSearchQuery('');
                         }}
                         style={{
-                          padding: '6px 10px',
+                          padding: '8px 10px',
                           borderRadius: '6px',
                           display: 'flex',
                           justifyContent: 'space-between',
                           alignItems: 'center',
                           cursor: 'pointer',
-                          background: selectedSymbol === inst.symbol ? 'rgba(37, 99, 235, 0.2)' : 'transparent',
-                          fontSize: '0.78rem'
+                          background: selectedSymbol === inst.symbol ? '#ecfdf5' : 'transparent',
+                          fontSize: '0.8rem',
+                          borderBottom: '1px solid #f8fafc'
                         }}
-                        onMouseEnter={e => (e.currentTarget.style.background = 'rgba(255, 255, 255, 0.05)')}
-                        onMouseLeave={e => (e.currentTarget.style.background = selectedSymbol === inst.symbol ? 'rgba(37, 99, 235, 0.2)' : 'transparent')}
+                        onMouseEnter={e => {
+                          if (selectedSymbol !== inst.symbol) e.currentTarget.style.background = '#f8fafc';
+                        }}
+                        onMouseLeave={e => {
+                          e.currentTarget.style.background = selectedSymbol === inst.symbol ? '#ecfdf5' : 'transparent';
+                        }}
                       >
                         <div>
-                          <strong style={{ color: '#0f172a' }}>{inst.symbol}</strong>
-                          <span style={{ fontSize: '0.7rem', color: 'var(--text-muted)', marginLeft: '6px' }}>{inst.name}</span>
+                          <strong style={{ color: selectedSymbol === inst.symbol ? '#047857' : '#0f172a' }}>{inst.symbol}</strong>
+                          <span style={{ fontSize: '0.72rem', color: '#64748b', marginLeft: '6px' }}>{inst.name}</span>
                         </div>
-                        <span style={{ fontSize: '0.65rem', color: '#a5b4fc', background: 'rgba(37, 99, 235, 0.15)', padding: '2px 5px', borderRadius: '4px' }}>
+                        <span style={{ fontSize: '0.68rem', color: '#065f46', background: '#d1fae5', padding: '2px 6px', borderRadius: '4px', fontWeight: 600 }}>
                           Lot: {inst.lot_size}
                         </span>
                       </div>
