@@ -769,6 +769,7 @@ def api_paytm_connect(db: Session = Depends(get_db)):
         raise HTTPException(status_code=400, detail=str(e))
 
 
+@router.get("/api/paytm/auth/status")
 @router.get("/api/brokers/paytm/status")
 @router.get("/api/broker/paytm/status")
 def get_paytm_status(db: Session = Depends(get_db)):
@@ -780,9 +781,29 @@ def get_paytm_status(db: Session = Depends(get_db)):
     """
     if not paytm_auth_service.is_authenticated():
         paytm_auth_service.restore_session_from_db(db)
-    return paytm_auth_service.get_status()
+    return paytm_auth_service.get_safe_status()
 
 
+@router.post("/api/paytm/auth/refresh")
+def api_paytm_refresh():
+    """
+    Paytm Money Open API uses OAuth 2.0 authorization code flow without refresh tokens.
+    Tokens expire at 06:00 AM IST next morning. Returns clear status.
+    """
+    if paytm_auth_service.is_authenticated():
+        return {
+            "status": "active",
+            "message": "Paytm Money session is currently active and valid until 06:00 AM IST.",
+            "auth_status": paytm_auth_service.get_safe_status()
+        }
+    return {
+        "status": "reauth_required",
+        "message": "Paytm Money does not support refresh token grants. Please initiate fresh login via /api/paytm/auth/login.",
+        "login_url": paytm_auth_service.get_login_url()
+    }
+
+
+@router.post("/api/paytm/auth/logout")
 @router.post("/api/brokers/paytm/disconnect")
 @router.post("/api/broker/paytm/disconnect")
 def api_paytm_disconnect(db: Session = Depends(get_db)):
@@ -835,6 +856,7 @@ def get_paytm_login_url(state: Optional[str] = Query(None), db: Session = Depend
         raise HTTPException(status_code=400, detail=str(e))
 
 
+@router.get("/api/paytm/auth/login")
 @router.get("/api/brokers/paytm/login")
 @router.get("/api/broker/paytm/login")
 def login_paytm_redirect(
@@ -857,6 +879,7 @@ def login_paytm_redirect(
         raise HTTPException(status_code=400, detail=str(e))
 
 
+@router.api_route("/api/paytm/auth/callback", methods=["GET", "POST"])
 @router.api_route("/api/brokers/paytm/callback", methods=["GET", "POST"])
 @router.api_route("/api/broker/paytm/callback", methods=["GET", "POST"])
 async def paytm_oauth_callback(

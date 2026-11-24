@@ -233,7 +233,10 @@ async def test_paytm_oauth_callback_direct_backend_processing():
     mock_request = MagicMock()
     mock_request.method = "GET"
 
-    with patch("urllib.request.urlopen", return_value=mock_resp):
+    with patch("urllib.request.urlopen", return_value=mock_resp), \
+         patch("app.market_data.paytm_adapter.paytm_adapter.connect", return_value=True), \
+         patch("pmClient.pmClient.PMClient.generate_session", return_value={"data": {"access_token": "backend_received_access_jwt", "public_access_token": "backend_received_public_jwt"}}), \
+         patch("pmClient.pmClient.PMClient.get_user_details", return_value={"data": {"userName": "Test Trader"}}):
         response = await paytm_oauth_callback(
             request=mock_request,
             requestToken="automated_token_from_paytm_browser"

@@ -66,6 +66,7 @@ class PaytmMoneyAuthService:
             self._user_details: Optional[Dict[str, Any]] = None
             self._token_file = os.path.join(os.path.dirname(__file__), ".paytm_tokens.json")
             self._auth_callbacks: List[Callable[[], Any]] = []
+            self._pm_client: Optional[Any] = None
 
             # Try to load existing cached session tokens if present
             self._load_cached_session()
@@ -114,21 +115,35 @@ class PaytmMoneyAuthService:
                 self._request_token = request_token.strip()
 
     def get_pm_client(self) -> Any:
-        """Instantiates and returns the official pyPMClient PMClient instance."""
-        try:
-            from pmClient import PMClient
-            if not self._api_key:
+        """Returns the centralized singleton pyPMClient PMClient instance, initializing or syncing tokens."""
+        with self._lock:
+            try:
+                from pmClient import PMClient
+                if not self._api_key:
+                    return None
+                if self._pm_client is None:
+                    self._pm_client = PMClient(
+                        api_key=self._api_key,
+                        api_secret=self._api_secret or "placeholder_secret",
+                        access_token=self._access_token or None,
+                        public_access_token=self._public_access_token or None,
+                        read_access_token=self._read_access_token or None,
+                    )
+                else:
+                    if self._api_key and getattr(self._pm_client, "_api_key", None) != self._api_key:
+                        self._pm_client._api_key = self._api_key
+                    if self._api_secret:
+                        self._pm_client.api_secret = self._api_secret
+                    if self._access_token and getattr(self._pm_client, "access_token", None) != self._access_token:
+                        self._pm_client.set_access_token(self._access_token)
+                    if self._public_access_token and getattr(self._pm_client, "public_access_token", None) != self._public_access_token:
+                        self._pm_client.set_public_access_token(self._public_access_token)
+                    if self._read_access_token and getattr(self._pm_client, "read_access_token", None) != self._read_access_token:
+                        self._pm_client.set_read_access_token(self._read_access_token)
+                return self._pm_client
+            except Exception as e:
+                logger.debug("Failed to instantiate or synchronize PMClient: %s", e)
                 return None
-            return PMClient(
-                api_key=self._api_key,
-                api_secret=self._api_secret or "placeholder_secret",
-                access_token=self._access_token or None,
-                public_access_token=self._public_access_token or None,
-                read_access_token=self._read_access_token or None,
-            )
-        except Exception as e:
-            logger.debug("Failed to instantiate PMClient: %s", e)
-            return None
 
     def get_login_url(self, state: Optional[str] = None, redirect_uri: Optional[str] = None) -> str:
         """
@@ -323,27 +338,63 @@ class PaytmMoneyAuthService:
                 ),
             }
 
+    def is_websocket_connected(self) -> bool:
+        """Returns live WebSocket connection state from the market data adapter."""
+        try:
+            from app.market_data.paytm_adapter import paytm_adapter
+            return bool(paytm_adapter.is_connected())
+        except Exception:
+            return False
+
+    def get_safe_status(self) -> Dict[str, Any]:
+        """
+        Returns safe authentication status without exposing sensitive credentials or tokens.
+        Matches Phase 4 specification:
+        {
+          "authenticated": true,
+          "credentials_configured": true,
+          "access_token_available": true,
+          "public_access_token_available": true,
+          "read_access_token_available": false,
+          "last_authenticated_at": "...",
+          "websocket_connected": false
+        }
+        """
+        with self._lock:
+            has_acc = bool(self._access_token)
+            has_pub = bool(self._public_access_token)
+            is_auth = bool(has_acc or has_pub)
+            return {
+                "provider": "PAYTM_MONEY",
+                "authenticated": is_auth,
+                "credentials_configured": bool(self._api_key and self._api_secret),
+                "access_token_available": has_acc,
+                "public_access_token_available": has_pub,
+                "read_access_token_available": bool(self._read_access_token),
+                "last_authenticated_at": (
+                    datetime.fromtimestamp(self._last_auth_time, tz=timezone.utc).isoformat()
+                    if self._last_auth_time
+                    else None
+                ),
+                "websocket_connected": self.is_websocket_connected(),
+                "status": "CONNECTED" if is_auth else "DISCONNECTED",
+                "is_connected": is_auth,
+                "session_active": is_auth,
+                "masked_key": mask_credential(self._api_key),
+                "api_key_masked": mask_credential(self._api_key),
+                "redirect_uri": getattr(self._settings, "PAYTM_MONEY_REDIRECT_URI", ""),
+                "live_trading_enabled": getattr(self._settings, "PAYTM_MONEY_LIVE_TRADING_ENABLED", False),
+                "token_expiry_info": "Paytm Money access tokens are valid until 06:00 AM IST of the following morning.",
+                "user_details": self._user_details,
+            }
+
     def get_status(self) -> Dict[str, Any]:
         """Returns comprehensive authentication and connectivity status."""
+        safe = self.get_safe_status()
         val = self.validate_credentials()
-        with self._lock:
-            is_conn = bool(self._access_token or self._public_access_token)
-            val["status"] = "CONNECTED" if is_conn else "DISCONNECTED"
-            val["is_connected"] = is_conn
-            val["session_active"] = is_conn
-            val["credentials_configured"] = bool(self._api_key and self._api_secret)
-            val["masked_key"] = mask_credential(self._api_key)
-            val["redirect_uri"] = getattr(self._settings, "PAYTM_MONEY_REDIRECT_URI", "")
-            val["user_details"] = self._user_details
-            val["last_authenticated_at"] = (
-                datetime.fromtimestamp(self._last_auth_time, tz=timezone.utc).isoformat()
-                if self._last_auth_time
-                else None
-            )
-            val["last_connection_time"] = val["last_authenticated_at"]
-            val["login_url"] = self.get_login_url(state="default") if self._api_key else None
-            val["token_expiry_info"] = "Paytm Money access tokens are valid until 06:00 AM IST of the following morning."
-            return val
+        val.update(safe)
+        val["login_url"] = self.get_login_url(state="default") if self._api_key else None
+        return val
 
     def logout(self, revoke_remote: bool = False) -> Dict[str, Any]:
         """Clears local tokens and optionally revokes session remotely via SDK."""
@@ -423,36 +474,60 @@ class PaytmMoneyAuthService:
         return False
 
     def _save_cached_session(self) -> None:
-        """Saves active tokens to a local session cache file."""
+        """Saves active tokens to a local session cache file encrypted at rest."""
         try:
-            cache_data = {
+            from app.core.security import encryption_service
+            raw_payload = json.dumps({
                 "access_token": self._access_token,
                 "public_access_token": self._public_access_token,
                 "read_access_token": self._read_access_token,
                 "saved_at": time.time(),
-            }
+            })
+            encrypted_payload = encryption_service.encrypt(raw_payload)
             with open(self._token_file, "w", encoding="utf-8") as f:
-                json.dump(cache_data, f)
+                f.write(encrypted_payload)
         except Exception as e:
-            logger.warning("Could not cache Paytm Money session tokens: %s", e)
+            logger.warning("Could not securely cache Paytm Money session tokens: %s", e)
 
     def _load_cached_session(self) -> None:
-        """Loads cached tokens from file if recently saved."""
+        """Loads and decrypts cached tokens from file if recently saved."""
         if not os.path.exists(self._token_file):
             return
         try:
+            from app.core.security import encryption_service
             with open(self._token_file, "r", encoding="utf-8") as f:
-                data = json.load(f)
-            saved_at = data.get("saved_at", 0)
-            # If saved within 24 hours
-            if time.time() - saved_at < 86400:
-                if not self._access_token and data.get("access_token"):
-                    self._access_token = data.get("access_token")
-                if not self._public_access_token and data.get("public_access_token"):
-                    self._public_access_token = data.get("public_access_token")
-                if data.get("read_access_token"):
-                    self._read_access_token = data.get("read_access_token")
-                self._last_auth_time = saved_at
+                content = f.read().strip()
+            if not content:
+                return
+
+            # Try decrypting AES-256-GCM payload first
+            data = None
+            try:
+                decrypted_str = encryption_service.decrypt(content)
+                data = json.loads(decrypted_str)
+            except Exception:
+                # If legacy plaintext JSON file, migrate securely
+                try:
+                    data = json.loads(content)
+                    # Re-save immediately in encrypted format
+                    self._access_token = data.get("access_token", "")
+                    self._public_access_token = data.get("public_access_token", "")
+                    self._read_access_token = data.get("read_access_token", "")
+                    self._save_cached_session()
+                except Exception:
+                    data = None
+
+            if isinstance(data, dict):
+                saved_at = data.get("saved_at", 0)
+                # If saved within 24 hours
+                if time.time() - saved_at < 86400:
+                    if not self._access_token and data.get("access_token"):
+                        self._access_token = data.get("access_token")
+                    if not self._public_access_token and data.get("public_access_token"):
+                        self._public_access_token = data.get("public_access_token")
+                    if data.get("read_access_token"):
+                        self._read_access_token = data.get("read_access_token")
+                    self._last_auth_time = saved_at
         except Exception as e:
             logger.warning("Could not read Paytm Money cached session: %s", e)
 

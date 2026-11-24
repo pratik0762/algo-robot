@@ -16,3 +16,6 @@ cryptography>=42.0.0
 sqlalchemy>=2.0.0
 redis>=5.0.0
 python-dotenv>=1.0.0
+websocket-client>=1.8.0
+# Official pyPMClient SDK bundled at backend/pmClient or via:
+# git+https://github.com/paytmmoney/pyPMClient.git@main

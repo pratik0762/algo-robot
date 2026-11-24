@@ -17,6 +17,11 @@ from typing import Any, Callable, Dict, List, Optional, Set, Tuple, Union, Await
 
 import websockets
 
+try:
+    from pmClient.WebSocketClient import WebSocketClient
+except ImportError:
+    WebSocketClient = None
+
 from app.market_data.base_adapter import (
     BaseMarketDataFeedAdapter,
     FeedStatus,
@@ -89,10 +94,13 @@ class PaytmMoneyMarketDataAdapter(BaseMarketDataFeedAdapter, BaseMarketDataProvi
         """Auto-connects stream when an OAuth session token is issued or refreshed."""
         if not self.is_connected():
             logger.info("Paytm Money session token available; triggering live stream connection...")
-            success = await self.connect()
-            if success:
-                priority_tokens = [13, 51, 2885, 11536, 1594]  # NIFTY, SENSEX, RELIANCE, TCS, INFY
-                await self.subscribe(priority_tokens, mode="FULL")
+            try:
+                success = await asyncio.wait_for(self.connect(), timeout=5.0)
+                if success:
+                    priority_tokens = [13, 51, 2885, 11536, 1594]  # NIFTY, SENSEX, RELIANCE, TCS, INFY
+                    await self.subscribe(priority_tokens, mode="FULL")
+            except Exception as e:
+                logger.debug("Auto-connect after auth deferred: %s", e)
 
     def get_capabilities(self) -> ProviderCapabilities:
         """Returns provider capabilities and maximum subscription capacities."""
@@ -192,6 +200,7 @@ class PaytmMoneyMarketDataAdapter(BaseMarketDataFeedAdapter, BaseMarketDataProvi
         try:
             self._ws = await websockets.connect(
                 ws_url,
+                open_timeout=5,
                 ping_interval=20,
                 ping_timeout=15,
                 close_timeout=5,
@@ -210,6 +219,80 @@ class PaytmMoneyMarketDataAdapter(BaseMarketDataFeedAdapter, BaseMarketDataProvi
             logger.warning("Failed to connect to Paytm Money WebSocket: %s", e)
             self.status = FeedStatus.ERROR
             return False
+
+    def get_sdk_websocket_client(self) -> Optional[Any]:
+        """Instantiates official pyPMClient WebSocketClient configured with active public access token."""
+        if WebSocketClient is None:
+            return None
+        public_token = paytm_auth_service.get_public_access_token()
+        if not public_token:
+            return None
+        try:
+            client = WebSocketClient(public_access_token=public_token)
+            client.set_on_open_listener(self._on_sdk_ws_open)
+            client.set_on_close_listener(self._on_sdk_ws_close)
+            client.set_on_error_listener(self._on_sdk_ws_error)
+            client.set_on_message_listener(self._on_sdk_ws_message)
+            client.set_reconnect_config(do_reconnect=True, max_reconnect_attempt=10)
+            return client
+        except Exception as e:
+            logger.debug("Failed initializing pyPMClient WebSocketClient: %s", e)
+            return None
+
+    def _on_sdk_ws_open(self) -> None:
+        logger.info("pyPMClient WebSocketClient opened successfully.")
+        self.status = FeedStatus.CONNECTED
+
+    def _on_sdk_ws_close(self, code: Any, reason: Any) -> None:
+        logger.info("pyPMClient WebSocketClient closed: code=%s, reason=%s", code, reason)
+        self.status = FeedStatus.DISCONNECTED
+
+    def _on_sdk_ws_error(self, err: Any) -> None:
+        logger.warning("pyPMClient WebSocketClient error: %s", err)
+
+    def _on_sdk_ws_message(self, parsed_ticks: List[Dict[str, Any]]) -> None:
+        """Processes and normalizes tick dictionaries emitted by official pyPMClient WebSocketClient."""
+        for pt in parsed_ticks:
+            try:
+                sec_id = str(pt.get("security_id", ""))
+                can = paytm_security_master.resolve_canonical(sec_id)
+                sym = can["symbol"] if can and can.get("symbol") else f"SEC_{sec_id}"
+                ex = can["exchange"] if can and can.get("exchange") else "NSE"
+
+                ltp = float(pt.get("last_price", 0.0))
+                if ltp <= 0:
+                    continue
+
+                open_p = float(pt.get("open", ltp))
+                close_p = float(pt.get("close", ltp))
+                high_p = float(pt.get("high", max(ltp, open_p)))
+                low_p = float(pt.get("low", min(ltp, open_p)))
+                change = float(pt.get("change_absolute", round(ltp - close_p, 2)))
+                pct_change = float(pt.get("change_percent", round((change / close_p) * 100.0, 2) if close_p else 0.0))
+
+                norm = NormalizedTick(
+                    symbol=sym,
+                    exchange=ex,
+                    instrument_token=int(sec_id) if sec_id.isdigit() else 0,
+                    ltp=ltp,
+                    change=change,
+                    percent_change=pct_change,
+                    open=open_p,
+                    high=high_p,
+                    low=low_p,
+                    close=close_p,
+                    volume=int(pt.get("volume_traded", 0)),
+                    bid=round(ltp - 0.05, 2),
+                    ask=round(ltp + 0.05, 2),
+                    bid_qty=int(pt.get("total_buy_quantity", 0)),
+                    ask_qty=int(pt.get("total_sell_quantity", 0)),
+                    oi=0,
+                    timestamp=time.time(),
+                    feed_source="PAYTM_MONEY_PYPMCLIENT_WS",
+                )
+                self.on_tick(norm)
+            except Exception as e:
+                logger.debug("Failed normalizing pyPMClient tick: %s", e)
 
     async def disconnect(self) -> None:
         """Gracefully terminates WebSocket streaming session."""

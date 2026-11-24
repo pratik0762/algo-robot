@@ -1,19 +1,19 @@
 {
-  "active_broker": "PAPER_TRADING",
+  "active_broker": "PAYTM_MONEY",
   "brokers": {
     "ZERODHA": {
       "name": "Zerodha Kite Connect",
       "client_id": "ZR9081",
       "is_enabled": false,
       "is_connected": true,
-      "api_key_encrypted": "cUEYl31qylZFWbhdKvlhIEOKnhodyFPA6aR8HaTFhO0CbVjuMc69M3PdnM-U"
+      "api_key_encrypted": "ohQI4DzQEozMNZxZyYp8gqGhDfDGSXfDncQ5lavv6vEetKSnDkwuffw0uHew"
     },
     "ANGEL_ONE": {
       "name": "Angel One SmartAPI",
       "client_code": "A10842",
       "is_enabled": false,
       "is_connected": true,
-      "api_key_encrypted": "enkF5zdQ-ETXw7GtsjScI6zAiDH0XnschgNDMJG8saBYwirjZ5vJrK82v9ZUQdE="
+      "api_key_encrypted": "jcCevpOfzl3CDOJWvHh7I7Q9-iad1RMOgG2e_4zcdyAyWEKjiAmLLKuOIzZmrvM="
     },
     "DHAN": {
       "name": "Dhan HQ API v2",
@@ -26,8 +26,8 @@
       "client_id": "UP2084",
       "is_enabled": false,
       "is_connected": true,
-      "api_key_encrypted": "PI4WiAAjDyXOtY5OzX0T2RA2bOPK4X4pdCEJ9ER57361mbHt5unmdPIq"
+      "api_key_encrypted": "G6k_ygr-639N0vb_fu_MKPtOir0hufd1EivbQKnq1CqXHdkHeb-pBwIR"
     }
   },
-  "updated_at": "2026-11-21T10:11:25.559221+00:00"
+  "updated_at": "2026-11-24T10:20:14.416679+00:00"
 }

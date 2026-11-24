@@ -41,13 +41,13 @@ class ApiService(Constants):
             headers['x-jwt-token'] = jwt_token
         r = None
         if http_method is Requests.POST:
-            r = httpx.post(url, data=json.dumps(data), headers=headers)
+            r = httpx.post(url, data=json.dumps(data), headers=headers, timeout=10.0)
         elif http_method is Requests.DELETE:
-            r = httpx.delete(url,headers=headers)
+            r = httpx.delete(url, headers=headers, timeout=10.0)
         elif http_method is Requests.PUT:
-            r = httpx.put(url, data=json.dumps(data), headers=headers)
+            r = httpx.put(url, data=json.dumps(data), headers=headers, timeout=10.0)
         elif http_method is Requests.GET:
-            r = httpx.get(url,headers=headers)
+            r = httpx.get(url, headers=headers, timeout=10.0)
         return r
 
     def validate_token(self, config, name):

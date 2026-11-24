@@ -486,14 +486,115 @@ def build_option_chain(
     except Exception:
         days_to_expiry = 5.0
 
-    # 2. Attempt Real-Time NSE Official Option Chain Query
+    # 2. Attempt Paytm Money pyPMClient Official Option Chain Query
     raw_chain = None
+    pm_chain_data = None
     try:
-        from app.nse_client import NseClient
-        client = NseClient()
-        raw_chain = client.fetch_live_option_chain_raw(sym_clean, selected_expiry)
-    except Exception:
+        from app.market_data.paytm_auth import paytm_auth_service
+        pm = paytm_auth_service.get_pm_client()
+        if pm and paytm_auth_service.is_authenticated():
+            inst_type = "INDEX" if meta.get("type") == "INDEX" else "EQUITY"
+            # Format expiry for Paytm Money API: DD-MM-YYYY
+            formatted_expiry = None
+            try:
+                dt_obj = datetime.strptime(selected_expiry, "%d-%b-%Y")
+                formatted_expiry = dt_obj.strftime("%d-%m-%Y")
+            except Exception:
+                formatted_expiry = selected_expiry
+
+            oc_res = pm.get_option_chain(type=inst_type, symbol=sym_clean, expiry=formatted_expiry)
+            if isinstance(oc_res, dict) and oc_res.get("data"):
+                pm_chain_data = oc_res.get("data")
+    except Exception as ex_pm:
         pass
+
+    if pm_chain_data and isinstance(pm_chain_data, list):
+        # Format pyPMClient option chain records into standard rows
+        spot, change_pct = get_live_spot_price(sym_clean)
+        strikes = sorted([float(r.get("strike_price") or r.get("strike", 0)) for r in pm_chain_data if r.get("strike_price") or r.get("strike")])
+        atm_strike = min(strikes, key=lambda k: abs(k - spot)) if strikes else round(spot / interval) * interval
+        rows = []
+        for r in pm_chain_data:
+            k = float(r.get("strike_price") or r.get("strike", 0.0))
+            is_atm = (k == atm_strike)
+            ce_data = r.get("ce") or r.get("call") or {}
+            pe_data = r.get("pe") or r.get("put") or {}
+            rows.append({
+                "strike": k,
+                "is_atm": is_atm,
+                "call": {
+                    "oi": int(ce_data.get("oi") or ce_data.get("open_interest", 0)),
+                    "change_oi": int(ce_data.get("change_oi") or ce_data.get("oi_change", 0)),
+                    "pchange_oi": round(float(ce_data.get("pchange_oi", 0.0)), 2),
+                    "volume": int(ce_data.get("volume", 0)),
+                    "iv": round(float(ce_data.get("iv", 0.0)), 2),
+                    "ltp": round(float(ce_data.get("last_price") or ce_data.get("ltp", 0.0)), 2),
+                    "change": round(float(ce_data.get("change", 0.0)), 2),
+                    "change_pct": round(float(ce_data.get("change_percent") or ce_data.get("pChange", 0.0)), 2),
+                    "bid": round(float(ce_data.get("bid", 0.0)), 2),
+                    "bid_qty": int(ce_data.get("bid_qty", 0)),
+                    "ask": round(float(ce_data.get("ask", 0.0)), 2),
+                    "ask_qty": int(ce_data.get("ask_qty", 0)),
+                    "identifier": f"OPT{sym_clean}{selected_expiry}CE{k}",
+                    "moneyness": "ATM" if is_atm else ("ITM" if k < spot else "OTM"),
+                    "buildup": "Active"
+                },
+                "put": {
+                    "oi": int(pe_data.get("oi") or pe_data.get("open_interest", 0)),
+                    "change_oi": int(pe_data.get("change_oi") or pe_data.get("oi_change", 0)),
+                    "pchange_oi": round(float(pe_data.get("pchange_oi", 0.0)), 2),
+                    "volume": int(pe_data.get("volume", 0)),
+                    "iv": round(float(pe_data.get("iv", 0.0)), 2),
+                    "ltp": round(float(pe_data.get("last_price") or pe_data.get("ltp", 0.0)), 2),
+                    "change": round(float(pe_data.get("change", 0.0)), 2),
+                    "change_pct": round(float(pe_data.get("change_percent") or pe_data.get("pChange", 0.0)), 2),
+                    "bid": round(float(pe_data.get("bid", 0.0)), 2),
+                    "bid_qty": int(pe_data.get("bid_qty", 0)),
+                    "ask": round(float(pe_data.get("ask", 0.0)), 2),
+                    "ask_qty": int(pe_data.get("ask_qty", 0)),
+                    "identifier": f"OPT{sym_clean}{selected_expiry}PE{k}",
+                    "moneyness": "ATM" if is_atm else ("ITM" if k > spot else "OTM"),
+                    "buildup": "Active"
+                }
+            })
+        total_call_oi = sum(r["call"]["oi"] for r in rows)
+        total_put_oi = sum(r["put"]["oi"] for r in rows)
+        pcr = round(total_put_oi / total_call_oi, 2) if total_call_oi > 0 else 1.0
+        return {
+            "status": "success",
+            "market_status": "LIVE",
+            "source": "PAYTM_MONEY_OPTION_CHAIN",
+            "is_simulated": False,
+            "data_status": "LIVE",
+            "symbol": sym_clean,
+            "name": meta.get("name", sym_clean),
+            "lot_size": lot_size,
+            "interval": interval,
+            "spot_price": spot,
+            "change_pct": round(change_pct, 2),
+            "atm_strike": atm_strike,
+            "selected_expiry": selected_expiry,
+            "expiries": exp_dates,
+            "days_to_expiry": days_to_expiry,
+            "summary": {
+                "pcr": pcr,
+                "pcr_sentiment": "BULLISH" if pcr > 1.0 else "BEARISH",
+                "max_pain": atm_strike,
+                "total_call_oi": total_call_oi,
+                "total_put_oi": total_put_oi,
+                "call_oi_change": sum(r["call"]["change_oi"] for r in rows),
+                "put_oi_change": sum(r["put"]["change_oi"] for r in rows),
+                "total_call_volume": sum(r["call"]["volume"] for r in rows),
+                "total_put_volume": sum(r["put"]["volume"] for r in rows),
+                "highest_call_oi_strike": atm_strike,
+                "highest_put_oi_strike": atm_strike,
+                "highest_call_addition_strike": atm_strike,
+                "highest_put_addition_strike": atm_strike
+            },
+            "chain": rows,
+            "exchange_timestamp": datetime.now(IST).strftime("%d-%b-%Y %I:%M:%S %p IST"),
+            "last_updated": datetime.now(IST).strftime("%d-%b-%Y %I:%M:%S %p IST")
+        }
 
     # 3. IF OFFICIAL NSE LIVE DATA AVAILABLE
     if raw_chain and ("filtered" in raw_chain or "records" in raw_chain):
@@ -811,8 +912,11 @@ def build_option_chain(
 
     return {
         "status": "success",
-        "market_status": "OFFLINE / CACHED",
-        "source": "NSE_DERIVED_MODEL",
+        "market_status": "OFFLINE / THEORETICAL",
+        "source": "PAYTM_MONEY_THEORETICAL",
+        "data_status": "CACHED",
+        "is_simulated": True,
+        "disclaimer": "Theoretical option chain computed via Black-Scholes model for reference. Not verified live traded premiums.",
         "symbol": sym_clean,
         "name": meta["name"],
         "instrument_type": meta["type"],

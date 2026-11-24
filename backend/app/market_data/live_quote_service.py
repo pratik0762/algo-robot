@@ -152,6 +152,95 @@ class LiveQuoteService:
         with self._lock:
             return list(self._quotes.values())
 
+    def fetch_live_quotes_via_sdk(
+        self,
+        symbols: List[str],
+        mode_type: str = "FULL"
+    ) -> Dict[str, Any]:
+        """
+        Fetches live market quotes using official pyPMClient method:
+        pm.get_live_market_data(mode_type, preferences)
+        Preferences format: 'EXCHANGE:SECURITY_ID:SCRIP_TYPE' (e.g. 'NSE:2885:EQUITY')
+        """
+        try:
+            from app.market_data.paytm_auth import paytm_auth_service
+            from app.market_data.paytm_security_master import paytm_security_master
+
+            pm = paytm_auth_service.get_pm_client()
+            if not pm or not paytm_auth_service.is_authenticated():
+                return {"status": "unauthorized", "message": "Paytm Money session not active", "quotes": {}}
+
+            preferences: List[str] = []
+            sec_to_sym: Dict[str, Any] = {}
+
+            for sym in symbols:
+                clean_sym = sym.strip().upper()
+                ex = "NSE"
+                if clean_sym.startswith("BSE:") or clean_sym.endswith(".BO"):
+                    ex = "BSE"
+                    clean_sym = clean_sym.replace("BSE:", "").replace(".BO", "")
+                elif clean_sym.startswith("NSE:") or clean_sym.endswith(".NS"):
+                    ex = "NSE"
+                    clean_sym = clean_sym.replace("NSE:", "").replace(".NS", "")
+
+                sec_id = paytm_security_master.resolve_paytm_id(ex, clean_sym)
+                if sec_id:
+                    pref = f"{ex}:{sec_id}:EQUITY"
+                    preferences.append(pref)
+                    sec_to_sym[str(sec_id)] = (clean_sym, ex)
+
+            if not preferences:
+                return {"status": "error", "message": "No valid Paytm security IDs resolved", "quotes": {}}
+
+            resp = pm.get_live_market_data(mode_type=mode_type, preferences=preferences)
+            raw_data = resp.get("data", []) if isinstance(resp, dict) else []
+
+            updated_quotes: Dict[str, Any] = {}
+            for item in raw_data:
+                sec_id_val = str(item.get("security_id", ""))
+                sym_ex = sec_to_sym.get(sec_id_val)
+                sym = sym_ex[0] if sym_ex else f"SEC_{sec_id_val}"
+                ex = sym_ex[1] if sym_ex else "NSE"
+
+                ltp = float(item.get("last_price", 0.0))
+                if ltp <= 0:
+                    continue
+
+                open_p = float(item.get("open", ltp))
+                close_p = float(item.get("close", ltp))
+                high_p = float(item.get("high", max(ltp, open_p)))
+                low_p = float(item.get("low", min(ltp, open_p)))
+                change = float(item.get("change_absolute", round(ltp - close_p, 2)))
+                pct_change = float(item.get("change_percent", round((change / close_p) * 100.0, 2) if close_p else 0.0))
+
+                norm = NormalizedTick(
+                    symbol=sym,
+                    exchange=ex,
+                    instrument_token=int(sec_id_val) if sec_id_val.isdigit() else 0,
+                    ltp=ltp,
+                    change=change,
+                    percent_change=pct_change,
+                    open=open_p,
+                    high=high_p,
+                    low=low_p,
+                    close=close_p,
+                    volume=int(item.get("volume_traded", 0)),
+                    bid=round(ltp - 0.05, 2),
+                    ask=round(ltp + 0.05, 2),
+                    bid_qty=int(item.get("total_buy_quantity", 0)),
+                    ask_qty=int(item.get("total_sell_quantity", 0)),
+                    oi=0,
+                    timestamp=time.time(),
+                    feed_source="PAYTM_MONEY_REST",
+                )
+                snapshot = self.process_tick(norm)
+                updated_quotes[sym] = snapshot
+
+            return {"status": "success", "quotes": updated_quotes}
+        except Exception as e:
+            logger.error("Failed fetching live market data via pyPMClient: %s", e)
+            return {"status": "error", "message": str(e), "quotes": {}}
+
     def hydrate_initial_quotes(self, db: Optional[Session] = None) -> None:
         """Pre-warms memory cache from DB market_quotes table on system startup."""
         close_db = False
