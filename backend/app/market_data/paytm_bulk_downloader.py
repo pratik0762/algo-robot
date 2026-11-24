@@ -317,11 +317,21 @@ class PaytmBulkHistoricalDownloader:
                             persist=True,
                         )
                     count = len(candles) if candles else 0
-                    return target_key, True, count, "OK"
+                    if count == 0:
+                        return target_key, False, 0, "DATA_UNAVAILABLE"
+                    elif count < max(5, lookback_days // 10):
+                        return target_key, True, count, "PARTIAL"
+                    return target_key, True, count, "COMPLETED"
                 except Exception as err:
                     err_str = str(err)
                     logger.debug("Failed candle fetch for %s: %s", target_key, err_str)
-                    return target_key, False, 0, err_str
+                    if "401" in err_str or "403" in err_str or "AUTH" in err_str.upper():
+                        status_code = "AUTH_REQUIRED"
+                    elif "429" in err_str or "RATE" in err_str.upper():
+                        status_code = "RATE_LIMITED"
+                    else:
+                        status_code = "FAILED"
+                    return target_key, False, 0, status_code
 
             # Process in thread pool with bounded concurrency
             batch_size = max(10, concurrency * 2)

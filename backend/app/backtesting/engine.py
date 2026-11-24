@@ -299,11 +299,12 @@ class QuantitativeBacktestingEngine:
             equity_curve=equity_curve,
         )
 
-        # Step 11 Rule: Flag INCOMPLETE_DATA if genuine data was insufficient
-        data_status = "VALID" if total_candles_processed >= 30 else "INCOMPLETE_DATA"
-        data_warning = None if data_status == "VALID" else "Insufficient genuine historical candlestick records found for requested parameters. No synthetic candles were fabricated."
+        # Step 11 Rule: Flag INSUFFICIENT_DATA if genuine data was insufficient
+        data_status = "VALID" if total_candles_processed >= 30 else "INSUFFICIENT_DATA"
+        data_warning = None if data_status == "VALID" else "Insufficient genuine historical candlestick records found for requested parameters from Paytm Money (DATA_UNAVAILABLE). No synthetic candles were fabricated."
 
         return {
+            "status": "success" if total_candles_processed > 0 else "INSUFFICIENT_DATA",
             "strategy_id": strategy_id,
             "strategy_name": getattr(strat_cls, "NAME", strategy_id),
             "symbols_tested": symbols,
@@ -313,6 +314,11 @@ class QuantitativeBacktestingEngine:
             "final_capital": round(capital, 2),
             "data_status": data_status,
             "data_warning": data_warning,
+            "data_provenance": {
+                "provider": "PAYTM_MONEY_ONLY",
+                "total_candles_evaluated": total_candles_processed,
+                "symbols_tested": symbols
+            },
             "metrics": metrics,
             "equity_curve": equity_curve,
             "trades": trades,

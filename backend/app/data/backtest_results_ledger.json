@@ -8352,5 +8352,56 @@
     "monthly_breakdown": [],
     "trades": [],
     "total_trades": 0
+  },
+  "BT-RUN-ema_cross-EQUITY-1795354014897": {
+    "backtest_id": "BT-RUN-ema_cross-EQUITY-1795354014897",
+    "timestamp_ms": 1795354014897,
+    "created_at": "22-Nov-2026 06:56:54 PM IST",
+    "strategy_id": "ema_cross",
+    "strategy_name": "ema_cross",
+    "timeframe": "15m",
+    "instrument_type": "EQUITY",
+    "symbols_tested": [
+      "RELIANCE"
+    ],
+    "initial_capital": 500000.0,
+    "final_capital": 500000.0,
+    "metrics": {
+      "total_trades": 0,
+      "winning_trades": 0,
+      "losing_trades": 0,
+      "win_rate_pct": 0.0,
+      "profit_factor": 0.0,
+      "gross_profit": 0.0,
+      "gross_loss": 0.0,
+      "net_profit": 0.0,
+      "net_return_pct": 0.0,
+      "max_drawdown_amount": 0.0,
+      "max_drawdown_pct": 0.0,
+      "total_charges": 0.0,
+      "average_trade_pnl": 0.0,
+      "average_win": 0.0,
+      "average_loss": 0.0,
+      "win_loss_ratio": 0.0,
+      "risk_reward_achieved": 0.0,
+      "sharpe_ratio": 0.0,
+      "sortino_ratio": 0.0,
+      "max_consecutive_wins": 0,
+      "max_consecutive_losses": 0,
+      "avg_holding_bars": 0.0,
+      "avg_mfe_pct": 0.0,
+      "avg_mae_pct": 0.0
+    },
+    "equity_curve": [
+      {
+        "timestamp": 1792762013675,
+        "date": "Initial Capital",
+        "equity": 500000.0,
+        "drawdown_pct": 0.0
+      }
+    ],
+    "monthly_breakdown": [],
+    "trades": [],
+    "total_trades": 0
   }
 }

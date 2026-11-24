@@ -127,9 +127,14 @@ class BacktestingEngine:
         })
 
         # Process each symbol in backtest universe
+        total_candles_processed = 0
+        symbols_with_data: List[str] = []
+        symbols_unsupported: List[str] = []
+
         for sym in symbols:
             candles = self.market_data.get_candles(sym, timeframe=timeframe, limit=200)
             if not candles or len(candles) < 25:
+                symbols_unsupported.append(sym)
                 continue
 
             if start_date:
@@ -138,7 +143,11 @@ class BacktestingEngine:
                 candles = [c for c in candles if c.get("time", "") <= end_date]
 
             if len(candles) < 25:
+                symbols_unsupported.append(sym)
                 continue
+
+            symbols_with_data.append(sym)
+            total_candles_processed += len(candles)
 
             active_trade: Optional[Dict[str, Any]] = None
 
@@ -435,9 +444,16 @@ class BacktestingEngine:
         monthly_breakdown = self._compute_monthly_breakdown(trades)
 
         return {
-            "status": "success",
-            "data_status": "VALID" if len(trades) > 0 or len(equity_curve) > 1 else "INCOMPLETE_DATA",
-            "data_warning": None if len(trades) > 0 or len(equity_curve) > 1 else "Insufficient genuine historical data records. No synthetic candles were fabricated.",
+            "status": "success" if total_candles_processed > 0 else "INSUFFICIENT_DATA",
+            "data_status": "VALID" if total_candles_processed >= 25 else "INSUFFICIENT_DATA",
+            "data_warning": None if total_candles_processed >= 25 else "Insufficient genuine historical data records from Paytm Money (DATA_UNAVAILABLE). No synthetic candles were fabricated.",
+            "data_provenance": {
+                "provider": "PAYTM_MONEY_ONLY",
+                "total_candles_evaluated": total_candles_processed,
+                "symbols_tested": symbols,
+                "symbols_with_data": symbols_with_data,
+                "symbols_unsupported_or_empty": symbols_unsupported
+            },
             "strategy_id": strategy_id,
             "strategy_name": custom_strat["name"] if custom_strat else strategy_id,
             "timeframe": timeframe,

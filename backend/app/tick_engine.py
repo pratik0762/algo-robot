@@ -266,55 +266,10 @@ def _fetch_single_quote(symbol: str) -> Optional[Dict[str, Any]]:
     except Exception as ex_paytm:
         logger.debug("Paytm quote lookup skipped for %s: %s", clean_sym, ex_paytm)
 
-    # 2. Resilient exchange chart feed fallback with explicit provenance
-    ticker = SYMBOL_TICKER_MAP.get(clean_sym, f"{clean_sym}.NS")
-    url = f"https://query1.finance.yahoo.com/v8/finance/chart/{ticker}?interval=1m"
-    req = urllib.request.Request(
-        url,
-        headers={
-            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36",
-            "Accept": "*/*"
-        }
-    )
-    try:
-        with urllib.request.urlopen(req, timeout=3.5) as res:
-            data = json.loads(res.read().decode())
-            meta = data["chart"]["result"][0]["meta"]
-            ltp = float(meta.get("regularMarketPrice") or 0.0)
-            if ltp <= 0:
-                return None
-            prev_close = float(meta.get("chartPreviousClose") or ltp)
-            change = round(ltp - prev_close, 2)
-            pct_change = round((change / prev_close) * 100.0, 2) if prev_close else 0.0
-            day_high = float(meta.get("regularMarketDayHigh") or ltp)
-            day_low = float(meta.get("regularMarketDayLow") or ltp)
-            day_open = float(meta.get("regularMarketDayHigh") or prev_close)
-            volume = int(meta.get("regularMarketVolume") or 0)
-            fifty_two_high = float(meta.get("fiftyTwoWeekHigh") or 0.0)
-            fifty_two_low = float(meta.get("fiftyTwoWeekLow") or 0.0)
-
-            return {
-                "symbol": clean_sym,
-                "ltp": ltp,
-                "change": change,
-                "percent_change": pct_change,
-                "open": day_open,
-                "high": max(day_high, ltp),
-                "low": min(day_low, ltp),
-                "high_52w": fifty_two_high,
-                "low_52w": fifty_two_low,
-                "previous_close": prev_close,
-                "volume": volume,
-                "bid": round(ltp - 0.05, 2),
-                "ask": round(ltp + 0.05, 2),
-                "last_tick_direction": "UP" if change > 0 else ("DOWN" if change < 0 else "FLAT"),
-                "last_tick_time": time.strftime("%H:%M:%S"),
-                "data_status": "DELAYED" if is_indian_market_open() else "EOD",
-                "feed_source": "EXCHANGE_SNAPSHOT_FALLBACK",
-            }
-    except Exception as e:
-        logger.debug("Failed fetching live quote for %s: %s", clean_sym, e)
-        return None
+    # STRICT PROVENANCE: No unauthorized third-party fallbacks allowed.
+    # If not available via Paytm Money live feed or quote cache, return None (DATA_UNAVAILABLE).
+    logger.debug("Live quote for %s unavailable via Paytm Money.", clean_sym)
+    return None
 
 class LiveTickEngine:
     """Singleton tick engine managing live price ticks for all stocks and GIFT Nifty."""

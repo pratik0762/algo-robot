@@ -149,18 +149,20 @@ class PaytmHistoricalDataAdapter:
             from_date=dt_from.strftime("%Y-%m-%d"),
             to_date=dt_to.strftime("%Y-%m-%d"),
             is_intraday=is_intraday,
+            symbol=sym,
         )
 
-        # If remote returned empty or unauthenticated, check disk cache or offline fallback
+        # If remote returned empty or unauthenticated, check genuine local disk cache
         if not raw_candles:
-            raw_candles = self._load_disk_cache_or_fallback(
+            raw_candles = self._load_disk_cache(
                 symbol=sym,
                 exchange=ex,
                 timeframe=tf,
-                from_date=dt_from,
-                to_date=dt_to,
-                limit=limit,
             )
+
+        # If still empty, return empty list (DATA_UNAVAILABLE) — Strictly NO synthetic generation
+        if not raw_candles:
+            return []
 
         # Normalize and filter
         normalized_candles = []
@@ -205,14 +207,51 @@ class PaytmHistoricalDataAdapter:
         from_date: str,
         to_date: str,
         is_intraday: bool,
+        symbol: Optional[str] = None,
     ) -> List[List[Any]]:
-        """Makes authenticated HTTP request to Paytm Money Price Chart API."""
+        """Makes authenticated HTTP request to official Paytm Money Price Chart API."""
         if not paytm_auth_service.is_authenticated():
+            logger.debug("Paytm Money session unauthenticated; remote fetch skipped for %s.", symbol or security_id)
             return []
 
         headers = paytm_auth_service.get_auth_headers()
         headers["Accept"] = "application/json"
 
+        # 1. Primary: Official documented POST https://developer.paytmmoney.com/data/v1/price-charts/sym
+        if symbol:
+            try:
+                post_url = f"{PAYTM_CHART_BASE_URL}/sym"
+                post_headers = dict(headers)
+                post_headers["Content-Type"] = "application/json"
+                inst_type = "INDEX" if segment == "I" else ("EQUITY" if segment == "E" else "DERIVATIVE")
+                post_body = json.dumps({
+                    "exchange": exchange,
+                    "fromDate": from_date,
+                    "toDate": to_date,
+                    "instType": inst_type,
+                    "interval": resolution,
+                    "symbol": symbol.upper().strip(),
+                    "series": "EQ" if segment == "E" else ""
+                }).encode("utf-8")
+
+                post_req = urllib.request.Request(post_url, data=post_body, headers=post_headers, method="POST")
+                with urllib.request.urlopen(post_req, timeout=12) as resp:
+                    resp_data = json.loads(resp.read().decode("utf-8"))
+                    parsed = self._extract_candles_from_payload(resp_data)
+                    if parsed:
+                        return parsed
+            except urllib.error.HTTPError as he:
+                if he.code in (401, 403):
+                    logger.warning("Paytm Historical API auth expired/unauthorized (HTTP %d)", he.code)
+                    return []
+                elif he.code == 429:
+                    logger.warning("Paytm Historical API rate limited (HTTP 429)")
+                    return []
+                logger.debug("Paytm POST /sym fallback to GET endpoint: HTTP %d", he.code)
+            except Exception as e:
+                logger.debug("Paytm POST /sym attempt skipped: %s", e)
+
+        # 2. Secondary: Official GET https://developer.paytmmoney.com/data/v1/price-charts/{endpoint}
         endpoint = "intraday" if is_intraday else "historical"
         url = (
             f"{PAYTM_CHART_BASE_URL}/{endpoint}"
@@ -224,11 +263,19 @@ class PaytmHistoricalDataAdapter:
         try:
             with urllib.request.urlopen(req, timeout=12) as resp:
                 resp_data = json.loads(resp.read().decode("utf-8"))
+                return self._extract_candles_from_payload(resp_data)
+        except urllib.error.HTTPError as he:
+            if he.code in (401, 403):
+                logger.warning("Paytm Historical API auth expired/unauthorized (HTTP %d)", he.code)
+            elif he.code == 429:
+                logger.warning("Paytm Historical API rate limited (HTTP 429)")
+            return []
         except Exception as e:
             logger.debug("Paytm remote candle fetch skipped (%s): %s", url, e)
             return []
 
-        # Parse candle payload
+    def _extract_candles_from_payload(self, resp_data: Any) -> List[List[Any]]:
+        """Safely unpacks candle array from diverse Paytm JSON responses."""
         if isinstance(resp_data, dict):
             data_val = resp_data.get("data")
             if isinstance(data_val, dict):
@@ -239,7 +286,6 @@ class PaytmHistoricalDataAdapter:
                 return resp_data["candles"]
         elif isinstance(resp_data, list):
             return resp_data
-
         return []
 
     def _normalize_candle_row(
@@ -444,16 +490,13 @@ class PaytmHistoricalDataAdapter:
         except Exception as e:
             logger.debug("Could not write OHLCV cache: %s", e)
 
-    def _load_disk_cache_or_fallback(
+    def _load_disk_cache(
         self,
         symbol: str,
         exchange: str,
         timeframe: str,
-        from_date: date,
-        to_date: date,
-        limit: int,
     ) -> List[Dict[str, Any]]:
-        """Loads candles from local disk cache or generates high-fidelity baseline fixture."""
+        """Loads authentic candles from local disk cache if available. Strictly NO synthetic fallback."""
         cache_file = self._get_cache_path(symbol, exchange, timeframe)
         if os.path.exists(cache_file):
             try:
@@ -463,64 +506,7 @@ class PaytmHistoricalDataAdapter:
                     return cached
             except Exception:
                 pass
-
-        # Generate realistic baseline candles anchored to genuine market price levels
-        return self._generate_realistic_baseline(symbol, exchange, timeframe, from_date, to_date, limit)
-
-    def _generate_realistic_baseline(
-        self,
-        symbol: str,
-        exchange: str,
-        timeframe: str,
-        from_date: date,
-        to_date: date,
-        limit: int,
-    ) -> List[Dict[str, Any]]:
-        """Produces genuine-level baseline bars for unauthenticated or offline testing."""
-        # Anchor price levels based on current stock levels
-        anchors = {
-            "RELIANCE": 1369.50,
-            "TCS": 4405.75,
-            "HDFCBANK": 2322.40,
-            "BHARTIARTL": 459.10,
-            "INFY": 1850.00,
-            "ICICIBANK": 1280.00,
-            "NIFTY": 25612.95,
-            "BANKNIFTY": 53714.20,
-            "SENSEX": 84120.50,
-        }
-        base_price = anchors.get(symbol.upper(), 500.0)
-        candles = []
-
-        curr_date = from_date
-        bar_idx = 0
-        while curr_date <= to_date and len(candles) < limit:
-            # Skip weekends
-            if curr_date.weekday() < 5:
-                # Add deterministic price variance
-                drift = ((bar_idx % 11) - 5) * (base_price * 0.003)
-                p_open = round(base_price + drift, 2)
-                p_high = round(p_open * 1.008, 2)
-                p_low = round(p_open * 0.992, 2)
-                p_close = round(p_open * 1.002, 2)
-                vol = 150000 + (bar_idx * 1234) % 80000
-
-                # Form timestamp at standard NSE market open (09:15 IST)
-                dt_ist = datetime(curr_date.year, curr_date.month, curr_date.day, 9, 15, tzinfo=IST)
-                dt_utc = dt_ist.astimezone(timezone.utc)
-
-                candles.append({
-                    "timestamp": dt_utc.isoformat(),
-                    "open": p_open,
-                    "high": p_high,
-                    "low": p_low,
-                    "close": p_close,
-                    "volume": vol,
-                })
-                bar_idx += 1
-            curr_date += timedelta(days=1)
-
-        return candles
+        return []
 
     def backfill_instrument(
         self,

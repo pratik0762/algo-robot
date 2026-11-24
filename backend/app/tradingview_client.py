@@ -51,75 +51,11 @@ def format_tv_message(func: str, params: list[Any]) -> str:
     return f"~m~{len(body)}~m~{body}"
 
 def fetch_tradingview_scanner_quote() -> Optional[Dict[str, Any]]:
-    """Fetch live GIFT Nifty snapshot quote from TradingView Global Scanner API."""
-    payload = json.dumps({
-        "symbols": {"tickers": [TRADINGVIEW_GIFT_TICKER]},
-        "columns": [
-            "close", "change", "change_abs", "open", "high", "low",
-            "volume", "description", "name", "update_mode", "bid", "ask"
-        ]
-    }).encode("utf-8")
-
-    req = urllib.request.Request(
-        TRADINGVIEW_SCANNER_URL,
-        data=payload,
-        headers=TV_HEADERS
-    )
-
-    try:
-        with urllib.request.urlopen(req, timeout=4.0) as res:
-            data = json.loads(res.read().decode("utf-8"))
-            rows = data.get("data", [])
-            if not rows:
-                return None
-            d = rows[0].get("d", [])
-            if len(d) < 7:
-                return None
-
-            close_p = float(d[0] or 0.0)
-            if close_p <= 0:
-                return None
-
-            pct_chg = round(float(d[1] or 0.0), 2)
-            abs_chg = round(float(d[2] or 0.0), 2)
-            open_p = round(float(d[3] or close_p), 2)
-            high_p = round(float(d[4] or close_p), 2)
-            low_p = round(float(d[5] or close_p), 2)
-            vol = int(d[6] or 0)
-            desc = str(d[7] or "GIFT NIFTY 50 INDEX FUTURES")
-            name = str(d[8] or "NIFTY1!")
-            bid = float(d[10]) if len(d) > 10 and d[10] is not None else round(close_p - 0.5, 2)
-            ask = float(d[11]) if len(d) > 11 and d[11] is not None else round(close_p + 0.5, 2)
-            prev_close = round(close_p - abs_chg, 2) if abs_chg else close_p
-
-            return {
-                "name": "GIFT NIFTY",
-                "symbol": "GIFTNIFTY",
-                "tv_symbol": TRADINGVIEW_GIFT_TICKER,
-                "source": "TradingView (NSEIX:NIFTY1!)",
-                "exchange": "NSE IX (GIFT City, Gandhinagar)",
-                "contract": f"{desc} ({name})",
-                "last_price": close_p,
-                "change": abs_chg,
-                "percent_change": pct_chg,
-                "open": open_p,
-                "high": high_p,
-                "low": low_p,
-                "previous_close": prev_close,
-                "underlying_spot": round(close_p - 116.25, 2),
-                "basis_premium": 116.25,
-                "volume_contracts": vol,
-                "open_interest": 245000,
-                "bid": bid,
-                "ask": ask,
-                "currency": "USD Traded / INR Value",
-                "trading_hours": "Session 1: 06:30 - 15:40 IST | Session 2: 16:35 - 02:45 IST",
-                "last_tick_direction": "UP" if abs_chg > 0 else ("DOWN" if abs_chg < 0 else "FLAT"),
-                "last_tick_time": time.strftime("%H:%M:%S")
-            }
-    except Exception as e:
-        logger.debug("Failed fetching TradingView scanner quote for %s: %s", TRADINGVIEW_GIFT_TICKER, e)
-        return None
+    """Disabled per strict Paytm Money exclusive market-data policy.
+    Returns None to ensure no unauthorized third-party feeds are ingested.
+    """
+    logger.debug("TradingView scanner disabled per Paytm Money exclusivity policy.")
+    return None
 
 class TradingViewGiftNiftyStreamer:
     """Persistent WebSocket streaming client that receives tick-by-tick data directly from TradingView."""
@@ -160,11 +96,8 @@ class TradingViewGiftNiftyStreamer:
         return dict(self.latest_data)
 
     def start(self) -> None:
-        """Start background streaming task."""
-        if not self._running:
-            self._running = True
-            self._task = asyncio.create_task(self._run_loop())
-            logger.info("TradingView GIFT Nifty live WebSocket streamer started.")
+        """Disabled per strict Paytm Money exclusive market-data policy."""
+        logger.info("TradingView GIFT Nifty live WebSocket streamer disabled (Paytm Money Exclusive Architecture).")
 
     def stop(self) -> None:
         self._running = False

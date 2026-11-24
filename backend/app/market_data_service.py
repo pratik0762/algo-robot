@@ -30,7 +30,7 @@ DEFAULT_UNIVERSE_SYMBOLS = [
     "LATENTVIEW", "CAMS", "CYIENT", "ANGELONE", "CLEAN"
 ]
 
-# Timeframe mapping to Yahoo query parameters
+# Standard canonical timeframe configurations
 TIMEFRAME_CONFIG = {
     "1m": {"interval": "1m", "range": "1d", "label": "1 Minute"},
     "5m": {"interval": "5m", "range": "5d", "label": "5 Minutes"},
@@ -165,74 +165,10 @@ class MarketDataService:
         if cached:
             return cached
 
-        # 3. Resilient exchange chart feed fallback
-        cfg = TIMEFRAME_CONFIG.get(timeframe, TIMEFRAME_CONFIG["15m"])
-        ticker = self.get_ticker_for_symbol(clean_symbol)
-        url = f"https://query1.finance.yahoo.com/v8/finance/chart/{ticker}?range={cfg['range']}&interval={cfg['interval']}"
-
-        req = urllib.request.Request(
-            url,
-            headers={
-                "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36",
-                "Accept": "*/*"
-            }
-        )
-
-        try:
-            with urllib.request.urlopen(req, timeout=timeout) as resp:
-                data = json.loads(resp.read().decode("utf-8"))
-                result = data.get("chart", {}).get("result", [])
-                if not result:
-                    return self.load_cached_candles(symbol, timeframe)
-
-                res = result[0]
-                timestamps = res.get("timestamp", [])
-                quote = res.get("indicators", {}).get("quote", [{}])[0]
-
-                opens = quote.get("open", [])
-                highs = quote.get("high", [])
-                lows = quote.get("low", [])
-                closes = quote.get("close", [])
-                volumes = quote.get("volume", [])
-
-                if not timestamps or not closes:
-                    return self.load_cached_candles(symbol, timeframe)
-
-                candles: List[Dict[str, Any]] = []
-                for i in range(len(timestamps)):
-                    o = opens[i] if i < len(opens) else None
-                    h = highs[i] if i < len(highs) else None
-                    l = lows[i] if i < len(lows) else None
-                    c = closes[i] if i < len(closes) else None
-                    v = volumes[i] if i < len(volumes) else None
-
-                    # Skip bars with null prices (market halts / gaps)
-                    if c is None or o is None or h is None or l is None:
-                        continue
-
-                    ts_sec = timestamps[i]
-                    dt = datetime.fromtimestamp(ts_sec, tz=IST)
-                    time_str = dt.strftime("%Y-%m-%d %H:%M")
-
-                    candles.append({
-                        "time": time_str,
-                        "timestamp": ts_sec * 1000,
-                        "open": round(float(o), 2),
-                        "high": round(float(h), 2),
-                        "low": round(float(l), 2),
-                        "close": round(float(c), 2),
-                        "volume": int(v or 0)
-                    })
-
-                if candles:
-                    self.save_cached_candles(symbol, timeframe, candles)
-                    return candles
-
-        except Exception as e:
-            logger.debug("Live candle fetch error for %s (%s): %s", symbol, timeframe, e)
-
-        # Fallback to persistent disk cache
-        return self.load_cached_candles(symbol, timeframe)
+        # STRICT PROVENANCE: No third-party fallbacks allowed.
+        # If Paytm Money data is not available, return empty list (DATA_UNAVAILABLE).
+        logger.info("Market data for %s (%s) unavailable via Paytm Money. Returning empty list.", clean_symbol, timeframe)
+        return []
 
     def get_candles(
         self,
