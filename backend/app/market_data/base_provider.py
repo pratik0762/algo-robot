@@ -200,6 +200,15 @@ class BaseMarketDataProvider(ABC):
             "max_subscriptions": self.capabilities.max_live_subscriptions,
             "error_count": self.error_count,
             "last_error": self.last_error_message,
+            "capabilities": {
+                "live_quotes": bool(getattr(self.capabilities, "supports_live_ticks", False)),
+                "level2_depth": bool(getattr(self.capabilities, "supports_order_book_depth", False)),
+                "historical_candles": bool(
+                    getattr(self.capabilities, "supports_historical_intraday", False)
+                    or getattr(self.capabilities, "supports_historical_daily", False)
+                ),
+                "websockets": bool(getattr(self.capabilities, "supports_websocket_streaming", False)),
+            },
         }
 
     def register_tick_listener(self, listener: Callable[[Dict[str, Any]], Awaitable[None]]) -> None:

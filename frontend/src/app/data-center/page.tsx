@@ -68,11 +68,11 @@ interface ProviderInfo {
   name: string;
   status: "CONNECTED" | "IDLE" | "CONNECTING" | "DEGRADED" | "OFFLINE";
   ping_ms: number;
-  capabilities: {
-    live_quotes: boolean;
-    level2_depth: boolean;
-    historical_candles: boolean;
-    websockets: boolean;
+  capabilities?: {
+    live_quotes?: boolean;
+    level2_depth?: boolean;
+    historical_candles?: boolean;
+    websockets?: boolean;
   };
   subscription_count: number;
   subscription_limit: number;
@@ -1233,13 +1233,13 @@ export default function MarketDataCenterPage() {
                     </div>
 
                     <div style={{ display: "flex", gap: "6px" }}>
-                      {p.capabilities.live_quotes && (
+                      {p.capabilities?.live_quotes && (
                         <span style={{ fontSize: "0.6rem", background: "#ffffff", padding: "2px 6px", borderRadius: "3px", color: "#38bdf8" }}>Quote</span>
                       )}
-                      {p.capabilities.historical_candles && (
+                      {p.capabilities?.historical_candles && (
                         <span style={{ fontSize: "0.6rem", background: "#ffffff", padding: "2px 6px", borderRadius: "3px", color: "#a855f7" }}>History</span>
                       )}
-                      {p.capabilities.websockets && (
+                      {p.capabilities?.websockets && (
                         <span style={{ fontSize: "0.6rem", background: "#ffffff", padding: "2px 6px", borderRadius: "3px", color: "#34d399" }}>WS</span>
                       )}
                     </div>

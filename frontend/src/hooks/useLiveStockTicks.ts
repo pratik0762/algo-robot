@@ -74,9 +74,33 @@ export interface GiftNiftyLive {
   last_tick_time?: string;
 }
 
+export interface Nifty50Live {
+  symbol: string;
+  name: string;
+  exchange: string;
+  instrument_id: string;
+  security_id: string;
+  ltp: number | null;
+  change: number | null;
+  percent_change: number | null;
+  open?: number | null;
+  high?: number | null;
+  low?: number | null;
+  previous_close?: number | null;
+  last_tick_direction?: 'UP' | 'DOWN' | 'FLAT';
+  last_tick_time?: string;
+  timestamp?: string | number | null;
+  freshness_age_ms?: number | null;
+  data_status: string;
+  source: string;
+  is_available: boolean;
+  message?: string;
+}
+
 export function useLiveStockTicks() {
   const [ticks, setTicks] = useState<Record<string, StockTickData>>({});
   const [giftNifty, setGiftNifty] = useState<GiftNiftyLive | null>(null);
+  const [nifty50, setNifty50] = useState<Nifty50Live | null>(null);
   const [flashMap, setFlashMap] = useState<Record<string, 'UP' | 'DOWN'>>({});
   const [giftFlash, setGiftFlash] = useState<'UP' | 'DOWN' | null>(null);
   const [isConnected, setIsConnected] = useState<boolean>(false);
@@ -176,6 +200,9 @@ export function useLiveStockTicks() {
             if (data.gift_nifty) {
               setGiftNifty(data.gift_nifty);
             }
+            if (data.nifty_50) {
+              setNifty50(data.nifty_50);
+            }
             const openState = Boolean(data.is_market_open);
             setIsMarketOpen(openState);
             isMarketOpenRef.current = openState;
@@ -255,6 +282,8 @@ export function useLiveStockTicks() {
                 }
                 return g;
               });
+            } else if (data.type === 'NIFTY_TICK' && data.nifty_50) {
+              setNifty50(data.nifty_50);
             }
           } catch (e) {
             console.error('Error parsing tick message:', e);
@@ -305,6 +334,9 @@ export function useLiveStockTicks() {
             if (data.gift_nifty) {
               setGiftNifty(data.gift_nifty);
             }
+            if (data.nifty_50) {
+              setNifty50(data.nifty_50);
+            }
             setIsConnected(true);
             if (data.market_status) {
               setMarketStatus(data.market_status);
@@ -336,6 +368,7 @@ export function useLiveStockTicks() {
   return {
     ticks,
     giftNifty,
+    nifty50,
     giftFlash,
     flashMap,
     isConnected,

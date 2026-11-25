@@ -511,6 +511,17 @@ def get_single_market_quote(identifier: str, db: Session = Depends(get_db)):
     comp, inst = res
     inst_key = inst["instrument_id"]
 
+    # Special first-class resolution for NIFTY 50 benchmark
+    if identifier.upper() in ("NIFTY", "NIFTY 50", "NIFTY50", "NSE_NIFTY"):
+        nifty_quote = live_quote_service.get_nifty_quote(db=db)
+        return {
+            "status": "success",
+            "quote": nifty_quote,
+            "data_source": nifty_quote.get("source", "PAYTM_MONEY"),
+            "freshness_age_ms": nifty_quote.get("freshness_age_ms"),
+            "data_status": nifty_quote.get("data_status"),
+        }
+
     # Check live quote cache first
     quote = live_quote_service.get_quote(inst_key)
     if not quote:

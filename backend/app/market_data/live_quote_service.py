@@ -87,6 +87,14 @@ class LiveQuoteService:
                 "updated_at": datetime.now(timezone.utc).isoformat(),
             }
             self._quotes[inst_key] = snapshot
+            if tick.symbol.upper() in ("NIFTY", "NIFTY 50", "NIFTY50"):
+                self._quotes["NSE_NIFTY"] = snapshot
+                self._quotes["NIFTY"] = snapshot
+                try:
+                    from app.tick_engine import tick_engine
+                    tick_engine.update_nifty_quote(snapshot)
+                except Exception:
+                    pass
 
             # Synchronize to legacy tick_engine.stocks dictionary for downstream engines
             try:
@@ -151,6 +159,96 @@ class LiveQuoteService:
     def get_all_quotes(self) -> List[Dict[str, Any]]:
         with self._lock:
             return list(self._quotes.values())
+
+    def get_nifty_quote(self, db: Optional[Session] = None) -> Dict[str, Any]:
+        """
+        Retrieves authentic real-time or last-traded NIFTY 50 quote from Paytm Money feed.
+        Never returns synthetic or fabricated prices.
+        """
+        with self._lock:
+            # 1. Check in-memory tick quote
+            for key in ("NSE_NIFTY", "NIFTY", "NSE_NIFTY 50", "NIFTY 50"):
+                if key in self._quotes:
+                    q = self._quotes[key]
+                    age_ms = max(0.0, (time.time() - q.get("timestamp", time.time())) * 1000.0)
+                    return {
+                        "symbol": "NIFTY",
+                        "name": "NIFTY 50",
+                        "exchange": "NSE",
+                        "instrument_id": "NSE_NIFTY",
+                        "security_id": "13",
+                        "ltp": q.get("ltp"),
+                        "change": q.get("change", 0.0),
+                        "percent_change": q.get("percent_change", 0.0),
+                        "open": q.get("open"),
+                        "high": q.get("high"),
+                        "low": q.get("low"),
+                        "previous_close": q.get("previous_close"),
+                        "timestamp": q.get("timestamp"),
+                        "freshness_age_ms": round(age_ms, 1),
+                        "data_status": "REAL_TIME_STREAMING" if age_ms < 60000 else "LAST_TRADED_PRICE",
+                        "source": "PAYTM_MONEY_OFFICIAL_FEED",
+                        "is_available": q.get("ltp") is not None and q.get("ltp") > 0,
+                    }
+
+        # 2. Check DB fallback for persistent Paytm quote
+        close_db = False
+        try:
+            if db is None:
+                from app.db.session import SessionLocal
+                db = SessionLocal()
+                close_db = True
+            from app.db.models import MarketQuote, Instrument
+            mq = db.query(MarketQuote).join(Instrument, MarketQuote.instrument_id == Instrument.id)\
+                .filter(Instrument.trading_symbol.in_(["NIFTY", "NIFTY 50"])).first()
+            if mq and mq.ltp and mq.ltp > 0:
+                age_ms = max(0.0, (time.time() - (mq.timestamp or time.time())) * 1000.0)
+                return {
+                    "symbol": "NIFTY",
+                    "name": "NIFTY 50",
+                    "exchange": "NSE",
+                    "instrument_id": "NSE_NIFTY",
+                    "security_id": "13",
+                    "ltp": mq.ltp,
+                    "change": mq.change or 0.0,
+                    "percent_change": mq.percent_change or 0.0,
+                    "open": mq.open,
+                    "high": mq.high,
+                    "low": mq.low,
+                    "previous_close": mq.previous_close,
+                    "timestamp": mq.timestamp,
+                    "freshness_age_ms": round(age_ms, 1),
+                    "data_status": "LAST_TRADED_PRICE",
+                    "source": "PAYTM_MONEY_POSTGRES_CACHE",
+                    "is_available": True,
+                }
+        except Exception:
+            pass
+        finally:
+            if close_db and db:
+                db.close()
+
+        # 3. Explicit DATA_UNAVAILABLE state (Never fabricated or fake)
+        return {
+            "symbol": "NIFTY",
+            "name": "NIFTY 50",
+            "exchange": "NSE",
+            "instrument_id": "NSE_NIFTY",
+            "security_id": "13",
+            "ltp": None,
+            "change": None,
+            "percent_change": None,
+            "open": None,
+            "high": None,
+            "low": None,
+            "previous_close": None,
+            "timestamp": None,
+            "freshness_age_ms": None,
+            "data_status": "DATA_UNAVAILABLE",
+            "source": "PAYTM_MONEY",
+            "is_available": False,
+            "message": "Awaiting live quote stream or market session open from Paytm Money (Token 13).",
+        }
 
     def fetch_live_quotes_via_sdk(
         self,

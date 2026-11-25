@@ -701,6 +701,12 @@ class PaytmMoneyMarketDataAdapter(BaseMarketDataFeedAdapter, BaseMarketDataProvi
                 else None
             ),
             "auth_status": paytm_auth_service.get_status().get("auth_state"),
+            "capabilities": {
+                "live_quotes": True,
+                "level2_depth": True,
+                "historical_candles": True,
+                "websockets": True,
+            },
         }
 
     # BaseMarketDataProvider protocol implementation

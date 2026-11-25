@@ -277,6 +277,7 @@ class LiveTickEngine:
     def __init__(self) -> None:
         self.stocks: Dict[str, Dict[str, Any]] = {}
         self.gift_nifty: Dict[str, Any] = {}
+        self.nifty_50: Dict[str, Any] = {}
         self._lock = threading.RLock()
         self._write_executor = ThreadPoolExecutor(max_workers=1, thread_name_prefix="tick_writer")
         self._flush_in_progress = False
@@ -293,6 +294,9 @@ class LiveTickEngine:
     async def on_real_tick(self, tick: NormalizedTick) -> None:
         """Processes an incoming genuine normalized tick from broker WebSocket."""
         symbol = tick.symbol.upper()
+        if symbol in ("NIFTY", "NIFTY 50", "NIFTY50", "NSE_NIFTY"):
+            self.update_nifty_quote(tick)
+            asyncio.create_task(self.broadcast_nifty_update(self.get_nifty_50()))
         with self._lock:
             old = self.stocks.get(symbol, {})
             old_ltp = old.get("ltp", tick.ltp)
@@ -673,6 +677,85 @@ class LiveTickEngine:
         """Return snapshot of all current stock prices and ticks."""
         return list(self.stocks.values())
 
+    def update_nifty_quote(self, tick_or_data: Any) -> Dict[str, Any]:
+        """Updates real-time NIFTY 50 benchmark quote strictly from verified feed."""
+        with self._lock:
+            ltp = getattr(tick_or_data, "ltp", None) if not isinstance(tick_or_data, dict) else tick_or_data.get("ltp")
+            if not ltp:
+                return self.get_nifty_50()
+            old_ltp = self.nifty_50.get("ltp", ltp)
+            direction = "UP" if ltp > old_ltp else ("DOWN" if ltp < old_ltp else self.nifty_50.get("last_tick_direction", "FLAT"))
+            chg = getattr(tick_or_data, "change", 0.0) if not isinstance(tick_or_data, dict) else tick_or_data.get("change", 0.0)
+            pct = getattr(tick_or_data, "percent_change", 0.0) if not isinstance(tick_or_data, dict) else tick_or_data.get("percent_change", 0.0)
+            ts = getattr(tick_or_data, "timestamp", time.time()) if not isinstance(tick_or_data, dict) else tick_or_data.get("timestamp", time.time())
+
+            self.nifty_50 = {
+                "symbol": "NIFTY",
+                "name": "NIFTY 50",
+                "exchange": "NSE",
+                "instrument_id": "NSE_NIFTY",
+                "security_id": "13",
+                "ltp": ltp,
+                "change": chg,
+                "percent_change": pct,
+                "open": getattr(tick_or_data, "open", None) if not isinstance(tick_or_data, dict) else tick_or_data.get("open"),
+                "high": getattr(tick_or_data, "high", None) if not isinstance(tick_or_data, dict) else tick_or_data.get("high"),
+                "low": getattr(tick_or_data, "low", None) if not isinstance(tick_or_data, dict) else tick_or_data.get("low"),
+                "previous_close": getattr(tick_or_data, "previous_close", None) if not isinstance(tick_or_data, dict) else tick_or_data.get("previous_close"),
+                "last_tick_direction": direction,
+                "last_tick_time": time.strftime("%H:%M:%S"),
+                "timestamp": ts,
+                "data_status": "REAL_TIME_STREAMING",
+                "source": "PAYTM_MONEY_OFFICIAL_FEED",
+                "is_available": True,
+            }
+            return self.get_nifty_50()
+
+    def get_nifty_50(self) -> Dict[str, Any]:
+        """Returns verified NIFTY 50 live quote or explicit DATA_UNAVAILABLE state."""
+        with self._lock:
+            if self.nifty_50 and self.nifty_50.get("ltp"):
+                return dict(self.nifty_50)
+            try:
+                from app.market_data.live_quote_service import live_quote_service
+                q = live_quote_service.get_nifty_quote()
+                if q:
+                    return q
+            except Exception:
+                pass
+            return {
+                "symbol": "NIFTY",
+                "name": "NIFTY 50",
+                "exchange": "NSE",
+                "instrument_id": "NSE_NIFTY",
+                "security_id": "13",
+                "ltp": None,
+                "change": None,
+                "percent_change": None,
+                "open": None,
+                "high": None,
+                "low": None,
+                "previous_close": None,
+                "timestamp": None,
+                "freshness_age_ms": None,
+                "data_status": "DATA_UNAVAILABLE",
+                "source": "PAYTM_MONEY",
+                "is_available": False,
+                "message": "Awaiting live quote stream or market session open from Paytm Money (Token 13).",
+            }
+
+    async def broadcast_nifty_update(self, nifty_data: Dict[str, Any]) -> None:
+        """Broadcast real-time NIFTY 50 tick to all connected websocket clients."""
+        if not self._connected_websockets or not nifty_data:
+            return
+
+        message = fast_dumps({
+            "type": "NIFTY_TICK",
+            "nifty_50": nifty_data,
+            "timestamp": time.strftime("%H:%M:%S")
+        })
+        await self._broadcast_message(message)
+
     async def register_websocket(self, websocket: WebSocket) -> None:
         await websocket.accept()
         self._connected_websockets.add(websocket)
@@ -683,6 +766,7 @@ class LiveTickEngine:
             "type": "SNAPSHOT",
             "stocks": self.get_all_stocks_ticks(),
             "gift_nifty": self.get_gift_nifty(),
+            "nifty_50": self.get_nifty_50(),
             "is_market_open": is_open,
             "market_status": market_info["status"],
             "market_status_detail": market_info,

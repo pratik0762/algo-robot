@@ -91,7 +91,7 @@ export default function HomePage() {
   const [indiaVixData, setIndiaVixData] = useState<any>(null);
 
   // Real-time live stock and GIFT Nifty ticks stream
-  const { ticks: liveTicks, giftNifty: liveGiftNifty, giftFlash, flashMap, isConnected: isLiveTicksConnected, isMarketOpen, marketStatusDetail, tickCount } = useLiveStockTicks();
+  const { ticks: liveTicks, giftNifty: liveGiftNifty, nifty50: liveNifty50, giftFlash, flashMap, isConnected: isLiveTicksConnected, isMarketOpen, marketStatusDetail, tickCount } = useLiveStockTicks();
 
   // Ultra-fast in-memory client caches for 0ms transitions
   const hubCache = useRef<Record<string, CompanySummary[]>>({});
@@ -540,6 +540,71 @@ export default function HomePage() {
           </div>
 
           <div style={{ display: 'flex', alignItems: 'center', gap: '10px', flexWrap: 'wrap' }}>
+            {/* Real-time Paytm Money NIFTY 50 Live Price Spotlight */}
+            <div
+              style={{
+                padding: '6px 14px',
+                background: liveNifty50?.is_available ? '#f0fdf4' : '#f8fafc',
+                border: liveNifty50?.is_available ? '1px solid #bbf7d0' : '1px solid #e2e8f0',
+                borderRadius: '9999px',
+                display: 'flex',
+                alignItems: 'center',
+                gap: '8px',
+                fontSize: '12px'
+              }}
+              title={
+                liveNifty50?.is_available
+                  ? `Paytm Money Official Stream • Freshness: ${liveNifty50.freshness_age_ms ?? 0}ms • Updated: ${liveNifty50.last_tick_time || 'Live'}`
+                  : 'Paytm Money Live Feed (Token 13) • Status: DATA_UNAVAILABLE (Market Closed / Awaiting Feed)'
+              }
+            >
+              <span style={{ fontWeight: 800, color: '#0f172a' }}>NIFTY 50:</span>
+              {liveNifty50?.is_available && liveNifty50.ltp ? (
+                <>
+                  <span style={{ fontWeight: 800, color: '#0f172a' }}>
+                    ₹{liveNifty50.ltp.toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
+                  </span>
+                  <span
+                    style={{
+                      fontSize: '11px',
+                      fontWeight: 700,
+                      color: (liveNifty50.change ?? 0) >= 0 ? '#16a34a' : '#dc2626',
+                      display: 'flex',
+                      alignItems: 'center',
+                      gap: '2px'
+                    }}
+                  >
+                    {(liveNifty50.change ?? 0) >= 0 ? '+' : ''}
+                    {(liveNifty50.change ?? 0).toFixed(2)} ({(liveNifty50.percent_change ?? 0).toFixed(2)}%)
+                  </span>
+                  <span
+                    style={{
+                      fontSize: '10px',
+                      background: '#dcfce7',
+                      color: '#15803d',
+                      padding: '1px 6px',
+                      borderRadius: '4px',
+                      fontWeight: 700
+                    }}
+                  >
+                    ● PAYTM LIVE
+                  </span>
+                </>
+              ) : (
+                <span
+                  style={{
+                    fontSize: '11px',
+                    color: '#64748b',
+                    fontWeight: 700,
+                    background: '#f1f5f9',
+                    padding: '2px 8px',
+                    borderRadius: '6px'
+                  }}
+                >
+                  DATA_UNAVAILABLE
+                </span>
+              )}
+            </div>
             <div
               style={{
                 padding: '6px 14px',

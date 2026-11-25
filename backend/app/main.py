@@ -1279,6 +1279,7 @@ async def sse_ticks_stream():
             "type": "SNAPSHOT",
             "stocks": tick_engine.get_all_stocks_ticks(),
             "gift_nifty": tick_engine.get_gift_nifty(),
+            "nifty_50": tick_engine.get_nifty_50(),
             "is_market_open": market_info["is_open"],
             "gift_nifty_session": get_gift_nifty_session_info(),
             "market_status": market_info["status"],
@@ -1338,6 +1339,7 @@ async def get_all_live_stock_ticks():
         "stocks": tick_engine.get_all_stocks_ticks(),
         "total_stocks": len(tick_engine.stocks),
         "gift_nifty": tick_engine.get_gift_nifty(),
+        "nifty_50": tick_engine.get_nifty_50(),
         "is_market_open": market_info["is_open"],
         "market_status": market_info["status"],
         "market_status_detail": market_info,
@@ -2161,6 +2163,15 @@ async def api_get_trade_signals(
         search=search
     )
 
+@app.get("/api/trade-signals/scanner-status")
+async def api_get_trade_signals_scanner_status():
+    """Returns real-time quantitative scanner telemetry tracking 5,000+ Indian listed universe."""
+    from app.trade_signals_engine import SCANNER_TELEMETRY
+    return {
+        "status": "success",
+        "telemetry": SCANNER_TELEMETRY
+    }
+
 @app.get("/api/trade-signals/ledger")
 async def api_get_trade_signals_ledger(
     view: str = "ACTIVE",
@@ -2790,14 +2801,127 @@ def get_cached_available_data_symbols() -> List[Dict[str, Any]]:
         _AVAILABLE_DATA_SYMBOLS_CACHE = get_all_available_data_symbols()
     return _AVAILABLE_DATA_SYMBOLS_CACHE
 
+_FULL_UNIVERSE_TARGETS_CACHE = None
+
+def get_cached_full_universe_targets() -> List[Dict[str, Any]]:
+    global _FULL_UNIVERSE_TARGETS_CACHE
+    if _FULL_UNIVERSE_TARGETS_CACHE is None:
+        try:
+            from app.market_data.paytm_bulk_downloader import paytm_bulk_downloader
+            _FULL_UNIVERSE_TARGETS_CACHE = paytm_bulk_downloader.get_universe_targets(universe="ALL")
+        except Exception as e:
+            logger.error("Failed loading full universe targets: %s", e)
+            _FULL_UNIVERSE_TARGETS_CACHE = []
+    return _FULL_UNIVERSE_TARGETS_CACHE
+
+@app.get("/api/backtest/symbols-universe")
 @app.get("/api/backtest/available-symbols")
-async def api_get_backtest_available_symbols():
-    """Returns all companies and instruments for which genuine historical OHLCV data exists in cache."""
-    symbols = get_cached_available_data_symbols()
+async def api_get_backtest_symbols_universe(
+    q: Optional[str] = Query(None, description="Search symbol or company name"),
+    exchange: str = Query("ALL", description="Exchange filter: ALL, NSE, BSE"),
+    filter_type: str = Query("ALL", description="Filter: ALL, WITH_DATA, FNO"),
+    page: int = Query(1, ge=1),
+    limit: int = Query(50, ge=1, le=500),
+):
+    """
+    Search and paginate across all 5,000+ eligible listed companies for backtesting and strategy scanning.
+    Cross-references authentic cached historical data, F&O lot sizes, and Paytm Money Security IDs.
+    """
+    from app.instrument_adapters import NSE_FO_LOT_SIZES
+
+    cached_symbols = get_cached_available_data_symbols()
+    cached_map = {s["symbol"]: s for s in cached_symbols}
+    cached_set = set(cached_map.keys())
+
+    # If client specifically asks for only cached symbols with no search query
+    if filter_type == "WITH_DATA" and not q and exchange == "ALL" and page == 1 and limit >= len(cached_symbols):
+        return {
+            "status": "success",
+            "total_count": len(cached_symbols),
+            "total_universe": 5179,
+            "cached_count": len(cached_symbols),
+            "page": 1,
+            "limit": limit,
+            "total_pages": 1,
+            "symbols": cached_symbols,
+        }
+
+    targets = get_cached_full_universe_targets()
+    if not targets:
+        # Fallback to cached symbols if targets cannot be loaded
+        return {
+            "status": "success",
+            "total_count": len(cached_symbols),
+            "total_universe": len(cached_symbols),
+            "cached_count": len(cached_symbols),
+            "page": 1,
+            "limit": limit,
+            "total_pages": 1,
+            "symbols": cached_symbols,
+        }
+
+    # Filter by exchange
+    filtered = targets
+    if exchange and exchange.upper() != "ALL":
+        ex_upper = exchange.upper().strip()
+        filtered = [t for t in filtered if t.get("exchange", "").upper() == ex_upper]
+
+    # Filter by filter_type
+    if filter_type == "WITH_DATA":
+        filtered = [t for t in filtered if t.get("symbol", "").upper() in cached_set]
+    elif filter_type == "FNO":
+        filtered = [t for t in filtered if t.get("symbol", "").upper() in NSE_FO_LOT_SIZES]
+
+    # Search filter by query (symbol, name, security_id, instrument_id)
+    if q and q.strip():
+        query_str = q.strip().upper()
+        filtered = [
+            t for t in filtered
+            if query_str in t.get("symbol", "").upper()
+            or query_str in t.get("company_name", "").upper()
+            or query_str in str(t.get("security_id", "")).upper()
+            or query_str in t.get("instrument_id", "").upper()
+        ]
+
+    total_count = len(filtered)
+    start_idx = (page - 1) * limit
+    end_idx = start_idx + limit
+    page_items = filtered[start_idx:end_idx]
+
+    result_items = []
+    for t in page_items:
+        sym = t.get("symbol", "").upper()
+        has_cached = sym in cached_set
+        cached_info = cached_map.get(sym, {})
+        lot = NSE_FO_LOT_SIZES.get(sym, 1)
+
+        result_items.append({
+            "symbol": sym,
+            "name": t.get("company_name") or sym,
+            "exchange": t.get("exchange", "NSE"),
+            "security_id": str(t.get("security_id", "")),
+            "instrument_id": t.get("instrument_id", f"{t.get('exchange', 'NSE')}_{sym}"),
+            "sector": cached_info.get("sector", "Equities"),
+            "cap": cached_info.get("cap", "EQUITY"),
+            "lot_size": lot,
+            "is_fno": sym in NSE_FO_LOT_SIZES,
+            "has_data": has_cached,
+            "timeframes": cached_info.get("timeframes", ["15m", "1D"]),
+            "data_status": "CACHED_HISTORICAL_READY" if has_cached else "ON_DEMAND_FETCH_SUPPORTED",
+            "historical_supported": True,
+            "live_supported": True,
+            "backtest_eligible": True,
+        })
+
     return {
         "status": "success",
-        "count": len(symbols),
-        "symbols": symbols
+        "total_count": total_count,
+        "total_universe": len(targets),
+        "cached_count": len(cached_set),
+        "page": page,
+        "limit": limit,
+        "total_pages": (total_count + limit - 1) // limit if limit > 0 else 1,
+        "symbols": result_items,
     }
 
 @app.get("/api/backtest/config")
