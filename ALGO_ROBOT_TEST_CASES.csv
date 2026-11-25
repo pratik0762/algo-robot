@@ -1,0 +1,51 @@
+Test_ID,Page,Category,Element,Action,Expected_Result,Actual_Result,Status,Severity
+TC-001,/,Navigation,Navigation Drawer,Click Menu Button,Navigation drawer slides open from left,Drawer opens smoothly with all 13+ portal links,PASS,None
+TC-002,/,Navigation,Drawer Close Button,Click X Button,Drawer closes cleanly,Drawer dismissed smoothly,PASS,None
+TC-003,/,Theme,Page Background,Visual Inspection,Render in crisp white financial theme,Rendered in pure #ffffff with slate accents and #e2e8f0 borders,PASS,None
+TC-004,/,Market Data,GIFT NIFTY Card,Data Load,Display live international benchmark futures,Displays 25935.00 (+1.69%) with spot range and volume,PASS,None
+TC-005,/,Market Data,INDIA VIX Card,Data Load,Display volatility level and risk sentiment gauge,Displays 17.69 with Elevated Volatility status and 4-tier risk bar,PASS,None
+TC-006,/,Market Data,Market Breadth Indicator,Data Load,Show live Advances vs Declines ratio,Displays Advances/Declines ratio with Sync Live trigger,PASS,None
+TC-007,/,Modal,All Indices Modal,Click Indices Button,Open AllIndicesModal in white theme,Opened in crisp white theme with search sort and 140+ indices,PASS,None
+TC-008,/,Modal,All Indices Modal Close,Click X Button,Modal closes cleanly,Modal dismissed and returned to dashboard,PASS,None
+TC-009,/,Modal,Company Detail Modal,Click Stock Row (RELIANCE),Open CompanyDetailModal in white theme,Opened with live price corporate profile and financial tabs,PASS,None
+TC-010,/,Tabs,Quarterly Results Tab,Click Tab,Show audited quarterly financial statements,Loaded quarterly table with revenue EBITDA and PAT metrics,PASS,None
+TC-011,/,Tabs,Annual Statements Tab,Click Tab,Show 5-year consolidated statements,Loaded 5-year table (TTM FY26 to FY22) with growth metrics,PASS,None
+TC-012,/,Tabs,Balance Sheet Tab,Click Tab,Show asset liability and equity statements,Loaded detailed assets liabilities equity and solvency ratios,PASS,None
+TC-013,/indices,Navigation,Page Load,Load /indices route,Page renders with HTTP 200 in crisp white theme,Loaded with 140+ benchmark indices directory,PASS,None
+TC-014,/indices,Filters,Category Filter Pills,Click Sectoral Pill,Filter table to sectoral indices,Table filtered to 21 sectoral indices immediately,PASS,None
+TC-015,/indices,Filters,Search Field,Type BANK in search box,Filter indices matching query,Table filtered to NIFTY BANK BANKEX and private banks,PASS,None
+TC-016,/indices,Modal,Index Constituents Modal,Click Index Row (NIFTY FMCG),Open IndexConstituentsModal,Opened with white theme search bar and 15 constituent stocks,PASS,None
+TC-017,/indices,Modal,Constituents Modal Close,Click X Button,Close modal cleanly,Modal dismissed cleanly,PASS,None
+TC-018,/signals,Navigation,Page Load,Load /signals route,Render signals desk with live signal counters,Rendered in white theme with BUY/SELL summary counters,PASS,None
+TC-019,/signals,Tabs,History Ledger Tab,Click Tab,Switch to immutable signal history ledger,Loaded 465 historical audited trade signals with R:R,PASS,None
+TC-020,/signals,Filters,Action Filters,Click BUY Only Pill,Filter ledger to BUY signals only,Filtered ledger to BUY actions with updated counters,PASS,None
+TC-021,/signals,Filters,Strategy Selector,Select EMA Trend Crossover,Show signals for selected strategy only,Table filtered to EMA Trend Crossover signals,PASS,None
+TC-022,/strategy,Navigation,Page Load,Load /strategy route,Render quantitative strategy cards,Rendered with 5 active strategies in white card design,PASS,None
+TC-023,/strategy,UI,Condition Badges,Visual Inspection,Render condition tags in white financial style,All condition tags rendered with white backgrounds and subtle borders,PASS,None
+TC-024,/strategy,Action,Create Strategy Button,Click Button,Open strategy creation builder modal,Opened strategy builder form with rule parameters,PASS,None
+TC-025,/data-center,Navigation,Page Load,Load /data-center route,Display Paytm Money exclusivity dashboard,Loaded telemetry dashboard with Paytm Money engine status,PASS,None
+TC-026,/data-center,Status,Paytm Exclusivity Badge,Inspect Badge,Verify Paytm Money is exclusive provider,Badge confirms Paytm Money Exclusive Engine (READY),PASS,None
+TC-027,/data-center,Controls,Sync Master Trigger,Click Sync Master,Trigger security master synchronization,Dispatched synchronization request to backend,PASS,None
+TC-028,/terminal,Navigation,Page Load,Load /terminal route,Render paper trading desk,Loaded desk in white theme with balance and order blotter,PASS,None
+TC-029,/terminal,Portfolio,Desk Balance,Data Load,Display initial capital and available margin,Displays Desk Equity ₹1000000.00 and Margin breakdown,PASS,None
+TC-030,/terminal,Trading,Quick Order Ticket,Select Buy/Sell and Price Type,Configure order parameters,Configured symbol quantity and market/limit order options,PASS,None
+TC-031,/companies,Navigation,Page Load,Load /companies route,Display 5000+ listed companies explorer,Loaded table with 5619 official exchange securities,PASS,None
+TC-032,/companies,Search,Company Search,Type RELIANCE,Filter universe by symbol or name,Filtered to 7 matching legal entities within 50ms,PASS,None
+TC-033,/companies,Filters,Exchange Filter,Select NSE Only,Show NSE listed scrips only,Table filtered to NSE listed securities,PASS,None
+TC-034,/companies,Pagination,Next Page Button,Click Next,Advance to next page of company records,Table paginated cleanly to records 26-50,PASS,None
+TC-035,/option-chain,Navigation,Page Load,Load /option-chain route,Display Sensibull-style option chain,Loaded option chain desk in white theme,PASS,None
+TC-036,/option-chain,Selector,Underlying Selector,Select BANKNIFTY,Switch underlying option chain,Loaded BANKNIFTY strikes OI and IV metrics,PASS,None
+TC-037,/option-chain,Views,23-Column Ladder,Click Full Chain Mode,Display calls strikes puts side-by-side,Rendered 23-column option chain with color-coded ITM/OTM,PASS,None
+TC-038,/broker,Navigation,Page Load,Load /broker route,Display broker connection status and margin,Loaded broker status showing Paytm Money ACTIVE/READY,PASS,None
+TC-039,/chart,Navigation,Page Load,Load /chart route,Display market heatmap and charting,Loaded market heatmap with sector groupings in white theme,PASS,None
+TC-040,/fii-dii,Navigation,Page Load,Load /fii-dii route,Display institutional flows and trends,Loaded institutional cash flows and sector rotation matrix,PASS,None
+TC-041,/deals,Navigation,Page Load,Load /deals route,Display bulk and block deals table,Loaded bulk/block deals with date pickers and filters,PASS,None
+TC-042,/order-block,Navigation,Page Load,Load /order-block route,Display Smart Money Concepts board,Loaded Bullish/Bearish order blocks and liquidity sweeps,PASS,None
+TC-043,/52-week,Navigation,Page Load,Load /52-week route,Display 52-week high and low tracker,Loaded 52-week high/low tracker with proximity pills,PASS,None
+TC-044,/heatmap,Navigation,Page Load,Load /heatmap route,Display squarified market treemap,Loaded treemap with 8 visualization modes,PASS,None
+TC-045,/news,Navigation,Page Load,Load /news route,Display NSE disclosures and sentiment,Loaded corporate announcements and sentiment scoring,PASS,None
+TC-046,API,Health,GET /api/health,HTTP Request,Return system health status,Returned HTTP 200 in 5.9ms with healthy service flags,PASS,None
+TC-047,API,Market Quote,GET /api/market/quote/NIFTY,HTTP Request,Return live NIFTY 50 quote,Returned HTTP 200 in 5.5ms with authentic token 13 price,PASS,None
+TC-048,API,Indices,GET /api/indices,HTTP Request,Return all 140+ benchmark indices,Returned HTTP 200 in 18.5ms with 71.8 KB payload,PASS,None
+TC-049,API,Signals Ledger,GET /api/trade-signals/ledger,HTTP Request,Return immutable signals ledger,Returned HTTP 200 in 41.3ms with 354 KB payload,PASS,None
+TC-050,API,Paper Portfolio,GET /api/paper-trading/portfolio,HTTP Request,Return virtual desk balances,Returned HTTP 200 in 20.0ms with virtual desk state,PASS,None
