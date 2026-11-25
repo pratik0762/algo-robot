@@ -6725,5 +6725,33 @@
     "pnl_percent": "-2.5%",
     "time_to_target": "6m 1s",
     "outcome_time": "25-Nov-2026 07:06:46 PM IST"
+  },
+  "SIG-TATAMOTORS-breakout_52w-1795613852015": {
+    "status": "STOP_LOSS_HIT",
+    "exit_price": 280.21,
+    "pnl_percent": "-2.5%",
+    "time_to_target": "6m 1s",
+    "outcome_time": "25-Nov-2026 07:07:34 PM IST"
+  },
+  "SIG-TATAMOTORS-breakout_52w-1795613889320": {
+    "status": "STOP_LOSS_HIT",
+    "exit_price": 280.21,
+    "pnl_percent": "-2.5%",
+    "time_to_target": "6m 1s",
+    "outcome_time": "25-Nov-2026 07:08:12 PM IST"
+  },
+  "SIG-TATAMOTORS-breakout_52w-1795613919133": {
+    "status": "STOP_LOSS_HIT",
+    "exit_price": 280.21,
+    "pnl_percent": "-2.5%",
+    "time_to_target": "6m 1s",
+    "outcome_time": "25-Nov-2026 07:08:43 PM IST"
+  },
+  "SIG-TATAMOTORS-breakout_52w-1795613978525": {
+    "status": "STOP_LOSS_HIT",
+    "exit_price": 280.21,
+    "pnl_percent": "-2.5%",
+    "time_to_target": "6m 1s",
+    "outcome_time": "25-Nov-2026 07:09:41 PM IST"
   }
 }
