@@ -196,6 +196,7 @@ export default function AllIndicesModal({ isOpen, onClose, onSelectIndexForCompa
     <div
       className="drawer-backdrop"
       style={{
+        background: 'rgba(15, 23, 42, 0.60)',
         justifyContent: 'center',
         alignItems: 'center',
         padding: '20px',
@@ -211,11 +212,12 @@ export default function AllIndicesModal({ isOpen, onClose, onSelectIndexForCompa
           height: '92vh',
           display: 'flex',
           flexDirection: 'column',
-          background: 'rgba(10, 14, 26, 0.96)',
-          border: '1px solid rgba(37, 99, 235, 0.3)',
+          background: '#ffffff',
+          border: '1px solid #e2e8f0',
           borderRadius: '20px',
-          boxShadow: '0 25px 60px -15px rgba(0, 0, 0, 0.9), 0 0 40px rgba(37, 99, 235, 0.15)',
+          boxShadow: '0 25px 60px -15px rgba(0, 0, 0, 0.25)',
           overflow: 'hidden',
+          color: '#0f172a',
         }}
         onClick={(e) => e.stopPropagation()}
       >
@@ -223,8 +225,8 @@ export default function AllIndicesModal({ isOpen, onClose, onSelectIndexForCompa
         <div
           style={{
             padding: '20px 28px',
-            borderBottom: '1px solid var(--border-subtle)',
-            background: 'rgba(15, 21, 35, 0.95)',
+            borderBottom: '1px solid #e2e8f0',
+            background: '#ffffff',
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'space-between',
@@ -243,14 +245,14 @@ export default function AllIndicesModal({ isOpen, onClose, onSelectIndexForCompa
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'center',
-                boxShadow: '0 0 20px rgba(37, 99, 235, 0.4)',
+                boxShadow: '0 0 20px rgba(37, 99, 235, 0.25)',
               }}
             >
               <Layers size={22} color="white" />
             </div>
             <div>
               <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-                <h1 style={{ fontSize: '1.35rem', fontWeight: 800, letterSpacing: '-0.02em', color: '#fff' }}>
+                <h1 style={{ fontSize: '1.35rem', fontWeight: 800, letterSpacing: '-0.02em', color: '#0f172a' }}>
                   ALL INDIAN INDICES DIRECTORY & LIVE BAROMETER
                 </h1>
                 <span className="badge badge-primary" style={{ padding: '3px 8px', fontSize: '0.7rem' }}>
@@ -260,7 +262,7 @@ export default function AllIndicesModal({ isOpen, onClose, onSelectIndexForCompa
                   NSE & BSE OFFICIAL
                 </span>
               </div>
-              <p style={{ fontSize: '0.8rem', color: 'var(--text-secondary)', marginTop: '2px' }}>
+              <p style={{ fontSize: '0.8rem', color: '#64748b', marginTop: '2px' }}>
                 Comprehensive coverage of all Broad Market, Sectoral, Thematic, Strategy, and International Benchmark Indices
               </p>
             </div>
@@ -273,25 +275,36 @@ export default function AllIndicesModal({ isOpen, onClose, onSelectIndexForCompa
                   display: 'flex',
                   alignItems: 'center',
                   gap: '8px',
-                  background: 'rgba(255, 255, 255, 0.04)',
+                  background: '#f8fafc',
                   padding: '6px 14px',
                   borderRadius: '10px',
-                  border: '1px solid rgba(255, 255, 255, 0.08)',
+                  border: '1px solid #e2e8f0',
                   fontSize: '0.78rem',
                 }}
               >
-                <span style={{ color: 'var(--text-muted)' }}>Market Breadth:</span>
-                <span style={{ color: '#34d399', fontWeight: 700 }}>▲ {marketBreadth.advances} Adv</span>
-                <span style={{ color: '#f87171', fontWeight: 700 }}>▼ {marketBreadth.declines} Dec</span>
-                <span style={{ color: '#94a3b8', fontSize: '0.7rem' }}>({marketBreadth.ratio}:1 A/D)</span>
+                <span style={{ color: '#64748b' }}>Market Breadth:</span>
+                <span style={{ color: '#059669', fontWeight: 700 }}>▲ {marketBreadth.advances} Adv</span>
+                <span style={{ color: '#dc2626', fontWeight: 700 }}>▼ {marketBreadth.declines} Dec</span>
+                <span style={{ color: '#64748b', fontSize: '0.7rem' }}>({marketBreadth.ratio}:1 A/D)</span>
               </div>
             )}
 
             <button
               onClick={() => fetchIndicesData(true)}
               disabled={refreshing}
-              className="btn btn-secondary"
-              style={{ padding: '8px 14px', fontSize: '0.8rem', display: 'flex', alignItems: 'center', gap: '6px' }}
+              style={{
+                padding: '8px 14px',
+                fontSize: '0.8rem',
+                display: 'flex',
+                alignItems: 'center',
+                gap: '6px',
+                background: '#ffffff',
+                border: '1px solid #cbd5e1',
+                color: '#334155',
+                borderRadius: '8px',
+                fontWeight: 600,
+                cursor: 'pointer',
+              }}
               title="Refresh live indices from NSE"
             >
               <RefreshCw size={14} className={refreshing ? 'pulse-indicator' : ''} />
@@ -304,9 +317,9 @@ export default function AllIndicesModal({ isOpen, onClose, onSelectIndexForCompa
                 width: '36px',
                 height: '36px',
                 borderRadius: '50%',
-                background: 'rgba(255, 255, 255, 0.08)',
-                border: '1px solid var(--border-subtle)',
-                color: 'var(--text-secondary)',
+                background: '#f1f5f9',
+                border: '1px solid #e2e8f0',
+                color: '#475569',
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'center',
@@ -329,13 +342,13 @@ export default function AllIndicesModal({ isOpen, onClose, onSelectIndexForCompa
             {giftNifty && (
               <div
                 style={{
-                  background: 'linear-gradient(135deg, rgba(236, 72, 153, 0.08) 0%, rgba(139, 92, 246, 0.08) 100%)',
-                  border: '1px solid rgba(236, 72, 153, 0.35)',
+                  background: '#ffffff',
+                  border: '1px solid #fbcfe8',
                   borderRadius: '16px',
                   padding: '22px',
                   position: 'relative',
                   overflow: 'hidden',
-                  boxShadow: '0 8px 30px -4px rgba(236, 72, 153, 0.15)',
+                  boxShadow: '0 4px 16px -2px rgba(219, 39, 119, 0.08)',
                 }}
               >
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: '14px' }}>
@@ -349,31 +362,31 @@ export default function AllIndicesModal({ isOpen, onClose, onSelectIndexForCompa
                         display: 'flex',
                         alignItems: 'center',
                         justifyContent: 'center',
-                        boxShadow: '0 0 15px rgba(236, 72, 153, 0.4)',
+                        boxShadow: '0 4px 12px rgba(219, 39, 119, 0.25)',
                       }}
                     >
                       <Globe2 size={22} color="white" />
                     </div>
                     <div>
                       <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-                        <h2 style={{ fontSize: '1.25rem', fontWeight: 800, color: '#f472b6', letterSpacing: '-0.01em' }}>
+                        <h2 style={{ fontSize: '1.25rem', fontWeight: 800, color: '#be185d', letterSpacing: '-0.01em' }}>
                           GIFT NIFTY
                         </h2>
-                        <span className="badge" style={{ background: 'rgba(236, 72, 153, 0.25)', color: '#f472b6', border: '1px solid rgba(236, 72, 153, 0.4)', fontSize: '0.65rem', fontWeight: 700 }}>
+                        <span className="badge" style={{ background: '#fdf2f8', color: '#db2777', border: '1px solid #fbcfe8', fontSize: '0.65rem', fontWeight: 700 }}>
                           NSE IX GIFT CITY
                         </span>
                         <span className="badge badge-success" style={{ fontSize: '0.65rem' }}>
                           LIVE TRADING
                         </span>
                       </div>
-                      <p style={{ fontSize: '0.75rem', color: 'var(--text-secondary)', marginTop: '2px' }}>
+                      <p style={{ fontSize: '0.75rem', color: '#64748b', marginTop: '2px' }}>
                         International Benchmark Futures &bull; {giftNifty.contract}
                       </p>
                     </div>
                   </div>
 
                   <div style={{ textAlign: 'right' }}>
-                    <div style={{ fontSize: '1.75rem', fontWeight: 900, color: '#ffffff' }}>
+                    <div style={{ fontSize: '1.75rem', fontWeight: 900, color: '#0f172a' }}>
                       ₹{giftNifty.last_price.toLocaleString('en-IN', { minimumFractionDigits: 2 })}
                     </div>
                     <div
@@ -383,7 +396,7 @@ export default function AllIndicesModal({ isOpen, onClose, onSelectIndexForCompa
                         gap: '4px',
                         fontWeight: 700,
                         fontSize: '0.85rem',
-                        color: giftNifty.change >= 0 ? '#34d399' : '#f87171',
+                        color: giftNifty.change >= 0 ? '#059669' : '#dc2626',
                         marginTop: '2px',
                       }}
                     >
@@ -401,40 +414,40 @@ export default function AllIndicesModal({ isOpen, onClose, onSelectIndexForCompa
                     gap: '10px',
                     padding: '12px 14px',
                     borderRadius: '12px',
-                    background: 'rgba(0, 0, 0, 0.3)',
-                    border: '1px solid rgba(255, 255, 255, 0.05)',
+                    background: '#fdf2f8',
+                    border: '1px solid #fce7f3',
                     fontSize: '0.78rem',
                   }}
                 >
                   <div>
-                    <div style={{ color: 'var(--text-muted)', fontSize: '0.7rem' }}>UNDERLYING SPOT</div>
-                    <div style={{ fontWeight: 700, color: '#38bdf8', marginTop: '2px' }}>
+                    <div style={{ color: '#64748b', fontSize: '0.7rem', fontWeight: 600 }}>UNDERLYING SPOT</div>
+                    <div style={{ fontWeight: 700, color: '#0284c7', marginTop: '2px' }}>
                       ₹{giftNifty.underlying_spot.toLocaleString('en-IN')}
                     </div>
                   </div>
                   <div>
-                    <div style={{ color: 'var(--text-muted)', fontSize: '0.7rem' }}>BASIS / PREMIUM</div>
-                    <div style={{ fontWeight: 700, color: giftNifty.basis_premium >= 0 ? '#34d399' : '#f87171', marginTop: '2px' }}>
+                    <div style={{ color: '#64748b', fontSize: '0.7rem', fontWeight: 600 }}>BASIS / PREMIUM</div>
+                    <div style={{ fontWeight: 700, color: giftNifty.basis_premium >= 0 ? '#059669' : '#dc2626', marginTop: '2px' }}>
                       {giftNifty.basis_premium >= 0 ? '+' : ''}{giftNifty.basis_premium.toFixed(2)} pts
                     </div>
                   </div>
                   <div>
-                    <div style={{ color: 'var(--text-muted)', fontSize: '0.7rem' }}>DAY RANGE (H / L)</div>
-                    <div style={{ fontWeight: 600, color: 'var(--text-primary)', marginTop: '2px' }}>
+                    <div style={{ color: '#64748b', fontSize: '0.7rem', fontWeight: 600 }}>DAY RANGE (H / L)</div>
+                    <div style={{ fontWeight: 600, color: '#0f172a', marginTop: '2px' }}>
                       {giftNifty.high.toLocaleString('en-IN')} / {giftNifty.low.toLocaleString('en-IN')}
                     </div>
                   </div>
                   <div>
-                    <div style={{ color: 'var(--text-muted)', fontSize: '0.7rem' }}>VOLUME (CONTRACTS)</div>
-                    <div style={{ fontWeight: 700, color: '#fbbf24', marginTop: '2px' }}>
+                    <div style={{ color: '#64748b', fontSize: '0.7rem', fontWeight: 600 }}>VOLUME (CONTRACTS)</div>
+                    <div style={{ fontWeight: 700, color: '#d97706', marginTop: '2px' }}>
                       {giftNifty.volume_contracts.toLocaleString('en-IN')}
                     </div>
                   </div>
                 </div>
 
-                <div style={{ marginTop: '10px', display: 'flex', alignItems: 'center', justifyContent: 'space-between', fontSize: '0.72rem', color: 'var(--text-muted)' }}>
+                <div style={{ marginTop: '10px', display: 'flex', alignItems: 'center', justifyContent: 'space-between', fontSize: '0.72rem', color: '#64748b' }}>
                   <span style={{ display: 'flex', alignItems: 'center', gap: '4px' }}>
-                    <Clock size={12} color="#ec4899" />
+                    <Clock size={12} color="#db2777" />
                     {giftNifty.trading_hours}
                   </span>
                   <span>Currency: {giftNifty.currency}</span>
@@ -446,13 +459,13 @@ export default function AllIndicesModal({ isOpen, onClose, onSelectIndexForCompa
             {indiaVix && (
               <div
                 style={{
-                  background: 'linear-gradient(135deg, rgba(245, 158, 11, 0.08) 0%, rgba(239, 68, 68, 0.08) 100%)',
-                  border: '1px solid rgba(245, 158, 11, 0.35)',
+                  background: '#ffffff',
+                  border: '1px solid #fed7aa',
                   borderRadius: '16px',
                   padding: '22px',
                   position: 'relative',
                   overflow: 'hidden',
-                  boxShadow: '0 8px 30px -4px rgba(245, 158, 11, 0.15)',
+                  boxShadow: '0 4px 16px -2px rgba(217, 119, 6, 0.08)',
                 }}
               >
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: '14px' }}>
@@ -466,28 +479,28 @@ export default function AllIndicesModal({ isOpen, onClose, onSelectIndexForCompa
                         display: 'flex',
                         alignItems: 'center',
                         justifyContent: 'center',
-                        boxShadow: '0 0 15px rgba(245, 158, 11, 0.4)',
+                        boxShadow: '0 4px 12px rgba(217, 119, 6, 0.25)',
                       }}
                     >
                       <Activity size={22} color="white" />
                     </div>
                     <div>
                       <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-                        <h2 style={{ fontSize: '1.25rem', fontWeight: 800, color: '#fbbf24', letterSpacing: '-0.01em' }}>
+                        <h2 style={{ fontSize: '1.25rem', fontWeight: 800, color: '#b45309', letterSpacing: '-0.01em' }}>
                           INDIA VIX
                         </h2>
-                        <span className="badge" style={{ background: 'rgba(245, 158, 11, 0.25)', color: '#fbbf24', border: '1px solid rgba(245, 158, 11, 0.4)', fontSize: '0.65rem', fontWeight: 700 }}>
+                        <span className="badge" style={{ background: '#fffbeb', color: '#b45309', border: '1px solid #fed7aa', fontSize: '0.65rem', fontWeight: 700 }}>
                           VOLATILITY GAUGE
                         </span>
                       </div>
-                      <p style={{ fontSize: '0.75rem', color: 'var(--text-secondary)', marginTop: '2px' }}>
+                      <p style={{ fontSize: '0.75rem', color: '#64748b', marginTop: '2px' }}>
                         NSE 30-Day Implied Volatility &bull; Market Risk Barometer
                       </p>
                     </div>
                   </div>
 
                   <div style={{ textAlign: 'right' }}>
-                    <div style={{ fontSize: '1.75rem', fontWeight: 900, color: '#ffffff' }}>
+                    <div style={{ fontSize: '1.75rem', fontWeight: 900, color: '#0f172a' }}>
                       {indiaVix.last_price.toFixed(2)}
                     </div>
                     <div
@@ -497,7 +510,7 @@ export default function AllIndicesModal({ isOpen, onClose, onSelectIndexForCompa
                         gap: '4px',
                         fontWeight: 700,
                         fontSize: '0.85rem',
-                        color: indiaVix.change <= 0 ? '#34d399' : '#f87171',
+                        color: indiaVix.change <= 0 ? '#059669' : '#dc2626',
                         marginTop: '2px',
                       }}
                     >
@@ -509,11 +522,11 @@ export default function AllIndicesModal({ isOpen, onClose, onSelectIndexForCompa
 
                 {/* VIX Volatility Gauge Bar */}
                 <div style={{ marginBottom: '12px' }}>
-                  <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.72rem', color: 'var(--text-muted)', marginBottom: '4px' }}>
-                    <span>Sentiment Status: <strong style={{ color: '#fbbf24' }}>{indiaVix.volatility_status}</strong></span>
+                  <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.72rem', color: '#64748b', marginBottom: '4px' }}>
+                    <span>Sentiment Status: <strong style={{ color: '#b45309' }}>{indiaVix.volatility_status}</strong></span>
                     <span>Range: 8.0 &mdash; 30.0+</span>
                   </div>
-                  <div style={{ height: '8px', borderRadius: '4px', background: 'rgba(255, 255, 255, 0.1)', overflow: 'hidden', display: 'flex' }}>
+                  <div style={{ height: '8px', borderRadius: '4px', background: '#e2e8f0', overflow: 'hidden', display: 'flex' }}>
                     <div style={{ width: '25%', background: '#10b981' }} title="Low Volatility (<13)" />
                     <div style={{ width: '25%', background: '#f59e0b' }} title="Normal Volatility (13-17.5)" />
                     <div style={{ width: '25%', background: '#f97316' }} title="Elevated Volatility (17.5-22)" />
@@ -529,32 +542,32 @@ export default function AllIndicesModal({ isOpen, onClose, onSelectIndexForCompa
                     gap: '10px',
                     padding: '12px 14px',
                     borderRadius: '12px',
-                    background: 'rgba(0, 0, 0, 0.3)',
-                    border: '1px solid rgba(255, 255, 255, 0.05)',
+                    background: '#fffbeb',
+                    border: '1px solid #fef3c7',
                     fontSize: '0.78rem',
                   }}
                 >
                   <div>
-                    <div style={{ color: 'var(--text-muted)', fontSize: '0.7rem' }}>52W HIGH / LOW</div>
-                    <div style={{ fontWeight: 700, color: 'var(--text-primary)', marginTop: '2px' }}>
+                    <div style={{ color: '#64748b', fontSize: '0.7rem', fontWeight: 600 }}>52W HIGH / LOW</div>
+                    <div style={{ fontWeight: 700, color: '#0f172a', marginTop: '2px' }}>
                       {indiaVix.year_high.toFixed(2)} / {indiaVix.year_low.toFixed(2)}
                     </div>
                   </div>
                   <div>
-                    <div style={{ color: 'var(--text-muted)', fontSize: '0.7rem' }}>DAY RANGE</div>
-                    <div style={{ fontWeight: 600, color: 'var(--text-primary)', marginTop: '2px' }}>
+                    <div style={{ color: '#64748b', fontSize: '0.7rem', fontWeight: 600 }}>DAY RANGE</div>
+                    <div style={{ fontWeight: 600, color: '#0f172a', marginTop: '2px' }}>
                       {indiaVix.high.toFixed(2)} / {indiaVix.low.toFixed(2)}
                     </div>
                   </div>
                   <div>
-                    <div style={{ color: 'var(--text-muted)', fontSize: '0.7rem' }}>30D CHANGE</div>
-                    <div style={{ fontWeight: 700, color: indiaVix.per_change_30d >= 0 ? '#f87171' : '#34d399', marginTop: '2px' }}>
+                    <div style={{ color: '#64748b', fontSize: '0.7rem', fontWeight: 600 }}>30D CHANGE</div>
+                    <div style={{ fontWeight: 700, color: indiaVix.per_change_30d >= 0 ? '#dc2626' : '#059669', marginTop: '2px' }}>
                       {indiaVix.per_change_30d >= 0 ? '+' : ''}{indiaVix.per_change_30d.toFixed(2)}%
                     </div>
                   </div>
                   <div>
-                    <div style={{ color: 'var(--text-muted)', fontSize: '0.7rem' }}>365D CHANGE</div>
-                    <div style={{ fontWeight: 700, color: indiaVix.per_change_365d >= 0 ? '#f87171' : '#34d399', marginTop: '2px' }}>
+                    <div style={{ color: '#64748b', fontSize: '0.7rem', fontWeight: 600 }}>365D CHANGE</div>
+                    <div style={{ fontWeight: 700, color: indiaVix.per_change_365d >= 0 ? '#dc2626' : '#059669', marginTop: '2px' }}>
                       {indiaVix.per_change_365d >= 0 ? '+' : ''}{indiaVix.per_change_365d.toFixed(2)}%
                     </div>
                   </div>
@@ -569,15 +582,15 @@ export default function AllIndicesModal({ isOpen, onClose, onSelectIndexForCompa
               display: 'flex',
               flexDirection: 'column',
               gap: '14px',
-              background: 'rgba(255, 255, 255, 0.02)',
-              border: '1px solid var(--border-subtle)',
+              background: '#f8fafc',
+              border: '1px solid #e2e8f0',
               padding: '16px 20px',
               borderRadius: '16px',
             }}
           >
             {/* Category Filter Pills */}
             <div style={{ display: 'flex', alignItems: 'center', gap: '8px', overflowX: 'auto', scrollbarWidth: 'none' }}>
-              <span style={{ fontSize: '0.75rem', fontWeight: 700, color: 'var(--text-muted)', marginRight: '4px' }}>
+              <span style={{ fontSize: '0.75rem', fontWeight: 700, color: '#64748b', marginRight: '4px' }}>
                 CATEGORY:
               </span>
               {categories.map((cat) => {
@@ -591,13 +604,13 @@ export default function AllIndicesModal({ isOpen, onClose, onSelectIndexForCompa
                       borderRadius: '10px',
                       fontSize: '0.78rem',
                       fontWeight: isSelected ? 700 : 500,
-                      background: isSelected ? 'linear-gradient(135deg, #1d4ed8 0%, #2563eb 100%)' : 'rgba(255, 255, 255, 0.04)',
-                      border: isSelected ? '1px solid #818cf8' : '1px solid rgba(255, 255, 255, 0.06)',
-                      color: isSelected ? '#ffffff' : 'var(--text-secondary)',
+                      background: isSelected ? '#2563eb' : '#ffffff',
+                      border: isSelected ? '1px solid #1d4ed8' : '1px solid #cbd5e1',
+                      color: isSelected ? '#ffffff' : '#475569',
                       cursor: 'pointer',
                       whiteSpace: 'nowrap',
                       transition: 'all 0.15s ease',
-                      boxShadow: isSelected ? '0 0 14px rgba(37, 99, 235, 0.4)' : 'none',
+                      boxShadow: isSelected ? '0 0 14px rgba(37, 99, 235, 0.25)' : 'none',
                     }}
                   >
                     {cat}
@@ -609,7 +622,7 @@ export default function AllIndicesModal({ isOpen, onClose, onSelectIndexForCompa
             {/* Search Input & Sorters */}
             <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '16px', flexWrap: 'wrap' }}>
               <div style={{ position: 'relative', flex: 1, minWidth: '260px' }}>
-                <Search size={16} style={{ position: 'absolute', left: '14px', top: '50%', transform: 'translateY(-50%)', color: 'var(--text-muted)' }} />
+                <Search size={16} style={{ position: 'absolute', left: '14px', top: '50%', transform: 'translateY(-50%)', color: '#94a3b8' }} />
                 <input
                   type="text"
                   placeholder="Search among all 140+ indices (e.g. NIFTY BANK, IT, FMCG, AUTO, SENSEX, SMALLCAP)..."
@@ -619,9 +632,9 @@ export default function AllIndicesModal({ isOpen, onClose, onSelectIndexForCompa
                     width: '100%',
                     padding: '10px 14px 10px 40px',
                     borderRadius: '10px',
-                    background: 'rgba(0, 0, 0, 0.35)',
-                    border: '1px solid var(--border-subtle)',
-                    color: 'white',
+                    background: '#ffffff',
+                    border: '1px solid #cbd5e1',
+                    color: '#0f172a',
                     fontSize: '0.85rem',
                     outline: 'none',
                   }}
@@ -629,7 +642,7 @@ export default function AllIndicesModal({ isOpen, onClose, onSelectIndexForCompa
                 {search && (
                   <button
                     onClick={() => setSearch('')}
-                    style={{ position: 'absolute', right: '12px', top: '50%', transform: 'translateY(-50%)', background: 'none', border: 'none', color: 'var(--text-muted)', cursor: 'pointer' }}
+                    style={{ position: 'absolute', right: '12px', top: '50%', transform: 'translateY(-50%)', background: 'none', border: 'none', color: '#94a3b8', cursor: 'pointer' }}
                   >
                     <X size={14} />
                   </button>
@@ -637,27 +650,27 @@ export default function AllIndicesModal({ isOpen, onClose, onSelectIndexForCompa
               </div>
 
               <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-                <span style={{ fontSize: '0.75rem', color: 'var(--text-muted)', fontWeight: 600 }}>Sort By:</span>
+                <span style={{ fontSize: '0.75rem', color: '#64748b', fontWeight: 600 }}>Sort By:</span>
                 <select
                   value={sortBy}
                   onChange={(e) => setSortBy(e.target.value)}
                   style={{
                     padding: '8px 12px',
                     borderRadius: '8px',
-                    background: 'rgba(255, 255, 255, 0.05)',
-                    border: '1px solid var(--border-subtle)',
-                    color: 'var(--text-primary)',
+                    background: '#ffffff',
+                    border: '1px solid #cbd5e1',
+                    color: '#0f172a',
                     fontSize: '0.8rem',
                     cursor: 'pointer',
                     outline: 'none',
                   }}
                 >
-                  <option value="change_desc" style={{ background: '#111827' }}>Top Gainers (% High to Low)</option>
-                  <option value="change_asc" style={{ background: '#111827' }}>Top Losers (% Low to High)</option>
-                  <option value="price_desc" style={{ background: '#111827' }}>Index Value (Highest First)</option>
-                  <option value="name_asc" style={{ background: '#111827' }}>Index Name (A to Z)</option>
+                  <option value="change_desc">Top Gainers (% High to Low)</option>
+                  <option value="change_asc">Top Losers (% Low to High)</option>
+                  <option value="price_desc">Index Value (Highest First)</option>
+                  <option value="name_asc">Index Name (A to Z)</option>
                 </select>
-                <span style={{ fontSize: '0.75rem', color: 'var(--text-muted)' }}>
+                <span style={{ fontSize: '0.75rem', color: '#64748b' }}>
                   Showing <strong>{filteredIndices.length}</strong> of {indices.length}
                 </span>
               </div>
@@ -667,16 +680,17 @@ export default function AllIndicesModal({ isOpen, onClose, onSelectIndexForCompa
           {/* ALL INDICES COMPREHENSIVE DATA TABLE */}
           <div
             style={{
-              background: 'rgba(255, 255, 255, 0.015)',
-              border: '1px solid var(--border-subtle)',
+              background: '#ffffff',
+              border: '1px solid #e2e8f0',
               borderRadius: '16px',
               overflow: 'hidden',
+              boxShadow: '0 1px 3px rgba(0, 0, 0, 0.04)',
             }}
           >
             <div style={{ overflowX: 'auto', width: '100%', WebkitOverflowScrolling: 'touch' }}>
               <table style={{ width: '100%', minWidth: '1150px', borderCollapse: 'collapse', fontSize: '0.82rem', textAlign: 'right' }}>
                 <thead>
-                  <tr style={{ background: 'rgba(255, 255, 255, 0.04)', color: 'var(--text-muted)', borderBottom: '1px solid var(--border-subtle)' }}>
+                  <tr style={{ background: '#f8fafc', color: '#64748b', borderBottom: '1px solid #e2e8f0' }}>
                     <th style={{ textAlign: 'left', padding: '14px 14px', fontWeight: 700, whiteSpace: 'nowrap', width: '220px', minWidth: '180px' }}>INDEX NAME</th>
                     <th style={{ textAlign: 'left', padding: '14px 8px', fontWeight: 700, whiteSpace: 'nowrap', minWidth: '85px' }}>CATEGORY</th>
                     <th style={{ padding: '14px 8px', fontWeight: 700, whiteSpace: 'nowrap', minWidth: '85px' }}>LAST PRICE</th>
@@ -700,26 +714,26 @@ export default function AllIndicesModal({ isOpen, onClose, onSelectIndexForCompa
                         key={idx.index}
                         onClick={() => setSelectedConstituentIndex(idx.index)}
                         style={{
-                          borderBottom: '1px solid rgba(255, 255, 255, 0.04)',
-                          background: index % 2 === 0 ? 'transparent' : 'rgba(255, 255, 255, 0.015)',
+                          borderBottom: '1px solid #f1f5f9',
+                          background: index % 2 === 0 ? '#ffffff' : '#f8fafc',
                           transition: 'background 0.15s ease',
                           cursor: 'pointer',
                         }}
                         onMouseEnter={(e) => {
-                          e.currentTarget.style.backgroundColor = 'rgba(37, 99, 235, 0.10)';
+                          e.currentTarget.style.backgroundColor = '#eff6ff';
                         }}
                         onMouseLeave={(e) => {
-                          e.currentTarget.style.backgroundColor = index % 2 === 0 ? 'transparent' : 'rgba(255, 255, 255, 0.015)';
+                          e.currentTarget.style.backgroundColor = index % 2 === 0 ? '#ffffff' : '#f8fafc';
                         }}
                         title={`Click on ${idx.index} to view all constituent stocks`}
                       >
                         <td style={{ textAlign: 'left', padding: '12px 14px', whiteSpace: 'nowrap', maxWidth: '240px' }}>
                           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '8px' }}>
                             <div style={{ minWidth: 0, overflow: 'hidden' }}>
-                              <div style={{ fontWeight: 700, color: '#ffffff', fontSize: '0.86rem', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
+                              <div style={{ fontWeight: 700, color: '#0f172a', fontSize: '0.86rem', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
                                 {idx.index}
                               </div>
-                              <div style={{ fontSize: '0.7rem', color: 'var(--text-muted)', marginTop: '2px', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
+                              <div style={{ fontSize: '0.7rem', color: '#64748b', marginTop: '2px', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
                                 {idx.index_symbol}
                               </div>
                             </div>
@@ -730,9 +744,9 @@ export default function AllIndicesModal({ isOpen, onClose, onSelectIndexForCompa
                                 fontWeight: 700,
                                 padding: '2px 6px',
                                 borderRadius: '4px',
-                                background: 'rgba(37, 99, 235, 0.12)',
-                                color: '#a5b4fc',
-                                border: '1px solid rgba(37, 99, 235, 0.25)',
+                                background: '#eff6ff',
+                                color: '#2563eb',
+                                border: '1px solid #bfdbfe',
                                 display: 'inline-flex',
                                 alignItems: 'center',
                                 gap: '2px',
@@ -751,9 +765,9 @@ export default function AllIndicesModal({ isOpen, onClose, onSelectIndexForCompa
                               fontWeight: 700,
                               padding: '2px 7px',
                               borderRadius: '5px',
-                              background: 'rgba(37, 99, 235, 0.12)',
-                              color: '#a5b4fc',
-                              border: '1px solid rgba(37, 99, 235, 0.25)',
+                              background: '#f1f5f9',
+                              color: '#475569',
+                              border: '1px solid #e2e8f0',
                               whiteSpace: 'nowrap',
                             }}
                           >
@@ -761,11 +775,11 @@ export default function AllIndicesModal({ isOpen, onClose, onSelectIndexForCompa
                           </span>
                         </td>
 
-                        <td style={{ padding: '12px 8px', fontWeight: 800, color: '#ffffff', fontSize: '0.9rem', whiteSpace: 'nowrap' }}>
+                        <td style={{ padding: '12px 8px', fontWeight: 800, color: '#0f172a', fontSize: '0.9rem', whiteSpace: 'nowrap' }}>
                           ₹{idx.last_price.toLocaleString('en-IN', { minimumFractionDigits: 2 })}
                         </td>
 
-                        <td style={{ padding: '12px 8px', fontWeight: 700, color: isPositive ? '#34d399' : '#f87171', whiteSpace: 'nowrap' }}>
+                        <td style={{ padding: '12px 8px', fontWeight: 700, color: isPositive ? '#059669' : '#dc2626', whiteSpace: 'nowrap' }}>
                           {isPositive ? '+' : ''}{idx.variation.toFixed(2)}
                         </td>
 
@@ -778,8 +792,9 @@ export default function AllIndicesModal({ isOpen, onClose, onSelectIndexForCompa
                               fontWeight: 800,
                               padding: '3px 7px',
                               borderRadius: '5px',
-                              background: isPositive ? 'rgba(16, 185, 129, 0.12)' : 'rgba(239, 68, 68, 0.12)',
-                              color: isPositive ? '#34d399' : '#f87171',
+                              background: isPositive ? '#ecfdf5' : '#fef2f2',
+                              color: isPositive ? '#059669' : '#dc2626',
+                              border: isPositive ? '1px solid #a7f3d0' : '1px solid #fecaca',
                               fontSize: '0.8rem',
                             }}
                           >
@@ -788,43 +803,43 @@ export default function AllIndicesModal({ isOpen, onClose, onSelectIndexForCompa
                           </span>
                         </td>
 
-                        <td style={{ padding: '12px 8px', color: 'var(--text-secondary)', fontSize: '0.78rem', whiteSpace: 'nowrap' }}>
+                        <td style={{ padding: '12px 8px', color: '#475569', fontSize: '0.78rem', whiteSpace: 'nowrap' }}>
                           {idx.high.toLocaleString('en-IN', { maximumFractionDigits: 1 })} / {idx.low.toLocaleString('en-IN', { maximumFractionDigits: 1 })}
                         </td>
 
-                        <td style={{ padding: '12px 8px', color: 'var(--text-secondary)', fontSize: '0.78rem', whiteSpace: 'nowrap' }}>
+                        <td style={{ padding: '12px 8px', color: '#475569', fontSize: '0.78rem', whiteSpace: 'nowrap' }}>
                           {idx.year_high.toLocaleString('en-IN', { maximumFractionDigits: 1 })} / {idx.year_low.toLocaleString('en-IN', { maximumFractionDigits: 1 })}
                         </td>
 
-                        <td style={{ padding: '12px 6px', fontWeight: 600, color: '#93c5fd', whiteSpace: 'nowrap' }}>
+                        <td style={{ padding: '12px 6px', fontWeight: 600, color: '#0284c7', whiteSpace: 'nowrap' }}>
                           {idx.pe}
                         </td>
 
-                        <td style={{ padding: '12px 6px', color: 'var(--text-secondary)', whiteSpace: 'nowrap' }}>
+                        <td style={{ padding: '12px 6px', color: '#475569', whiteSpace: 'nowrap' }}>
                           {idx.pb}
                         </td>
 
-                        <td style={{ padding: '12px 6px', color: 'var(--text-secondary)', whiteSpace: 'nowrap' }}>
+                        <td style={{ padding: '12px 6px', color: '#475569', whiteSpace: 'nowrap' }}>
                           {idx.dy !== '-' ? `${idx.dy}%` : '-'}
                         </td>
 
                         <td style={{ padding: '12px 6px', fontSize: '0.76rem', whiteSpace: 'nowrap' }}>
                           {idx.advances !== '0' || idx.declines !== '0' ? (
                             <span>
-                              <span style={{ color: '#34d399', fontWeight: 700 }}>{idx.advances}</span>
-                              <span style={{ color: 'var(--text-muted)' }}>/</span>
-                              <span style={{ color: '#f87171', fontWeight: 700 }}>{idx.declines}</span>
+                              <span style={{ color: '#059669', fontWeight: 700 }}>{idx.advances}</span>
+                              <span style={{ color: '#94a3b8' }}>/</span>
+                              <span style={{ color: '#dc2626', fontWeight: 700 }}>{idx.declines}</span>
                             </span>
                           ) : (
-                            <span style={{ color: 'var(--text-muted)' }}>-</span>
+                            <span style={{ color: '#94a3b8' }}>-</span>
                           )}
                         </td>
 
-                        <td style={{ padding: '12px 6px', fontWeight: 600, color: idx.per_change_30d >= 0 ? '#34d399' : '#f87171', whiteSpace: 'nowrap' }}>
+                        <td style={{ padding: '12px 6px', fontWeight: 600, color: idx.per_change_30d >= 0 ? '#059669' : '#dc2626', whiteSpace: 'nowrap' }}>
                           {idx.per_change_30d !== 0 ? `${idx.per_change_30d >= 0 ? '+' : ''}${idx.per_change_30d.toFixed(1)}%` : '-'}
                         </td>
 
-                        <td style={{ padding: '12px 18px 12px 6px', fontWeight: 600, color: idx.per_change_365d >= 0 ? '#34d399' : '#f87171', whiteSpace: 'nowrap', textAlign: 'right' }}>
+                        <td style={{ padding: '12px 18px 12px 6px', fontWeight: 600, color: idx.per_change_365d >= 0 ? '#059669' : '#dc2626', whiteSpace: 'nowrap', textAlign: 'right' }}>
                           {idx.per_change_365d !== 0 ? `${idx.per_change_365d >= 0 ? '+' : ''}${idx.per_change_365d.toFixed(1)}%` : '-'}
                         </td>
                       </tr>
@@ -847,23 +862,23 @@ export default function AllIndicesModal({ isOpen, onClose, onSelectIndexForCompa
         <div
           style={{
             padding: '14px 28px',
-            borderTop: '1px solid var(--border-subtle)',
-            background: 'rgba(10, 14, 24, 0.95)',
+            borderTop: '1px solid #e2e8f0',
+            background: '#f8fafc',
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'space-between',
             fontSize: '0.75rem',
-            color: 'var(--text-muted)',
+            color: '#64748b',
             flexShrink: 0,
           }}
         >
           <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-            <ShieldCheck size={14} color="#10b981" />
+            <ShieldCheck size={14} color="#16a34a" />
             <span>Official Real-Time Market Feed sourced directly from NSE India & NSE IX</span>
           </div>
 
           <div>
-            Last Updated: <strong style={{ color: '#ffffff' }}>{timestamp || 'Live'}</strong>
+            Last Updated: <strong style={{ color: '#0f172a' }}>{timestamp || 'Live'}</strong>
           </div>
         </div>
       </div>

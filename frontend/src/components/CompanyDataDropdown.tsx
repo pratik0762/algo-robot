@@ -1,17 +1,25 @@
 'use client';
 
-import React, { useState, useEffect, useMemo, useRef } from 'react';
-import { Search, Check, X, ChevronDown, ChevronUp, Database, Sliders, CheckSquare, Square, Edit3 } from 'lucide-react';
+import React, { useState, useEffect, useMemo, useRef, useCallback } from 'react';
+import { Search, Check, X, ChevronDown, ChevronUp, Database, Sliders, CheckSquare, Square, Edit3, ChevronLeft, ChevronRight, RefreshCw, Filter } from 'lucide-react';
 import { getApiBase } from '@/config/api';
 
 export interface CompanyDataItem {
   symbol: string;
   name: string;
+  exchange?: string;
+  security_id?: string;
+  instrument_id?: string;
   sector?: string;
   cap?: string;
   lot_size?: number;
   timeframes?: string[];
   has_data?: boolean;
+  data_status?: string;
+  historical_supported?: boolean;
+  live_supported?: boolean;
+  backtest_eligible?: boolean;
+  is_fno?: boolean;
 }
 
 interface CompanyDataDropdownProps {
@@ -20,61 +28,96 @@ interface CompanyDataDropdownProps {
   disabled?: boolean;
 }
 
-// Fallback top liquid companies with data
+// Fallback top liquid companies with verified Paytm Money data
 const FALLBACK_COMPANIES: CompanyDataItem[] = [
-  { symbol: 'RELIANCE', name: 'Reliance Industries Limited', sector: 'Energy & Petrochemicals', timeframes: ['15m', '1D'] },
-  { symbol: 'TCS', name: 'Tata Consultancy Services Limited', sector: 'Information Technology', timeframes: ['15m', '1D'] },
-  { symbol: 'HDFCBANK', name: 'HDFC Bank Limited', sector: 'Financial Services', timeframes: ['15m', '1D'] },
-  { symbol: 'INFY', name: 'Infosys Limited', sector: 'Information Technology', timeframes: ['15m', '1D'] },
-  { symbol: 'ICICIBANK', name: 'ICICI Bank Limited', sector: 'Financial Services', timeframes: ['15m', '1D'] },
-  { symbol: 'SBIN', name: 'State Bank of India', sector: 'Financial Services', timeframes: ['15m', '1D'] },
-  { symbol: 'BHARTIARTL', name: 'Bharti Airtel Limited', sector: 'Telecommunication', timeframes: ['15m', '1D'] },
-  { symbol: 'KOTAKBANK', name: 'Kotak Mahindra Bank Limited', sector: 'Financial Services', timeframes: ['15m', '1D'] },
-  { symbol: 'LT', name: 'Larsen & Toubro Limited', sector: 'Capital Goods & Infrastructure', timeframes: ['15m', '1D'] },
-  { symbol: 'AXISBANK', name: 'Axis Bank Limited', sector: 'Financial Services', timeframes: ['15m', '1D'] },
-  { symbol: 'BAJFINANCE', name: 'Bajaj Finance Limited', sector: 'Financial Services', timeframes: ['15m', '1D'] },
-  { symbol: 'TATAMOTORS', name: 'Tata Motors Limited', sector: 'Automobile', timeframes: ['15m', '1D'] },
-  { symbol: 'MARUTI', name: 'Maruti Suzuki India Limited', sector: 'Automobile', timeframes: ['15m', '1D'] },
-  { symbol: 'SUNPHARMA', name: 'Sun Pharmaceutical Industries Limited', sector: 'Healthcare & Pharma', timeframes: ['15m', '1D'] },
-  { symbol: 'NIFTY', name: 'NIFTY 50 Benchmark Index', sector: 'Benchmark Index', timeframes: ['15m', '1D'] },
-  { symbol: 'BANKNIFTY', name: 'NIFTY Bank Index', sector: 'Benchmark Index', timeframes: ['15m', '1D'] },
+  { symbol: 'RELIANCE', name: 'Reliance Industries Limited', exchange: 'NSE', sector: 'Energy & Petrochemicals', timeframes: ['15m', '1D'], has_data: true },
+  { symbol: 'TCS', name: 'Tata Consultancy Services Limited', exchange: 'NSE', sector: 'Information Technology', timeframes: ['15m', '1D'], has_data: true },
+  { symbol: 'HDFCBANK', name: 'HDFC Bank Limited', exchange: 'NSE', sector: 'Financial Services', timeframes: ['15m', '1D'], has_data: true },
+  { symbol: 'INFY', name: 'Infosys Limited', exchange: 'NSE', sector: 'Information Technology', timeframes: ['15m', '1D'], has_data: true },
+  { symbol: 'ICICIBANK', name: 'ICICI Bank Limited', exchange: 'NSE', sector: 'Financial Services', timeframes: ['15m', '1D'], has_data: true },
+  { symbol: 'SBIN', name: 'State Bank of India', exchange: 'NSE', sector: 'Financial Services', timeframes: ['15m', '1D'], has_data: true },
+  { symbol: 'BHARTIARTL', name: 'Bharti Airtel Limited', exchange: 'NSE', sector: 'Telecommunication', timeframes: ['15m', '1D'], has_data: true },
+  { symbol: 'KOTAKBANK', name: 'Kotak Mahindra Bank Limited', exchange: 'NSE', sector: 'Financial Services', timeframes: ['15m', '1D'], has_data: true },
+  { symbol: 'LT', name: 'Larsen & Toubro Limited', exchange: 'NSE', sector: 'Capital Goods & Infrastructure', timeframes: ['15m', '1D'], has_data: true },
+  { symbol: 'AXISBANK', name: 'Axis Bank Limited', exchange: 'NSE', sector: 'Financial Services', timeframes: ['15m', '1D'], has_data: true },
+  { symbol: 'BAJFINANCE', name: 'Bajaj Finance Limited', exchange: 'NSE', sector: 'Financial Services', timeframes: ['15m', '1D'], has_data: true },
+  { symbol: 'TATAMOTORS', name: 'Tata Motors Limited', exchange: 'NSE', sector: 'Automobile', timeframes: ['15m', '1D'], has_data: true },
+  { symbol: 'MARUTI', name: 'Maruti Suzuki India Limited', exchange: 'NSE', sector: 'Automobile', timeframes: ['15m', '1D'], has_data: true },
+  { symbol: 'SUNPHARMA', name: 'Sun Pharmaceutical Industries Limited', exchange: 'NSE', sector: 'Healthcare & Pharma', timeframes: ['15m', '1D'], has_data: true },
+  { symbol: 'NIFTY', name: 'NIFTY 50 Benchmark Index', exchange: 'NSE', sector: 'Benchmark Index', timeframes: ['15m', '1D'], has_data: true },
+  { symbol: 'BANKNIFTY', name: 'NIFTY Bank Index', exchange: 'NSE', sector: 'Benchmark Index', timeframes: ['15m', '1D'], has_data: true },
 ];
 
 export default function CompanyDataDropdown({ value, onChange, disabled = false }: CompanyDataDropdownProps) {
   const [isOpen, setIsOpen] = useState<boolean>(false);
   const [searchTerm, setSearchTerm] = useState<string>('');
-  const [selectedSector, setSelectedSector] = useState<string>('ALL');
-  const [availableCompanies, setAvailableCompanies] = useState<CompanyDataItem[]>(FALLBACK_COMPANIES);
-  const [loading, setLoading] = useState<boolean>(true);
+  const [debouncedSearch, setDebouncedSearch] = useState<string>('');
+  const [selectedExchange, setSelectedExchange] = useState<string>('ALL');
+  const [filterType, setFilterType] = useState<string>('ALL'); // ALL, WITH_DATA, FNO
+  const [page, setPage] = useState<number>(1);
+  const [totalPages, setTotalPages] = useState<number>(1);
+  const [totalCount, setTotalCount] = useState<number>(5179);
+  const [cachedCount, setCachedCount] = useState<number>(72);
+  const [totalUniverse, setTotalUniverse] = useState<number>(5179);
+  const [companies, setCompanies] = useState<CompanyDataItem[]>(FALLBACK_COMPANIES);
+  const [loading, setLoading] = useState<boolean>(false);
   const [isRawMode, setIsRawMode] = useState<boolean>(false);
 
   const containerRef = useRef<HTMLDivElement>(null);
   const searchInputRef = useRef<HTMLInputElement>(null);
 
-  // Load available symbols with real historical data from backend
+  // Debounce search input by 220ms for smooth server-side searching
   useEffect(() => {
-    let isMounted = true;
-    async function loadSymbols() {
-      try {
-        const apiBase = getApiBase();
-        const res = await fetch(`${apiBase}/api/backtest/available-symbols`);
-        if (res.ok) {
-          const data = await res.json();
-          if (isMounted && data.symbols && Array.isArray(data.symbols) && data.symbols.length > 0) {
-            setAvailableCompanies(data.symbols);
-          }
-        }
-      } catch (err) {
-        console.error('Failed to fetch available backtest symbols:', err);
-      } finally {
-        if (isMounted) setLoading(false);
+    const handler = setTimeout(() => {
+      setDebouncedSearch(searchTerm);
+      setPage(1); // Reset to page 1 on new search term
+    }, 220);
+    return () => clearTimeout(handler);
+  }, [searchTerm]);
+
+  // Fetch paginated symbols from server
+  const fetchSymbols = useCallback(async (q: string, ex: string, fType: string, pg: number) => {
+    setLoading(true);
+    try {
+      const apiBase = getApiBase();
+      const params = new URLSearchParams({
+        exchange: ex,
+        filter_type: fType,
+        page: String(pg),
+        limit: '50'
+      });
+      if (q.trim()) {
+        params.set('q', q.trim());
       }
+      const res = await fetch(`${apiBase}/api/backtest/symbols-universe?${params.toString()}`);
+      if (res.ok) {
+        const data = await res.json();
+        if (data.symbols && Array.isArray(data.symbols)) {
+          setCompanies(data.symbols);
+          setTotalCount(data.total_count ?? data.symbols.length);
+          setTotalPages(data.total_pages ?? 1);
+          if (data.total_universe) setTotalUniverse(data.total_universe);
+          if (data.cached_count) setCachedCount(data.cached_count);
+        }
+      }
+    } catch (err) {
+      console.warn('Symbols universe query error:', err);
+    } finally {
+      setLoading(false);
     }
-    loadSymbols();
-    return () => {
-      isMounted = false;
-    };
   }, []);
+
+  // Fetch on state changes when open
+  useEffect(() => {
+    if (isOpen) {
+      fetchSymbols(debouncedSearch, selectedExchange, filterType, page);
+    }
+  }, [isOpen, debouncedSearch, selectedExchange, filterType, page, fetchSymbols]);
+
+  // Initial pre-load of counts
+  useEffect(() => {
+    fetchSymbols('', 'ALL', 'ALL', 1);
+  }, [fetchSymbols]);
 
   // Close dropdown on outside click
   useEffect(() => {
@@ -106,30 +149,6 @@ export default function CompanyDataDropdown({ value, onChange, disabled = false 
 
   const selectedSet = useMemo(() => new Set(selectedSymbols), [selectedSymbols]);
 
-  // Extract unique sectors
-  const sectors = useMemo(() => {
-    const set = new Set<string>();
-    availableCompanies.forEach((c) => {
-      if (c.sector) set.add(c.sector);
-    });
-    return ['ALL', ...Array.from(set).sort()];
-  }, [availableCompanies]);
-
-  // Filtered companies based on search and sector
-  const filteredCompanies = useMemo(() => {
-    const q = searchTerm.trim().toLowerCase();
-    return availableCompanies.filter((c) => {
-      const matchQuery =
-        !q ||
-        c.symbol.toLowerCase().includes(q) ||
-        (c.name && c.name.toLowerCase().includes(q)) ||
-        (c.sector && c.sector.toLowerCase().includes(q));
-
-      const matchSector = selectedSector === 'ALL' || c.sector === selectedSector;
-      return matchQuery && matchSector;
-    });
-  }, [availableCompanies, searchTerm, selectedSector]);
-
   // Toggle a single company
   const handleToggleSymbol = (symbol: string) => {
     const sym = symbol.toUpperCase();
@@ -149,10 +168,10 @@ export default function CompanyDataDropdown({ value, onChange, disabled = false 
     onChange(newSelected.join(', '));
   };
 
-  // Select all currently filtered companies
-  const handleSelectAllFiltered = () => {
+  // Select all currently visible companies
+  const handleSelectAllVisible = () => {
     const newSet = new Set(selectedSymbols);
-    filteredCompanies.forEach((c) => newSet.add(c.symbol.toUpperCase()));
+    companies.forEach((c) => newSet.add(c.symbol.toUpperCase()));
     onChange(Array.from(newSet).join(', '));
   };
 
@@ -169,9 +188,9 @@ export default function CompanyDataDropdown({ value, onChange, disabled = false 
   return (
     <div ref={containerRef} style={{ position: 'relative', width: '100%' }}>
       {/* Header controls: Dropdown vs Raw Text Switch */}
-      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '6px' }}>
+      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '6px', flexWrap: 'wrap', gap: '6px' }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-          <label style={{ fontSize: '0.72rem', color: '#64748b', fontWeight: 700, margin: 0 }}>
+          <label style={{ fontSize: '0.74rem', color: '#475569', fontWeight: 800, margin: 0 }}>
             SYMBOLS UNIVERSE ({selectedSymbols.length} Selected)
           </label>
           <span
@@ -180,12 +199,27 @@ export default function CompanyDataDropdown({ value, onChange, disabled = false 
               background: '#ecfdf5',
               color: '#059669',
               border: '1px solid #a7f3d0',
+              padding: '1px 7px',
+              borderRadius: '4px',
+              fontWeight: 700
+            }}
+            title="All 5,000+ eligible listed companies across NSE and BSE available via Paytm Money"
+          >
+            ● {totalUniverse.toLocaleString('en-IN')} Eligible Listed Companies
+          </span>
+          <span
+            style={{
+              fontSize: '0.64rem',
+              background: '#eff6ff',
+              color: '#2563eb',
+              border: '1px solid #bfdbfe',
               padding: '1px 6px',
               borderRadius: '4px',
               fontWeight: 700
             }}
+            title="72 companies with instant pre-cached historical OHLCV data"
           >
-            ● {availableCompanies.length} with Authentic Data
+            ● {cachedCount} Cached Ready
           </span>
         </div>
 
@@ -197,8 +231,8 @@ export default function CompanyDataDropdown({ value, onChange, disabled = false 
               background: 'none',
               border: 'none',
               color: '#2563eb',
-              fontSize: '0.7rem',
-              fontWeight: 600,
+              fontSize: '0.70rem',
+              fontWeight: 700,
               cursor: 'pointer',
               display: 'flex',
               alignItems: 'center',
@@ -206,9 +240,9 @@ export default function CompanyDataDropdown({ value, onChange, disabled = false 
               padding: '2px 6px',
               borderRadius: '4px'
             }}
-            title="Toggle between Interactive Company Dropdown and Raw Text input"
+            title="Toggle between Searchable Multi-Select Dropdown and Raw Comma Text"
           >
-            <Edit3 size={11} />
+            <Edit3 size={12} />
             <span>{isRawMode ? 'Use Interactive Dropdown' : 'Edit as Raw Comma Text'}</span>
           </button>
         </div>
@@ -238,8 +272,8 @@ export default function CompanyDataDropdown({ value, onChange, disabled = false 
         <div
           onClick={() => !disabled && setIsOpen(!isOpen)}
           style={{
-            minHeight: '42px',
-            padding: '6px 10px',
+            minHeight: '44px',
+            padding: '6px 12px',
             background: '#ffffff',
             border: isOpen ? '1.5px solid #2563eb' : '1px solid #cbd5e1',
             borderRadius: '8px',
@@ -248,7 +282,7 @@ export default function CompanyDataDropdown({ value, onChange, disabled = false 
             alignItems: 'center',
             justifyContent: 'space-between',
             gap: '8px',
-            boxShadow: isOpen ? '0 0 0 3px rgba(37, 99, 235, 0.1)' : '0 1px 2px rgba(0, 0, 0, 0.04)',
+            boxShadow: isOpen ? '0 0 0 3px rgba(37, 99, 235, 0.12)' : '0 1px 2px rgba(0, 0, 0, 0.04)',
             transition: 'all 0.15s ease'
           }}
         >
@@ -256,11 +290,11 @@ export default function CompanyDataDropdown({ value, onChange, disabled = false 
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: '6px', alignItems: 'center', flex: 1 }}>
             {selectedSymbols.length === 0 ? (
               <span style={{ color: '#94a3b8', fontSize: '0.82rem' }}>
-                Click to search and select companies for backtest...
+                Search and select companies from 5,000+ universe (e.g. RELIANCE, TCS, KAYNES)...
               </span>
             ) : (
               selectedSymbols.map((sym) => {
-                const comp = availableCompanies.find((c) => c.symbol === sym);
+                const comp = companies.find((c) => c.symbol === sym);
                 return (
                   <span
                     key={sym}
@@ -278,6 +312,9 @@ export default function CompanyDataDropdown({ value, onChange, disabled = false 
                     }}
                   >
                     <span>{sym}</span>
+                    {comp?.exchange && (
+                      <span style={{ fontSize: '0.62rem', color: '#64748b', fontWeight: 600 }}>({comp.exchange})</span>
+                    )}
                     <button
                       type="button"
                       onClick={(e) => handleRemoveSymbol(e, sym)}
@@ -304,8 +341,8 @@ export default function CompanyDataDropdown({ value, onChange, disabled = false 
 
           {/* Right Chevron & Counter */}
           <div style={{ display: 'flex', alignItems: 'center', gap: '6px', flexShrink: 0, color: '#64748b' }}>
-            <span style={{ fontSize: '0.7rem', fontWeight: 600, color: '#64748b' }}>
-              {selectedSymbols.length}/{availableCompanies.length}
+            <span style={{ fontSize: '0.72rem', fontWeight: 700, color: '#334155' }}>
+              {selectedSymbols.length} Selected
             </span>
             {isOpen ? <ChevronUp size={16} /> : <ChevronDown size={16} />}
           </div>
@@ -325,11 +362,11 @@ export default function CompanyDataDropdown({ value, onChange, disabled = false 
             border: '1px solid #cbd5e1',
             borderRadius: '12px',
             boxShadow: '0 12px 30px -4px rgba(15, 23, 42, 0.15), 0 4px 12px -2px rgba(15, 23, 42, 0.08)',
-            padding: '12px',
+            padding: '14px',
             animation: 'fadeIn 0.15s ease-out'
           }}
         >
-          {/* Search Bar */}
+          {/* Search Bar with Live Spinner */}
           <div
             style={{
               display: 'flex',
@@ -342,11 +379,15 @@ export default function CompanyDataDropdown({ value, onChange, disabled = false 
               marginBottom: '10px'
             }}
           >
-            <Search size={15} color="#64748b" style={{ flexShrink: 0 }} />
+            {loading ? (
+              <RefreshCw size={15} color="#2563eb" className="animate-spin" style={{ flexShrink: 0 }} />
+            ) : (
+              <Search size={15} color="#64748b" style={{ flexShrink: 0 }} />
+            )}
             <input
               ref={searchInputRef}
               type="text"
-              placeholder={`Search ${availableCompanies.length} companies by symbol or name (e.g. RELIANCE, TCS, Bank)...`}
+              placeholder={`Search ${totalCount.toLocaleString('en-IN')} eligible companies by symbol, name or ID...`}
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
               style={{
@@ -355,7 +396,7 @@ export default function CompanyDataDropdown({ value, onChange, disabled = false 
                 border: 'none',
                 outline: 'none',
                 color: '#0f172a',
-                fontSize: '0.82rem',
+                fontSize: '0.84rem',
                 fontWeight: 500
               }}
             />
@@ -378,13 +419,95 @@ export default function CompanyDataDropdown({ value, onChange, disabled = false 
             )}
           </div>
 
-          {/* Quick Filter Presets & Sector Filter */}
+          {/* Filter Bar: Exchange (ALL / NSE / BSE) & Categories */}
           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '8px', marginBottom: '10px', flexWrap: 'wrap' }}>
-            {/* Quick Actions */}
+            {/* Exchange Pills */}
+            <div style={{ display: 'flex', alignItems: 'center', gap: '4px' }}>
+              <span style={{ fontSize: '0.66rem', color: '#64748b', fontWeight: 700 }}>Exchange:</span>
+              {['ALL', 'NSE', 'BSE'].map((ex) => (
+                <button
+                  key={ex}
+                  type="button"
+                  onClick={() => {
+                    setSelectedExchange(ex);
+                    setPage(1);
+                  }}
+                  style={{
+                    fontSize: '0.66rem',
+                    fontWeight: selectedExchange === ex ? 800 : 600,
+                    padding: '2px 8px',
+                    borderRadius: '4px',
+                    border: selectedExchange === ex ? '1px solid #2563eb' : '1px solid #e2e8f0',
+                    background: selectedExchange === ex ? '#2563eb' : '#f8fafc',
+                    color: selectedExchange === ex ? '#ffffff' : '#475569',
+                    cursor: 'pointer'
+                  }}
+                >
+                  {ex}
+                </button>
+              ))}
+            </div>
+
+            {/* Filter Type Pills */}
+            <div style={{ display: 'flex', alignItems: 'center', gap: '4px' }}>
+              <span style={{ fontSize: '0.66rem', color: '#64748b', fontWeight: 700 }}>Filter:</span>
+              <button
+                type="button"
+                onClick={() => { setFilterType('ALL'); setPage(1); }}
+                style={{
+                  fontSize: '0.66rem',
+                  fontWeight: filterType === 'ALL' ? 800 : 600,
+                  padding: '2px 8px',
+                  borderRadius: '4px',
+                  border: filterType === 'ALL' ? '1px solid #059669' : '1px solid #e2e8f0',
+                  background: filterType === 'ALL' ? '#ecfdf5' : '#f8fafc',
+                  color: filterType === 'ALL' ? '#065f46' : '#475569',
+                  cursor: 'pointer'
+                }}
+              >
+                All 5,000+
+              </button>
+              <button
+                type="button"
+                onClick={() => { setFilterType('WITH_DATA'); setPage(1); }}
+                style={{
+                  fontSize: '0.66rem',
+                  fontWeight: filterType === 'WITH_DATA' ? 800 : 600,
+                  padding: '2px 8px',
+                  borderRadius: '4px',
+                  border: filterType === 'WITH_DATA' ? '1px solid #2563eb' : '1px solid #e2e8f0',
+                  background: filterType === 'WITH_DATA' ? '#eff6ff' : '#f8fafc',
+                  color: filterType === 'WITH_DATA' ? '#1e40af' : '#475569',
+                  cursor: 'pointer'
+                }}
+              >
+                Cached Data ({cachedCount})
+              </button>
+              <button
+                type="button"
+                onClick={() => { setFilterType('FNO'); setPage(1); }}
+                style={{
+                  fontSize: '0.66rem',
+                  fontWeight: filterType === 'FNO' ? 800 : 600,
+                  padding: '2px 8px',
+                  borderRadius: '4px',
+                  border: filterType === 'FNO' ? '1px solid #7c3aed' : '1px solid #e2e8f0',
+                  background: filterType === 'FNO' ? '#f5f3ff' : '#f8fafc',
+                  color: filterType === 'FNO' ? '#6d28d9' : '#475569',
+                  cursor: 'pointer'
+                }}
+              >
+                F&amp;O Liquid
+              </button>
+            </div>
+          </div>
+
+          {/* Quick Presets & Actions */}
+          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '8px', marginBottom: '10px', flexWrap: 'wrap' }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
               <button
                 type="button"
-                onClick={handleSelectAllFiltered}
+                onClick={handleSelectAllVisible}
                 style={{
                   fontSize: '0.68rem',
                   fontWeight: 700,
@@ -396,7 +519,7 @@ export default function CompanyDataDropdown({ value, onChange, disabled = false 
                   cursor: 'pointer'
                 }}
               >
-                Select All Filtered ({filteredCompanies.length})
+                Select Page ({companies.length})
               </button>
 
               <button
@@ -417,7 +540,6 @@ export default function CompanyDataDropdown({ value, onChange, disabled = false 
               </button>
             </div>
 
-            {/* Presets */}
             <div style={{ display: 'flex', alignItems: 'center', gap: '4px' }}>
               <span style={{ fontSize: '0.66rem', color: '#64748b', fontWeight: 600 }}>Presets:</span>
               <button
@@ -479,43 +601,10 @@ export default function CompanyDataDropdown({ value, onChange, disabled = false 
             </div>
           </div>
 
-          {/* Sector Pill Tabs */}
-          <div
-            style={{
-              display: 'flex',
-              gap: '4px',
-              overflowX: 'auto',
-              paddingBottom: '6px',
-              marginBottom: '8px',
-              borderBottom: '1px solid #f1f5f9'
-            }}
-          >
-            {sectors.map((sec) => (
-              <button
-                key={sec}
-                type="button"
-                onClick={() => setSelectedSector(sec)}
-                style={{
-                  whiteSpace: 'nowrap',
-                  fontSize: '0.66rem',
-                  fontWeight: selectedSector === sec ? 800 : 500,
-                  padding: '3px 8px',
-                  borderRadius: '4px',
-                  border: selectedSector === sec ? '1px solid #2563eb' : '1px solid #e2e8f0',
-                  background: selectedSector === sec ? '#2563eb' : '#f8fafc',
-                  color: selectedSector === sec ? '#ffffff' : '#64748b',
-                  cursor: 'pointer'
-                }}
-              >
-                {sec}
-              </button>
-            ))}
-          </div>
-
           {/* Companies List */}
           <div
             style={{
-              maxHeight: '260px',
+              maxHeight: '280px',
               overflowY: 'auto',
               display: 'flex',
               flexDirection: 'column',
@@ -523,16 +612,21 @@ export default function CompanyDataDropdown({ value, onChange, disabled = false 
               paddingRight: '4px'
             }}
           >
-            {filteredCompanies.length === 0 ? (
+            {loading && companies.length === 0 ? (
+              <div style={{ textAlign: 'center', padding: '24px 12px', color: '#64748b', fontSize: '0.80rem' }}>
+                <RefreshCw size={18} className="animate-spin" style={{ margin: '0 auto 6px auto', display: 'block', color: '#2563eb' }} />
+                Loading universe from Paytm Money Security Master...
+              </div>
+            ) : companies.length === 0 ? (
               <div style={{ textAlign: 'center', padding: '24px 12px', color: '#94a3b8', fontSize: '0.78rem' }}>
                 No companies found matching &ldquo;{searchTerm}&rdquo;
               </div>
             ) : (
-              filteredCompanies.map((comp) => {
+              companies.map((comp) => {
                 const isSelected = selectedSet.has(comp.symbol);
                 return (
                   <div
-                    key={comp.symbol}
+                    key={`${comp.exchange || 'NSE'}_${comp.symbol}`}
                     onClick={() => handleToggleSymbol(comp.symbol)}
                     style={{
                       display: 'flex',
@@ -576,18 +670,36 @@ export default function CompanyDataDropdown({ value, onChange, disabled = false 
                           <span style={{ fontWeight: 800, fontSize: '0.82rem', color: '#0f172a' }}>
                             {comp.symbol}
                           </span>
-                          {comp.sector && (
+                          <span
+                            style={{
+                              fontSize: '0.60rem',
+                              background: '#f1f5f9',
+                              color: '#475569',
+                              padding: '1px 5px',
+                              borderRadius: '3px',
+                              fontWeight: 700
+                            }}
+                          >
+                            {comp.exchange || 'NSE'}
+                          </span>
+                          {comp.is_fno && (
                             <span
                               style={{
-                                fontSize: '0.62rem',
-                                color: '#475569',
-                                background: '#f1f5f9',
+                                fontSize: '0.60rem',
+                                background: '#f5f3ff',
+                                color: '#7c3aed',
+                                border: '1px solid #ddd6fe',
                                 padding: '1px 5px',
-                                borderRadius: '4px',
-                                fontWeight: 600
+                                borderRadius: '3px',
+                                fontWeight: 700
                               }}
                             >
-                              {comp.sector}
+                              F&amp;O
+                            </span>
+                          )}
+                          {comp.security_id && (
+                            <span style={{ fontSize: '0.60rem', color: '#94a3b8' }}>
+                              ID: {comp.security_id}
                             </span>
                           )}
                         </div>
@@ -606,25 +718,43 @@ export default function CompanyDataDropdown({ value, onChange, disabled = false 
                       </div>
                     </div>
 
-                    {/* Right: Authentic Data Badge */}
+                    {/* Right: Authentic Data & Availability Status */}
                     <div style={{ display: 'flex', alignItems: 'center', gap: '6px', flexShrink: 0 }}>
-                      <span
-                        style={{
-                          fontSize: '0.62rem',
-                          fontWeight: 700,
-                          background: '#ecfdf5',
-                          color: '#059669',
-                          border: '1px solid #a7f3d0',
-                          padding: '2px 6px',
-                          borderRadius: '4px',
-                          display: 'flex',
-                          alignItems: 'center',
-                          gap: '3px'
-                        }}
-                      >
-                        <span>●</span>
-                        <span>{comp.timeframes ? comp.timeframes.slice(0, 3).join(', ') : '15m, 1D'}</span>
-                      </span>
+                      {comp.has_data ? (
+                        <span
+                          style={{
+                            fontSize: '0.62rem',
+                            fontWeight: 700,
+                            background: '#ecfdf5',
+                            color: '#059669',
+                            border: '1px solid #a7f3d0',
+                            padding: '2px 6px',
+                            borderRadius: '4px',
+                            display: 'flex',
+                            alignItems: 'center',
+                            gap: '3px'
+                          }}
+                          title="Instant historical OHLCV data available in database/cache"
+                        >
+                          <span>●</span>
+                          <span>Cached ({comp.timeframes ? comp.timeframes.slice(0, 2).join(', ') : '15m, 1D'})</span>
+                        </span>
+                      ) : (
+                        <span
+                          style={{
+                            fontSize: '0.62rem',
+                            fontWeight: 600,
+                            background: '#f8fafc',
+                            color: '#0284c7',
+                            border: '1px solid #bae6fd',
+                            padding: '2px 6px',
+                            borderRadius: '4px'
+                          }}
+                          title="Paytm Money On-Demand Historical API supported"
+                        >
+                          ● On-Demand Supported
+                        </span>
+                      )}
                     </div>
                   </div>
                 );
@@ -632,7 +762,7 @@ export default function CompanyDataDropdown({ value, onChange, disabled = false 
             )}
           </div>
 
-          {/* Footer Bar */}
+          {/* Footer Bar: Pagination Controls & Done Button */}
           <div
             style={{
               display: 'flex',
@@ -640,28 +770,75 @@ export default function CompanyDataDropdown({ value, onChange, disabled = false 
               justifyContent: 'space-between',
               marginTop: '10px',
               paddingTop: '8px',
-              borderTop: '1px solid #e2e8f0'
+              borderTop: '1px solid #e2e8f0',
+              flexWrap: 'wrap',
+              gap: '8px'
             }}
           >
-            <span style={{ fontSize: '0.72rem', color: '#475569', fontWeight: 600 }}>
-              {selectedSymbols.length} companies selected for backtest simulation
-            </span>
-            <button
-              type="button"
-              onClick={() => setIsOpen(false)}
-              style={{
-                background: '#2563eb',
-                border: 'none',
-                color: '#ffffff',
-                padding: '5px 14px',
-                borderRadius: '6px',
-                fontSize: '0.74rem',
-                fontWeight: 700,
-                cursor: 'pointer'
-              }}
-            >
-              Done
-            </button>
+            {/* Pagination Controls */}
+            <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
+              <button
+                type="button"
+                onClick={() => setPage((p) => Math.max(1, p - 1))}
+                disabled={page <= 1}
+                style={{
+                  padding: '3px 8px',
+                  background: page <= 1 ? '#f8fafc' : '#ffffff',
+                  border: '1px solid #cbd5e1',
+                  borderRadius: '5px',
+                  cursor: page <= 1 ? 'not-allowed' : 'pointer',
+                  color: page <= 1 ? '#cbd5e1' : '#334155',
+                  display: 'flex',
+                  alignItems: 'center'
+                }}
+              >
+                <ChevronLeft size={14} />
+              </button>
+
+              <span style={{ fontSize: '0.70rem', color: '#475569', fontWeight: 700 }}>
+                Page {page} of {totalPages} ({totalCount.toLocaleString('en-IN')} Total)
+              </span>
+
+              <button
+                type="button"
+                onClick={() => setPage((p) => Math.min(totalPages, p + 1))}
+                disabled={page >= totalPages}
+                style={{
+                  padding: '3px 8px',
+                  background: page >= totalPages ? '#f8fafc' : '#ffffff',
+                  border: '1px solid #cbd5e1',
+                  borderRadius: '5px',
+                  cursor: page >= totalPages ? 'not-allowed' : 'pointer',
+                  color: page >= totalPages ? '#cbd5e1' : '#334155',
+                  display: 'flex',
+                  alignItems: 'center'
+                }}
+              >
+                <ChevronRight size={14} />
+              </button>
+            </div>
+
+            <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+              <span style={{ fontSize: '0.72rem', color: '#475569', fontWeight: 600 }}>
+                {selectedSymbols.length} Selected
+              </span>
+              <button
+                type="button"
+                onClick={() => setIsOpen(false)}
+                style={{
+                  background: '#2563eb',
+                  border: 'none',
+                  color: '#ffffff',
+                  padding: '5px 14px',
+                  borderRadius: '6px',
+                  fontSize: '0.74rem',
+                  fontWeight: 700,
+                  cursor: 'pointer'
+                }}
+              >
+                Done
+              </button>
+            </div>
           </div>
         </div>
       )}
