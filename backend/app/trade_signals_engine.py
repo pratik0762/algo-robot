@@ -78,8 +78,9 @@ COMPANIES_UNIVERSE = [
 SIGNAL_UNIVERSE = COMPANIES_UNIVERSE
 
 # 3. In-Memory Persistent Signals Store & Precomputed Summary
-_SIGNALS_CACHE: List[Dict[str, Any]] = []
+_SIGNALS_CACHE: Optional[List[Dict[str, Any]]] = None
 _SUMMARY_CACHE: Optional[Dict[str, Any]] = None
+_LAST_SCAN_TIME: float = 0.0
 
 def _compute_summary(signals: List[Dict[str, Any]]) -> Dict[str, Any]:
     """Single-pass O(N) precomputation of summary metrics across all signals."""
@@ -214,9 +215,10 @@ def _evaluate_single_symbol(
 
 def invalidate_signals_cache() -> None:
     """Invalidates the in-memory trade signals cache to force a fresh market scan with updated strategies."""
-    global _SIGNALS_CACHE, _SUMMARY_CACHE
-    _SIGNALS_CACHE = []
+    global _SIGNALS_CACHE, _SUMMARY_CACHE, _LAST_SCAN_TIME
+    _SIGNALS_CACHE = None
     _SUMMARY_CACHE = None
+    _LAST_SCAN_TIME = 0.0
 
 def scan_market_for_signals() -> List[Dict[str, Any]]:
     """High-Performance Multi-Worker Parallel Market Scanner across all 32 universe symbols and multi-timeframe candles."""
@@ -280,15 +282,18 @@ def scan_market_for_signals() -> List[Dict[str, Any]]:
     detected_signals.sort(key=lambda s: s["timestamp_ms"], reverse=True)
     return detected_signals
 
-def initialize_trade_signals() -> List[Dict[str, Any]]:
+def initialize_trade_signals(force_rescan: bool = False) -> List[Dict[str, Any]]:
     """Initializes trade signals strictly from genuine market scans and syncs to immutable ledger."""
-    global _SIGNALS_CACHE, _SUMMARY_CACHE
-    if _SIGNALS_CACHE:
+    global _SIGNALS_CACHE, _SUMMARY_CACHE, _LAST_SCAN_TIME
+    import time as _pytime
+    now = _pytime.time()
+    if not force_rescan and _SIGNALS_CACHE is not None and (now - _LAST_SCAN_TIME < 30.0):
         return _SIGNALS_CACHE
 
     genuine_signals = scan_market_for_signals()
     _SIGNALS_CACHE = genuine_signals
     _SUMMARY_CACHE = _compute_summary(_SIGNALS_CACHE)
+    _LAST_SCAN_TIME = now
 
     # Sync to immutable ledger
     from app.trade_ledger import trade_ledger
