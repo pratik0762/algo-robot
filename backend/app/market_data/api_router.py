@@ -16,10 +16,11 @@ from sqlalchemy.orm import Session, selectinload
 from sqlalchemy import func, or_, desc, asc
 
 _UNIVERSE_METRICS_CACHE: Dict[str, Any] = {"timestamp": 0.0, "metrics": {}}
+_UNIVERSE_DEFAULT_CACHE: Dict[str, Any] = {"timestamp": 0.0, "data": None}
 
 def _get_universe_metrics(db: Session) -> Dict[str, int]:
     now = time.time()
-    if now - _UNIVERSE_METRICS_CACHE.get("timestamp", 0.0) < 60.0 and _UNIVERSE_METRICS_CACHE.get("metrics"):
+    if now - _UNIVERSE_METRICS_CACHE.get("timestamp", 0.0) < 300.0 and _UNIVERSE_METRICS_CACHE.get("metrics"):
         return _UNIVERSE_METRICS_CACHE["metrics"]
     
     total_listed = db.query(Company).count()
@@ -175,6 +176,23 @@ def get_all_companies_universe(
     db: Session = Depends(get_db),
 ):
     """Paginated, filtered list of all listed equity companies across NSE and BSE."""
+    is_default_page1 = (
+        page == 1
+        and limit == 50
+        and not search
+        and (not exchange or exchange.upper() == "ALL")
+        and (not board_type or board_type.upper() == "ALL")
+        and (not market_cap or market_cap.upper() == "ALL")
+        and (not sector or sector.upper() == "ALL")
+        and (not status or status.upper() == "ACTIVE")
+        and sort_by == "market_cap_cr"
+        and sort_dir == "desc"
+    )
+    if is_default_page1:
+        now_t = time.time()
+        if now_t - _UNIVERSE_DEFAULT_CACHE["timestamp"] < 60.0 and _UNIVERSE_DEFAULT_CACHE["data"]:
+            return _UNIVERSE_DEFAULT_CACHE["data"]
+
     base_query = db.query(Company)
 
     if search and isinstance(search, str) and search.strip():
@@ -269,7 +287,7 @@ def get_all_companies_universe(
             "last_updated": quote.updated_at.isoformat() if quote and quote.updated_at else None,
         })
 
-    return {
+    result = {
         "status": "success",
         "total": total_filtered,
         "page": page,
@@ -278,6 +296,12 @@ def get_all_companies_universe(
         "metrics": metrics,
         "items": items,
     }
+
+    if is_default_page1:
+        _UNIVERSE_DEFAULT_CACHE["timestamp"] = time.time()
+        _UNIVERSE_DEFAULT_CACHE["data"] = result
+
+    return result
 
 
 @router.get("/api/companies/detail/{identifier}")
@@ -1190,6 +1214,7 @@ def lookup_paytm_security(security_id: str):
     }
 
 
+@router.post("/api/paytm/security-master/sync")
 @router.post("/api/broker/paytm/security-master/sync")
 def sync_paytm_security_master(
     force_download: bool = Query(False, description="Force re-download from Paytm portal"),
@@ -1210,6 +1235,7 @@ def sync_paytm_security_master(
 # 13. Paytm Money Historical Candlestick & Backfill Endpoints
 # =========================================================================
 
+@router.get("/api/paytm/historical/candles")
 @router.get("/api/broker/paytm/historical/candles")
 def get_paytm_historical_candles(
     symbol: str = Query(..., description="Stock symbol, scrip code, or index name"),
@@ -1250,6 +1276,7 @@ def get_paytm_historical_candles(
         raise HTTPException(status_code=400, detail=str(e))
 
 
+@router.post("/api/paytm/historical/backfill")
 @router.post("/api/broker/paytm/historical/backfill")
 def backfill_paytm_historical(
     symbol: str = Query(..., description="Stock symbol or index name"),
@@ -1385,6 +1412,7 @@ class PaytmOnDemandSubscribeRequest(BaseModel):
     mode: str = "FULL"
 
 
+@router.post("/api/paytm/historical/batch-start")
 @router.post("/api/broker/paytm/historical/batch-start")
 def start_paytm_batch_download(payload: Optional[PaytmBatchDownloadRequest] = None):
     """
@@ -1408,6 +1436,7 @@ def start_paytm_batch_download(payload: Optional[PaytmBatchDownloadRequest] = No
     }
 
 
+@router.get("/api/paytm/historical/batch-status")
 @router.get("/api/broker/paytm/historical/batch-status")
 def get_paytm_batch_download_status():
     """Returns real-time progress, speed, ETA, and completed targets count."""
@@ -1418,6 +1447,7 @@ def get_paytm_batch_download_status():
     }
 
 
+@router.post("/api/paytm/historical/batch-stop")
 @router.post("/api/broker/paytm/historical/batch-stop")
 def stop_paytm_batch_download():
     """Gracefully pauses the bulk historical download job."""
@@ -1426,6 +1456,33 @@ def stop_paytm_batch_download():
     return {
         "status": "success",
         "result": res,
+    }
+
+
+@router.get("/api/paytm/historical/targets")
+@router.get("/api/broker/paytm/historical/targets")
+def get_paytm_historical_targets(
+    universe: str = Query("ALL", description="ALL, NIFTY50, NSE, BSE"),
+    page: int = Query(1, ge=1),
+    limit: int = Query(50, ge=1, le=200),
+    db: Session = Depends(get_db)
+):
+    """Returns full list of 5,000+ companies mapped to Paytm Security IDs for bulk ingestion."""
+    from app.market_data.paytm_bulk_downloader import paytm_bulk_downloader
+    all_targets = paytm_bulk_downloader.get_universe_targets(universe=universe, db=db)
+    total = len(all_targets)
+    start_idx = (page - 1) * limit
+    end_idx = start_idx + limit
+    paginated = all_targets[start_idx:end_idx]
+    
+    return {
+        "status": "success",
+        "universe": universe,
+        "total_targets": total,
+        "page": page,
+        "limit": limit,
+        "total_pages": (total + limit - 1) // limit if limit > 0 else 1,
+        "targets": paginated
     }
 
 

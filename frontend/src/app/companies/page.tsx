@@ -76,6 +76,7 @@ export default function AllListedCompaniesPage() {
   const [totalPages, setTotalPages] = useState(1);
   const [loading, setLoading] = useState(true);
   const [navDrawerOpen, setNavDrawerOpen] = useState(false);
+  const [fetchError, setFetchError] = useState(false);
 
   // Filters
   const [searchTerm, setSearchTerm] = useState("");
@@ -89,8 +90,26 @@ export default function AllListedCompaniesPage() {
   // Order modal state
   const [orderModalStock, setOrderModalStock] = useState<{ symbol: string; ltp: number } | null>(null);
 
+  // Instant hydration from cache for zero-latency page transitions
+  useEffect(() => {
+    try {
+      const cached = sessionStorage.getItem("paytm_companies_universe_cache_v1");
+      if (cached) {
+        const data = JSON.parse(cached);
+        if (data.items && data.items.length > 0) {
+          setItems(data.items);
+          setTotal(data.total || 0);
+          setTotalPages(data.total_pages || 1);
+          if (data.metrics) setMetrics(data.metrics);
+          setLoading(false);
+        }
+      }
+    } catch (_) {}
+  }, []);
+
   const fetchUniverse = useCallback(async () => {
     setLoading(true);
+    setFetchError(false);
     try {
       const params = new URLSearchParams();
       params.set("page", page.toString());
@@ -104,16 +123,39 @@ export default function AllListedCompaniesPage() {
       if (selectedCap !== "ALL") params.set("market_cap", selectedCap);
       if (selectedSector !== "ALL") params.set("sector", selectedSector);
 
-      const res = await fetch(`${getApiBase()}/api/companies/universe?${params.toString()}`);
-      if (res.ok) {
+      const qs = params.toString();
+      // Try relative Next.js rewrite proxy first, fallback to direct backend if needed
+      let res: Response | null = null;
+      try {
+        res = await fetch(`/api/companies/universe?${qs}`);
+      } catch (_) {
+        // Fallback to configured API base
+        try {
+          const base = getApiBase() || "http://127.0.0.1:8000";
+          res = await fetch(`${base}/api/companies/universe?${qs}`);
+        } catch (_) {}
+      }
+
+      if (res && res.ok) {
         const data = await res.json();
         setItems(data.items || []);
         setTotal(data.total || 0);
         setTotalPages(data.total_pages || 1);
         if (data.metrics) setMetrics(data.metrics);
+
+        // Cache default page 1 in sessionStorage for instant return
+        const isDefault = page === 1 && !searchTerm.trim() && selectedExchange === "ALL" && selectedBoard === "ALL" && selectedCap === "ALL" && selectedSector === "ALL";
+        if (isDefault) {
+          try {
+            sessionStorage.setItem("paytm_companies_universe_cache_v1", JSON.stringify(data));
+          } catch (_) {}
+        }
+      } else {
+        setFetchError(true);
       }
     } catch (e) {
       console.error("Failed to load company universe:", e);
+      setFetchError(true);
     } finally {
       setLoading(false);
     }
@@ -701,11 +743,12 @@ export default function AllListedCompaniesPage() {
                   setPage(1);
                 }}
                 style={{
-                  background: "rgba(255, 255, 255, 0.08)",
-                  border: "1px solid rgba(255, 255, 255, 0.12)",
-                  color: "#cbd5e1",
+                  background: "#f1f5f9",
+                  border: "1px solid #cbd5e1",
+                  color: "#334155",
                   fontSize: "0.8rem",
-                  padding: "9px 12px",
+                  fontWeight: 600,
+                  padding: "9px 14px",
                   borderRadius: "8px",
                   cursor: "pointer"
                 }}
@@ -771,16 +814,48 @@ export default function AllListedCompaniesPage() {
               <tbody>
                 {loading && items.length === 0 ? (
                   <tr>
-                    <td colSpan={8} style={{ padding: "60px 20px", textAlign: "center", color: "#64748b" }}>
+                    <td colSpan={8} style={{ padding: "60px 20px", textAlign: "center", background: "#ffffff", color: "#64748b" }}>
                       <RefreshCw size={26} className="animate-spin" color="#10b981" style={{ margin: "0 auto 10px auto" }} />
                       <div style={{ fontSize: "0.9rem", fontWeight: 600, color: "#0f172a" }}>
                         Loading securities from All-India universe...
                       </div>
                     </td>
                   </tr>
+                ) : fetchError && items.length === 0 ? (
+                  <tr>
+                    <td colSpan={8} style={{ padding: "60px 20px", textAlign: "center", background: "#ffffff", color: "#64748b" }}>
+                      <AlertTriangle size={28} color="#ef4444" style={{ margin: "0 auto 12px auto" }} />
+                      <div style={{ fontSize: "0.95rem", fontWeight: 700, color: "#0f172a" }}>
+                        Unable to connect to Market Data API
+                      </div>
+                      <div style={{ fontSize: "0.78rem", color: "#64748b", marginTop: "4px" }}>
+                        Please ensure the Algo Robot backend server is running on port 8000.
+                      </div>
+                      <button
+                        onClick={() => fetchUniverse()}
+                        style={{
+                          marginTop: "16px",
+                          padding: "8px 18px",
+                          borderRadius: "8px",
+                          background: "#10b981",
+                          color: "#ffffff",
+                          border: "none",
+                          fontSize: "0.82rem",
+                          fontWeight: 700,
+                          cursor: "pointer",
+                          display: "inline-flex",
+                          alignItems: "center",
+                          gap: "6px"
+                        }}
+                      >
+                        <RefreshCw size={14} />
+                        Retry Connection
+                      </button>
+                    </td>
+                  </tr>
                 ) : items.length === 0 ? (
                   <tr>
-                    <td colSpan={8} style={{ padding: "60px 20px", textAlign: "center", color: "#64748b" }}>
+                    <td colSpan={8} style={{ padding: "60px 20px", textAlign: "center", background: "#ffffff", color: "#64748b" }}>
                       <AlertTriangle size={26} color="#fbbf24" style={{ margin: "0 auto 10px auto" }} />
                       <div style={{ fontSize: "0.9rem", fontWeight: 600, color: "#0f172a" }}>
                         No securities matching your search criteria.
@@ -949,8 +1024,9 @@ export default function AllListedCompaniesPage() {
                             style={{
                               padding: "6px 8px",
                               borderRadius: "6px",
-                              background: "#f8fafc",
-                              color: "#38bdf8",
+                              background: "#ffffff",
+                              border: "1px solid #e2e8f0",
+                              color: "#0284c7",
                               display: "inline-flex",
                               alignItems: "center"
                             }}
@@ -964,8 +1040,9 @@ export default function AllListedCompaniesPage() {
                             style={{
                               padding: "6px 8px",
                               borderRadius: "6px",
-                              background: "#f8fafc",
-                              color: "#cbd5e1",
+                              background: "#ffffff",
+                              border: "1px solid #e2e8f0",
+                              color: "#475569",
                               display: "inline-flex",
                               alignItems: "center"
                             }}
@@ -1029,21 +1106,22 @@ export default function AllListedCompaniesPage() {
                   display: "inline-flex",
                   alignItems: "center",
                   gap: "4px",
-                  padding: "6px 12px",
+                  padding: "6px 14px",
                   borderRadius: "6px",
-                  background: page <= 1 ? "rgba(255, 255, 255, 0.03)" : "rgba(255, 255, 255, 0.08)",
-                  border: "1px solid rgba(255, 255, 255, 0.1)",
-                  color: page <= 1 ? "#475569" : "#ffffff",
+                  background: page <= 1 ? "#f1f5f9" : "#ffffff",
+                  border: "1px solid #cbd5e1",
+                  color: page <= 1 ? "#94a3b8" : "#0f172a",
                   cursor: page <= 1 ? "not-allowed" : "pointer",
                   fontSize: "0.78rem",
-                  fontWeight: 600
+                  fontWeight: 600,
+                  boxShadow: page <= 1 ? "none" : "0 1px 2px rgba(0, 0, 0, 0.05)"
                 }}
               >
                 <ChevronLeft size={14} />
                 Previous
               </button>
 
-              <span style={{ padding: "0 8px", fontFamily: "var(--font-mono, monospace)", color: "#cbd5e1" }}>
+              <span style={{ padding: "0 8px", fontFamily: "var(--font-mono, monospace)", color: "#475569", fontWeight: 600 }}>
                 Page {page} of {totalPages}
               </span>
 
@@ -1054,14 +1132,15 @@ export default function AllListedCompaniesPage() {
                   display: "inline-flex",
                   alignItems: "center",
                   gap: "4px",
-                  padding: "6px 12px",
+                  padding: "6px 14px",
                   borderRadius: "6px",
-                  background: page >= totalPages ? "rgba(255, 255, 255, 0.03)" : "rgba(255, 255, 255, 0.08)",
-                  border: "1px solid rgba(255, 255, 255, 0.1)",
-                  color: page >= totalPages ? "#475569" : "#ffffff",
+                  background: page >= totalPages ? "#f1f5f9" : "#ffffff",
+                  border: "1px solid #cbd5e1",
+                  color: page >= totalPages ? "#94a3b8" : "#0f172a",
                   cursor: page >= totalPages ? "not-allowed" : "pointer",
                   fontSize: "0.78rem",
-                  fontWeight: 600
+                  fontWeight: 600,
+                  boxShadow: page >= totalPages ? "none" : "0 1px 2px rgba(0, 0, 0, 0.05)"
                 }}
               >
                 Next

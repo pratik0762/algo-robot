@@ -111,16 +111,13 @@ class PaytmSecurityMasterManager:
     def download_security_master(self, force: bool = False, timeout: int = 30) -> str:
         """
         Downloads official security_master.csv from Paytm Money Developer Portal.
-        Caches file locally; skips download if file was updated today unless force=True.
+        Caches file locally; skips download if file already exists locally unless force=True.
         """
         with self._lock:
             os.makedirs(os.path.dirname(self._csv_path), exist_ok=True)
-            if not force and os.path.exists(self._csv_path):
-                mtime = os.path.getmtime(self._csv_path)
-                # If modified within the last 18 hours, reuse existing file
-                if time.time() - mtime < 18 * 3600:
-                    logger.info("Using cached Paytm security master (%s)", self._csv_path)
-                    return self._csv_path
+            if not force and os.path.exists(self._csv_path) and os.path.getsize(self._csv_path) > 1000:
+                logger.info("Using cached Paytm security master (%s, %d bytes)", self._csv_path, os.path.getsize(self._csv_path))
+                return self._csv_path
 
             logger.info("Downloading official Paytm Money security master from %s...", PAYTM_SECURITY_MASTER_URL)
             req = urllib.request.Request(

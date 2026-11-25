@@ -1,6 +1,6 @@
 /**
  * Dynamic API Base resolution matching browser origin.
- * Prevents cross-origin / localhost vs 127.0.0.1 mismatch and CORS fetch failures.
+ * In browser, returns empty string to leverage Next.js rewrite proxy smoothly with zero CORS or IPv6 localhost issues.
  */
 
 export const getApiBase = (): string => {
@@ -8,8 +8,8 @@ export const getApiBase = (): string => {
     return process.env.NEXT_PUBLIC_API_URL;
   }
   if (typeof window !== 'undefined') {
-    const hostname = window.location.hostname || 'localhost';
-    return `http://${hostname}:8000`;
+    // In browser client-side, relative path leverages Next.js rewrites to proxy to backend
+    return '';
   }
   return 'http://127.0.0.1:8000';
 };

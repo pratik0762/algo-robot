@@ -514,7 +514,6 @@ export default function NavigationDrawer({
               <div
                 key={portal.id + idx}
                 onClick={() => handleNavigate(portal)}
-                onMouseEnter={() => handlePrefetch(portal)}
                 style={{
                   backgroundColor: '#ffffff',
                   border: isActive ? '1.5px solid #2563eb' : '1px solid #e2e8f0',
