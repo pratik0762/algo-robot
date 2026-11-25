@@ -72,6 +72,14 @@
     "active_status": true
   },
   {
+    "symbol": "ACUTAAS",
+    "name": "ACUTAAS CHEMICALS LIMITED",
+    "type": "STOCK",
+    "lot_size": 150,
+    "interval": 20,
+    "active_status": true
+  },
+  {
     "symbol": "ADANIENSOL",
     "name": "ADANI ENERGY SOLUTION LTD",
     "type": "STOCK",
@@ -148,6 +156,14 @@
     "name": "ANGEL ONE LIMITED",
     "type": "STOCK",
     "lot_size": 2500,
+    "interval": 20,
+    "active_status": true
+  },
+  {
+    "symbol": "APARINDS",
+    "name": "APAR INDUSTRIES LTD.",
+    "type": "STOCK",
+    "lot_size": 50,
     "interval": 20,
     "active_status": true
   },
@@ -792,14 +808,6 @@
     "active_status": true
   },
   {
-    "symbol": "IEX",
-    "name": "INDIAN ENERGY EXC LTD",
-    "type": "STOCK",
-    "lot_size": 4350,
-    "interval": 20,
-    "active_status": true
-  },
-  {
     "symbol": "INDHOTEL",
     "name": "THE INDIAN HOTELS CO. LTD",
     "type": "STOCK",
@@ -860,14 +868,6 @@
     "name": "INDIAN OIL CORP LTD",
     "type": "STOCK",
     "lot_size": 4875,
-    "interval": 20,
-    "active_status": true
-  },
-  {
-    "symbol": "IREDA",
-    "name": "INDIAN RENEWABLE ENERGY",
-    "type": "STOCK",
-    "lot_size": 4525,
     "interval": 20,
     "active_status": true
   },
