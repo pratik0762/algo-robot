@@ -53,7 +53,7 @@ class TradeLedger:
         except Exception as e:
             logger.error("Failed persisting trade ledger: %s", e)
 
-    def record_signal(self, signal: Dict[str, Any]) -> Dict[str, Any]:
+    def record_signal(self, signal: Dict[str, Any], auto_save: bool = True) -> Dict[str, Any]:
         """Record or update a signal in the ledger with excursion tracking and version metadata.
         Never deletes past signals!
         """
@@ -84,14 +84,24 @@ class TradeLedger:
             prev_mfe = float(existing.get("mfe_pct", 0.0))
             prev_mae = float(existing.get("mae_pct", 0.0))
 
+            is_triggered = bool(signal.get("is_triggered", existing.get("is_triggered", True)))
+
             if sig_type == "BUY":
-                curr_gain = ((current_price - entry) / entry) * 100.0
-                mfe_pct = round(max(prev_mfe, max(0.0, curr_gain)), 2)
-                mae_pct = round(min(prev_mae, min(0.0, curr_gain)), 2)
+                if is_triggered or current_price >= entry:
+                    curr_gain = ((current_price - entry) / entry) * 100.0
+                    mfe_pct = round(max(prev_mfe, max(0.0, curr_gain)), 2)
+                    mae_pct = round(min(prev_mae, min(0.0, curr_gain)), 2)
+                else:
+                    mfe_pct = 0.0
+                    mae_pct = 0.0
             else:  # SELL
-                curr_gain = ((entry - current_price) / entry) * 100.0
-                mfe_pct = round(max(prev_mfe, max(0.0, curr_gain)), 2)
-                mae_pct = round(min(prev_mae, min(0.0, curr_gain)), 2)
+                if is_triggered or current_price <= entry:
+                    curr_gain = ((entry - current_price) / entry) * 100.0
+                    mfe_pct = round(max(prev_mfe, max(0.0, curr_gain)), 2)
+                    mae_pct = round(min(prev_mae, min(0.0, curr_gain)), 2)
+                else:
+                    mfe_pct = 0.0
+                    mae_pct = 0.0
 
             # Determine final P&L if closed
             status = signal.get("status", existing.get("status", "ACTIVE"))
@@ -128,29 +138,36 @@ class TradeLedger:
                 "mfe_pct": mfe_pct,
                 "mae_pct": mae_pct,
                 "outcome_time": outcome_time,
-                "is_closed": is_closed,
-                "is_archived": is_archived,
+                "is_closed": bool(is_closed),
+                "is_archived": bool(is_archived),
+                "is_triggered": bool(is_triggered),
                 "recorded_at": existing.get("recorded_at") or now_dt.isoformat()
             }
 
             self._ledger[sig_id] = record
-            self._save_ledger()
+            if auto_save:
+                self._save_ledger()
             return record
 
     def sync_signals(self, signals: List[Dict[str, Any]]) -> None:
-        """Batch record a list of signals into the immutable ledger."""
+        """Batch record a list of signals into the immutable ledger with single atomic flush."""
         with self._lock:
+            changed = False
             for s in signals:
                 sig_id = s.get("id")
                 if not sig_id:
                     continue
                 if sig_id not in self._ledger:
-                    self.record_signal(s)
+                    self.record_signal(s, auto_save=False)
+                    changed = True
                 else:
                     # Update lifecycle if status changed
                     curr_status = s.get("status")
                     if curr_status and curr_status != self._ledger[sig_id].get("status"):
-                        self.record_signal(s)
+                        self.record_signal(s, auto_save=False)
+                        changed = True
+            if changed:
+                self._save_ledger()
 
     def query_ledger(
         self,

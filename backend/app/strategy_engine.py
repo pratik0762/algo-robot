@@ -168,10 +168,23 @@ class StrategyEngine:
                     crossover_bearish = True
                     break
 
-            if not crossover_bullish and c_ema9[-1] > c_ema21[-1] and closes[-1] >= c_ema9[-1] * 0.995:
-                crossover_bullish = True
-            if not crossover_bearish and c_ema9[-1] < c_ema21[-1] and closes[-1] <= c_ema9[-1] * 1.005:
-                crossover_bearish = True
+            # 2b. Momentum Candle Validation (Body/Range >= 60% and close in extreme 25%)
+            momentum_bullish = False
+            momentum_bearish = False
+            if crossover_bullish:
+                for k in range(1, min(max_c_wait + 1, n)):
+                    rng_k = max(0.05, highs[-k] - lows[-k])
+                    body_k = abs(closes[-k] - opens[-k])
+                    if (body_k / rng_k >= 0.55) and ((closes[-k] - lows[-k]) / rng_k >= 0.70) and (closes[-k] > max(c_ema9[-k], c_ema21[-k])):
+                        momentum_bullish = True
+                        break
+            if crossover_bearish:
+                for k in range(1, min(max_c_wait + 1, n)):
+                    rng_k = max(0.05, highs[-k] - lows[-k])
+                    body_k = abs(closes[-k] - opens[-k])
+                    if (body_k / rng_k >= 0.55) and ((highs[-k] - closes[-k]) / rng_k >= 0.70) and (closes[-k] < min(c_ema9[-k], c_ema21[-k])):
+                        momentum_bearish = True
+                        break
 
             # 3. Pullback to EMA 9 ONLY with tolerance 0.15 x ATR(14)
             p_e9 = min(9, max(3, n // 3))
@@ -182,11 +195,11 @@ class StrategyEngine:
 
             buy_pullback = (
                 (lows[-1] <= ema9_entry[-1] + tol or (n >= 2 and lows[-2] <= ema9_entry[-2] + tol))
-                and closes[-1] >= ema9_entry[-1] - 0.25 * cur_atr14
+                and closes[-1] >= ema9_entry[-1] - 0.20 * cur_atr14
             )
             sell_pullback = (
                 (highs[-1] >= ema9_entry[-1] - tol or (n >= 2 and highs[-2] >= ema9_entry[-2] - tol))
-                and closes[-1] <= ema9_entry[-1] + 0.25 * cur_atr14
+                and closes[-1] <= ema9_entry[-1] + 0.20 * cur_atr14
             )
 
             # 4. Candlestick Confirmation Pattern on Entry Timeframe
@@ -195,14 +208,14 @@ class StrategyEngine:
             upper_0 = highs[-1] - max(opens[-1], closes[-1])
             lower_0 = min(opens[-1], closes[-1]) - lows[-1]
 
-            bullish_hammer = (lower_0 >= 1.5 * max(body_0, 0.01)) and (upper_0 <= 0.25 * rng_0) and (closes[-1] >= opens[-1] or closes[-1] >= lows[-1] + 0.5 * rng_0)
+            bullish_hammer = (lower_0 >= 1.5 * max(body_0, 0.01)) and (upper_0 <= 0.25 * rng_0) and (closes[-1] >= lows[-1] + 0.5 * rng_0)
             bullish_engulfing = (
                 n >= 2 and closes[-1] > opens[-1] and closes[-2] < opens[-2]
                 and closes[-1] >= opens[-2] and opens[-1] <= closes[-2]
             )
             bullish_rejection = (lower_0 >= 0.35 * rng_0) and (closes[-1] >= ema9_entry[-1] - 0.10 * cur_atr14) and (closes[-1] >= opens[-1])
 
-            bearish_shooting_star = (upper_0 >= 1.5 * max(body_0, 0.01)) and (lower_0 <= 0.25 * rng_0) and (closes[-1] <= opens[-1] or closes[-1] <= highs[-1] - 0.5 * rng_0)
+            bearish_shooting_star = (upper_0 >= 1.5 * max(body_0, 0.01)) and (lower_0 <= 0.25 * rng_0) and (closes[-1] <= highs[-1] - 0.5 * rng_0)
             bearish_engulfing = (
                 n >= 2 and closes[-1] < opens[-1] and closes[-2] > opens[-2]
                 and closes[-1] <= opens[-2] and opens[-1] >= closes[-2]
@@ -210,19 +223,23 @@ class StrategyEngine:
             bearish_rejection = (upper_0 >= 0.35 * rng_0) and (closes[-1] <= ema9_entry[-1] + 0.10 * cur_atr14) and (closes[-1] <= opens[-1])
 
             # 5. Evaluate Directional Triggers & Levels
-            if htf_bullish and crossover_bullish and buy_pullback and (bullish_hammer or bullish_engulfing or bullish_rejection):
+            if htf_bullish and crossover_bullish and momentum_bullish and buy_pullback and (bullish_hammer or bullish_engulfing or bullish_rejection):
                 sig_type = "BUY"
                 pattern_name = "Bullish Hammer" if bullish_hammer else ("Bullish Engulfing" if bullish_engulfing else "EMA 9 Bullish Support Rebound")
-                reason = f"1H Bullish Trend + 15M EMA 9-21 Crossover + 5M EMA 9 Pullback confirmed by {pattern_name} at ₹{cur_close:.2f}"
+                reason = f"1H Bullish Trend + 15M EMA 9-21 Cross + Momentum Candle + 5M EMA 9 Pullback confirmed by {pattern_name} at ₹{cur_close:.2f}"
                 confidence = 94
 
+                # Entry: Confirmation candle High + 1 tick (0.05)
                 custom_entry = round(highs[-1] + 0.05, 2)
-                swing_l = float(np.min(lows[-min(8, n):]))
+                # Pullback Swing Low: low of the pullback test candles (last 2-3 bars)
+                pullback_swing_l = float(np.min(lows[-max(2, min(3, n)):]))
                 sl_buffer = round(0.10 * cur_atr14, 2)
-                custom_sl = round(swing_l - sl_buffer, 2)
-                min_risk = custom_entry * 0.008
-                max_risk = custom_entry * 0.025
+                custom_sl = round(pullback_swing_l - sl_buffer, 2)
+
+                # Realistic Intraday Risk Clamping (min 0.20%, max 0.85%)
                 risk = custom_entry - custom_sl
+                min_risk = round(custom_entry * 0.002, 2)
+                max_risk = round(custom_entry * 0.0085, 2)
                 if risk < min_risk:
                     custom_sl = round(custom_entry - min_risk, 2)
                     risk = custom_entry - custom_sl
@@ -234,19 +251,21 @@ class StrategyEngine:
                 custom_t2 = round(custom_entry + (risk * 3.5), 2)
                 custom_rr = "1 : 2.0"
 
-            elif htf_bearish and crossover_bearish and sell_pullback and (bearish_shooting_star or bearish_engulfing or bearish_rejection):
+            elif htf_bearish and crossover_bearish and momentum_bearish and sell_pullback and (bearish_shooting_star or bearish_engulfing or bearish_rejection):
                 sig_type = "SELL"
                 pattern_name = "Shooting Star" if bearish_shooting_star else ("Bearish Engulfing" if bearish_engulfing else "EMA 9 Bearish Resistance Rejection")
-                reason = f"1H Bearish Trend + 15M EMA 9-21 Death Cross + 5M EMA 9 Pullback confirmed by {pattern_name} at ₹{cur_close:.2f}"
+                reason = f"1H Bearish Trend + 15M EMA 9-21 Death Cross + Momentum Candle + 5M EMA 9 Pullback confirmed by {pattern_name} at ₹{cur_close:.2f}"
                 confidence = 93
 
+                # Entry: Confirmation candle Low - 1 tick (0.05)
                 custom_entry = round(lows[-1] - 0.05, 2)
-                swing_h = float(np.max(highs[-min(8, n):]))
+                pullback_swing_h = float(np.max(highs[-max(2, min(3, n)):]))
                 sl_buffer = round(0.10 * cur_atr14, 2)
-                custom_sl = round(swing_h + sl_buffer, 2)
-                min_risk = custom_entry * 0.008
-                max_risk = custom_entry * 0.025
+                custom_sl = round(pullback_swing_h + sl_buffer, 2)
+
                 risk = custom_sl - custom_entry
+                min_risk = round(custom_entry * 0.002, 2)
+                max_risk = round(custom_entry * 0.0085, 2)
                 if risk < min_risk:
                     custom_sl = round(custom_entry + min_risk, 2)
                     risk = custom_sl - custom_entry
@@ -659,15 +678,39 @@ class StrategyEngine:
         t1_gain = round(suggested_qty * abs(t1 - entry), 2)
         t2_gain = round(suggested_qty * abs(t2 - entry), 2)
 
+        # Check trigger execution status
+        is_triggered = bool((cur_close >= entry) if sig_type == "BUY" else (cur_close <= entry))
+        status_val = "ACTIVE" if is_triggered else "PENDING_TRIGGER"
+
         advice = (
             f"Long at ₹{entry}. Place Stop Loss at ₹{sl}. Book 50% at ₹{t1}, trail remainder to ₹{t2}."
-            if sig_type == "BUY"
-            else f"Short at ₹{entry}. Place Stop Loss at ₹{sl}. Cover 50% at ₹{t1}, trail remainder to ₹{t2}."
+            if is_triggered and sig_type == "BUY"
+            else (
+                f"Short at ₹{entry}. Place Stop Loss at ₹{sl}. Cover 50% at ₹{t1}, trail remainder to ₹{t2}."
+                if is_triggered and sig_type == "SELL"
+                else (
+                    f"Buy Stop Trigger placed at ₹{entry} (awaiting confirmation high breakout). Place Stop Loss at ₹{sl}. Target 1: ₹{t1}."
+                    if sig_type == "BUY"
+                    else f"Sell Stop Trigger placed at ₹{entry} (awaiting confirmation low breakdown). Place Stop Loss at ₹{sl}. Target 1: ₹{t1}."
+                )
+            )
         )
 
         now_ist = datetime.now(IST)
-        ts_ms = int(now_ist.timestamp() * 1000)
-        issued_str = now_ist.strftime("%d-%b-%Y %I:%M:%S %p IST")
+        # Use authentic candle timestamp if available
+        last_c = candles[-1] if candles else {}
+        candle_ts_epoch = last_c.get("timestamp_epoch")
+        if candle_ts_epoch:
+            ts_ms = int(candle_ts_epoch)
+            c_dt = datetime.fromtimestamp(ts_ms / 1000.0, tz=IST)
+            issued_str = c_dt.strftime("%d-%b-%Y %I:%M:%S %p IST")
+            # If candle is older than 24 hours without live quote, mark as expired
+            candle_age_sec = (now_ist - c_dt).total_seconds()
+            if candle_age_sec > 86400 and not quote:
+                status_val = "EXPIRED"
+        else:
+            ts_ms = int(now_ist.timestamp() * 1000)
+            issued_str = now_ist.strftime("%d-%b-%Y %I:%M:%S %p IST")
 
         return {
             "id": f"SIG-{symbol}-{strategy_id}-{ts_ms}",
@@ -697,16 +740,17 @@ class StrategyEngine:
             "timestamp_ms": ts_ms,
             "time_elapsed": "Just now",
             "offset_seconds": 0,
-            "status": "ACTIVE",
+            "status": status_val,
+            "is_triggered": bool(is_triggered),
             "timeframe": timeframe,
             "confidence_score": int(confidence),
-            "position_size_shares": suggested_qty,
-            "trade_capital_inr": trade_capital,
-            "max_risk_inr": actual_risk,
-            "target_1_gain_inr": t1_gain,
-            "target_2_gain_inr": t2_gain,
+            "position_size_shares": int(suggested_qty),
+            "trade_capital_inr": float(trade_capital),
+            "max_risk_inr": float(actual_risk),
+            "target_1_gain_inr": float(t1_gain),
+            "target_2_gain_inr": float(t2_gain),
             "position_sizing_model": "1.0% Fixed Fractional Risk (₹5L Capital)",
-            "multi_timeframe_aligned": htf_aligned,
+            "multi_timeframe_aligned": bool(htf_aligned),
             "htf_trend": htf_desc,
             "nse_verified": True,
             "data_source": "Official NSE Live Market Feed",

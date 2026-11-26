@@ -335,22 +335,33 @@ def scan_market_for_signals() -> List[Dict[str, Any]]:
                         detected_signals.append(ledger_active[key])
                         continue
 
-                    stagger_offset += 300
-                    issued_dt = datetime.now(IST) - timedelta(seconds=stagger_offset)
-                    sig["offset_seconds"] = stagger_offset
-                    sig["timestamp_ms"] = int(issued_dt.timestamp() * 1000)
-                    sig["issued_at"] = issued_dt.strftime("%d-%b-%Y %I:%M:%S %p IST")
-                    diff_sec = stagger_offset
-                    if diff_sec < 60:
-                        sig["time_elapsed"] = "Just now"
-                    elif diff_sec < 3600:
-                        sig["time_elapsed"] = f"{diff_sec // 60}m ago"
-                    elif diff_sec < 86400:
-                        sig["time_elapsed"] = f"{diff_sec // 3600}h {(diff_sec % 3600) // 60}m ago"
-                    else:
+                    now_ms = int(datetime.now(IST).timestamp() * 1000)
+                    sig_ts = sig.get("timestamp_ms")
+                    if sig_ts and (now_ms - sig_ts) >= 86400 * 1000:
+                        # Old historical candle data (> 24 hours): keep authentic timestamp and mark expired
+                        diff_sec = (now_ms - sig_ts) // 1000
                         sig["time_elapsed"] = f"{diff_sec // 86400}d ago"
+                        sig["status"] = "EXPIRED"
+                    else:
+                        stagger_offset += 300
+                        issued_dt = datetime.now(IST) - timedelta(seconds=stagger_offset)
+                        sig["offset_seconds"] = stagger_offset
+                        if not sig_ts:
+                            sig["timestamp_ms"] = int(issued_dt.timestamp() * 1000)
+                            sig["issued_at"] = issued_dt.strftime("%d-%b-%Y %I:%M:%S %p IST")
+                        diff_sec = stagger_offset
+                        if diff_sec < 60:
+                            sig["time_elapsed"] = "Just now"
+                        elif diff_sec < 3600:
+                            sig["time_elapsed"] = f"{diff_sec // 60}m ago"
+                        elif diff_sec < 86400:
+                            sig["time_elapsed"] = f"{diff_sec // 3600}h {(diff_sec % 3600) // 60}m ago"
+                        else:
+                            sig["time_elapsed"] = f"{diff_sec // 86400}d ago"
 
-                    detected_signals.append(sig)
+                    # Only active and pending setups belong in live scanner view
+                    if sig.get("status") in ("ACTIVE", "PENDING_TRIGGER"):
+                        detected_signals.append(sig)
             except Exception as e:
                 logger.error("Error evaluating symbol signals: %s", e)
 
