@@ -1995,13 +1995,13 @@ export default function StrategyPage() {
                                 {t.side}
                               </span>
                             </td>
-                            <td style={{ padding: '8px', color: '#cbd5e1', whiteSpace: 'nowrap' }}>
-                              <span style={{ color: '#f8fafc', fontWeight: 700 }}>{t.entry_time ? t.entry_time.split(' ')[0] : '—'}</span>{' '}
-                              <span style={{ color: '#0284c7' }}>{t.entry_time ? t.entry_time.split(' ')[1] : ''}</span>
+                            <td style={{ padding: '8px', whiteSpace: 'nowrap' }}>
+                              <span style={{ color: 'var(--text-primary, #0f172a)', fontWeight: 700 }}>{t.entry_time ? t.entry_time.split(' ')[0] : '—'}</span>{' '}
+                              <span style={{ color: '#0284c7', fontWeight: 600 }}>{t.entry_time ? t.entry_time.split(' ')[1] : ''}</span>
                             </td>
-                            <td style={{ padding: '8px', color: '#cbd5e1', whiteSpace: 'nowrap' }}>
-                              <span style={{ color: '#f8fafc', fontWeight: 700 }}>{t.exit_time ? t.exit_time.split(' ')[0] : '—'}</span>{' '}
-                              <span style={{ color: '#94a3b8' }}>{t.exit_time ? t.exit_time.split(' ')[1] : ''}</span>
+                            <td style={{ padding: '8px', whiteSpace: 'nowrap' }}>
+                              <span style={{ color: 'var(--text-primary, #0f172a)', fontWeight: 700 }}>{t.exit_time ? t.exit_time.split(' ')[0] : '—'}</span>{' '}
+                              <span style={{ color: '#64748b', fontWeight: 600 }}>{t.exit_time ? t.exit_time.split(' ')[1] : ''}</span>
                             </td>
                             <td style={{ padding: '8px' }}>₹{t.entry_price}</td>
                             <td style={{ padding: '8px' }}>₹{t.exit_price}</td>
