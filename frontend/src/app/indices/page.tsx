@@ -459,8 +459,8 @@ export default function AllIndicesPage() {
                   </div>
                 </div>
                 <div>
-                  <div style={{ color: '#64748b', fontSize: '0.7rem', fontWeight: 600 }}>DAY RANGE (H / L)</div>
-                  <div style={{ fontWeight: 600, color: '#0f172a', marginTop: '2px' }}>
+                  <div style={{ color: 'var(--text-muted, #64748b)', fontSize: '0.7rem', fontWeight: 600 }}>DAY RANGE (H / L)</div>
+                  <div style={{ fontWeight: 600, color: 'var(--text-primary, #0f172a)', marginTop: '2px' }}>
                     {giftNifty.high.toLocaleString('en-IN')} / {giftNifty.low.toLocaleString('en-IN')}
                   </div>
                 </div>
@@ -575,14 +575,14 @@ export default function AllIndicesPage() {
                 }}
               >
                 <div>
-                  <div style={{ color: '#64748b', fontSize: '0.7rem', fontWeight: 600 }}>52W HIGH / LOW</div>
-                  <div style={{ fontWeight: 700, color: '#0f172a', marginTop: '2px' }}>
+                  <div style={{ color: 'var(--text-muted, #64748b)', fontSize: '0.7rem', fontWeight: 600 }}>52W HIGH / LOW</div>
+                  <div style={{ fontWeight: 700, color: 'var(--text-primary, #0f172a)', marginTop: '2px' }}>
                     {indiaVix.year_high.toFixed(2)} / {indiaVix.year_low.toFixed(2)}
                   </div>
                 </div>
                 <div>
-                  <div style={{ color: '#64748b', fontSize: '0.7rem', fontWeight: 600 }}>DAY RANGE</div>
-                  <div style={{ fontWeight: 600, color: '#0f172a', marginTop: '2px' }}>
+                  <div style={{ color: 'var(--text-muted, #64748b)', fontSize: '0.7rem', fontWeight: 600 }}>DAY RANGE</div>
+                  <div style={{ fontWeight: 600, color: 'var(--text-primary, #0f172a)', marginTop: '2px' }}>
                     {indiaVix.high.toFixed(2)} / {indiaVix.low.toFixed(2)}
                   </div>
                 </div>

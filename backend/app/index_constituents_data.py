@@ -361,6 +361,12 @@ def get_hydrated_index_constituents(index_name: str, tick_stocks: Optional[Dict[
             volume = int(live_tick.get("volume", 150000))
             w52_high = float(live_tick.get("high_52w") or meta.get("high_52w", ltp * 1.2))
             w52_low = float(live_tick.get("low_52w") or meta.get("low_52w", ltp * 0.75))
+            if w52_high < ltp:
+                meta_h = float(meta.get("high_52w") or 0.0)
+                w52_high = meta_h if meta_h >= ltp else round(ltp * 1.20, 2)
+            if w52_low > ltp or w52_low <= 0:
+                meta_l = float(meta.get("low_52w") or 0.0)
+                w52_low = meta_l if (meta_l > 0 and meta_l <= ltp) else round(ltp * 0.80, 2)
         else:
             base_p = meta.get("base_price", 500.0)
             ltp = base_p
@@ -370,8 +376,12 @@ def get_hydrated_index_constituents(index_name: str, tick_stocks: Optional[Dict[
             day_low = base_p * 0.992
             prev_close = base_p
             volume = 120000 + (idx_num * 15400)
-            w52_high = meta.get("high_52w", base_p * 1.25)
-            w52_low = meta.get("low_52w", base_p * 0.70)
+            w52_high = float(meta.get("high_52w", base_p * 1.25))
+            if w52_high < ltp:
+                w52_high = round(ltp * 1.20, 2)
+            w52_low = float(meta.get("low_52w", base_p * 0.70))
+            if w52_low > ltp or w52_low <= 0:
+                w52_low = round(ltp * 0.80, 2)
 
         if p_change > 0.05:
             advances_count += 1

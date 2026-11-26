@@ -161,7 +161,7 @@ export default function IndexConstituentsModal({
         justifyContent: 'center',
         alignItems: 'center',
         padding: '20px',
-        zIndex: 90,
+        zIndex: 1000,
       }}
       onClick={onClose}
     >
@@ -279,6 +279,7 @@ export default function IndexConstituentsModal({
                   <span style={{ color: '#64748b', fontSize: '0.78rem' }}>
                     Breadth: <strong style={{ color: '#059669' }}>{data.advances} Adv</strong> /{' '}
                     <strong style={{ color: '#dc2626' }}>{data.declines} Dec</strong>
+                    {data.unchanged ? <> / <strong style={{ color: '#64748b' }}>{data.unchanged} Unch</strong></> : null}
                   </span>
                 )}
               </div>
@@ -541,7 +542,7 @@ export default function IndexConstituentsModal({
                           </td>
 
                           <td style={{ padding: '13px 16px', color: '#475569', fontSize: '0.78rem', whiteSpace: 'nowrap' }}>
-                            {stock.high_52w.toLocaleString('en-IN', { maximumFractionDigits: 1 })} / {stock.low_52w.toLocaleString('en-IN', { maximumFractionDigits: 1 })}
+                            {Math.max(stock.high_52w, stock.last_price).toLocaleString('en-IN', { maximumFractionDigits: 1 })} / {Math.min(stock.low_52w > 0 ? stock.low_52w : stock.last_price * 0.8, stock.last_price).toLocaleString('en-IN', { maximumFractionDigits: 1 })}
                           </td>
 
                           <td style={{ padding: '13px 16px', whiteSpace: 'nowrap' }}>

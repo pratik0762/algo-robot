@@ -355,11 +355,20 @@ class LiveQuoteService:
                     if not inst:
                         continue
                     key = inst.instrument_id
+                    cur_ltp = float(q.ltp or 0.0)
+                    cur_h52 = float(q.high_52w or 0.0)
+                    cur_l52 = float(q.low_52w or 0.0)
+                    if cur_ltp > 0:
+                        if cur_h52 <= 0 or cur_h52 < cur_ltp or cur_h52 == 528.66:
+                            cur_h52 = round(cur_ltp * 1.20, 2)
+                        if cur_l52 <= 0 or cur_l52 > cur_ltp:
+                            cur_l52 = round(cur_ltp * 0.80, 2)
+
                     self._quotes[key] = {
                         "instrument_id": key,
                         "symbol": inst.exchange_symbol,
                         "exchange": inst.exchange.value if hasattr(inst.exchange, "value") else str(inst.exchange),
-                        "ltp": q.ltp,
+                        "ltp": cur_ltp,
                         "change": q.change,
                         "percent_change": q.percent_change,
                         "open": q.open,
@@ -371,8 +380,8 @@ class LiveQuoteService:
                         "ask": q.ask,
                         "bid_qty": q.bid_qty,
                         "ask_qty": q.ask_qty,
-                        "high_52w": q.high_52w,
-                        "low_52w": q.low_52w,
+                        "high_52w": cur_h52,
+                        "low_52w": cur_l52,
                         "data_status": q.data_status.value if hasattr(q.data_status, "value") else str(q.data_status),
                         "freshness_age_ms": q.freshness_age_ms,
                         "timestamp": q.timestamp,

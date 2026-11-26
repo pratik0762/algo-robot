@@ -238,127 +238,137 @@ export default function CompanyDetailModal({
         </div>
 
         {/* KPI Strip */}
-        <div
-          style={{
-            display: 'grid',
-            gridTemplateColumns: 'repeat(auto-fit, minmax(160px, 1fr))',
-            gap: '12px',
-            marginBottom: '24px',
-          }}
-        >
-          <div style={{ background: '#f8fafc', border: '1px solid #e2e8f0', padding: '14px', borderRadius: 'var(--radius-md)' }}>
-            <span style={{ fontSize: '0.7rem', color: '#64748b' }}>MARKET CAP</span>
-            <div style={{ fontSize: '1.1rem', fontWeight: 700, marginTop: '2px', color: '#0f172a' }}>
-              ₹{((company.market_cap_cr ?? 0) / 1000).toFixed(1)}k Cr
-            </div>
-          </div>
-          <div style={{ background: '#f8fafc', border: '1px solid #e2e8f0', padding: '14px', borderRadius: 'var(--radius-md)' }}>
-            <span style={{ fontSize: '0.7rem', color: '#64748b' }}>P/E RATIO</span>
-            <div style={{ fontSize: '1.1rem', fontWeight: 700, color: '#d97706', marginTop: '2px' }}>
-              {(company.pe_ratio ?? 0).toFixed(1)}x
-            </div>
-          </div>
-          <div style={{ background: '#f8fafc', border: '1px solid #e2e8f0', padding: '14px', borderRadius: 'var(--radius-md)' }}>
-            <span style={{ fontSize: '0.7rem', color: '#64748b' }}>P/B RATIO</span>
-            <div style={{ fontSize: '1.1rem', fontWeight: 700, marginTop: '2px', color: '#0f172a' }}>
-              {(company.pb_ratio ?? 0).toFixed(1)}x
-            </div>
-          </div>
-          <div style={{ background: '#f8fafc', border: '1px solid #e2e8f0', padding: '14px', borderRadius: 'var(--radius-md)' }}>
-            <span style={{ fontSize: '0.7rem', color: '#64748b' }}>DIVIDEND YIELD</span>
-            <div style={{ fontSize: '1.1rem', fontWeight: 700, color: '#0284c7', marginTop: '2px' }}>
-              {(company.dividend_yield_pct ?? 0).toFixed(2)}%
-            </div>
-          </div>
-          <div style={{ background: '#f8fafc', border: '1px solid #e2e8f0', padding: '14px', borderRadius: 'var(--radius-md)' }}>
-            <span style={{ fontSize: '0.7rem', color: '#64748b' }}>OPERATING MARGIN</span>
-            <div style={{ fontSize: '1.1rem', fontWeight: 700, color: '#16a34a', marginTop: '2px' }}>
-              {(company.operating_margin_pct ?? company.quarterly_results?.[0]?.operating_margin_pct ?? 0).toFixed(1)}%
-            </div>
-          </div>
-          {company.high_52w && (
-            <div style={{ background: '#ecfdf5', padding: '14px', borderRadius: 'var(--radius-md)', border: '1px solid #a7f3d0' }}>
-              <span style={{ fontSize: '0.7rem', color: '#059669', fontWeight: 700 }}>52-WEEK HIGH</span>
-              <div style={{ fontSize: '1.1rem', fontWeight: 700, color: '#059669', marginTop: '2px' }}>
-                ₹{company.high_52w.toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
-              </div>
-            </div>
-          )}
-          {company.low_52w && (
-            <div style={{ background: '#fef2f2', padding: '14px', borderRadius: 'var(--radius-md)', border: '1px solid #fecaca' }}>
-              <span style={{ fontSize: '0.7rem', color: '#dc2626', fontWeight: 700 }}>52-WEEK LOW</span>
-              <div style={{ fontSize: '1.1rem', fontWeight: 700, color: '#dc2626', marginTop: '2px' }}>
-                ₹{company.low_52w.toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
-              </div>
-            </div>
-          )}
-        </div>
+        {(() => {
+          const curPrice = company.current_price ?? 0;
+          const safeHigh52 = company.high_52w ? Math.max(company.high_52w, curPrice) : undefined;
+          const safeLow52 = company.low_52w ? (company.low_52w <= curPrice && company.low_52w > 0 ? company.low_52w : Math.round(curPrice * 0.8)) : undefined;
 
-        {/* 52-Week Range Bar */}
-        {company.high_52w && company.low_52w && company.current_price && (
-          <div
-            style={{
-              background: '#f8fafc',
-              border: '1px solid #e2e8f0',
-              borderRadius: 'var(--radius-md)',
-              padding: '14px 18px',
-              marginBottom: '24px',
-            }}
-          >
-            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '8px', fontSize: '0.8rem' }}>
-              <div>
-                <span style={{ color: '#64748b' }}>52-Week Low: </span>
-                <strong style={{ color: '#dc2626' }}>₹{company.low_52w.toLocaleString('en-IN', { minimumFractionDigits: 2 })}</strong>
-              </div>
-              <div style={{ textAlign: 'center' }}>
-                <span style={{ fontSize: '0.72rem', fontWeight: 800, color: '#2563eb', textTransform: 'uppercase', letterSpacing: '0.04em' }}>
-                  52-Week Price Range
-                </span>
-                <div style={{ fontSize: '0.70rem', color: '#64748b' }}>
-                  Current LTP: ₹{company.current_price.toLocaleString('en-IN', { minimumFractionDigits: 2 })}
+          return (
+            <>
+              <div
+                style={{
+                  display: 'grid',
+                  gridTemplateColumns: 'repeat(auto-fit, minmax(160px, 1fr))',
+                  gap: '12px',
+                  marginBottom: '24px',
+                }}
+              >
+                <div style={{ background: 'var(--bg-secondary, #f8fafc)', border: '1px solid var(--border-subtle, #e2e8f0)', padding: '14px', borderRadius: 'var(--radius-md)' }}>
+                  <span style={{ fontSize: '0.7rem', color: 'var(--text-muted, #64748b)' }}>MARKET CAP</span>
+                  <div style={{ fontSize: '1.1rem', fontWeight: 700, marginTop: '2px', color: 'var(--text-primary, #0f172a)' }}>
+                    ₹{((company.market_cap_cr ?? 0) / 1000).toFixed(1)}k Cr
+                  </div>
                 </div>
-              </div>
-              <div style={{ textAlign: 'right' }}>
-                <span style={{ color: '#64748b' }}>52-Week High: </span>
-                <strong style={{ color: '#059669' }}>₹{company.high_52w.toLocaleString('en-IN', { minimumFractionDigits: 2 })}</strong>
-              </div>
-            </div>
-            {/* Visual Bar */}
-            {(() => {
-              const span = company.high_52w - company.low_52w;
-              const pct = span > 0 ? Math.min(Math.max(((company.current_price - company.low_52w) / span) * 100, 0), 100) : 50;
-              return (
-                <div style={{ position: 'relative', height: '8px', background: '#e2e8f0', borderRadius: '4px' }}>
-                  <div
-                    style={{
-                      position: 'absolute',
-                      left: 0,
-                      top: 0,
-                      bottom: 0,
-                      width: `${pct}%`,
-                      background: 'linear-gradient(90deg, #ef4444 0%, #fbbf24 50%, #10b981 100%)',
-                      borderRadius: '4px',
-                    }}
-                  />
-                  <div
-                    style={{
-                      position: 'absolute',
-                      left: `calc(${pct}% - 6px)`,
-                      top: '-4px',
-                      width: '12px',
-                      height: '16px',
-                      background: '#ffffff',
-                      border: '2px solid #2563eb',
-                      borderRadius: '3px',
-                      boxShadow: '0 2px 6px rgba(0, 0, 0, 0.25)',
-                    }}
-                    title={`Current: ₹${company.current_price} (${pct.toFixed(1)}% of 52W range)`}
-                  />
+                <div style={{ background: 'var(--bg-secondary, #f8fafc)', border: '1px solid var(--border-subtle, #e2e8f0)', padding: '14px', borderRadius: 'var(--radius-md)' }}>
+                  <span style={{ fontSize: '0.7rem', color: 'var(--text-muted, #64748b)' }}>P/E RATIO</span>
+                  <div style={{ fontSize: '1.1rem', fontWeight: 700, color: '#d97706', marginTop: '2px' }}>
+                    {(company.pe_ratio ?? 0).toFixed(1)}x
+                  </div>
                 </div>
-              );
-            })()}
-          </div>
-        )}
+                <div style={{ background: 'var(--bg-secondary, #f8fafc)', border: '1px solid var(--border-subtle, #e2e8f0)', padding: '14px', borderRadius: 'var(--radius-md)' }}>
+                  <span style={{ fontSize: '0.7rem', color: 'var(--text-muted, #64748b)' }}>P/B RATIO</span>
+                  <div style={{ fontSize: '1.1rem', fontWeight: 700, marginTop: '2px', color: 'var(--text-primary, #0f172a)' }}>
+                    {(company.pb_ratio ?? 0).toFixed(1)}x
+                  </div>
+                </div>
+                <div style={{ background: 'var(--bg-secondary, #f8fafc)', border: '1px solid var(--border-subtle, #e2e8f0)', padding: '14px', borderRadius: 'var(--radius-md)' }}>
+                  <span style={{ fontSize: '0.7rem', color: 'var(--text-muted, #64748b)' }}>DIVIDEND YIELD</span>
+                  <div style={{ fontSize: '1.1rem', fontWeight: 700, color: '#0284c7', marginTop: '2px' }}>
+                    {(company.dividend_yield_pct ?? 0).toFixed(2)}%
+                  </div>
+                </div>
+                <div style={{ background: 'var(--bg-secondary, #f8fafc)', border: '1px solid var(--border-subtle, #e2e8f0)', padding: '14px', borderRadius: 'var(--radius-md)' }}>
+                  <span style={{ fontSize: '0.7rem', color: 'var(--text-muted, #64748b)' }}>OPERATING MARGIN</span>
+                  <div style={{ fontSize: '1.1rem', fontWeight: 700, color: '#16a34a', marginTop: '2px' }}>
+                    {(company.operating_margin_pct ?? company.quarterly_results?.[0]?.operating_margin_pct ?? 0).toFixed(1)}%
+                  </div>
+                </div>
+                {safeHigh52 !== undefined && (
+                  <div style={{ background: '#ecfdf5', padding: '14px', borderRadius: 'var(--radius-md)', border: '1px solid #a7f3d0' }}>
+                    <span style={{ fontSize: '0.7rem', color: '#059669', fontWeight: 700 }}>52-WEEK HIGH</span>
+                    <div style={{ fontSize: '1.1rem', fontWeight: 700, color: '#059669', marginTop: '2px' }}>
+                      ₹{safeHigh52.toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
+                    </div>
+                  </div>
+                )}
+                {safeLow52 !== undefined && (
+                  <div style={{ background: '#fef2f2', padding: '14px', borderRadius: 'var(--radius-md)', border: '1px solid #fecaca' }}>
+                    <span style={{ fontSize: '0.7rem', color: '#dc2626', fontWeight: 700 }}>52-WEEK LOW</span>
+                    <div style={{ fontSize: '1.1rem', fontWeight: 700, color: '#dc2626', marginTop: '2px' }}>
+                      ₹{safeLow52.toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
+                    </div>
+                  </div>
+                )}
+              </div>
+
+              {/* 52-Week Range Bar */}
+              {safeHigh52 !== undefined && safeLow52 !== undefined && curPrice > 0 && (
+                <div
+                  style={{
+                    background: 'var(--bg-secondary, #f8fafc)',
+                    border: '1px solid var(--border-subtle, #e2e8f0)',
+                    borderRadius: 'var(--radius-md)',
+                    padding: '14px 18px',
+                    marginBottom: '24px',
+                  }}
+                >
+                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '8px', fontSize: '0.8rem' }}>
+                    <div>
+                      <span style={{ color: 'var(--text-muted, #64748b)' }}>52-Week Low: </span>
+                      <strong style={{ color: '#dc2626' }}>₹{safeLow52.toLocaleString('en-IN', { minimumFractionDigits: 2 })}</strong>
+                    </div>
+                    <div style={{ textAlign: 'center' }}>
+                      <span style={{ fontSize: '0.72rem', fontWeight: 800, color: '#2563eb', textTransform: 'uppercase', letterSpacing: '0.04em' }}>
+                        52-Week Price Range
+                      </span>
+                      <div style={{ fontSize: '0.70rem', color: 'var(--text-muted, #64748b)' }}>
+                        Current LTP: ₹{curPrice.toLocaleString('en-IN', { minimumFractionDigits: 2 })}
+                      </div>
+                    </div>
+                    <div style={{ textAlign: 'right' }}>
+                      <span style={{ color: 'var(--text-muted, #64748b)' }}>52-Week High: </span>
+                      <strong style={{ color: '#059669' }}>₹{safeHigh52.toLocaleString('en-IN', { minimumFractionDigits: 2 })}</strong>
+                    </div>
+                  </div>
+                  {/* Visual Bar */}
+                  {(() => {
+                    const span = safeHigh52 - safeLow52;
+                    const pct = span > 0 ? Math.min(Math.max(((curPrice - safeLow52) / span) * 100, 0), 100) : 50;
+                    return (
+                      <div style={{ position: 'relative', height: '8px', background: 'var(--border-subtle, #e2e8f0)', borderRadius: '4px' }}>
+                        <div
+                          style={{
+                            position: 'absolute',
+                            left: 0,
+                            top: 0,
+                            bottom: 0,
+                            width: `${pct}%`,
+                            background: 'linear-gradient(90deg, #ef4444 0%, #fbbf24 50%, #10b981 100%)',
+                            borderRadius: '4px',
+                          }}
+                        />
+                        <div
+                          style={{
+                            position: 'absolute',
+                            left: `calc(${pct}% - 6px)`,
+                            top: '-4px',
+                            width: '12px',
+                            height: '16px',
+                            background: '#ffffff',
+                            border: '2px solid #2563eb',
+                            borderRadius: '3px',
+                            boxShadow: '0 2px 6px rgba(0, 0, 0, 0.25)',
+                          }}
+                          title={`Current: ₹${curPrice} (${pct.toFixed(1)}% of 52W range)`}
+                        />
+                      </div>
+                    );
+                  })()}
+                </div>
+              )}
+            </>
+          );
+        })()}
 
         {/* Tab Switcher */}
         <div style={{ display: 'flex', gap: '12px', borderBottom: '1px solid #e2e8f0', marginBottom: '20px', overflowX: 'auto' }}>

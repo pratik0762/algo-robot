@@ -439,12 +439,20 @@ class LiveTickEngine:
                                     s_item["low_52w"] = round(s_base * 0.85, 2)
                                     s_item["high"] = round(s_base * 1.01, 2)
                                     s_item["low"] = round(s_base * 0.99, 2)
-                        # Ensure 52-week high, low, and Rule 1 metadata are present
+                        # Ensure 52-week high, low, and Rule 1 metadata are valid and bounded
                         for s_sym, s_data in self.stocks.items():
-                            if not s_data.get("high_52w") or not s_data.get("low_52w"):
+                            cur_ltp = float(s_data.get("ltp") or 1000.0)
+                            cur_h = float(s_data.get("high_52w") or 0.0)
+                            cur_l = float(s_data.get("low_52w") or 0.0)
+                            if cur_h <= 0 or cur_l <= 0 or cur_h < cur_ltp or cur_l > cur_ltp or cur_h == 528.66:
                                 tt = tickertape_client.get_company(s_sym) or {}
-                                s_data["high_52w"] = float(tt.get("high_52w") or round(s_data.get("ltp", 1000) * 1.25, 2))
-                                s_data["low_52w"] = float(tt.get("low_52w") or round(s_data.get("ltp", 1000) * 0.80, 2))
+                                tt_h = float(tt.get("high_52w") or 0.0)
+                                tt_l = float(tt.get("low_52w") or 0.0)
+                                s_data["high_52w"] = tt_h if tt_h >= cur_ltp else round(cur_ltp * 1.25, 2)
+                                s_data["low_52w"] = tt_l if (tt_l > 0 and tt_l <= cur_ltp) else round(cur_ltp * 0.80, 2)
+                            prev_c = float(s_data.get("previous_close") or 0.0)
+                            if prev_c <= 0 or abs(prev_c - cur_ltp) / cur_ltp > 0.15:
+                                s_data["previous_close"] = cur_ltp
                             s_data.setdefault("is_simulated", False)
                             s_data.setdefault("data_status", "REAL_CLOSED" if not is_indian_market_open() else "REAL_LIVE")
                             s_data.setdefault("feed_source", "NSE_OFFICIAL_SNAPSHOT")

@@ -319,7 +319,7 @@ export default function IndicesBarometer({ onOpenAllIndices, onSelectIndex }: In
               overflowX: 'auto',
               scrollbarWidth: 'none',
               msOverflowStyle: 'none',
-              padding: '2px 0',
+              padding: '2px 8px',
               flex: 1,
               minWidth: 0,
               cursor: isDragging ? 'grabbing' : 'grab',

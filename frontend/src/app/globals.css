@@ -52,6 +52,27 @@ html[data-theme='light'] {
   --radius-xl: 24px;
 }
 
+html[data-theme='dark'] {
+  --bg-primary: #0b132b;
+  --bg-secondary: #0f172a;
+  --bg-card: #0f172a;
+  --bg-card-hover: #1e293b;
+  --bg-accent: #1e293b;
+  --bg-input: #1e293b;
+  
+  --border-subtle: #334155;
+  --border-color: #1e293b;
+  --border-focus: #3b82f6;
+  --border-glow: rgba(59, 130, 246, 0.35);
+  
+  --text-primary: #f8fafc;
+  --text-secondary: #cbd5e1;
+  --text-muted: #94a3b8;
+  
+  --card-bg: #0f172a;
+  --drawer-bg: #0b132b;
+}
+
 * {
   box-sizing: border-box;
   padding: 0;
