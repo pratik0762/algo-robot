@@ -97,21 +97,50 @@ export default function HomePage() {
   const hubCache = useRef<Record<string, CompanySummary[]>>({});
   const detailCache = useRef<Record<string, CompanyDetail>>({});
 
+  // Client-side cache hydration (runs strictly after initial SSR hydration completes to prevent mismatch)
+  useEffect(() => {
+    try {
+      const cached = sessionStorage.getItem('hub_nifty50_cache');
+      if (cached) {
+        const parsed = JSON.parse(cached);
+        if (parsed && Array.isArray(parsed) && parsed.length > 0) {
+          hubCache.current['nifty50'] = parsed;
+          setCompanies(parsed);
+          setLoading(false);
+        }
+      }
+      const cachedIndices = sessionStorage.getItem('all_indices_cache');
+      if (cachedIndices) {
+        const parsed = JSON.parse(cachedIndices);
+        if (parsed?.gift_nifty) setGiftNiftyData(parsed.gift_nifty);
+        if (parsed?.india_vix) setIndiaVixData(parsed.india_vix);
+      }
+    } catch (_) {}
+  }, []);
+
   const fetchCompanies = useCallback(async (hubId: string = activeHub, forceRefresh: boolean = false, retries: number = 2) => {
-    // 0ms instant render from cache if available
+    // 0ms instant render from in-memory cache if available
     if (!forceRefresh && hubCache.current[hubId]) {
       setCompanies(hubCache.current[hubId]);
       setLoading(false);
       return;
     }
 
-    setLoading(true);
+    // Stale-While-Revalidate: only show blocking loader if no data is currently rendered
+    if (companies.length === 0) {
+      setLoading(true);
+    }
     try {
       const apiBase = getApiBase();
       const res = await fetch(`${apiBase}/api/companies?index=${hubId}`);
       if (res.ok) {
         const data: CompanySummary[] = await res.json();
         hubCache.current[hubId] = data;
+        try {
+          if (typeof window !== 'undefined' && hubId === 'nifty50') {
+            sessionStorage.setItem('hub_nifty50_cache', JSON.stringify(data));
+          }
+        } catch (_) {}
         setCompanies(data);
       } else {
         throw new Error(`Failed to fetch companies: HTTP ${res.status}`);
@@ -127,7 +156,7 @@ export default function HomePage() {
     } finally {
       setLoading(false);
     }
-  }, [activeHub]);
+  }, [activeHub, companies.length]);
 
   useEffect(() => {
     fetchCompanies(activeHub);

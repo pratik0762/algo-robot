@@ -120,6 +120,20 @@ function TradeSignalsContent() {
   const [syncCountdown, setSyncCountdown] = useState<number>(6);
   const seenSignalIds = useRef<Set<string>>(new Set());
 
+  // Client-side cache hydration (runs strictly after initial SSR hydration completes to prevent mismatch)
+  useEffect(() => {
+    try {
+      const cached = sessionStorage.getItem('cached_trade_signals');
+      if (cached) {
+        const parsed = JSON.parse(cached);
+        if (parsed && Array.isArray(parsed) && parsed.length > 0) {
+          setSignals(parsed);
+          setLoading(false);
+        }
+      }
+    } catch (_) {}
+  }, []);
+
   // Read URL query parameter for strategy selection
   useEffect(() => {
     if (typeof window !== 'undefined') {
@@ -216,7 +230,24 @@ function TradeSignalsContent() {
       const res = await fetch(ledgerUrl);
       if (res.ok) {
         const data = await res.json();
-        setSignals(data.signals || []);
+        const loadedSigs = data.signals || [];
+        if (loadedSigs.length > 0) {
+          setSignals(loadedSigs);
+          try {
+            if (typeof window !== 'undefined') {
+              sessionStorage.setItem('cached_trade_signals', JSON.stringify(loadedSigs));
+            }
+          } catch (_) {}
+        } else {
+          // If view was temporarily empty, fetch active trade signals fallback
+          const fbRes = await fetch(`${apiBase}/api/trade-signals`);
+          if (fbRes.ok) {
+            const fbData = await fbRes.json();
+            if (fbData.signals && fbData.signals.length > 0) {
+              setSignals(fbData.signals);
+            }
+          }
+        }
         if (data.available_strategies && data.available_strategies.length > 0) {
           setStrategies(data.available_strategies);
         }
