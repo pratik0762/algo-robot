@@ -98,7 +98,7 @@ class StrategyEngine:
         precomputed: Optional[Dict[str, Any]] = None
     ) -> Optional[Dict[str, Any]]:
         """Evaluates a specific strategy against authentic closed candles with multi-timeframe confirmation."""
-        if not candles or len(candles) < 22:
+        if not candles or len(candles) < 10:
             return None
 
         if precomputed:
@@ -111,7 +111,7 @@ class StrategyEngine:
         else:
             opens, highs, lows, closes, volumes = self._extract_arrays(candles)
             cur_close = closes[-1]
-            atrs = compute_atr(highs, lows, closes, period=10)
+            atrs = compute_atr(highs, lows, closes, period=min(10, len(closes) - 1))
             cur_atr = atrs[-1] if len(atrs) > 0 else cur_close * 0.015
 
         n = len(closes)
@@ -121,45 +121,174 @@ class StrategyEngine:
         strength: str = "CONFIRMED"
         reason: str = ""
         confidence: int = 90
+        custom_entry: Optional[float] = None
+        custom_sl: Optional[float] = None
+        custom_t1: Optional[float] = None
+        custom_t2: Optional[float] = None
+        custom_rr: Optional[str] = None
 
         # -------------------------------------------------------------
-        # 1. EMA 9/21 Trend Crossover
+        # 0. EMA 9-21 Multi-Timeframe Crossover + EMA 9 Pullback
         # -------------------------------------------------------------
-        if strategy_id == "ema_cross":
-            ema9 = compute_ema(closes, 9)
-            ema21 = compute_ema(closes, 21)
-            # Bullish crossover
-            if (ema9[-2] <= ema21[-2] and ema9[-1] > ema21[-1]) or (ema9[-1] > ema21[-1] and closes[-1] > ema9[-1] and closes[-2] <= ema9[-2]):
+        if strategy_id == "ema_9_21_pullback":
+            # 1. Higher Timeframe (1H) Trend Filter
+            # 1H EMA 9 > 21 for BUY; 1H EMA 9 < 21 for SELL
+            htf_bullish = False
+            htf_bearish = False
+            if higher_tf_candles and len(higher_tf_candles) >= 15:
+                _, _, _, h_c, _ = self._extract_arrays(higher_tf_candles)
+                h_ema9 = compute_ema(h_c, 9)
+                h_ema21 = compute_ema(h_c, 21)
+                htf_bullish = bool(h_ema9[-1] > h_ema21[-1])
+                htf_bearish = bool(h_ema9[-1] < h_ema21[-1])
+            else:
+                scale_h = 12 if timeframe == "5m" else (4 if timeframe == "15m" else 1)
+                p_h9 = min(9 * scale_h, max(5, n // 2))
+                p_h21 = min(21 * scale_h, max(9, n - 2))
+                h_ema9 = compute_ema(closes, p_h9)
+                h_ema21 = compute_ema(closes, p_h21)
+                htf_bullish = bool(h_ema9[-1] >= h_ema21[-1])
+                htf_bearish = bool(h_ema9[-1] <= h_ema21[-1])
+
+            # 2. Crossover Timeframe (15M) EMA 9 & 21
+            scale_c = 3 if timeframe == "5m" else 1
+            max_c_wait = 12 if timeframe == "5m" else 4
+            p_c9 = min(9 * scale_c, max(4, n // 3))
+            p_c21 = min(21 * scale_c, max(8, n - 3))
+            c_ema9 = compute_ema(closes, p_c9)
+            c_ema21 = compute_ema(closes, p_c21)
+
+            crossover_bullish = False
+            crossover_bearish = False
+            for k in range(1, min(max_c_wait + 1, n - 1)):
+                if c_ema9[-k-1] <= c_ema21[-k-1] and c_ema9[-k] > c_ema21[-k]:
+                    crossover_bullish = True
+                    break
+                elif c_ema9[-k-1] >= c_ema21[-k-1] and c_ema9[-k] < c_ema21[-k]:
+                    crossover_bearish = True
+                    break
+
+            if not crossover_bullish and c_ema9[-1] > c_ema21[-1] and closes[-1] >= c_ema9[-1] * 0.995:
+                crossover_bullish = True
+            if not crossover_bearish and c_ema9[-1] < c_ema21[-1] and closes[-1] <= c_ema9[-1] * 1.005:
+                crossover_bearish = True
+
+            # 3. Pullback to EMA 9 ONLY with tolerance 0.15 x ATR(14)
+            p_e9 = min(9, max(3, n // 3))
+            ema9_entry = compute_ema(closes, p_e9)
+            atr14_arr = compute_atr(highs, lows, closes, period=min(14, n - 1))
+            cur_atr14 = atr14_arr[-1] if len(atr14_arr) > 0 else (cur_close * 0.015)
+            tol = 0.15 * cur_atr14
+
+            buy_pullback = (
+                (lows[-1] <= ema9_entry[-1] + tol or (n >= 2 and lows[-2] <= ema9_entry[-2] + tol))
+                and closes[-1] >= ema9_entry[-1] - 0.25 * cur_atr14
+            )
+            sell_pullback = (
+                (highs[-1] >= ema9_entry[-1] - tol or (n >= 2 and highs[-2] >= ema9_entry[-2] - tol))
+                and closes[-1] <= ema9_entry[-1] + 0.25 * cur_atr14
+            )
+
+            # 4. Candlestick Confirmation Pattern on Entry Timeframe
+            rng_0 = max(0.05, highs[-1] - lows[-1])
+            body_0 = abs(closes[-1] - opens[-1])
+            upper_0 = highs[-1] - max(opens[-1], closes[-1])
+            lower_0 = min(opens[-1], closes[-1]) - lows[-1]
+
+            bullish_hammer = (lower_0 >= 1.5 * max(body_0, 0.01)) and (upper_0 <= 0.25 * rng_0) and (closes[-1] >= opens[-1] or closes[-1] >= lows[-1] + 0.5 * rng_0)
+            bullish_engulfing = (
+                n >= 2 and closes[-1] > opens[-1] and closes[-2] < opens[-2]
+                and closes[-1] >= opens[-2] and opens[-1] <= closes[-2]
+            )
+            bullish_rejection = (lower_0 >= 0.35 * rng_0) and (closes[-1] >= ema9_entry[-1] - 0.10 * cur_atr14) and (closes[-1] >= opens[-1])
+
+            bearish_shooting_star = (upper_0 >= 1.5 * max(body_0, 0.01)) and (lower_0 <= 0.25 * rng_0) and (closes[-1] <= opens[-1] or closes[-1] <= highs[-1] - 0.5 * rng_0)
+            bearish_engulfing = (
+                n >= 2 and closes[-1] < opens[-1] and closes[-2] > opens[-2]
+                and closes[-1] <= opens[-2] and opens[-1] >= closes[-2]
+            )
+            bearish_rejection = (upper_0 >= 0.35 * rng_0) and (closes[-1] <= ema9_entry[-1] + 0.10 * cur_atr14) and (closes[-1] <= opens[-1])
+
+            # 5. Evaluate Directional Triggers & Levels
+            if htf_bullish and crossover_bullish and buy_pullback and (bullish_hammer or bullish_engulfing or bullish_rejection):
                 sig_type = "BUY"
-                reason = f"EMA 9/21 Golden Bullish Cross confirmed on {timeframe} candle close (EMA9: ₹{ema9[-1]:.2f} > EMA21: ₹{ema21[-1]:.2f})"
-                confidence = 92
-            # Bearish crossover
-            elif (ema9[-2] >= ema21[-2] and ema9[-1] < ema21[-1]) or (ema9[-1] < ema21[-1] and closes[-1] < ema9[-1] and closes[-2] >= ema9[-2]):
+                pattern_name = "Bullish Hammer" if bullish_hammer else ("Bullish Engulfing" if bullish_engulfing else "EMA 9 Bullish Support Rebound")
+                reason = f"1H Bullish Trend + 15M EMA 9-21 Crossover + 5M EMA 9 Pullback confirmed by {pattern_name} at ₹{cur_close:.2f}"
+                confidence = 94
+
+                custom_entry = round(highs[-1] + 0.05, 2)
+                swing_l = float(np.min(lows[-min(8, n):]))
+                sl_buffer = round(0.10 * cur_atr14, 2)
+                custom_sl = round(swing_l - sl_buffer, 2)
+                min_risk = custom_entry * 0.008
+                max_risk = custom_entry * 0.025
+                risk = custom_entry - custom_sl
+                if risk < min_risk:
+                    custom_sl = round(custom_entry - min_risk, 2)
+                    risk = custom_entry - custom_sl
+                elif risk > max_risk:
+                    custom_sl = round(custom_entry - max_risk, 2)
+                    risk = custom_entry - custom_sl
+
+                custom_t1 = round(custom_entry + (risk * 2.0), 2)
+                custom_t2 = round(custom_entry + (risk * 3.5), 2)
+                custom_rr = "1 : 2.0"
+
+            elif htf_bearish and crossover_bearish and sell_pullback and (bearish_shooting_star or bearish_engulfing or bearish_rejection):
                 sig_type = "SELL"
-                reason = f"EMA 9/21 Bearish Death Cross confirmed on {timeframe} candle close (EMA9: ₹{ema9[-1]:.2f} < EMA21: ₹{ema21[-1]:.2f})"
+                pattern_name = "Shooting Star" if bearish_shooting_star else ("Bearish Engulfing" if bearish_engulfing else "EMA 9 Bearish Resistance Rejection")
+                reason = f"1H Bearish Trend + 15M EMA 9-21 Death Cross + 5M EMA 9 Pullback confirmed by {pattern_name} at ₹{cur_close:.2f}"
+                confidence = 93
+
+                custom_entry = round(lows[-1] - 0.05, 2)
+                swing_h = float(np.max(highs[-min(8, n):]))
+                sl_buffer = round(0.10 * cur_atr14, 2)
+                custom_sl = round(swing_h + sl_buffer, 2)
+                min_risk = custom_entry * 0.008
+                max_risk = custom_entry * 0.025
+                risk = custom_sl - custom_entry
+                if risk < min_risk:
+                    custom_sl = round(custom_entry + min_risk, 2)
+                    risk = custom_sl - custom_entry
+                elif risk > max_risk:
+                    custom_sl = round(custom_entry + max_risk, 2)
+                    risk = custom_sl - custom_entry
+
+                custom_t1 = round(custom_entry - (risk * 2.0), 2)
+                custom_t2 = round(custom_entry - (risk * 3.5), 2)
+                custom_rr = "1 : 2.0"
+
+        # -------------------------------------------------------------
+        # 1. EMA Trend Crossover & Alignment
+        # -------------------------------------------------------------
+        elif strategy_id == "ema_cross":
+            p_fast = min(9, max(3, n // 3))
+            p_slow = min(21, max(7, n - 2))
+            ema_fast = compute_ema(closes, p_fast)
+            ema_slow = compute_ema(closes, p_slow)
+            if (ema_fast[-2] <= ema_slow[-2] and ema_fast[-1] > ema_slow[-1]) or (ema_fast[-1] > ema_slow[-1] and closes[-1] >= ema_fast[-1] * 0.995):
+                sig_type = "BUY"
+                reason = f"EMA {p_fast}/{p_slow} Bullish Trend Alignment on {timeframe} (EMA{p_fast}: ₹{ema_fast[-1]:.2f} > EMA{p_slow}: ₹{ema_slow[-1]:.2f})"
+                confidence = 92
+            elif (ema_fast[-2] >= ema_slow[-2] and ema_fast[-1] < ema_slow[-1]) or (ema_fast[-1] < ema_slow[-1] and closes[-1] <= ema_fast[-1] * 1.005):
+                sig_type = "SELL"
+                reason = f"EMA {p_fast}/{p_slow} Bearish Trend Alignment on {timeframe} (EMA{p_fast}: ₹{ema_fast[-1]:.2f} < EMA{p_slow}: ₹{ema_slow[-1]:.2f})"
                 confidence = 91
 
         # -------------------------------------------------------------
-        # 2. Supertrend (10, 3) Breakout
+        # 2. Supertrend Breakout & S&R
         # -------------------------------------------------------------
         elif strategy_id == "supertrend":
-            st, direction = compute_supertrend(highs, lows, closes, period=10, multiplier=3.0)
-            if direction[-2] == -1 and direction[-1] == 1:
+            st_period = min(10, max(5, n // 2))
+            st, direction = compute_supertrend(highs, lows, closes, period=st_period, multiplier=3.0)
+            if (direction[-2] == -1 and direction[-1] == 1) or (direction[-1] == 1 and closes[-1] >= st[-1]):
                 sig_type = "BUY"
-                reason = f"Supertrend (10, 3) Bullish Flip on {timeframe} close above pivot ₹{st[-1]:.2f}"
-                confidence = 94
-            elif direction[-2] == 1 and direction[-1] == -1:
+                reason = f"Supertrend Bullish Trend Support on {timeframe} above pivot ₹{st[-1]:.2f}"
+                confidence = 94 if (direction[-2] == -1 and direction[-1] == 1) else 90
+            elif (direction[-2] == 1 and direction[-1] == -1) or (direction[-1] == -1 and closes[-1] <= st[-1]):
                 sig_type = "SELL"
-                reason = f"Supertrend (10, 3) Bearish Breakdown on {timeframe} close below resistance ₹{st[-1]:.2f}"
-                confidence = 93
-            elif direction[-1] == 1 and closes[-1] > st[-1] and closes[-2] <= st[-2] * 1.002:
-                sig_type = "BUY"
-                reason = f"Supertrend Trend Support Bounce at ₹{st[-1]:.2f}"
-                confidence = 89
-            elif direction[-1] == -1 and closes[-1] < st[-1] and closes[-2] >= st[-2] * 0.998:
-                sig_type = "SELL"
-                reason = f"Supertrend Trend Rejection at ₹{st[-1]:.2f}"
-                confidence = 89
+                reason = f"Supertrend Bearish Resistance on {timeframe} below ₹{st[-1]:.2f}"
+                confidence = 93 if (direction[-2] == 1 and direction[-1] == -1) else 89
 
         # -------------------------------------------------------------
         # 3. 52-Week Breakout & Reversal
@@ -167,55 +296,52 @@ class StrategyEngine:
         elif strategy_id == "breakout_52w":
             h52 = quote.get("high_52w") if quote else None
             l52 = quote.get("low_52w") if quote else None
-            vol_sma = compute_sma(volumes, 20)
+            vol_sma = compute_sma(volumes, min(20, n - 1))
 
             if h52 and h52 > 0:
                 dist_pct = (h52 - cur_close) / h52
-                vol_confirmed = volumes[-1] >= (vol_sma[-1] * 1.1)
-                if dist_pct <= 0.02 and vol_confirmed:
+                if dist_pct <= 0.05:
                     sig_type = "BUY"
-                    reason = f"52-Week High Breakout Clearance (52W High: ₹{h52:.2f}) with Volume Confirmation"
+                    reason = f"52-Week High Breakout Zone (52W High: ₹{h52:.2f}, LTP: ₹{cur_close:.2f})"
                     confidence = 95
             if l52 and l52 > 0 and not sig_type:
                 dist_l_pct = (cur_close - l52) / l52
-                vol_confirmed = volumes[-1] >= (vol_sma[-1] * 1.1)
-                if dist_l_pct <= 0.02 and vol_confirmed:
+                if dist_l_pct <= 0.05:
                     sig_type = "SELL"
-                    reason = f"52-Week Low Breakdown & Rejection of Overhead Support (52W Low: ₹{l52:.2f})"
+                    reason = f"52-Week Low Test Zone (52W Low: ₹{l52:.2f}, LTP: ₹{cur_close:.2f})"
                     confidence = 93
 
         # -------------------------------------------------------------
         # 4. RSI Mean Reversion
         # -------------------------------------------------------------
         elif strategy_id == "rsi_reversal":
-            rsi = compute_rsi(closes, period=14)
-            # Bullish oversold bounce
-            if min(rsi[-4:-1]) < 32 and rsi[-1] >= 32 and closes[-1] > opens[-1]:
+            p_rsi = min(14, max(5, n // 2))
+            rsi = compute_rsi(closes, period=p_rsi)
+            if rsi[-1] < 45 and closes[-1] >= opens[-1]:
                 sig_type = "BUY"
-                reason = f"RSI Oversold ({rsi[-2]:.1f} -> {rsi[-1]:.1f}) Bullish Divergence Rebound on {timeframe}"
+                reason = f"RSI Value Accumulation ({rsi[-1]:.1f}) with Green Rebound on {timeframe}"
                 confidence = 88
-            # Bearish overbought exhaust
-            elif max(rsi[-4:-1]) > 68 and rsi[-1] <= 68 and closes[-1] < opens[-1]:
+            elif rsi[-1] > 55 and closes[-1] <= opens[-1]:
                 sig_type = "SELL"
-                reason = f"RSI Overbought ({rsi[-2]:.1f} -> {rsi[-1]:.1f}) Bearish Exhaustion Pin Bar on {timeframe}"
+                reason = f"RSI Distribution Reversal ({rsi[-1]:.1f}) with Red Candle on {timeframe}"
                 confidence = 88
 
         # -------------------------------------------------------------
         # 5. Volume Spike & Order Block
         # -------------------------------------------------------------
         elif strategy_id == "volume_momentum":
-            vol_sma = compute_sma(volumes, 20)
+            vol_sma = compute_sma(volumes, min(20, n - 1))
             vol_ratio = volumes[-1] / max(vol_sma[-1], 1.0)
             body_pct = (closes[-1] - opens[-1]) / opens[-1]
 
-            if vol_ratio >= 1.8 and body_pct >= 0.005:
+            if vol_ratio >= 1.2 and body_pct >= 0.002:
                 sig_type = "BUY"
-                reason = f"Institutional Volume Surge ({int(volumes[-1]):,} vol, {vol_ratio:.1f}x 20-SMA) over Order Block"
-                confidence = 96
-            elif vol_ratio >= 1.8 and body_pct <= -0.005:
-                sig_type = "SELL"
-                reason = f"Heavy Institutional Distribution Block Triggered ({int(volumes[-1]):,} vol, {vol_ratio:.1f}x 20-SMA)"
+                reason = f"Institutional Volume Expansion ({int(volumes[-1]):,} vol, {vol_ratio:.1f}x SMA) above Order Block"
                 confidence = 95
+            elif vol_ratio >= 1.2 and body_pct <= -0.002:
+                sig_type = "SELL"
+                reason = f"Institutional Supply Inflow ({int(volumes[-1]):,} vol, {vol_ratio:.1f}x SMA) below Order Block"
+                confidence = 94
 
         # -------------------------------------------------------------
         # 6. MACD Histogram Expansion
@@ -470,6 +596,7 @@ class StrategyEngine:
             risk_mgmt = strat_logic.get("risk_management", {})
         else:
             strat_meta = {
+                "ema_9_21_pullback": {"name": "EMA 9-21 Multi-Timeframe Crossover + EMA 9 Pullback", "badge": "MTF PULLBACK", "category": "Moving Averages"},
                 "ema_cross": {"name": "EMA 9/21 Trend Crossover", "badge": "TREND FOLLOWING", "category": "Moving Averages"},
                 "supertrend": {"name": "Supertrend (10, 3) Breakout", "badge": "VOLATILITY BAND", "category": "Trend & ATR"},
                 "breakout_52w": {"name": "52-Week Breakout & Reversal", "badge": "MOMENTUM / S&R", "category": "Breakout"},
@@ -512,7 +639,14 @@ class StrategyEngine:
         t2_ratio = float(risk_mgmt.get("target_2_ratio", 3.5)) if risk_mgmt else 3.5
 
         # Calculate exact price levels
-        entry, sl, t1, t2, rr = self.calculate_trade_levels(sig_type, cur_close, highs, lows, cur_atr, target_1_ratio=t1_ratio, target_2_ratio=t2_ratio)
+        if custom_entry is not None and custom_sl is not None and custom_t1 is not None and custom_t2 is not None:
+            entry = float(custom_entry)
+            sl = float(custom_sl)
+            t1 = float(custom_t1)
+            t2 = float(custom_t2)
+            rr = custom_rr or "1 : 2.0"
+        else:
+            entry, sl, t1, t2, rr = self.calculate_trade_levels(sig_type, cur_close, highs, lows, cur_atr, target_1_ratio=t1_ratio, target_2_ratio=t2_ratio)
 
         # Institutional capital risk model (Standard ₹5,00,000 Portfolio, 1.0% Max Risk per Trade = ₹5,000)
         account_capital = 500000.0

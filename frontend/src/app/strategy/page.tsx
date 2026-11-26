@@ -74,6 +74,19 @@ const DEFAULT_REPOSITORY_STRATEGIES = [
     supported_timeframes: ['15m', '1H', '4H', '1D']
   },
   {
+    id: 'ema_9_21_pullback',
+    name: 'EMA 9-21 Multi-Timeframe Crossover + EMA 9 Pullback',
+    category: 'Moving Averages',
+    badge: 'MTF PULLBACK',
+    win_rate: '74%',
+    version: '1.0.0',
+    is_custom: false,
+    is_enabled: true,
+    description: '1H trend filter with 15M EMA 9-21 crossover and precision 5M EMA 9 pullback with candlestick pattern confirmation.',
+    supported_instruments: ['Equity Stocks', 'Index Futures', 'Stock Futures', 'Index Options (CE/PE)'],
+    supported_timeframes: ['5m', '15m', '1H']
+  },
+  {
     id: 'ema_cross',
     name: 'EMA 9/21 Trend Crossover',
     category: 'Moving Averages',

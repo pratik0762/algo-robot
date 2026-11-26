@@ -50,6 +50,14 @@ NSE_FO_LOT_SIZES: Dict[str, int] = {
 
 # Standard Strategy Instrument Compatibility Matrix
 STRATEGY_COMPATIBILITY_MATRIX: Dict[str, Dict[str, Any]] = {
+    "ema_9_21_pullback": {
+        "equity": True,
+        "futures": True,
+        "options": True,
+        "recommended_instruments": ["Equity Stocks", "Index Futures", "Stock Futures", "Index Options"],
+        "options_usage": "Buys ATM Call (CE) on confirmed Bullish Hammer/Engulfing bounce off EMA 9; Buys ATM Put (PE) on Bearish Shooting Star/Engulfing rejection from EMA 9.",
+        "compatibility_note": "Multi-Timeframe trend continuation model with strict 1:2.0 asymmetric Risk-to-Reward across all asset classes."
+    },
     "ema_cross": {
         "equity": True,
         "futures": True,
