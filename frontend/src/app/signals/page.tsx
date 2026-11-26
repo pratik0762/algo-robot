@@ -227,8 +227,19 @@ function TradeSignalsContent() {
     try {
       const apiBase = getApiBase();
       const ledgerUrl = `${apiBase}/api/trade-signals/ledger?view=${viewMode}&date_range=${dateRange}`;
-      const res = await fetch(ledgerUrl);
-      if (res.ok) {
+      
+      let res: Response | null = null;
+      try {
+        res = await fetch(ledgerUrl);
+      } catch (proxyErr) {
+        // Fallback directly to backend port 8000 if dev server proxy encounters transient reset
+        try {
+          const directUrl = `http://127.0.0.1:8000/api/trade-signals/ledger?view=${viewMode}&date_range=${dateRange}`;
+          res = await fetch(directUrl);
+        } catch (_) {}
+      }
+
+      if (res && res.ok) {
         const data = await res.json();
         const loadedSigs = data.signals || [];
         if (loadedSigs.length > 0) {
@@ -240,30 +251,34 @@ function TradeSignalsContent() {
           } catch (_) {}
         } else {
           // If view was temporarily empty, fetch active trade signals fallback
-          const fbRes = await fetch(`${apiBase}/api/trade-signals`);
-          if (fbRes.ok) {
-            const fbData = await fbRes.json();
-            if (fbData.signals && fbData.signals.length > 0) {
-              setSignals(fbData.signals);
+          try {
+            const fbRes = await fetch(`${apiBase}/api/trade-signals`);
+            if (fbRes.ok) {
+              const fbData = await fbRes.json();
+              if (fbData.signals && fbData.signals.length > 0) {
+                setSignals(fbData.signals);
+              }
             }
-          }
+          } catch (_) {}
         }
         if (data.available_strategies && data.available_strategies.length > 0) {
           setStrategies(data.available_strategies);
         }
       } else {
-        const fallbackRes = await fetch(`${apiBase}/api/trade-signals`);
-        if (fallbackRes.ok) {
-          const fbData = await fallbackRes.json();
-          setSignals(fbData.signals || []);
-          if (fbData.available_strategies && fbData.available_strategies.length > 0) {
-            setStrategies(fbData.available_strategies);
+        try {
+          const fallbackRes = await fetch(`${apiBase}/api/trade-signals`);
+          if (fallbackRes.ok) {
+            const fbData = await fallbackRes.json();
+            setSignals(fbData.signals || []);
+            if (fbData.available_strategies && fbData.available_strategies.length > 0) {
+              setStrategies(fbData.available_strategies);
+            }
+            setSummary(fbData.summary);
           }
-          setSummary(fbData.summary);
-        }
+        } catch (_) {}
       }
     } catch (err) {
-      console.error('Failed to fetch trade signals:', err);
+      console.warn('Background sync temporarily paused, preserving active signals:', err);
     } finally {
       setLoading(false);
       setRefreshing(false);

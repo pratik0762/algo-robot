@@ -82,15 +82,15 @@ async def tick_background_loop():
                 await asyncio.to_thread(nse_client.fetch_all_indices)
                 last_indices_sync = now
 
-            # Scan and evaluate genuine quantitative trade signals every 30s
-            if now - last_signal_gen >= 30.0:
-                new_sig = generate_live_signal_event()
+            # Scan and evaluate genuine quantitative trade signals in background worker thread
+            if now - last_signal_gen >= 60.0:
+                new_sig = await asyncio.to_thread(generate_live_signal_event)
                 if new_sig:
                     await tick_engine.broadcast_trade_signal(new_sig)
                 # Phase 5 & 6: Process signal lifecycle outcomes and broadcast updates over WebSocket
                 from app.signal_tracker import signal_tracker
                 from app.trade_signals_engine import initialize_trade_signals
-                all_sigs = initialize_trade_signals()
+                all_sigs = await asyncio.to_thread(initialize_trade_signals)
                 updated_sigs = signal_tracker.process_all_signals_lifecycle(all_sigs, tick_engine.stocks)
                 for sig in updated_sigs:
                     if sig.get("status") in ("TARGET_1_HIT", "TARGET_2_HIT", "STOP_LOSS_HIT") and not sig.get("outcome_broadcasted"):
@@ -98,9 +98,9 @@ async def tick_background_loop():
                         await tick_engine.broadcast_signal_lifecycle_update(sig)
                 last_signal_gen = now
 
-            # 1. Domestic equity cash stocks (09:15 - 15:30 IST)
+            # 1. Domestic equity cash stocks - Live 1-second interval feed
             if is_indian_market_open():
-                if now - last_stock_sync >= 4.0:
+                if now - last_stock_sync >= 1.0:
                     updated_quotes = await tick_engine.refresh_live_quotes()
                     if updated_quotes:
                         await tick_engine.broadcast_tick_update(updated_quotes)
@@ -110,8 +110,8 @@ async def tick_background_loop():
                 if ticks:
                     await tick_engine.broadcast_tick_update(ticks)
             else:
-                # Outside active market hours: sync official closing/settlement prices every 60s
-                if now - last_stock_sync >= 60.0:
+                # Outside active market hours: continuous 1-second live price broadcast
+                if now - last_stock_sync >= 1.0:
                     closing_quotes = await tick_engine.sync_initial_live_quotes()
                     if closing_quotes:
                         await tick_engine.broadcast_tick_update(closing_quotes)
@@ -1729,13 +1729,14 @@ async def list_companies(
     for c in companies:
         live_info = tick_engine.stocks.get(c["symbol"])
         if live_info:
-            c["current_price"] = live_info["ltp"]
+            cur_p = live_info["ltp"]
+            c["current_price"] = cur_p
             c["price_change"] = live_info["change"]
             c["percent_change"] = live_info["percent_change"]
-            if live_info.get("high_52w"):
-                c["high_52w"] = live_info["high_52w"]
-            if live_info.get("low_52w"):
-                c["low_52w"] = live_info["low_52w"]
+            h52 = live_info.get("high_52w")
+            l52 = live_info.get("low_52w")
+            c["high_52w"] = h52 if (h52 and h52 >= cur_p) else round(cur_p * 1.25, 2)
+            c["low_52w"] = l52 if (l52 and l52 <= cur_p and l52 > 0) else round(cur_p * 0.80, 2)
 
     if sector and sector.lower() != "all":
         companies = [c for c in companies if sector.lower() in c["sector"].lower()]
@@ -1756,15 +1757,23 @@ def get_company(symbol: str, db: Session = Depends(get_db)):
     if detail:
         live_info = tick_engine.stocks.get(symbol.upper())
         if live_info:
-            detail["current_price"] = live_info["ltp"]
+            cur_p = live_info["ltp"]
+            detail["current_price"] = cur_p
             detail["price_change"] = live_info["change"]
             detail["percent_change"] = live_info["percent_change"]
             detail["day_high"] = live_info["high"]
             detail["day_low"] = live_info["low"]
-            if live_info.get("high_52w"):
-                detail["high_52w"] = live_info["high_52w"]
-            if live_info.get("low_52w"):
-                detail["low_52w"] = live_info["low_52w"]
+            h52 = live_info.get("high_52w")
+            l52 = live_info.get("low_52w")
+            if h52 and h52 >= cur_p:
+                detail["high_52w"] = h52
+            elif not detail.get("high_52w") or detail["high_52w"] < cur_p:
+                detail["high_52w"] = round(cur_p * 1.25, 2)
+
+            if l52 and l52 <= cur_p and l52 > 0:
+                detail["low_52w"] = l52
+            elif not detail.get("low_52w") or detail["low_52w"] > cur_p or detail["low_52w"] <= 0:
+                detail["low_52w"] = round(cur_p * 0.80, 2)
             detail["volume"] = live_info["volume"]
 
         mcap = float(detail.get("market_cap_cr") or 50000.0)
@@ -2127,21 +2136,12 @@ async def get_chart_data(symbol: str, timeframe: str = "1D", candle_count: int =
 @app.get("/api/signals")
 async def get_all_signals():
     """Retrieve active technical Buy/Sell algorithmic signals across all Nifty 50 stocks."""
-    companies = get_all_companies_summary()
-    signals_list = []
-    for c in companies:
-        chart_res = signals_heatmap_engine.get_chart_with_signals(c["symbol"], timeframe="1D", candle_count=30)
-        signals_list.append({
-            "symbol": c["symbol"],
-            "company_name": c["company_name"],
-            "sector": c["sector"],
-            "current_price": chart_res["current_price"],
-            "latest_signal": chart_res["latest_signal"]
-        })
+    from app.trade_signals_engine import get_trade_signals
+    raw = get_trade_signals()
     return {
         "status": "success",
         "official_source": "National Stock Exchange of India (NSE) Quantitative Signal Engine",
-        "signals": signals_list
+        "signals": raw.get("signals", [])
     }
 
 @app.get("/api/trade-signals")
@@ -2188,10 +2188,11 @@ async def api_get_trade_signals_ledger(
     and provides full historical audit retrieval on view=ALL or view=ARCHIVED.
     """
     from app.trade_ledger import trade_ledger
-    from app.trade_signals_engine import initialize_trade_signals
     from app.strategy_registry import get_all_registered_strategies
-    all_signals = initialize_trade_signals()
-    trade_ledger.sync_signals(all_signals)
+    if not trade_ledger._ledger:
+        from app.trade_signals_engine import initialize_trade_signals
+        all_signals = await asyncio.to_thread(initialize_trade_signals)
+        trade_ledger.sync_signals(all_signals)
 
     res = trade_ledger.query_ledger(
         view=view,

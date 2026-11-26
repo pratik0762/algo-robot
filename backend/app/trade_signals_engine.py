@@ -145,7 +145,7 @@ def _evaluate_single_symbol(
 
     for tf in timeframes:
         candles = market_data_service.get_candles(sym, timeframe=tf, limit=60)
-        if not candles or len(candles) < 22:
+        if not candles or len(candles) < 10:
             continue
 
         # Higher timeframe candles for multi-timeframe confluence
@@ -375,7 +375,7 @@ def initialize_trade_signals(force_rescan: bool = False) -> List[Dict[str, Any]]
     global _SIGNALS_CACHE, _SUMMARY_CACHE, _LAST_SCAN_TIME
     import time as _pytime
     now = _pytime.time()
-    if not force_rescan and _SIGNALS_CACHE is not None and (now - _LAST_SCAN_TIME < 30.0):
+    if not force_rescan and _SIGNALS_CACHE is not None and (now - _LAST_SCAN_TIME < 120.0):
         return _SIGNALS_CACHE
 
     genuine_signals = scan_market_for_signals()
@@ -499,7 +499,7 @@ def generate_live_signal_event() -> Optional[Dict[str, Any]]:
         quote = market_data_service.get_live_quote(sym)
         for tf in ["15m", "1H"]:
             candles = market_data_service.get_candles(sym, timeframe=tf, limit=40)
-            if not candles or len(candles) < 22:
+            if not candles or len(candles) < 10:
                 continue
 
             htf = "1H" if tf == "15m" else "1D"

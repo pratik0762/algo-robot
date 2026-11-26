@@ -140,24 +140,24 @@ class PaytmHistoricalDataAdapter:
         resolution = TIMEFRAME_TO_PAYTM_RESOLUTION.get(tf, "1D")
         is_intraday = tf in ("1m", "3m", "5m", "15m", "30m", "1h", "60m")
 
-        # Attempt remote fetch if authenticated
-        raw_candles = self._fetch_remote_candles(
-            security_id=sec_id,
-            exchange=ex,
-            segment=segment,
-            resolution=resolution,
-            from_date=dt_from.strftime("%Y-%m-%d"),
-            to_date=dt_to.strftime("%Y-%m-%d"),
-            is_intraday=is_intraday,
+        # 1. Check genuine local disk cache first (0ms instantaneous lookup)
+        raw_candles = self._load_disk_cache(
             symbol=sym,
+            exchange=ex,
+            timeframe=tf,
         )
 
-        # If remote returned empty or unauthenticated, check genuine local disk cache
+        # 2. Only attempt remote fetch if local cache is not available and authenticated
         if not raw_candles:
-            raw_candles = self._load_disk_cache(
-                symbol=sym,
+            raw_candles = self._fetch_remote_candles(
+                security_id=sec_id,
                 exchange=ex,
-                timeframe=tf,
+                segment=segment,
+                resolution=resolution,
+                from_date=dt_from.strftime("%Y-%m-%d"),
+                to_date=dt_to.strftime("%Y-%m-%d"),
+                is_intraday=is_intraday,
+                symbol=sym,
             )
 
         # If still empty, return empty list (DATA_UNAVAILABLE) — Strictly NO synthetic generation
