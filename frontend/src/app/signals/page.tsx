@@ -525,10 +525,10 @@ function TradeSignalsContent() {
                 cursor: 'pointer',
                 boxShadow: '0 0 15px rgba(37, 99, 235, 0.35)'
               }}
-              title="Simulate / Trigger a New Real-Time Signal (Tests Toast Notification)"
+              title="Scan now for a new genuine signal from the latest candles (raises a toast if one is found)"
             >
               <Sparkles size={15} />
-              <span>Simulate Signal</span>
+              <span>Scan for New Signal</span>
             </button>
           </div>
         </div>

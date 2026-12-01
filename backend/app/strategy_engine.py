@@ -141,14 +141,11 @@ class StrategyEngine:
                 h_ema21 = compute_ema(h_c, 21)
                 htf_bullish = bool(h_ema9[-1] > h_ema21[-1])
                 htf_bearish = bool(h_ema9[-1] < h_ema21[-1])
-            else:
-                scale_h = 12 if timeframe == "5m" else (4 if timeframe == "15m" else 1)
-                p_h9 = min(9 * scale_h, max(5, n // 2))
-                p_h21 = min(21 * scale_h, max(9, n - 2))
-                h_ema9 = compute_ema(closes, p_h9)
-                h_ema21 = compute_ema(closes, p_h21)
-                htf_bullish = bool(h_ema9[-1] >= h_ema21[-1])
-                htf_bearish = bool(h_ema9[-1] <= h_ema21[-1])
+            # No higher-timeframe data (or too little history) => no valid signal.
+            # Never substitute entry-timeframe EMAs for the HTF trend filter.
+            if n < 30:
+                htf_bullish = False
+                htf_bearish = False
 
             # 2. Crossover Timeframe (15M) EMA 9 & 21
             scale_c = 3 if timeframe == "5m" else 1
@@ -281,18 +278,33 @@ class StrategyEngine:
         # 1. EMA Trend Crossover & Alignment
         # -------------------------------------------------------------
         elif strategy_id == "ema_cross":
-            p_fast = min(9, max(3, n // 3))
-            p_slow = min(21, max(7, n - 2))
-            ema_fast = compute_ema(closes, p_fast)
-            ema_slow = compute_ema(closes, p_slow)
-            if (ema_fast[-2] <= ema_slow[-2] and ema_fast[-1] > ema_slow[-1]) or (ema_fast[-1] > ema_slow[-1] and closes[-1] >= ema_fast[-1] * 0.995):
-                sig_type = "BUY"
-                reason = f"EMA {p_fast}/{p_slow} Bullish Trend Alignment on {timeframe} (EMA{p_fast}: ₹{ema_fast[-1]:.2f} > EMA{p_slow}: ₹{ema_slow[-1]:.2f})"
-                confidence = 92
-            elif (ema_fast[-2] >= ema_slow[-2] and ema_fast[-1] < ema_slow[-1]) or (ema_fast[-1] < ema_slow[-1] and closes[-1] <= ema_fast[-1] * 1.005):
-                sig_type = "SELL"
-                reason = f"EMA {p_fast}/{p_slow} Bearish Trend Alignment on {timeframe} (EMA{p_fast}: ₹{ema_fast[-1]:.2f} < EMA{p_slow}: ₹{ema_slow[-1]:.2f})"
-                confidence = 91
+            # EMA 9/21 Trend Crossover (custom strategy spec v1.3.0), evaluated on confirmed closed candles:
+            #   BUY : (EMA9 crosses above EMA21) OR (bounce: EMA9>EMA21, Close[t]>EMA9[t], Close[t-1]<=EMA9[t-1])
+            #         AND bullish candle (Close>Open) AND HTF close >= HTF EMA21
+            #   SELL: mirror image. Missing HTF data or <30 candles => no signal.
+            if n >= 30 and higher_tf_candles and len(higher_tf_candles) >= 21:
+                ema_fast = compute_ema(closes, 9)
+                ema_slow = compute_ema(closes, 21)
+                _, _, _, h_c, _ = self._extract_arrays(higher_tf_candles)
+                h_ema21 = compute_ema(h_c, 21)
+                htf_close = float(h_c[-1])
+                htf_level = float(h_ema21[-1])
+
+                golden = ema_fast[-2] <= ema_slow[-2] and ema_fast[-1] > ema_slow[-1]
+                bounce_up = (ema_fast[-1] > ema_slow[-1] and closes[-1] > ema_fast[-1] and closes[-2] <= ema_fast[-2])
+                death = ema_fast[-2] >= ema_slow[-2] and ema_fast[-1] < ema_slow[-1]
+                reject_dn = (ema_fast[-1] < ema_slow[-1] and closes[-1] < ema_fast[-1] and closes[-2] >= ema_fast[-2])
+
+                if (golden or bounce_up) and closes[-1] > opens[-1] and htf_close >= htf_level:
+                    sig_type = "BUY"
+                    trigger_name = "Golden Cross" if golden else "EMA 9 Support Bounce"
+                    reason = f"EMA 9/21 {trigger_name} on {timeframe} (EMA9: ₹{ema_fast[-1]:.2f}, EMA21: ₹{ema_slow[-1]:.2f}) with bullish close and HTF above 21-EMA"
+                    confidence = 92
+                elif (death or reject_dn) and closes[-1] < opens[-1] and htf_close <= htf_level:
+                    sig_type = "SELL"
+                    trigger_name = "Death Cross" if death else "EMA 9 Resistance Rejection"
+                    reason = f"EMA 9/21 {trigger_name} on {timeframe} (EMA9: ₹{ema_fast[-1]:.2f}, EMA21: ₹{ema_slow[-1]:.2f}) with bearish close and HTF below 21-EMA"
+                    confidence = 91
 
         # -------------------------------------------------------------
         # 2. Supertrend Breakout & S&R
@@ -700,13 +712,25 @@ class StrategyEngine:
         # Use authentic candle timestamp if available
         last_c = candles[-1] if candles else {}
         candle_ts_epoch = last_c.get("timestamp_epoch")
+        if not candle_ts_epoch:
+            raw_ts = last_c.get("timestamp")
+            try:
+                if isinstance(raw_ts, (int, float)):
+                    candle_ts_epoch = raw_ts * 1000 if raw_ts < 1e11 else raw_ts
+                elif raw_ts:
+                    candle_ts_epoch = datetime.fromisoformat(str(raw_ts).replace("Z", "+00:00")).timestamp() * 1000
+            except (ValueError, TypeError):
+                candle_ts_epoch = None
         if candle_ts_epoch:
             ts_ms = int(candle_ts_epoch)
+            if ts_ms < 1e11:
+                ts_ms *= 1000
             c_dt = datetime.fromtimestamp(ts_ms / 1000.0, tz=IST)
             issued_str = c_dt.strftime("%d-%b-%Y %I:%M:%S %p IST")
-            # If candle is older than 24 hours without live quote, mark as expired
+            # Stale candle data (older than 24h) is never presented as a live signal,
+            # even when a quote exists: the signal must be derived from current candles.
             candle_age_sec = (now_ist - c_dt).total_seconds()
-            if candle_age_sec > 86400 and not quote:
+            if candle_age_sec > 86400:
                 status_val = "EXPIRED"
         else:
             ts_ms = int(now_ist.timestamp() * 1000)
@@ -753,7 +777,7 @@ class StrategyEngine:
             "multi_timeframe_aligned": bool(htf_aligned),
             "htf_trend": htf_desc,
             "nse_verified": True,
-            "data_source": "Official NSE Live Market Feed",
+            "data_source": "Paytm Money",
             "risk_control_rating": f"CAPPED RISK ({rr} R:R)",
             "hard_stop_loss_required": True
         }

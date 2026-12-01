@@ -12,7 +12,7 @@ import {
   CheckCircle2,
   Clock
 } from 'lucide-react';
-import { getApiBase } from '@/config/api';
+import { getApiBase, getWsBase } from '@/config/api';
 
 // Dynamic lazy import: loads heavy TradingView chart workstation on-demand only when opened
 const NseChartSignalModal = dynamic(() => import('@/components/NseChartSignalModal'), {
@@ -118,10 +118,6 @@ interface TradeSignalsContextType {
 
 const TradeSignalsContext = createContext<TradeSignalsContextType | null>(null);
 
-const getTradeKey = (sig: TradeSignalItem): string => {
-  return `${sig.symbol}__${sig.strategy_id}__${sig.timeframe}__${sig.type}`;
-};
-
 const getDismissedTrades = (): Set<string> => {
   if (typeof window === 'undefined') return new Set();
   try {
@@ -137,13 +133,11 @@ const getDismissedTrades = (): Set<string> => {
 const recordDismissedTrade = (sig: TradeSignalItem) => {
   if (typeof window === 'undefined' || !sig) return;
   try {
-    const dismissed = getDismissedTrades();
-    dismissed.add(sig.id);
-    dismissed.add(getTradeKey(sig));
-    if (sig.symbol) {
-      dismissed.add(`${sig.symbol}__${sig.strategy_id}`);
-    }
-    localStorage.setItem('algo_acknowledged_trades', JSON.stringify(Array.from(dismissed)));
+    // Dismissal is per signal id (one id per symbol + strategy + candle), so a genuinely new
+    // signal on the same symbol/strategy still raises a toast. List is bounded to avoid growth.
+    const dismissed = Array.from(getDismissedTrades());
+    dismissed.push(sig.id);
+    localStorage.setItem('algo_acknowledged_trades', JSON.stringify(dismissed.slice(-500)));
   } catch (_) {}
 };
 
@@ -155,7 +149,6 @@ export function TradeSignalsProvider({ children }: { children: React.ReactNode }
   const [syncCountdown, setSyncCountdown] = useState<number>(6);
   const isInitialLoad = useRef<boolean>(true);
   const seenSignalIds = useRef<Set<string>>(new Set());
-  const seenTradeKeys = useRef<Set<string>>(new Set());
 
   // Web Audio Synth chime when a new signal arrives
   const playAudioChime = useCallback(() => {
@@ -189,45 +182,22 @@ export function TradeSignalsProvider({ children }: { children: React.ReactNode }
         setSignals(incoming);
 
         const dismissed = getDismissedTrades();
+        const isLiveStatus = (s: TradeSignalItem) => !s.status || s.status === 'ACTIVE';
 
-        // On first load, mark all pre-existing active trades as seen/known
+        // On first load, mark all pre-existing signals as seen/known (no toast storm on page load)
         if (isInitialLoad.current) {
-          incoming.forEach((s) => {
-            seenSignalIds.current.add(s.id);
-            seenTradeKeys.current.add(getTradeKey(s));
-            if (s.symbol) {
-              seenTradeKeys.current.add(`${s.symbol}__${s.strategy_id}`);
-            }
-          });
+          incoming.forEach((s) => seenSignalIds.current.add(s.id));
           isInitialLoad.current = false;
         } else {
-          // Detect genuine new incoming signals (never re-toast already signaled/dismissed trades)
-          // STRICT RULE: Only toast signals that were generated within the last 60 seconds (genuinely new)!
-          const nowMs = Date.now();
+          // A signal is new when its id has never been seen in this session and was not dismissed.
+          // Only live (ACTIVE) signals raise a toast; EXPIRED / closed ones never do.
           const newSignals = incoming.filter((s) => {
-            const key = getTradeKey(s);
-            const stratKey = `${s.symbol}__${s.strategy_id}`;
-            if (dismissed.has(s.id) || dismissed.has(key) || dismissed.has(stratKey)) return false;
-            if (seenSignalIds.current.has(s.id) || seenTradeKeys.current.has(key) || seenTradeKeys.current.has(stratKey)) return false;
-            // Freshness guard: must be younger than 60 seconds
-            const ageMs = s.timestamp_ms ? (nowMs - s.timestamp_ms) : 999999;
-            if (ageMs > 60000) {
-              seenSignalIds.current.add(s.id);
-              seenTradeKeys.current.add(key);
-              seenTradeKeys.current.add(stratKey);
-              return false;
-            }
-            return true;
+            if (dismissed.has(s.id) || seenSignalIds.current.has(s.id)) return false;
+            seenSignalIds.current.add(s.id);
+            return isLiveStatus(s);
           });
 
           if (newSignals.length > 0) {
-            newSignals.forEach((s) => {
-              seenSignalIds.current.add(s.id);
-              seenTradeKeys.current.add(getTradeKey(s));
-              if (s.symbol) {
-                seenTradeKeys.current.add(`${s.symbol}__${s.strategy_id}`);
-              }
-            });
             setToastQueue((prev) => [...prev, ...newSignals]);
             playAudioChime();
           }
@@ -251,10 +221,8 @@ export function TradeSignalsProvider({ children }: { children: React.ReactNode }
     function initWebSocket() {
       if (typeof window === 'undefined' || isDisposed) return;
       try {
-        const apiBase = getApiBase();
-        const wsProto = apiBase.startsWith('https') ? 'wss:' : 'ws:';
-        const wsHost = apiBase.replace(/^https?:\/\//, '');
-        ws = new WebSocket(`${wsProto}//${wsHost}/ws/live-ticks`);
+        // getApiBase() is '' in the browser (Next.js rewrite proxy), which produced an invalid ws:/// URL.
+        ws = new WebSocket(`${getWsBase()}/ws/live-ticks`);
 
         ws.onmessage = (event) => {
           try {
@@ -262,22 +230,14 @@ export function TradeSignalsProvider({ children }: { children: React.ReactNode }
             if (data.type === 'TRADE_SIGNAL' && data.signal) {
               const sig = data.signal as TradeSignalItem;
               if (sig && sig.symbol) {
-                const key = getTradeKey(sig);
                 const dismissed = getDismissedTrades();
 
-                const stratKey = `${sig.symbol}__${sig.strategy_id}`;
-
-                // If user already acknowledged or trade was already signaled, never show toast again
-                if (dismissed.has(sig.id) || dismissed.has(key) || dismissed.has(stratKey)) {
-                  return;
-                }
-                if (seenSignalIds.current.has(sig.id) || seenTradeKeys.current.has(key) || seenTradeKeys.current.has(stratKey)) {
+                // Never toast a signal already seen this session or dismissed by the user
+                if (dismissed.has(sig.id) || seenSignalIds.current.has(sig.id)) {
                   return;
                 }
 
                 seenSignalIds.current.add(sig.id);
-                seenTradeKeys.current.add(key);
-                seenTradeKeys.current.add(stratKey);
                 setSignals((prev) => [sig, ...prev.filter((item) => item.id !== sig.id)]);
                 setToastQueue((prev) => [...prev, sig]);
                 playAudioChime();
@@ -324,7 +284,6 @@ export function TradeSignalsProvider({ children }: { children: React.ReactNode }
       if (dismissed) {
         recordDismissedTrade(dismissed);
         seenSignalIds.current.add(dismissed.id);
-        seenTradeKeys.current.add(getTradeKey(dismissed));
       }
       return prev.slice(1);
     });
@@ -336,7 +295,6 @@ export function TradeSignalsProvider({ children }: { children: React.ReactNode }
       prev.forEach((sig) => {
         recordDismissedTrade(sig);
         seenSignalIds.current.add(sig.id);
-        seenTradeKeys.current.add(getTradeKey(sig));
       });
       return [];
     });
