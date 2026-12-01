@@ -201,6 +201,10 @@ class TestOptionsChainService:
     def test_live_chain_analytics_enrichment(self):
         chain = options_chain_service.get_live_chain_analytics("NIFTY", strike_count=20)
         assert "symbol" in chain
+        if chain.get("data_status") == "DATA_UNAVAILABLE":
+            # No live Paytm NIFTY spot: the chain is honestly empty rather than fabricated
+            assert chain.get("chain") == []
+            return
         assert "strikes" in chain
         assert len(chain["strikes"]) > 0
 

@@ -582,6 +582,10 @@ def get_live_spot_price(symbol: str) -> Tuple[float, float]:
     sym_clean = symbol.upper()
     try:
         from app.tick_engine import tick_engine
+        if sym_clean in ("NIFTY", "NIFTY50"):
+            n50 = tick_engine.get_nifty_50()
+            if n50 and n50.get("ltp"):
+                return (float(n50["ltp"]), float(n50.get("percent_change") or 0.0))
         stock = tick_engine.stocks.get(sym_clean)
         if stock:
             ltp = float(stock.get("ltp") or stock.get("base_price") or 100.0)
@@ -624,6 +628,14 @@ def build_option_chain(
     # 1. Resolve Instrument Expiries (Per-Instrument Dynamic Mapping)
     expiry_objs = get_instrument_expiries(sym_clean)
     exp_dates = [e["expiry_date"] for e in expiry_objs] if expiry_objs else generate_fo_expiries(6)
+
+    # Never default to an expiry that has already passed
+    def _not_expired(d_str: str) -> bool:
+        try:
+            return datetime.strptime(d_str, "%d-%b-%Y").date() >= datetime.now(IST).date()
+        except Exception:
+            return True
+    exp_dates = [d for d in exp_dates if _not_expired(d)] or exp_dates
 
     selected_expiry = expiry if (expiry and expiry in exp_dates) else (exp_dates[0] if exp_dates else "23-Nov-2026")
 
@@ -746,6 +758,43 @@ def build_option_chain(
 
     # 3. PAYTM MONEY CONTRACT-LEVEL THEORETICAL STRIKE ENGINE (OFF-MARKET / AFTER-HOURS)
     spot, change_pct = get_live_spot_price(sym_clean)
+    spot_is_live = True
+    if meta.get("type") == "INDEX":
+        try:
+            from app.tick_engine import tick_engine as _te
+            spot_is_live = bool(sym_clean in ("NIFTY", "NIFTY50") and (_te.get_nifty_50() or {}).get("ltp"))
+        except Exception:
+            spot_is_live = False
+    if not spot_is_live:
+        # A baseline reference price is not the market: pricing options off it would be fabricated.
+        return {
+            "status": "success",
+            "market_status": "UNAVAILABLE",
+            "source": "PAYTM_MONEY",
+            "provider": "PAYTM_MONEY",
+            "data_status": "DATA_UNAVAILABLE",
+            "is_simulated": False,
+            "disclaimer": "Live underlying spot from Paytm Money is unavailable (login/stream required), so no option chain is shown.",
+            "symbol": sym_clean,
+            "name": meta.get("name", sym_clean),
+            "instrument_type": meta.get("type", "INDEX"),
+            "lot_size": lot_size,
+            "interval": interval,
+            "strike_interval": interval,
+            "spot_price": 0.0,
+            "change_pct": 0.0,
+            "atm_strike": 0,
+            "selected_expiry": selected_expiry,
+            "expiries": exp_dates,
+            "days_to_expiry": round(days_to_expiry, 1),
+            "summary": {"pcr": 0.0, "pcr_sentiment": "N/A", "max_pain": 0, "total_call_oi": 0, "total_put_oi": 0,
+                        "call_oi_change": 0, "put_oi_change": 0, "total_call_volume": 0, "total_put_volume": 0,
+                        "highest_call_oi_strike": 0, "highest_put_oi_strike": 0,
+                        "highest_call_addition_strike": 0, "highest_put_addition_strike": 0},
+            "chain": [],
+            "exchange_timestamp": datetime.now(IST).strftime("%d-%b-%Y %I:%M:%S %p IST"),
+            "last_updated": datetime.now(IST).strftime("%d-%b-%Y %I:%M:%S %p IST"),
+        }
     available_strikes = meta.get("strikes", [])
     if available_strikes:
         atm_strike = min(available_strikes, key=lambda k: abs(k - spot))
@@ -788,43 +837,16 @@ def build_option_chain(
         decay_factor = math.exp(-0.5 * ((dist_steps / 6.0) ** 2))
         round_boost = 1.35 if (k % (interval * 5) == 0) else 1.0
 
-        base_oi = int(120000 * decay_factor * round_boost)
-        ce_oi = max(500, int(base_oi * (0.85 + 0.3 * (1.0 if k >= spot else 0.5))))
-        pe_oi = max(500, int(base_oi * (0.85 + 0.3 * (1.0 if k <= spot else 0.5))))
-
-        ce_chg_oi = int(ce_oi * (0.04 * math.sin(k * 0.01)))
-        pe_chg_oi = int(pe_oi * (0.05 * math.cos(k * 0.01)))
-
-        ce_vol = int(ce_oi * 0.65)
-        pe_vol = int(pe_oi * 0.60)
-
-        ce_p_up = ce_greeks["delta"] * change_pct > 0
-        ce_oi_up = ce_chg_oi > 0
-        ce_buildup = (
-            "Long Buildup" if (ce_p_up and ce_oi_up)
-            else "Short Buildup" if (not ce_p_up and ce_oi_up)
-            else "Short Covering" if (ce_p_up and not ce_oi_up)
-            else "Long Unwinding"
-        )
-
-        pe_p_up = pe_greeks["delta"] * change_pct > 0
-        pe_oi_up = pe_chg_oi > 0
-        pe_buildup = (
-            "Long Buildup" if (pe_p_up and pe_oi_up)
-            else "Short Buildup" if (not pe_p_up and pe_oi_up)
-            else "Short Covering" if (pe_p_up and not pe_oi_up)
-            else "Long Unwinding"
-        )
+        # Open interest, OI change, volume, bid/ask and build-up are exchange data that a theoretical
+        # (Black-Scholes) chain cannot know. They are reported as 0 / "N/A" (UNAVAILABLE), never invented.
+        ce_oi = pe_oi = ce_chg_oi = pe_chg_oi = ce_vol = pe_vol = 0
+        ce_buildup = pe_buildup = "N/A"
 
         ce_ltp = ce_greeks["price"]
         pe_ltp = pe_greeks["price"]
-        ce_bid = round(max(0.05, ce_ltp - (0.10 if ce_ltp < 50 else 0.50)), 2)
-        ce_ask = round(ce_ltp + (0.10 if ce_ltp < 50 else 0.50), 2)
-        pe_bid = round(max(0.05, pe_ltp - (0.10 if pe_ltp < 50 else 0.50)), 2)
-        pe_ask = round(pe_ltp + (0.10 if pe_ltp < 50 else 0.50), 2)
+        ce_bid = ce_ask = pe_bid = pe_ask = 0.0
 
-        ce_chg_pct = round(ce_greeks["delta"] * change_pct * (spot / max(1.0, ce_ltp)), 2)
-        pe_chg_pct = round(pe_greeks["delta"] * change_pct * (spot / max(1.0, pe_ltp)), 2)
+        ce_chg_pct = pe_chg_pct = 0.0  # no previous-close premium is known: never modelled as a day change
 
         total_call_oi += ce_oi
         total_put_oi += pe_oi
@@ -859,9 +881,9 @@ def build_option_chain(
                 "change": round(ce_ltp * ce_chg_pct / 100.0, 2),
                 "change_pct": ce_chg_pct,
                 "bid": ce_bid,
-                "bid_qty": int(lot_size * 20),
+                "bid_qty": 0,
                 "ask": ce_ask,
-                "ask_qty": int(lot_size * 15),
+                "ask_qty": 0,
                 "identifier": f"OPT{sym_clean}{selected_expiry}CE{k}",
                 "moneyness": ce_moneyness,
                 "buildup": ce_buildup
@@ -876,27 +898,30 @@ def build_option_chain(
                 "change": round(pe_ltp * pe_chg_pct / 100.0, 2),
                 "change_pct": pe_chg_pct,
                 "bid": pe_bid,
-                "bid_qty": int(lot_size * 20),
+                "bid_qty": 0,
                 "ask": pe_ask,
-                "ask_qty": int(lot_size * 15),
+                "ask_qty": 0,
                 "identifier": f"OPT{sym_clean}{selected_expiry}PE{k}",
                 "moneyness": pe_moneyness,
                 "buildup": pe_buildup
             }
         })
 
-    max_pain_strike = min(loss_by_strike, key=loss_by_strike.get) if loss_by_strike else atm_strike
-    pcr = round(total_put_oi / max(1, total_call_oi), 2)
-    pcr_sentiment = "BULLISH" if pcr >= 1.2 else "BEARISH" if pcr <= 0.8 else "NEUTRAL"
+    # No open-interest data in a theoretical chain: PCR / max-pain / OI strikes are UNAVAILABLE
+    max_pain_strike = 0
+    pcr = 0.0
+    pcr_sentiment = "N/A"
+    highest_call_strike = highest_put_strike = 0
 
     return {
         "status": "success",
         "market_status": "OFFLINE / THEORETICAL",
         "source": "PAYTM_MONEY_THEORETICAL",
         "provider": "PAYTM_MONEY",
-        "data_status": "CACHED",
+        "data_status": "THEORETICAL",
         "is_simulated": True,
-        "disclaimer": "Theoretical option chain computed via Black-Scholes model for reference. Not verified live traded premiums.",
+        "disclaimer": "THEORETICAL Black-Scholes premiums only (live Paytm option chain unavailable). Open interest, volume, bid/ask and build-up are UNAVAILABLE and shown as 0 / N/A. Not tradable prices.",
+        "spot_source": "PAYTM_MONEY_QUOTE",
         "symbol": sym_clean,
         "name": meta["name"],
         "instrument_type": meta["type"],

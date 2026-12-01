@@ -1292,7 +1292,11 @@ export default function HomePage() {
                               display: 'inline-block',
                             }}
                           ></span>
-                          {isMarketOpen ? 'LIVE TICK PRICE' : 'OFFICIAL CLOSING PRICE'}
+                          {isMarketOpen && ['LIVE', 'REAL_LIVE', 'REAL_TIME_STREAMING'].includes(String(live?.data_status || '').toUpperCase())
+                            ? 'LIVE TICK PRICE'
+                            : (String(live?.data_status || '').toUpperCase() === 'UNAVAILABLE'
+                              ? 'LIVE PRICE UNAVAILABLE (REFERENCE ONLY)'
+                              : (isMarketOpen ? 'LAST SNAPSHOT (NOT LIVE)' : 'OFFICIAL CLOSING PRICE'))}
                         </div>
                         <div style={{ fontSize: '1.35rem', fontWeight: 900, color: '#0f172a', letterSpacing: '-0.02em', marginTop: '2px' }}>
                           ₹{ltp.toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
@@ -1314,7 +1318,7 @@ export default function HomePage() {
                         </span>
                         {live && (
                           <div style={{ fontSize: '0.65rem', color: '#64748b', marginTop: '2px' }}>
-                            Bid: {live.bid > 0 ? `₹${live.bid.toFixed(2)}` : 'N/A'} &bull; Ask: {live.ask > 0 ? `₹${live.ask.toFixed(2)}` : 'N/A'}
+                            Bid: {live.bid > 0 && live.ask > live.bid ? `₹${live.bid.toFixed(2)}` : 'N/A'} &bull; Ask: {live.bid > 0 && live.ask > live.bid ? `₹${live.ask.toFixed(2)}` : 'N/A'}
                           </div>
                         )}
                       </div>

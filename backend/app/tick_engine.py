@@ -261,7 +261,7 @@ def _fetch_single_quote(symbol: str) -> Optional[Dict[str, Any]]:
                     "last_tick_direction": "UP" if change > 0 else ("DOWN" if change < 0 else "FLAT"),
                     "last_tick_time": q.get("last_tick_time") or "",  # never stamp wall-clock time on a quote
                     "data_status": q.get("data_status", "LIVE"),
-                    "feed_source": "PAYTM_MONEY",
+                    "feed_source": q.get("feed_source") or "PAYTM_MONEY",
                 }
     except Exception as ex_paytm:
         logger.debug("Paytm quote lookup skipped for %s: %s", clean_sym, ex_paytm)
@@ -376,6 +376,9 @@ class LiveTickEngine:
         return live_quotes
 
     def _get_cache_file(self) -> str:
+        override = os.environ.get("ALGO_LIVE_QUOTES_CACHE_FILE")  # lets the test-suite avoid touching the real cache
+        if override:
+            return override
         data_dir = os.path.join(os.path.dirname(__file__), "data")
         os.makedirs(data_dir, exist_ok=True)
         return os.path.join(data_dir, "live_quotes_cache.json")
@@ -424,6 +427,10 @@ class LiveTickEngine:
             try:
                 with open(cache_file, "r", encoding="utf-8") as f:
                     cached = json.load(f)
+                    # Only entries stamped by a genuine exchange tick are trusted across restarts.
+                    # Snapshot/reference/fixture rows carry no tick time and must not be re-served as quotes.
+                    if isinstance(cached, dict):
+                        cached = {k: v for k, v in cached.items() if isinstance(v, dict) and v.get("last_tick_time")}
                     if isinstance(cached, dict) and len(cached) >= len(BASE_EQUITY_PRICES) - 5:
                         self.stocks = cached
                         # Validate stock prices against BASE_EQUITY_PRICES to fix any corrupt cached prices

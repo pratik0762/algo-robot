@@ -2145,7 +2145,12 @@ export default function OptionChainPage() {
 
                     {/* Footer Info & Auto-refresh note */}
                     <div style={{ marginTop: '12px', paddingTop: '8px', borderTop: '1px solid rgba(255, 255, 255, 0.05)', fontSize: '0.68rem', color: 'var(--text-muted)' }}>
-                      Prices last updated at {lastUpdatedTime || '03:30 PM'}. (Prices are auto-refreshed every 30 seconds)
+                      {(chainData as any)?.is_simulated && (
+                        <div style={{ marginBottom: '6px', padding: '6px 8px', borderRadius: '6px', background: 'rgba(245, 158, 11, 0.12)', border: '1px solid rgba(245, 158, 11, 0.4)', color: '#f59e0b', fontWeight: 700 }}>
+                          THEORETICAL PRICES — NOT LIVE. {(chainData as any)?.disclaimer}
+                        </div>
+                      )}
+                      Prices last updated at {lastUpdatedTime || 'N/A'}. (Prices are auto-refreshed every 30 seconds)
                     </div>
 
                     {/* Important Info Accordion */}

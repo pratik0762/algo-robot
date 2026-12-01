@@ -61,7 +61,11 @@ def test_build_option_chain_indices_and_stocks():
         assert chain["status"] == "success"
         assert chain["symbol"] == sym
         assert chain["provider"] == "PAYTM_MONEY"
-        assert len(chain["chain"]) > 0
-        assert chain["atm_strike"] > 0
+        if chain["data_status"] == "DATA_UNAVAILABLE":
+            # No live Paytm spot: an honest empty chain, never a fabricated one
+            assert chain["chain"] == [] and chain["spot_price"] == 0.0
+        else:
+            assert len(chain["chain"]) > 0
+            assert chain["atm_strike"] > 0
         assert "pcr" in chain["summary"]
         assert "max_pain" in chain["summary"]

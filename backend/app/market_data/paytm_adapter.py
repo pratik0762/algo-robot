@@ -282,8 +282,8 @@ class PaytmMoneyMarketDataAdapter(BaseMarketDataFeedAdapter, BaseMarketDataProvi
                     low=low_p,
                     close=close_p,
                     volume=int(pt.get("volume_traded", 0)),
-                    bid=round(ltp - 0.05, 2),
-                    ask=round(ltp + 0.05, 2),
+                    bid=0.0,  # best bid/ask not supplied in this packet: UNAVAILABLE, never invented
+                    ask=0.0,
                     bid_qty=int(pt.get("total_buy_quantity", 0)),
                     ask_qty=int(pt.get("total_sell_quantity", 0)),
                     oi=0,

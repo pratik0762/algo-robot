@@ -19,6 +19,8 @@ export interface StockTickData {
   ask: number;
   last_tick_direction: 'UP' | 'DOWN' | 'FLAT';
   last_tick_time: string;
+  data_status?: string;
+  feed_source?: string;
 }
 
 export interface MarketStatusDetail {

@@ -119,7 +119,9 @@ class LiveQuoteService:
                     "feed_source": feed_source,
                     "data_status": status.value,
                     "last_tick_direction": "UP" if change > 0 else ("DOWN" if change < 0 else "FLAT"),
-                    "last_tick_time": time.strftime("%H:%M:%S", time.localtime(tick.timestamp)),
+                    # REST polls carry the poll wall-clock, not an exchange tick time: leave blank (UNAVAILABLE)
+                    "last_tick_time": ("" if "REST" in str(feed_source).upper()
+                                       else time.strftime("%H:%M:%S", time.localtime(tick.timestamp))),
                 }
             except Exception:
                 pass
@@ -323,8 +325,8 @@ class LiveQuoteService:
                     low=low_p,
                     close=close_p,
                     volume=int(item.get("volume_traded", 0)),
-                    bid=round(ltp - 0.05, 2),
-                    ask=round(ltp + 0.05, 2),
+                    bid=0.0,  # best bid/ask not supplied by this Paytm endpoint: UNAVAILABLE, never invented
+                    ask=0.0,
                     bid_qty=int(item.get("total_buy_quantity", 0)),
                     ask_qty=int(item.get("total_sell_quantity", 0)),
                     oi=0,
@@ -358,11 +360,15 @@ class LiveQuoteService:
                     cur_ltp = float(q.ltp or 0.0)
                     cur_h52 = float(q.high_52w or 0.0)
                     cur_l52 = float(q.low_52w or 0.0)
-                    if cur_ltp > 0:
-                        if cur_h52 <= 0 or cur_h52 < cur_ltp or cur_h52 == 528.66:
-                            cur_h52 = round(cur_ltp * 1.20, 2)
-                        if cur_l52 <= 0 or cur_l52 > cur_ltp:
-                            cur_l52 = round(cur_ltp * 0.80, 2)
+                    # Rows created by seed_all_india_universe are formula-generated placeholders
+                    # (high_52w = ltp*1.35, low_52w = ltp*0.65): never serve them as exchange quotes.
+                    if cur_ltp > 0 and abs(cur_h52 - round(cur_ltp * 1.35, 2)) < 0.02 and abs(cur_l52 - round(cur_ltp * 0.65, 2)) < 0.02:
+                        continue
+                    # 52-week range is never estimated: 0.0 = UNAVAILABLE
+                    if cur_h52 < cur_ltp or cur_h52 == 528.66:
+                        cur_h52 = 0.0
+                    if cur_l52 > cur_ltp:
+                        cur_l52 = 0.0
 
                     self._quotes[key] = {
                         "instrument_id": key,
@@ -382,7 +388,10 @@ class LiveQuoteService:
                         "ask_qty": q.ask_qty,
                         "high_52w": cur_h52,
                         "low_52w": cur_l52,
-                        "data_status": q.data_status.value if hasattr(q.data_status, "value") else str(q.data_status),
+                        # A stored row has no provenance: it is a persisted snapshot, never a verified exchange
+                        # quote. It stays STALE until a genuine Paytm tick/quote replaces it.
+                        "data_status": "STALE",
+                        "feed_source": "DB_SNAPSHOT",
                         "freshness_age_ms": q.freshness_age_ms,
                         "timestamp": q.timestamp,
                     }
