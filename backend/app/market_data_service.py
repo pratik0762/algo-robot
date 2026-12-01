@@ -7,9 +7,7 @@ from __future__ import annotations
 
 import os
 import json
-import time
 import logging
-import urllib.request
 from datetime import datetime, timezone, timedelta
 from typing import Dict, List, Any, Optional
 
@@ -71,7 +69,7 @@ class MarketDataService:
                             with open(filepath, "r", encoding="utf-8") as f:
                                 candles = json.load(f)
                                 if isinstance(candles, list):
-                                    self._memory_candle_cache[key] = candles
+                                    self._memory_candle_cache[key] = self._drop_placeholder_candles(candles)
                         except Exception:
                             pass
         except Exception as e:
@@ -129,9 +127,34 @@ class MarketDataService:
                     logger.debug("Failed reading candle cache for %s (%s): %s", filepath, tf, e)
 
         if best_candles:
+            best_candles = self._drop_placeholder_candles(best_candles)
             self._memory_candle_cache[cache_key] = best_candles
             return best_candles
         return []
+
+    @staticmethod
+    def _drop_placeholder_candles(candles: List[Dict[str, Any]]) -> List[Dict[str, Any]]:
+        """Excludes quote-snapshot placeholders from the cache view (cache files are left untouched).
+
+        A placeholder is a zero-volume, flat (O=H=L=C) bar whose timestamp is not aligned to a
+        5-minute boundary, e.g. a live-LTP snapshot stamped 13:11:09. Real exchange candles always
+        open on a timeframe boundary, so these are never genuine OHLCV bars.
+        """
+        def _is_placeholder(c: Dict[str, Any]) -> bool:
+            try:
+                if float(c.get("volume") or 0) != 0:
+                    return False
+                if not (c["open"] == c["high"] == c["low"] == c["close"]):
+                    return False
+                ts = c.get("timestamp_epoch") or c.get("timestamp")
+                if not isinstance(ts, (int, float)):
+                    return False
+                ms = int(ts * 1000) if ts < 1e11 else int(ts)
+                return ms % 300_000 != 0
+            except (KeyError, TypeError, ValueError):
+                return False
+
+        return [c for c in candles if not _is_placeholder(c)]
 
     def save_cached_candles(self, symbol: str, timeframe: str, candles: List[Dict[str, Any]]) -> None:
         """Save authentic candle series to disk cache and memory cache."""

@@ -32,6 +32,32 @@ logger = logging.getLogger("backtesting_engine")
 IST = timezone(timedelta(hours=5, minutes=30))
 
 
+_HTF_MAP = {"15m": "1H", "1H": "1D"}
+_TF_MS = {"5m": 300_000, "15m": 900_000, "1H": 3_600_000, "1D": 86_400_000}
+
+
+def _norm_tf(tf: str) -> str:
+    return {"5m": "5m", "15m": "15m", "1h": "1H", "1d": "1D"}.get(str(tf).lower(), str(tf))
+
+
+def _candle_ts_ms(c: Dict[str, Any]) -> int:
+    """Candle open time in epoch milliseconds (epoch ms/s or ISO string); 0 if unknown."""
+    v = c.get("timestamp_epoch") or c.get("timestamp")
+    try:
+        if isinstance(v, (int, float)):
+            return int(v * 1000 if v < 1e11 else v)
+        if v:
+            return int(datetime.fromisoformat(str(v).replace("Z", "+00:00")).timestamp() * 1000)
+    except (ValueError, TypeError):
+        pass
+    return 0
+
+
+def _closed_htf(htf_ends: List[Tuple[int, Dict[str, Any]]], bar_end_ms: int) -> List[Dict[str, Any]]:
+    """HTF candles that had fully closed by the end of the current bar (no look-ahead)."""
+    return [h for end, h in htf_ends if end <= bar_end_ms][-60:]
+
+
 class TransactionCostModel:
     """Calculates realistic Indian exchange brokerage and statutory taxes (NSE)."""
 
@@ -148,6 +174,14 @@ class BacktestingEngine:
 
             symbols_with_data.append(sym)
             total_candles_processed += len(candles)
+
+            # Higher-timeframe candles for strategies that require HTF confirmation.
+            # Only fully CLOSED HTF candles (end <= end of the current bar) are exposed -> no look-ahead.
+            htf_tf = _HTF_MAP.get(_norm_tf(timeframe))
+            htf_all = self.market_data.get_candles(sym, timeframe=htf_tf, limit=300) if htf_tf else []
+            htf_ends = [(_candle_ts_ms(h) + _TF_MS[htf_tf], h) for h in htf_all if _candle_ts_ms(h)] if htf_tf else []
+            htf_ends.sort(key=lambda x: x[0])
+            tf_ms = _TF_MS.get(_norm_tf(timeframe), 0)
 
             active_trade: Optional[Dict[str, Any]] = None
 
@@ -348,7 +382,8 @@ class BacktestingEngine:
                         symbol=sym,
                         company_info={"name": sym, "sector": "NSE", "cap": "LARGE_CAP"},
                         candles=historical_slice,
-                        timeframe=timeframe
+                        timeframe=timeframe,
+                        higher_tf_candles=_closed_htf(htf_ends, _candle_ts_ms(current_candle) + tf_ms) or None
                     )
 
                     if sig and sig.get("type") in ("BUY", "SELL"):

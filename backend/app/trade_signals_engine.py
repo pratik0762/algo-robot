@@ -133,6 +133,24 @@ def _compute_summary(signals: List[Dict[str, Any]]) -> Dict[str, Any]:
         "latest_timestamp": signals[0]["issued_at"] if signals else ""
     }
 
+_TF_SECONDS = {"5m": 300, "15m": 900, "1h": 3600, "1d": 86400}
+
+
+def _closed_candles_only(candles: List[Dict[str, Any]], timeframe: str) -> List[Dict[str, Any]]:
+    """Drops a still-forming last candle so signals are evaluated on CONFIRMED closed candles only."""
+    if not candles:
+        return candles
+    last = candles[-1]
+    ts = last.get("timestamp_epoch") or last.get("timestamp")
+    span = _TF_SECONDS.get(str(timeframe).lower())
+    if not isinstance(ts, (int, float)) or not span:
+        return candles
+    start_s = ts / 1000.0 if ts >= 1e11 else float(ts)
+    if start_s + span > datetime.now(IST).timestamp():
+        return candles[:-1]
+    return candles
+
+
 def _evaluate_single_symbol(
     comp: Dict[str, Any],
     strategies_to_test: List[str],
@@ -145,12 +163,13 @@ def _evaluate_single_symbol(
 
     for tf in timeframes:
         candles = market_data_service.get_candles(sym, timeframe=tf, limit=60)
+        candles = _closed_candles_only(candles, tf)
         if not candles or len(candles) < 10:
             continue
 
         # Higher timeframe candles for multi-timeframe confluence
         htf = "1H" if tf == "15m" else ("1D" if tf == "1H" else None)
-        htf_candles = market_data_service.get_candles(sym, timeframe=htf, limit=40) if htf else None
+        htf_candles = _closed_candles_only(market_data_service.get_candles(sym, timeframe=htf, limit=40), htf) if htf else None
 
         precomputed = strategy_engine.prepare_candle_context(candles)
 
