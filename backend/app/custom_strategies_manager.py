@@ -98,6 +98,13 @@ def validate_strategy_for_activation(strategy_data: Dict[str, Any]) -> Tuple[boo
     if not buy_conds and not sell_conds:
         errors.append("At least one BUY or SELL condition rule is required.")
 
+    # Structured builder rules must use supported operands/operators (no guessing at run time)
+    rules = strategy_data.get("condition_rules") or {}
+    if rules.get("buy") or rules.get("sell"):
+        from app.custom_rules import validate_rows
+        for side in ("buy", "sell"):
+            errors.extend(validate_rows(rules.get(side) or [], side.upper()))
+
     # Risk parameters
     rm = strategy_data.get("risk_management", {})
     t1 = rm.get("target_1_ratio", 1.5)

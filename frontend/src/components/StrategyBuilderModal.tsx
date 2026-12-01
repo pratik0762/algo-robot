@@ -103,6 +103,112 @@ const OPERATORS = [
   { id: '==', label: 'Equals (==)' }
 ];
 
+const OPERAND_SUGGESTIONS = [
+  'Close Price', 'Open', 'High', 'Low', 'Volume', 'Volume SMA 20',
+  'EMA 9', 'EMA 21', 'EMA 50', 'EMA 200', 'SMA 20', 'SMA 50', 'SMA 200',
+  'RSI 14', 'ATR 14', 'VWAP', 'MACD', 'MACD Signal', 'MACD Histogram',
+  'Supertrend', 'Bollinger Upper', 'Bollinger Middle', 'Bollinger Lower'
+];
+
+function ConditionRowsEditor({
+  rows,
+  accent,
+  listId,
+  onUpdate,
+  onRemove
+}: {
+  rows: StrategyConditionRow[];
+  accent: string;
+  listId: string;
+  onUpdate: (id: string, patch: Partial<StrategyConditionRow>) => void;
+  onRemove: (id: string, index: number) => void;
+}) {
+  const field: React.CSSProperties = {
+    background: '#0f172a',
+    border: '1px solid #334155',
+    borderRadius: '6px',
+    color: '#e2e8f0',
+    padding: '6px 8px',
+    fontSize: '0.78rem',
+    minWidth: 0
+  };
+  return (
+    <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
+      <datalist id={listId}>
+        {OPERAND_SUGGESTIONS.map((o) => (
+          <option key={o} value={o} />
+        ))}
+      </datalist>
+      {rows.length === 0 && (
+        <div style={{ fontSize: '0.75rem', color: '#94a3b8' }}>
+          No rules yet. Add a condition: the strategy only signals when every rule is satisfied on a closed candle.
+        </div>
+      )}
+      {rows.map((row, idx) => (
+        <div key={row.id} style={{ display: 'flex', flexDirection: 'column', gap: '6px' }}>
+          <div
+            style={{
+              display: 'grid',
+              gridTemplateColumns: 'minmax(0,1.3fr) minmax(0,1.1fr) minmax(0,1.3fr) auto',
+              gap: '8px',
+              alignItems: 'center',
+              border: `1px solid ${accent}`,
+              borderRadius: '8px',
+              padding: '8px 10px'
+            }}
+          >
+            <input
+              list={listId}
+              value={row.leftOperand}
+              onChange={(e) => onUpdate(row.id, { leftOperand: e.target.value })}
+              style={field}
+              aria-label="Left operand"
+            />
+            <select
+              value={row.operator}
+              onChange={(e) => onUpdate(row.id, { operator: e.target.value })}
+              style={field}
+              aria-label="Operator"
+            >
+              {OPERATORS.map((o) => (
+                <option key={o.id} value={o.id}>
+                  {o.label}
+                </option>
+              ))}
+            </select>
+            <input
+              list={listId}
+              value={row.rightOperand}
+              onChange={(e) => onUpdate(row.id, { rightOperand: e.target.value })}
+              style={field}
+              aria-label="Right operand or number"
+            />
+            <button
+              type="button"
+              onClick={() => onRemove(row.id, idx)}
+              style={{ background: 'transparent', border: 'none', color: '#f87171', fontSize: '0.85rem', cursor: 'pointer' }}
+              aria-label="Remove condition"
+            >
+              ✕
+            </button>
+          </div>
+          {idx < rows.length - 1 && (
+            <select
+              value={row.conjunction}
+              onChange={(e) => onUpdate(row.id, { conjunction: e.target.value === 'OR' ? 'OR' : 'AND' })}
+              style={{ ...field, width: '90px', alignSelf: 'center' }}
+              aria-label="Conjunction"
+            >
+              <option value="AND">AND</option>
+              <option value="OR">OR</option>
+            </select>
+          )}
+        </div>
+      ))}
+    </div>
+  );
+}
+
 interface StrategyBuilderModalProps {
   isOpen: boolean;
   onClose: () => void;
@@ -237,19 +343,19 @@ export default function StrategyBuilderModal({
       })),
       buy_conditions: buyConds,
       sell_conditions: sellConds,
-      buy_condition_rows: buyConds.map((c: string, idx: number) => ({
-        id: String(idx + 1),
-        leftOperand: c.split(' ')[0] || 'Indicator',
-        operator: c.includes('<') ? '<' : c.includes('crosses_below') ? 'crosses_below' : '>',
-        rightOperand: 'Value',
-        conjunction: 'AND'
+      buy_condition_rows: (strat.condition_rules?.buy || []).map((r: any, idx: number) => ({
+        id: String(r.id ?? idx + 1),
+        leftOperand: r.leftOperand || '',
+        operator: r.operator || '>',
+        rightOperand: r.rightOperand || '',
+        conjunction: (r.conjunction === 'OR' ? 'OR' : 'AND') as 'AND' | 'OR'
       })),
-      sell_condition_rows: sellConds.map((c: string, idx: number) => ({
-        id: String(idx + 1),
-        leftOperand: c.split(' ')[0] || 'Indicator',
-        operator: c.includes('>') ? '>' : c.includes('crosses_above') ? 'crosses_above' : '<',
-        rightOperand: 'Value',
-        conjunction: 'AND'
+      sell_condition_rows: (strat.condition_rules?.sell || []).map((r: any, idx: number) => ({
+        id: String(r.id ?? idx + 1),
+        leftOperand: r.leftOperand || '',
+        operator: r.operator || '>',
+        rightOperand: r.rightOperand || '',
+        conjunction: (r.conjunction === 'OR' ? 'OR' : 'AND') as 'AND' | 'OR'
       })),
       risk_management: {
         entry_type: strat.risk_management?.entry_type || 'Market on Candle Close',
@@ -408,6 +514,22 @@ export default function StrategyBuilderModal({
     }));
   };
 
+  const rowText = (r: StrategyConditionRow) => `${r.leftOperand} ${r.operator} ${r.rightOperand}`;
+
+  const handleUpdateBuyConditionRow = (id: string, patch: Partial<StrategyConditionRow>) => {
+    setFormData((prev) => {
+      const rows = prev.buy_condition_rows.map((r) => (r.id === id ? { ...r, ...patch } : r));
+      return { ...prev, buy_condition_rows: rows, buy_conditions: rows.map(rowText) };
+    });
+  };
+
+  const handleUpdateSellConditionRow = (id: string, patch: Partial<StrategyConditionRow>) => {
+    setFormData((prev) => {
+      const rows = prev.sell_condition_rows.map((r) => (r.id === id ? { ...r, ...patch } : r));
+      return { ...prev, sell_condition_rows: rows, sell_conditions: rows.map(rowText) };
+    });
+  };
+
   const handleRemoveBuyConditionRow = (id: string, index: number) => {
     setFormData((prev) => ({
       ...prev,
@@ -460,6 +582,7 @@ export default function StrategyBuilderModal({
         indicators: formData.indicators,
         buy_conditions: formData.buy_conditions,
         sell_conditions: formData.sell_conditions,
+        condition_rules: { buy: formData.buy_condition_rows, sell: formData.sell_condition_rows },
         risk_management: formData.risk_management,
         advanced_settings: formData.advanced_settings,
         is_enabled: activate
@@ -1017,38 +1140,13 @@ export default function StrategyBuilderModal({
                 </div>
 
                 <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
-                  {formData.buy_conditions.map((cond, idx) => (
-                    <div
-                      key={idx}
-                      style={{
-                        background: 'rgba(6, 78, 59, 0.15)',
-                        border: '1px solid rgba(16, 185, 129, 0.25)',
-                        borderRadius: '8px',
-                        padding: '10px 14px',
-                        display: 'flex',
-                        alignItems: 'center',
-                        justifyContent: 'space-between',
-                        gap: '12px'
-                      }}
-                    >
-                      <span style={{ fontSize: '0.78rem', color: '#e2e8f0', fontFamily: 'monospace' }}>
-                        {idx + 1}. {cond}
-                      </span>
-                      <button
-                        type="button"
-                        onClick={() => handleRemoveBuyConditionRow(String(idx), idx)}
-                        style={{
-                          background: 'transparent',
-                          border: 'none',
-                          color: '#f87171',
-                          fontSize: '0.78rem',
-                          cursor: 'pointer'
-                        }}
-                      >
-                        ✕
-                      </button>
-                    </div>
-                  ))}
+                  <ConditionRowsEditor
+                    rows={formData.buy_condition_rows}
+                    accent="rgba(16, 185, 129, 0.35)"
+                    listId="buy-operands"
+                    onUpdate={(id, patch) => handleUpdateBuyConditionRow(id, patch)}
+                    onRemove={(id, index) => handleRemoveBuyConditionRow(id, index)}
+                  />
                 </div>
               </div>
 
@@ -1080,38 +1178,13 @@ export default function StrategyBuilderModal({
                 </div>
 
                 <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
-                  {formData.sell_conditions.map((cond, idx) => (
-                    <div
-                      key={idx}
-                      style={{
-                        background: 'rgba(127, 29, 29, 0.15)',
-                        border: '1px solid rgba(239, 68, 68, 0.25)',
-                        borderRadius: '8px',
-                        padding: '10px 14px',
-                        display: 'flex',
-                        alignItems: 'center',
-                        justifyContent: 'space-between',
-                        gap: '12px'
-                      }}
-                    >
-                      <span style={{ fontSize: '0.78rem', color: '#e2e8f0', fontFamily: 'monospace' }}>
-                        {idx + 1}. {cond}
-                      </span>
-                      <button
-                        type="button"
-                        onClick={() => handleRemoveSellConditionRow(String(idx), idx)}
-                        style={{
-                          background: 'transparent',
-                          border: 'none',
-                          color: '#f87171',
-                          fontSize: '0.78rem',
-                          cursor: 'pointer'
-                        }}
-                      >
-                        ✕
-                      </button>
-                    </div>
-                  ))}
+                  <ConditionRowsEditor
+                    rows={formData.sell_condition_rows}
+                    accent="rgba(248, 113, 113, 0.35)"
+                    listId="sell-operands"
+                    onUpdate={(id, patch) => handleUpdateSellConditionRow(id, patch)}
+                    onRemove={(id, index) => handleRemoveSellConditionRow(id, index)}
+                  />
                 </div>
               </div>
             </div>

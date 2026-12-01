@@ -252,14 +252,14 @@ def _fetch_single_quote(symbol: str) -> Optional[Dict[str, Any]]:
                     "open": float(q.get("open") or prev_close),
                     "high": float(q.get("high") or ltp),
                     "low": float(q.get("low") or ltp),
-                    "high_52w": float(q.get("high_52w") or round(ltp * 1.15, 2)),
-                    "low_52w": float(q.get("low_52w") or round(ltp * 0.85, 2)),
+                    "high_52w": float(q.get("high_52w") or 0.0),  # 0.0 = UNAVAILABLE (never estimated)
+                    "low_52w": float(q.get("low_52w") or 0.0),
                     "previous_close": prev_close,
                     "volume": int(q.get("volume", 0)),
-                    "bid": float(q.get("bid") or round(ltp - 0.05, 2)),
-                    "ask": float(q.get("ask") or round(ltp + 0.05, 2)),
+                    "bid": float(q.get("bid") or 0.0),  # 0.0 = UNAVAILABLE (no invented spread)
+                    "ask": float(q.get("ask") or 0.0),
                     "last_tick_direction": "UP" if change > 0 else ("DOWN" if change < 0 else "FLAT"),
-                    "last_tick_time": q.get("last_tick_time") or time.strftime("%H:%M:%S"),
+                    "last_tick_time": q.get("last_tick_time") or "",  # never stamp wall-clock time on a quote
                     "data_status": q.get("data_status", "LIVE"),
                     "feed_source": "PAYTM_MONEY",
                 }
@@ -310,14 +310,14 @@ class LiveTickEngine:
                 "open": tick.open,
                 "high": max(old.get("high", tick.high), tick.high),
                 "low": min(old.get("low", tick.low), tick.low) if old.get("low") else tick.low,
-                "high_52w": old.get("high_52w", round(tick.high * 1.15, 2)),
-                "low_52w": old.get("low_52w", round(tick.low * 0.85, 2)),
+                "high_52w": tick.high_52w or old.get("high_52w", 0.0),
+                "low_52w": tick.low_52w or old.get("low_52w", 0.0),
                 "previous_close": tick.close,
                 "volume": tick.volume or old.get("volume", 0),
                 "bid": tick.bid,
                 "ask": tick.ask,
                 "last_tick_direction": direction,
-                "last_tick_time": time.strftime("%H:%M:%S"),
+                "last_tick_time": (datetime.fromtimestamp(tick.timestamp, IST).strftime("%H:%M:%S") if tick.timestamp and tick.timestamp > 0 else ""),
                 "data_status": tick.data_status.value if hasattr(tick.data_status, "value") else str(tick.data_status),
                 "feed_source": tick.feed_source,
                 "is_simulated": False,
@@ -435,8 +435,8 @@ class LiveTickEngine:
                                     s_item["ltp"] = s_base
                                     s_item["open"] = s_base
                                     s_item["previous_close"] = s_base
-                                    s_item["high_52w"] = round(s_base * 1.15, 2)
-                                    s_item["low_52w"] = round(s_base * 0.85, 2)
+                                    s_item["high_52w"] = 0.0
+                                    s_item["low_52w"] = 0.0
                                     s_item["high"] = round(s_base * 1.01, 2)
                                     s_item["low"] = round(s_base * 0.99, 2)
                         # Ensure 52-week high, low, and Rule 1 metadata are valid and bounded
@@ -466,26 +466,27 @@ class LiveTickEngine:
             prev_close = base_price
             ltp = base_price
             tt = tickertape_client.get_company(symbol) or {}
-            h52 = float(tt.get("high_52w") or round(ltp * 1.25, 2))
-            l52 = float(tt.get("low_52w") or round(ltp * 0.80, 2))
+            h52 = float(tt.get("high_52w") or 0.0)
+            l52 = float(tt.get("low_52w") or 0.0)
             self.stocks[symbol] = {
                 "symbol": symbol,
                 "ltp": ltp,
                 "change": 0.0,
                 "percent_change": 0.0,
                 "open": prev_close,
-                "high": round(ltp * 1.01, 2),
-                "low": round(ltp * 0.99, 2),
+                "high": ltp,
+                "low": ltp,
                 "high_52w": h52,
                 "low_52w": l52,
                 "previous_close": prev_close,
                 "volume": 0,  # UNAVAILABLE until a genuine Paytm tick arrives (no fabricated volume)
-                "bid": round(ltp - 0.05, 2),
-                "ask": round(ltp + 0.05, 2),
+                "bid": 0.0,
+                "ask": 0.0,
                 "last_tick_direction": "FLAT",
-                "last_tick_time": time.strftime("%H:%M:%S"),
-                "data_status": "REAL_CLOSED" if not is_indian_market_open() else "REAL_LIVE",
-                "feed_source": "NSE_OFFICIAL_SNAPSHOT",
+                "last_tick_time": "",
+                # Baseline reference price only: explicitly UNAVAILABLE until genuine Paytm data replaces it
+                "data_status": "UNAVAILABLE",
+                "feed_source": "BASELINE_REFERENCE",
                 "is_simulated": False,
             }
 

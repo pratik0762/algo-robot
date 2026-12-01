@@ -88,6 +88,14 @@ async def tick_background_loop():
                 from app.trade_signals_engine import initialize_trade_signals
                 all_sigs = await asyncio.to_thread(initialize_trade_signals)
                 updated_sigs = signal_tracker.process_all_signals_lifecycle(all_sigs, tick_engine.stocks)
+                # Strategy paper trading: open virtual trades from enabled strategies, close on SL/target
+                try:
+                    from app.strategy_paper_trader import process_signals as paper_process_signals
+                    from app.paper_trading_engine import paper_trading_engine as _paper_engine
+                    await asyncio.to_thread(paper_process_signals, all_sigs)
+                    await asyncio.to_thread(_paper_engine.check_exits)
+                except Exception as paper_exc:
+                    logger.error("Strategy paper trading cycle failed: %s", paper_exc)
                 for sig in updated_sigs:
                     if sig.get("status") in ("TARGET_1_HIT", "TARGET_2_HIT", "STOP_LOSS_HIT") and not sig.get("outcome_broadcasted"):
                         sig["outcome_broadcasted"] = True
@@ -3079,6 +3087,20 @@ async def api_close_paper_position(position_id: str):
         return close_res
     except Exception as e:
         raise HTTPException(status_code=400, detail=str(e))
+
+
+@app.get("/api/paper-trading/strategies")
+async def api_get_paper_strategy_settings():
+    """Per-strategy paper trading switches: {strategy_id: enabled}."""
+    from app.strategy_paper_trader import get_settings
+    return {"strategies": get_settings()}
+
+
+@app.post("/api/paper-trading/strategies/{strategy_id}")
+async def api_set_paper_strategy(strategy_id: str, payload: Dict[str, Any]):
+    """Enable/disable automatic paper trading of a strategy's genuine signals."""
+    from app.strategy_paper_trader import set_enabled
+    return set_enabled(strategy_id, bool(payload.get("enabled")))
 
 
 @app.post("/api/paper-trading/reset")

@@ -17,7 +17,7 @@ import os
 import json
 import uuid
 from datetime import datetime, timezone
-from typing import Dict, Any, Optional
+from typing import Dict, Any, List, Optional
 
 try:
     from app.instrument_adapters import calculate_transaction_costs, NSE_FO_LOT_SIZES
@@ -67,18 +67,47 @@ class PaperTradingEngine:
         with open(PORTFOLIO_FILE, "w", encoding="utf-8") as f:
             json.dump(data, f, indent=2)
 
-    def _get_live_price(self, symbol: str) -> float:
-        """Fetch latest price from live quotes cache."""
-        cache_path = os.path.join(os.path.dirname(__file__), "data", "live_quotes_cache.json")
+    def _get_verified_price(self, symbol: str) -> float:
+        """Latest VERIFIED live Paytm price, or 0.0 when unavailable.
+
+        A price is verified only when the NSE session is open and the tick engine holds a quote whose
+        data_status is a live status (never EOD/STALE/UNAVAILABLE and never a baseline reference).
+        There is no hard-coded or cached fallback: paper trades must use genuine market prices.
+        """
         try:
-            if os.path.exists(cache_path):
-                with open(cache_path, "r", encoding="utf-8") as f:
-                    quotes = json.load(f)
-                    if symbol in quotes:
-                        return float(quotes[symbol].get("last_price", quotes[symbol].get("ltp", 100.0)))
+            from app.tick_engine import tick_engine, is_indian_market_open
+            if not is_indian_market_open():
+                return 0.0
+            q = tick_engine.stocks.get(symbol.upper())
+            if not q:
+                return 0.0
+            status = str(q.get("data_status", "")).upper()
+            if status not in ("REAL_LIVE", "LIVE") or not q.get("last_tick_time"):
+                return 0.0
+            return float(q.get("ltp") or 0.0)
         except Exception:
-            pass
-        return 100.0
+            return 0.0
+
+    def check_exits(self) -> List[Dict[str, Any]]:
+        """Closes open positions whose stop-loss or target has been reached at the verified live price."""
+        closed: List[Dict[str, Any]] = []
+        for pos in list(self._load().get("open_positions", [])):
+            px = self._get_verified_price(pos["symbol"])
+            if px <= 0:
+                continue
+            sl, tgt = pos.get("stop_loss"), pos.get("target")
+            is_buy = pos["side"].upper() == "BUY"
+            reason = None
+            if sl and ((is_buy and px <= sl) or (not is_buy and px >= sl)):
+                reason = "STOP_LOSS_HIT"
+            elif tgt and ((is_buy and px >= tgt) or (not is_buy and px <= tgt)):
+                reason = "TARGET_HIT"
+            if reason:
+                try:
+                    closed.append(self.close_position(pos["position_id"], exit_reason=reason)["trade"])
+                except ValueError:
+                    continue
+        return closed
 
     def get_portfolio(self) -> Dict[str, Any]:
         """Retrieve portfolio state with live updated MTM unrealized P&L."""
@@ -90,9 +119,10 @@ class PaperTradingEngine:
 
         for pos in open_positions:
             symbol = pos["symbol"]
-            current_price = self._get_live_price(symbol)
+            current_price = self._get_verified_price(symbol)
+            pos["price_status"] = "LIVE" if current_price > 0 else "UNAVAILABLE"
             if current_price <= 0:
-                current_price = pos["entry_price"]
+                current_price = pos.get("current_price") or pos["entry_price"]  # last known; flagged UNAVAILABLE
 
             pos["current_price"] = round(current_price, 2)
             qty = pos["quantity"]
@@ -131,7 +161,12 @@ class PaperTradingEngine:
     ) -> Dict[str, Any]:
         """Execute a virtual paper trade order with margin validation and cost deductions."""
         portfolio = self._load()
-        live_price = self._get_live_price(symbol)
+        live_price = self._get_verified_price(symbol)
+        if live_price <= 0:
+            raise ValueError(
+                f"No verified live Paytm price for {symbol.upper()} (market closed, feed unauthorized or data not LIVE). "
+                "Paper order rejected."
+            )
         exec_price = price if (order_type == "LIMIT" and price) else live_price
 
         # Realistic 0.05% slippage on market orders
@@ -189,7 +224,10 @@ class PaperTradingEngine:
             raise ValueError(f"Position '{position_id}' not found.")
 
         pos = open_positions.pop(pos_idx)
-        current_price = self._get_live_price(pos["symbol"])
+        current_price = self._get_verified_price(pos["symbol"])
+        if current_price <= 0:
+            open_positions.append(pos)
+            raise ValueError(f"No verified live price for {pos['symbol']}; cannot close at a made-up price.")
         qty = pos["quantity"]
         entry = pos["entry_price"]
 

@@ -329,6 +329,36 @@ export default function StrategyPage() {
   }, [strategies]);
 
   // Strategy Action: Toggle Status
+  // Per-strategy automatic paper trading switches (strategy_id -> enabled)
+  const [paperEnabled, setPaperEnabled] = useState<Record<string, boolean>>({});
+
+  useEffect(() => {
+    let cancelled = false;
+    fetch(`${getApiBase()}/api/paper-trading/strategies`)
+      .then((r) => (r.ok ? r.json() : null))
+      .then((d) => {
+        if (!cancelled && d && d.strategies) setPaperEnabled(d.strategies);
+      })
+      .catch(() => {});
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+
+  const handleTogglePaper = async (stratId: string) => {
+    const next = !paperEnabled[stratId];
+    try {
+      const res = await fetch(`${getApiBase()}/api/paper-trading/strategies/${stratId}`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ enabled: next })
+      });
+      if (res.ok) setPaperEnabled((prev) => ({ ...prev, [stratId]: next }));
+    } catch (err) {
+      console.warn('Failed to update paper trading switch:', err);
+    }
+  };
+
   const handleToggleStatus = async (stratId: string, currentEnabled: boolean) => {
     try {
       const apiBase = getApiBase();
@@ -1279,6 +1309,32 @@ export default function StrategyPage() {
                       </span>
 
                       <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
+                        {/* Paper Trading Switch: auto-trades this strategy's genuine signals with virtual money */}
+                        <button
+                          type="button"
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            handleTogglePaper(strat.id);
+                          }}
+                          title={paperEnabled[strat.id] ? 'Paper trading ON: virtual trades open from live signals of this strategy' : 'Turn on paper trading for this strategy'}
+                          style={{
+                            background: paperEnabled[strat.id] ? '#ecfdf5' : '#f8fafc',
+                            border: paperEnabled[strat.id] ? '1px solid #a7f3d0' : '1px solid #cbd5e1',
+                            color: paperEnabled[strat.id] ? '#16a34a' : '#475569',
+                            padding: '4px 9px',
+                            borderRadius: '6px',
+                            fontSize: '0.7rem',
+                            fontWeight: 700,
+                            cursor: 'pointer',
+                            display: 'flex',
+                            alignItems: 'center',
+                            gap: '4px'
+                          }}
+                        >
+                          <FileText size={11} />
+                          <span>{paperEnabled[strat.id] ? 'Paper: ON' : 'Paper: OFF'}</span>
+                        </button>
+
                         {/* Edit Button */}
                         <button
                           type="button"

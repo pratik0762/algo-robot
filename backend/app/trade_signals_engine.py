@@ -351,7 +351,15 @@ def scan_market_for_signals() -> List[Dict[str, Any]]:
 
                     # Referential integrity: if trade is already active in ledger, preserve existing record
                     if key in ledger_active:
-                        detected_signals.append(ledger_active[key])
+                        prior = ledger_active[key]
+                        # A preserved trade older than 24h is history, not a live signal
+                        prior_ts = prior.get("timestamp_ms") or 0
+                        if (
+                            prior.get("status") in ("ACTIVE", "PENDING_TRIGGER")
+                            and prior_ts
+                            and (datetime.now(IST).timestamp() * 1000 - prior_ts) < 86400 * 1000
+                        ):
+                            detected_signals.append(prior)
                         continue
 
                     now_ms = int(datetime.now(IST).timestamp() * 1000)

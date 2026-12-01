@@ -22,6 +22,19 @@ from app.indicators import (
 
 IST = timezone(timedelta(hours=5, minutes=30))
 
+def _candle_time_ms(c: Dict[str, Any]) -> int:
+    """Candle open time as epoch milliseconds (epoch ms/s or ISO string); 0 when unknown."""
+    v = c.get("timestamp_epoch") or c.get("timestamp")
+    try:
+        if isinstance(v, (int, float)):
+            return int(v * 1000 if v < 1e11 else v)
+        if v:
+            return int(datetime.fromisoformat(str(v).replace("Z", "+00:00")).timestamp() * 1000)
+    except (ValueError, TypeError):
+        pass
+    return 0
+
+
 class StrategyEngine:
     """Evaluates quantitative rules on authentic OHLCV candle series."""
 
@@ -418,10 +431,11 @@ class StrategyEngine:
                     quote=quote,
                     higher_tf_candles=higher_tf_candles
                 )
-                if sd_sig:
-                    now_ist = datetime.now(IST)
-                    ts_ms = int(now_ist.timestamp() * 1000)
-                    issued_str = now_ist.strftime("%d-%b-%Y %I:%M:%S %p IST")
+                sd_ts_ms = _candle_time_ms(candles[-1]) if (sd_sig and candles) else 0
+                if sd_sig and sd_ts_ms:
+                    # Signal time = time of the candle it was derived from (never wall-clock "now")
+                    ts_ms = sd_ts_ms
+                    issued_str = datetime.fromtimestamp(ts_ms / 1000.0, tz=IST).strftime("%d-%b-%Y %I:%M:%S %p IST")
                     return {
                         "id": f"SIG-{symbol}-{strategy_id}-{ts_ms}",
                         "symbol": symbol,
@@ -502,6 +516,31 @@ class StrategyEngine:
                 strat_custom_name = strat_logic.get("name", strategy_id)
                 strat_cat = strat_logic.get("category", "Custom Strategy")
                 inds = strat_logic.get("indicators", [])
+
+                # Builder-defined condition rows take precedence over indicator templates:
+                # the strategy must trade exactly the conditions the user designed.
+                _has_rules = False
+                try:
+                    from app.custom_strategies_manager import get_custom_strategy as _get_custom
+                    from app.custom_rules import evaluate_rows, RuleError
+                    _cr = (_get_custom(strategy_id) or {}).get("condition_rules") or {}
+                except Exception:
+                    _cr, evaluate_rows, RuleError = {}, None, Exception
+                if evaluate_rows and (_cr.get("buy") or _cr.get("sell")):
+                    _has_rules = True
+                    try:
+                        _buy = evaluate_rows(candles, _cr.get("buy") or [])
+                        _sell = evaluate_rows(candles, _cr.get("sell") or [])
+                    except RuleError as _exc:
+                        print(f"[WARN] {strategy_id}: invalid builder rule, no signal: {_exc}")
+                        _buy = _sell = False
+                    if _buy and not _sell:
+                        sig_type = "BUY"
+                        reason = f"{strat_custom_name}: all BUY rules satisfied on the last closed {timeframe} candle"
+                    elif _sell and not _buy:
+                        sig_type = "SELL"
+                        reason = f"{strat_custom_name}: all SELL rules satisfied on the last closed {timeframe} candle"
+                    inds = []  # builder rules replace the indicator templates below
 
                 # Scan for indicator configurations
                 rsi_cfg = next((ind for ind in inds if "RSI" in ind.get("symbol", "").upper() or "RSI" in ind.get("name", "").upper()), None)
@@ -595,7 +634,8 @@ class StrategyEngine:
                         confidence = 91
 
                 # F. Generic Price Action & Swing Trend Continuation fallback for formulated models
-                if not sig_type and len(closes) >= 20:
+                # Never applied to strategies whose conditions the user defined in the builder.
+                if not sig_type and not _has_rules and len(closes) >= 20:
                     ma20 = compute_sma(closes, 20)
                     if closes[-1] > ma20[-1] and closes[-1] > opens[-1] and closes[-2] <= ma20[-2] * 1.002:
                         sig_type = "BUY"

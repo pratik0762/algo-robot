@@ -1314,7 +1314,7 @@ export default function HomePage() {
                         </span>
                         {live && (
                           <div style={{ fontSize: '0.65rem', color: '#64748b', marginTop: '2px' }}>
-                            Bid: ₹{live.bid.toFixed(2)} &bull; Ask: ₹{live.ask.toFixed(2)}
+                            Bid: {live.bid > 0 ? `₹${live.bid.toFixed(2)}` : 'N/A'} &bull; Ask: {live.ask > 0 ? `₹${live.ask.toFixed(2)}` : 'N/A'}
                           </div>
                         )}
                       </div>
