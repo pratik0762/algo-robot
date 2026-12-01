@@ -10,7 +10,7 @@ import csv
 import io
 import logging
 from datetime import datetime, timezone, timedelta
-from typing import Any, Dict, List, Optional, Tuple
+from typing import Any, Dict, List, Optional
 
 logger = logging.getLogger("algo_robot.historical.nse_bhavcopy")
 IST = timezone(timedelta(hours=5, minutes=30))

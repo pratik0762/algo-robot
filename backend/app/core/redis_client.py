@@ -4,7 +4,6 @@ Supports Redis with automatic fallback to high-speed in-process cache
 for standalone development environments where Redis is not running.
 """
 
-import asyncio
 import logging
 import threading
 import time

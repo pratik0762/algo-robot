@@ -7,7 +7,7 @@ Max Pain settlement theory, and straddle expected moves.
 from __future__ import annotations
 from enum import Enum
 import math
-from typing import Any, Dict, List, Optional, Tuple
+from typing import Any, Dict, List, Optional
 
 
 class OIBuildupType(str, Enum):

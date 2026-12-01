@@ -6,11 +6,11 @@ and notification delivery audit log records.
 """
 
 from __future__ import annotations
-from dataclasses import dataclass, field, asdict
+from dataclasses import dataclass, field
 from datetime import datetime, timezone
 import enum
 import time
-from typing import Any, Dict, List, Optional
+from typing import Any, Dict, Optional
 import uuid
 
 

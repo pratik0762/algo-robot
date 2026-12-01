@@ -8,15 +8,14 @@ from __future__ import annotations
 import csv
 import logging
 import os
-import re
 import threading
 import time
-from typing import Any, Dict, List, Optional, Tuple
+from typing import Any, Dict, Optional
 import urllib.request
 import urllib.error
 from sqlalchemy.orm import Session
 
-from app.db.models import Instrument, Company, ExchangeCode, BoardType
+from app.db.models import Instrument
 from app.db.session import SessionLocal
 
 logger = logging.getLogger("algo_robot.market_data.paytm_security_master")

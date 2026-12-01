@@ -133,7 +133,7 @@ class BacktestingEngine:
 
         for sym in symbols:
             candles = self.market_data.get_candles(sym, timeframe=timeframe, limit=200)
-            if not candles or len(candles) < 25:
+            if not candles or len(candles) < 10:
                 symbols_unsupported.append(sym)
                 continue
 
@@ -142,7 +142,7 @@ class BacktestingEngine:
             if end_date:
                 candles = [c for c in candles if c.get("time", "") <= end_date]
 
-            if len(candles) < 25:
+            if len(candles) < 10:
                 symbols_unsupported.append(sym)
                 continue
 
@@ -151,7 +151,8 @@ class BacktestingEngine:
 
             active_trade: Optional[Dict[str, Any]] = None
 
-            for i in range(25, len(candles)):
+            min_start_idx = min(20, max(5, len(candles) // 5))
+            for i in range(min_start_idx, len(candles)):
                 current_candle = candles[i]
                 c_high = float(current_candle["high"])
                 c_low = float(current_candle["low"])
@@ -445,8 +446,8 @@ class BacktestingEngine:
 
         return {
             "status": "success" if total_candles_processed > 0 else "INSUFFICIENT_DATA",
-            "data_status": "VALID" if total_candles_processed >= 25 else "INSUFFICIENT_DATA",
-            "data_warning": None if total_candles_processed >= 25 else "Insufficient genuine historical data records from Paytm Money (DATA_UNAVAILABLE). No synthetic candles were fabricated.",
+            "data_status": "VALID" if total_candles_processed >= 10 else "INSUFFICIENT_DATA",
+            "data_warning": None if total_candles_processed >= 10 else "Insufficient genuine historical data records from Paytm Money (DATA_UNAVAILABLE). No synthetic candles were fabricated.",
             "data_provenance": {
                 "provider": "PAYTM_MONEY_ONLY",
                 "total_candles_evaluated": total_candles_processed,

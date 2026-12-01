@@ -5,18 +5,14 @@ and Open Interest buildup into a streaming real-time options chain.
 """
 
 from __future__ import annotations
-import asyncio
 import logging
 import time
 from typing import Any, Dict, List, Optional, Set
-from fastapi import WebSocket, WebSocketDisconnect
+from fastapi import WebSocket
 
-from app.tick_engine import tick_engine
 from app.derivatives.black_scholes import BlackScholesEngine
 from app.derivatives.oi_analyzer import OpenInterestAnalyzer
 from app.option_chain_engine import (
-    FO_LOOKUP,
-    generate_fo_expiries,
     build_option_chain,
 )
 

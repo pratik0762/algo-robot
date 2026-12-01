@@ -2,7 +2,6 @@
 
 from __future__ import annotations
 from typing import Dict, List, Any
-from functools import lru_cache
 try:
     from app.tickertape_client import tickertape_client
 except ImportError:

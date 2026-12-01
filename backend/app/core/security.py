@@ -4,7 +4,6 @@ Provides AES-256-GCM authenticated encryption for broker secrets, API keys,
 and tokens, ensuring sensitive data is never stored in plaintext.
 """
 
-import os
 import base64
 import hashlib
 import hmac

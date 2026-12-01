@@ -6,12 +6,11 @@ and generates complete systematic trading plans with entry, stop loss, targets, 
 
 from __future__ import annotations
 
-import os
 import math
 import uuid
 import logging
 from datetime import datetime, timezone, timedelta
-from typing import Dict, List, Any, Optional, Tuple
+from typing import Dict, List, Any, Optional
 
 logger = logging.getLogger("smart_strike_selector")
 IST = timezone(timedelta(hours=5, minutes=30))
@@ -259,7 +258,7 @@ class SmartStrikeSelectorEngine:
         mode: str = "auto",
         manual_params: Optional[Dict[str, Any]] = None
     ) -> Dict[str, Any]:
-        from app.option_chain_engine import build_option_chain, get_instrument_expiries, FO_LOOKUP
+        from app.option_chain_engine import build_option_chain, FO_LOOKUP
 
         sym_clean = symbol.upper()
         meta = FO_LOOKUP.get(sym_clean, {"symbol": sym_clean, "lot_size": 25, "interval": 50})
@@ -576,7 +575,7 @@ class SmartStrikeSelectorEngine:
                 decision_reason = f"High alignment with {market['market_regime']} market regime and favorable statistical expectancy."
             elif top_strategy["score"] >= 65:
                 decision_status = "CANDIDATE"
-                decision_reason = f"Suitable risk/reward profile. Enter on technical candle confirmation."
+                decision_reason = "Suitable risk/reward profile. Enter on technical candle confirmation."
             elif market["market_regime"] in ("SIDEWAYS", "HIGH_VOLATILITY_UNCERTAIN") and top_strategy["outlook"] != "NEUTRAL":
                 decision_status = "WAIT_FOR_CONFIRMATION"
                 decision_reason = "Market is currently consolidating. Wait for price to clear range boundaries before entering directional spreads."

@@ -6,14 +6,14 @@
       "client_id": "ZR9081",
       "is_enabled": false,
       "is_connected": true,
-      "api_key_encrypted": "prgmgKwkFLFH8GjtHS6iIYQFCKEBek1-CNd3oxLSePtGdq6DMpKcaqEhfqUv"
+      "api_key_encrypted": "Q7__4hCx9x5VUTqjzN4Smqx86Hv1TDY3PAU9ZRk_cU3rcExYaNpzhz6n_SMV"
     },
     "ANGEL_ONE": {
       "name": "Angel One SmartAPI",
       "client_code": "A10842",
       "is_enabled": false,
       "is_connected": true,
-      "api_key_encrypted": "tgpSdk3X5WFDZJqiZL-uR73Fk3mdvuhU9xGr5-AXEX11QW1zamm4PLbIR8RvuNc="
+      "api_key_encrypted": "2hOx8wK_9AMXJcnpzqwfXqU3Jw0VGNZMzEO3LpDO89k4t6f9e7-8qstFj6z0un4="
     },
     "DHAN": {
       "name": "Dhan HQ API v2",
@@ -26,8 +26,8 @@
       "client_id": "UP2084",
       "is_enabled": false,
       "is_connected": true,
-      "api_key_encrypted": "QzIHRpmufr-U_yIU6zT_rr93aRelC_ZHYJiZpDdTH_H6MEFy0G00__CD"
+      "api_key_encrypted": "ThazgtYPxvuxWlawcu9_tequSkWLskJd6v_sfc5VUul3MXMx2VY34uGp"
     }
   },
-  "updated_at": "2026-11-25T09:54:11.729123+00:00"
+  "updated_at": "2026-12-01T04:44:30.004407+00:00"
 }

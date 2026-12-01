@@ -7,14 +7,13 @@ Includes HMAC-SHA256 payload signing, retry logic, and delivery auditing.
 """
 
 from __future__ import annotations
-import asyncio
 from datetime import datetime, timezone
 import hashlib
 import hmac
 import json
 import logging
 import time
-from typing import Any, Dict, List, Optional
+from typing import Any, Dict, List
 import urllib.error
 import urllib.request
 
@@ -23,7 +22,6 @@ from app.alerting.models import (
     AlertChannel,
     AlertDeliveryLog,
     AlertEvent,
-    AlertEventType,
     AlertPriority,
     DeliveryStatus,
     DiscordConfig,
@@ -86,7 +84,7 @@ class AlertDispatcher:
 
         html = [
             f"{priority_emoji} <b>{event.title}</b>{side_badge}",
-            f"━━━━━━━━━━━━━━━━━━",
+            "━━━━━━━━━━━━━━━━━━",
             event.message,
         ]
 
@@ -109,7 +107,7 @@ class AlertDispatcher:
             html.append(f"• <b>Order ID</b>: <code>{d['order_id']}</code>")
 
         iso_time = datetime.fromtimestamp(event.timestamp, tz=timezone.utc).strftime("%H:%M:%S UTC")
-        html.append(f"━━━━━━━━━━━━━━━━━━")
+        html.append("━━━━━━━━━━━━━━━━━━")
         html.append(f"<i>ALGO ROBOT Institutional Feeds • {iso_time}</i>")
         return "\n".join(html)
 

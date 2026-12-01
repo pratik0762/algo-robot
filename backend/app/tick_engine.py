@@ -37,7 +37,7 @@ except ImportError:
     from backend.app.market_status import get_indian_market_status
 
 from app.config import settings
-from app.market_data.base_adapter import NormalizedTick, DataAuthenticity
+from app.market_data.base_adapter import NormalizedTick
 from app.market_data.router import market_data_router
 
 def is_indian_market_open() -> bool:
@@ -137,7 +137,7 @@ def _fetch_gift_nifty_quote() -> Optional[Dict[str, Any]]:
                 ltp = float(str(act.get("lastprice", "0")).replace(",", ""))
                 chg = float(str(act.get("change", "0")).replace(",", ""))
                 pct = float(str(act.get("percentchange", "0")).replace(",", ""))
-                vol = int(act.get("volume_data", 0) or 3480000)
+                vol = int(act.get("volume_data", 0) or 0)
                 if ltp > 0:
                     prev_close = round(ltp - chg, 2)
                     return {
@@ -351,7 +351,7 @@ class LiveTickEngine:
             "previous_close": 22778.0,
             "underlying_spot": 22936.75,
             "basis_premium": 116.25,
-            "volume_contracts": 3480815,
+            "volume_contracts": 0,
             "open_interest": 244698,
             "bid": 23052.5,
             "ask": 23053.5,
@@ -479,7 +479,7 @@ class LiveTickEngine:
                 "high_52w": h52,
                 "low_52w": l52,
                 "previous_close": prev_close,
-                "volume": random.randint(350000, 1500000),
+                "volume": 0,  # UNAVAILABLE until a genuine Paytm tick arrives (no fabricated volume)
                 "bid": round(ltp - 0.05, 2),
                 "ask": round(ltp + 0.05, 2),
                 "last_tick_direction": "FLAT",

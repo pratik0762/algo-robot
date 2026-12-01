@@ -8,6 +8,7 @@ from __future__ import annotations
 import json
 import math
 import os
+import threading
 import uuid
 from datetime import datetime, timezone, timedelta
 from typing import Dict, List, Any, Optional, Tuple
@@ -59,9 +60,7 @@ DEFAULT_BASELINE_FO_INSTRUMENTS: List[Dict[str, Any]] = [
 FO_INSTRUMENTS: List[Dict[str, Any]] = list(DEFAULT_BASELINE_FO_INSTRUMENTS)
 FO_LOOKUP: Dict[str, Dict[str, Any]] = {item["symbol"].upper(): item for item in FO_INSTRUMENTS}
 FO_EXPIRIES: Dict[str, List[str]] = {}
-FO_UNIVERSE_LOCK = threading.Lock() if "threading" in globals() else None
-
-import threading
+FO_UNIVERSE_LOCK = threading.Lock()
 _fo_lock = threading.Lock()
 
 

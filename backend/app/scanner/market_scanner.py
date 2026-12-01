@@ -9,11 +9,10 @@ from __future__ import annotations
 import asyncio
 import logging
 import time
-from typing import Any, Callable, Dict, List, Optional, Set
-from fastapi import WebSocket, WebSocketDisconnect
+from typing import Any, Dict, List, Optional, Set
+from fastapi import WebSocket
 
-from app.tick_engine import tick_engine, BASE_EQUITY_PRICES
-from app.companies_data import NIFTY_50_REGISTRY
+from app.tick_engine import tick_engine
 from app.market_heatmap_engine import EQUITY_UNIVERSE_MASTER
 from app.scanner.condition_evaluator import compile_condition, ConditionCompiler
 

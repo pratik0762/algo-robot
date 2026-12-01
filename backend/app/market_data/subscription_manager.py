@@ -13,11 +13,9 @@ from __future__ import annotations
 import logging
 import threading
 import time
-from typing import Any, Dict, List, Optional, Set
-from sqlalchemy.orm import Session
+from typing import Any, Dict, Optional, Set
 
-from app.db.models import DataSubscriptionStatus, Instrument, SubscriptionTier
-from app.db.session import SessionLocal
+from app.db.models import SubscriptionTier
 
 logger = logging.getLogger("algo_robot.market_data.subscription")
 

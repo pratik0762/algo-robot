@@ -19,8 +19,7 @@ Computes:
 """
 
 import math
-from datetime import datetime, timezone
-from typing import Dict, List, Any, Optional
+from typing import Dict, List, Any
 
 try:
     from app.instrument_adapters import NSE_FO_LOT_SIZES

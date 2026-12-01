@@ -8,14 +8,14 @@ import time
 import logging
 import threading
 from datetime import datetime, timezone
-from typing import Dict, List, Any, Optional, Tuple, Set
+from typing import Dict, List, Any, Optional, Tuple
 
 from sqlalchemy.orm import Session
 from sqlalchemy.dialects.sqlite import insert as sqlite_insert
 from sqlalchemy.dialects.postgresql import insert as pg_insert
 
 from app.db.session import SessionLocal, engine
-from app.db.models import HistoricalCandle, MarketCandle, MarketQuote, Instrument, QualityStatus, DataAuthenticityStatus
+from app.db.models import HistoricalCandle, MarketQuote, Instrument, QualityStatus, DataAuthenticityStatus
 
 logger = logging.getLogger("algo_robot.market_data.persistence")
 

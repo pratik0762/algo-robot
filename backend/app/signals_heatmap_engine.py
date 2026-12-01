@@ -3,9 +3,8 @@ and official NSE Nifty 50 Market Heat Map data.
 """
 
 from __future__ import annotations
-import math
 from datetime import datetime, timezone, timedelta
-from typing import Dict, List, Any, Optional
+from typing import Dict, List, Any
 
 try:
     from app.companies_data import NIFTY_50_REGISTRY, get_all_companies_summary

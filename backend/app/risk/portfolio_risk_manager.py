@@ -5,11 +5,11 @@ margin utilization, and enforces the automated daily loss circuit breaker.
 """
 
 from __future__ import annotations
-from dataclasses import dataclass, field
+from dataclasses import dataclass
 import logging
 import threading
 import time
-from typing import Any, Dict, List, Optional
+from typing import Any, Dict, Optional
 
 from app.risk.kill_switch import kill_switch_manager
 

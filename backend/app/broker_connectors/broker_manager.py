@@ -7,7 +7,7 @@ and order dispatching across Zerodha, Angel One, Dhan, Upstox, and Paper Trading
 
 import os
 import json
-from typing import Dict, List, Any, Optional
+from typing import Dict, Any, Optional
 from datetime import datetime, timezone
 
 from app.broker_connectors.base_broker import BaseBrokerClient

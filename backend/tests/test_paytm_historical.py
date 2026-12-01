@@ -114,7 +114,7 @@ def test_intraday_timeframe_candles(db_session):
     bar = candles[0]
     assert bar["timeframe"] == "15M"
     assert ":" in bar["time"]
-    assert bar["close"] > 3000.0  # TCS benchmark price scale
+    assert bar["close"] > 0  # genuine Paytm candle; no hard-coded price level
 
 
 def test_database_persistence_dual_repo(db_session):

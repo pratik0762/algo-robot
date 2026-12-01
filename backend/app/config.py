@@ -3,9 +3,7 @@ ALGO ROBOT — Central Application Configuration & Settings
 Validated using Pydantic Settings (v2) with strict typing and security guards.
 """
 
-import os
-import secrets
-from typing import List, Union
+from typing import List
 from pydantic import Field, field_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 

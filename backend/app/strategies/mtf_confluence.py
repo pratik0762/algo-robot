@@ -8,14 +8,13 @@ from __future__ import annotations
 from dataclasses import dataclass
 from enum import Enum
 import logging
-from typing import Any, Dict, List, Optional, Tuple
+from typing import List, Tuple
 
 import numpy as np
 from app.indicators.technical import (
     calculate_ema,
     calculate_supertrend,
     calculate_adx,
-    calculate_rsi,
 )
 
 logger = logging.getLogger("algo_robot.strategies.mtf")

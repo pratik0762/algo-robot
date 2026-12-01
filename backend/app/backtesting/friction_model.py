@@ -7,7 +7,7 @@ and liquidity-adjusted slippage for backtesting and execution realism.
 from __future__ import annotations
 from dataclasses import dataclass
 from enum import Enum
-from typing import Dict, Any
+from typing import Dict
 
 
 class InstrumentClass(str, Enum):

@@ -5,14 +5,13 @@ evaluates ticks in real-time, synchronizes to SQLAlchemy DB, and broadcasts over
 """
 
 from __future__ import annotations
-import asyncio
 from datetime import datetime, timezone, timedelta
 import logging
 import threading
 import time
 from typing import Any, Dict, List, Optional, Set
 import uuid
-from fastapi import WebSocket, WebSocketDisconnect
+from fastapi import WebSocket
 
 from app.strategies.signal_state_machine import SignalState, TrackedSignal, SignalTransitionEvent
 from app.strategies.smc_strategies import (
@@ -23,7 +22,7 @@ from app.strategies.smc_strategies import (
     SupertrendTrendRiderStrategy,
     VwapBandMeanReversionStrategy,
 )
-from app.strategies.mtf_confluence import MultiTimeframeConfluence, HTFAlignmentReport
+from app.strategies.mtf_confluence import MultiTimeframeConfluence
 from app.market_data.base_adapter import NormalizedTick
 from app.indicators.candle_aggregator import candle_aggregator
 from app.db.session import SessionLocal

@@ -12,13 +12,13 @@ import time
 import logging
 import threading
 from concurrent.futures import ThreadPoolExecutor, as_completed
-from datetime import datetime, date, timedelta, timezone
+from datetime import datetime, timedelta, timezone
 from typing import Any, Dict, List, Optional, Set, Tuple
 
 from sqlalchemy.orm import Session
 
 from app.db.session import SessionLocal
-from app.db.models import Company, Instrument, ExchangeCode
+from app.db.models import Instrument
 from app.market_data.paytm_security_master import paytm_security_master
 from app.market_data.historical.paytm_historical_adapter import paytm_historical_adapter
 from app.market_data.exchange_calendar import IST

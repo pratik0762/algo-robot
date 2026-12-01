@@ -17,7 +17,7 @@ import os
 import json
 import uuid
 from datetime import datetime, timezone
-from typing import Dict, List, Any, Optional
+from typing import Dict, Any, Optional
 
 try:
     from app.instrument_adapters import calculate_transaction_costs, NSE_FO_LOT_SIZES

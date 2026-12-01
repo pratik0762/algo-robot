@@ -9,7 +9,7 @@ import enum
 import logging
 import threading
 import time
-from typing import Any, Callable, Dict, List, Optional, Tuple, TypeVar
+from typing import Any, Dict, List, Optional, Tuple, TypeVar
 
 logger = logging.getLogger("algo_robot.market_data.resilience")
 

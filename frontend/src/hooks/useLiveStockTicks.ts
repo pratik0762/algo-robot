@@ -311,7 +311,21 @@ export function useLiveStockTicks() {
       reconnectTimer = setTimeout(() => {
         reconnectTimer = null;
         if (!isCleanedUp) {
-          connectWebSocket();
+          // Immediate initial snapshot for 0ms render before WebSocket handshakes
+    fetch(`${apiBase}/api/stocks/live-ticks`)
+      .then((r) => (r.ok ? r.json() : null))
+      .then((data) => {
+        if (!data || isCleanedUp) return;
+        if (data.stocks && data.stocks.length > 0) {
+          handleIncomingTicks(data.stocks);
+        }
+        if (data.gift_nifty) setGiftNifty(data.gift_nifty);
+        if (data.nifty_50) setNifty50(data.nifty_50);
+        if (data.market_status_detail) setMarketStatusDetail(data.market_status_detail);
+      })
+      .catch(() => {});
+
+    connectWebSocket();
         }
       }, 2500);
     };
@@ -346,8 +360,22 @@ export function useLiveStockTicks() {
             }
           }
         } catch (e) {}
-      }, 1500);
+      }, 1000);
     };
+
+    // Immediate initial snapshot for 0ms render before WebSocket handshakes
+    fetch(`${apiBase}/api/stocks/live-ticks`)
+      .then((r) => (r.ok ? r.json() : null))
+      .then((data) => {
+        if (!data || isCleanedUp) return;
+        if (data.stocks && data.stocks.length > 0) {
+          handleIncomingTicks(data.stocks);
+        }
+        if (data.gift_nifty) setGiftNifty(data.gift_nifty);
+        if (data.nifty_50) setNifty50(data.nifty_50);
+        if (data.market_status_detail) setMarketStatusDetail(data.market_status_detail);
+      })
+      .catch(() => {});
 
     connectWebSocket();
 

@@ -13,7 +13,6 @@ from app.config import settings
 from app.market_data.base_adapter import (
     BaseMarketDataFeedAdapter,
     FeedStatus,
-    DataAuthenticity,
     NormalizedTick,
 )
 from app.market_data.kite_adapter import ZerodhaKiteTickerAdapter

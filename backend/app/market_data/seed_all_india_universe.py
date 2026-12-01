@@ -15,12 +15,11 @@ import io
 import json
 import logging
 import os
-import re
 import sys
 import time
 import urllib.request
-from datetime import datetime, timezone
-from typing import Any, Dict, List, Optional, Set, Tuple
+from datetime import datetime
+from typing import Any, Dict, List, Optional, Tuple
 
 # Add backend directory to sys.path
 BASE_DIR = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
@@ -33,7 +32,6 @@ from app.db.models import (
     Instrument,
     MarketQuote,
     DataSubscriptionStatus,
-    DataIngestionJob,
     ExchangeCode,
     BoardType,
     MarketCapCategory,
@@ -41,7 +39,6 @@ from app.db.models import (
     InstrumentStatus,
     DataAuthenticityStatus,
     SubscriptionTier,
-    IngestionJobStatus,
 )
 from app.market_data.universe_manager import normalize_company_name, classify_market_cap
 from app.companies_data import NIFTY_50_REGISTRY

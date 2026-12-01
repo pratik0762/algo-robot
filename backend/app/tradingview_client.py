@@ -5,13 +5,12 @@ Streams tick-by-tick live futures market data directly from TradingView.
 from __future__ import annotations
 
 import asyncio
-from datetime import datetime, timezone, timedelta
+from datetime import timezone, timedelta
 import json
 import logging
 import re
 import time
 from typing import Any, Callable, Dict, Optional
-import urllib.request
 import websockets
 
 logger = logging.getLogger("tradingview")

@@ -76,13 +76,10 @@ interface Candle {
   supertrend_dir: number;
 }
 
-function round2(num: number): number {
-  return Math.round(num * 100) / 100;
-}
-
 export default function NseChartSignalModal({ isOpen, onClose, signal }: SignalModalProps) {
   const [candles, setCandles] = useState<Candle[]>([]);
   const [loading, setLoading] = useState<boolean>(true);
+  const [unavailableReason, setUnavailableReason] = useState<string | null>(null);
   const [selectedTf, setSelectedTf] = useState<string>(signal?.timeframe || '15m');
   const [hoverIndex, setHoverIndex] = useState<number | null>(null);
   const [hoverMouseY, setHoverMouseY] = useState<number | null>(null);
@@ -99,13 +96,15 @@ export default function NseChartSignalModal({ isOpen, onClose, signal }: SignalM
     }
   }, [signal]);
 
-  // Fetch or generate realistic candles strictly proportional to signal prices
+  // Fetch genuine Paytm Money candles (no synthetic fallback)
   useEffect(() => {
     if (!isOpen || !signal) return;
     let isMounted = true;
     setLoading(true);
+    setUnavailableReason(null);
 
     const loadChartData = async () => {
+      let unavailableMsg = 'Chart data UNAVAILABLE: Paytm Money returned no candles for this symbol/timeframe.';
       try {
         const apiBase = getApiBase();
         const res = await fetch(
@@ -121,57 +120,18 @@ export default function NseChartSignalModal({ isOpen, onClose, signal }: SignalM
               setLoading(false);
               return;
             }
+            unavailableMsg = 'Chart data UNAVAILABLE: latest candle price is inconsistent with the signal price (possibly STALE).';
           }
         }
       } catch (err) {
-        console.warn('Fallback to generated live chart for TradingView NSE modal:', err);
+        console.warn('Chart data request failed for NSE signal modal:', err);
       }
 
-      // Generate realistic TradingView candles calibrated to signal.current_price and signal levels
+      // No synthetic fallback: Paytm Money is the exclusive market-data source.
+      // If genuine candles are unavailable, show an explicit UNAVAILABLE state.
       if (isMounted) {
-        const base = signal.current_price;
-        const count = 52;
-        const genCandles: Candle[] = [];
-        const isBuy = signal.type === 'BUY';
-
-        // Trend starts slightly lower for BUY, slightly higher for SELL
-        let cur = isBuy ? base * 0.965 : base * 1.035;
-        const now = Date.now();
-        const tfSec = selectedTf === '1m' ? 60 : selectedTf === '5m' ? 300 : selectedTf === '15m' ? 900 : selectedTf === '1H' ? 3600 : 86400;
-
-        for (let i = 0; i < count; i++) {
-          const t = new Date(now - (count - i - 1) * tfSec * 1000);
-          const drift = ((base - cur) / Math.max(count - i, 1)) * 0.55;
-          const wave = Math.sin(i * 0.42) * (base * 0.006);
-          const noise = (Math.random() - 0.48) * (base * 0.007);
-          const o = round2(cur);
-          const c = i === count - 1 ? base : round2(o + drift + wave + noise);
-          const spread = Math.abs(c - o);
-          const h = round2(Math.max(o, c) + Math.random() * (spread * 0.8 + base * 0.003));
-          const l = round2(Math.min(o, c) - Math.random() * (spread * 0.8 + base * 0.003));
-          const vol = Math.floor(180000 + Math.random() * 520000);
-
-          const isDailyOrWeekly = selectedTf === '1D' || selectedTf === '1W';
-          const timeLabel = isDailyOrWeekly
-            ? t.toLocaleDateString('en-IN', { month: 'short', day: 'numeric' })
-            : t.toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit', hour12: false });
-
-          genCandles.push({
-            time: timeLabel,
-            timestamp: Math.floor(t.getTime() / 1000),
-            open: o,
-            high: h,
-            low: l,
-            close: c,
-            volume: vol,
-            ema_9: round2(c * (isBuy ? 0.996 : 1.004)),
-            ema_21: round2(c * (isBuy ? 0.991 : 1.009)),
-            supertrend: round2(isBuy ? l * 0.992 : h * 1.008),
-            supertrend_dir: isBuy ? 1 : -1
-          });
-          cur = c;
-        }
-        setCandles(genCandles);
+        setCandles([]);
+        setUnavailableReason(unavailableMsg);
         setLoading(false);
       }
     };
@@ -517,6 +477,10 @@ export default function NseChartSignalModal({ isOpen, onClose, signal }: SignalM
             <span style={{ fontWeight: 900, color: '#ffffff' }}>
               {signal.symbol}-EQ &bull; {selectedTf.toUpperCase()} &bull; NSE
             </span>
+
+            {!loading && unavailableReason && (
+              <span style={{ color: '#f23645', fontSize: '0.73rem', fontWeight: 700 }}>{unavailableReason}</span>
+            )}
 
             {activeCandle && (
               <div style={{ display: 'flex', alignItems: 'center', gap: '8px', color: '#787b86', fontSize: '0.73rem' }}>

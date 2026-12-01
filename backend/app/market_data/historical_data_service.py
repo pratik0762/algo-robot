@@ -7,12 +7,12 @@ Enforces session-boundary isolation in Asia/Kolkata timezone.
 
 from __future__ import annotations
 import logging
-from datetime import datetime, date, timedelta, timezone
-from typing import Any, Dict, List, Optional, Tuple
+from datetime import datetime, timezone
+from typing import Any, Dict, List, Optional
 from sqlalchemy.orm import Session
-from sqlalchemy import desc, asc
+from sqlalchemy import asc
 
-from app.db.models import MarketCandle, Instrument, DataAuthenticityStatus
+from app.db.models import MarketCandle, DataAuthenticityStatus
 from app.db.session import SessionLocal
 from app.market_data.exchange_calendar import exchange_calendar, IST
 from app.market_data.data_quality_service import data_quality_engine

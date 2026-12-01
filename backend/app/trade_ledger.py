@@ -11,7 +11,7 @@ import json
 import logging
 import threading
 from datetime import datetime, timezone, timedelta
-from typing import Dict, List, Any, Optional, Tuple
+from typing import Dict, List, Any, Optional
 
 logger = logging.getLogger("trade_ledger")
 IST = timezone(timedelta(hours=5, minutes=30))

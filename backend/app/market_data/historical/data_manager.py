@@ -10,10 +10,10 @@ import io
 import os
 import zipfile
 import logging
-from datetime import datetime, timezone, timedelta, date
-from typing import Any, Dict, List, Optional, Tuple, Union
+from datetime import datetime, timezone, timedelta
+from typing import Any, Dict, List, Optional, Union
 from sqlalchemy.orm import Session
-from sqlalchemy import desc, asc, and_
+from sqlalchemy import desc, asc
 
 from app.db.session import SessionLocal
 from app.db.models import (

@@ -10,8 +10,8 @@ from __future__ import annotations
 import csv
 import io
 import logging
-from datetime import datetime, timezone
-from typing import Any, Dict, List, Optional
+from datetime import datetime
+from typing import Any, Dict, List
 import urllib.request
 
 from app.db.models import ExchangeCode, BoardType, SecurityType, InstrumentStatus

@@ -13,7 +13,7 @@ import re
 import time
 import uuid
 from datetime import datetime, timezone
-from typing import Any, Dict, List, Optional, Set, Tuple
+from typing import Any, Dict, List, Optional
 from sqlalchemy.orm import Session
 
 from app.db.models import (
@@ -32,8 +32,6 @@ from app.db.models import (
     IngestionJobStatus,
 )
 from app.db.session import SessionLocal
-from app.market_data.adapters.nse_adapter import NSESecurityMasterAdapter
-from app.market_data.adapters.bse_adapter import BSESecurityMasterAdapter
 from app.market_data.symbol_resolver import symbol_resolver
 
 logger = logging.getLogger("algo_robot.market_data.universe")

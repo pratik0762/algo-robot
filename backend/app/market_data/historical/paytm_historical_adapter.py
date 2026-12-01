@@ -496,17 +496,36 @@ class PaytmHistoricalDataAdapter:
         exchange: str,
         timeframe: str,
     ) -> List[Dict[str, Any]]:
-        """Loads authentic candles from local disk cache if available. Strictly NO synthetic fallback."""
-        cache_file = self._get_cache_path(symbol, exchange, timeframe)
-        if os.path.exists(cache_file):
-            try:
-                with open(cache_file, "r", encoding="utf-8") as f:
-                    cached = json.load(f)
-                if cached and isinstance(cached, list):
-                    return cached
-            except Exception:
-                pass
-        return []
+        """Loads authentic candles from local disk cache if available. Strictly NO synthetic fallback.
+        Examines all authentic cache file naming conventions and selects the candidate with the most candles.
+        """
+        safe_sym = symbol.replace("/", "_").replace(":", "_")
+        tf_clean = timeframe.strip()
+        candidates = [
+            f"PAYTM_{exchange}_{safe_sym}_{tf_clean}.json",
+            f"PAYTM_{exchange}_{safe_sym}_{tf_clean.lower()}.json",
+            f"PAYTM_{exchange}_{safe_sym}_{tf_clean.upper()}.json",
+            f"{safe_sym}_{tf_clean}.json",
+            f"{safe_sym}_{tf_clean.lower()}.json",
+            f"{safe_sym}_{tf_clean.upper()}.json",
+            f"{exchange}_{safe_sym}_{tf_clean}.json",
+            f"{exchange}_{safe_sym}_{tf_clean.lower()}.json",
+            f"{exchange}_{safe_sym}_{tf_clean.upper()}.json",
+        ]
+
+        best_candles: List[Dict[str, Any]] = []
+        for cand in set(candidates):
+            cache_file = os.path.join(OHLCV_CACHE_DIR, cand)
+            if os.path.exists(cache_file):
+                try:
+                    with open(cache_file, "r", encoding="utf-8") as f:
+                        cached = json.load(f)
+                    if cached and isinstance(cached, list) and len(cached) > len(best_candles):
+                        best_candles = cached
+                except Exception:
+                    pass
+
+        return best_candles
 
     def backfill_instrument(
         self,

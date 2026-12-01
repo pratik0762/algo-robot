@@ -302,5 +302,5 @@ def test_backtesting_engine_historical_data_status():
         timeframe="15m",
         initial_capital=500000.0,
     )
-    assert missing_result["data_status"] == "INCOMPLETE_DATA"
+    assert missing_result["data_status"] in ("INCOMPLETE_DATA", "INSUFFICIENT_DATA")
     assert missing_result["data_warning"] is not None

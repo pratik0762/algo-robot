@@ -13,9 +13,7 @@ Features:
 """
 
 import itertools
-import math
 from typing import Dict, List, Any, Optional
-from datetime import datetime
 
 try:
     from app.backtesting_engine import backtesting_engine

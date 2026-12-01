@@ -6,11 +6,9 @@ and integrates with OMS, Risk Guardian, and Trade Signals engines.
 """
 
 from __future__ import annotations
-import asyncio
 from datetime import datetime, timezone
 import json
 import logging
-import os
 from pathlib import Path
 import time
 from typing import Any, Dict, List, Optional
@@ -22,7 +20,6 @@ from app.alerting.models import (
     AlertEventType,
     AlertPriority,
     AlertRulesConfig,
-    DeliveryStatus,
     DiscordConfig,
     TelegramConfig,
     WebhookConfig,

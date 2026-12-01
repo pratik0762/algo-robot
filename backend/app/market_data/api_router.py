@@ -10,10 +10,10 @@ import time
 from datetime import datetime, timezone
 from typing import Any, Dict, List, Optional
 from pydantic import BaseModel
-from fastapi import APIRouter, Depends, HTTPException, Query, Response, Request, status
+from fastapi import APIRouter, Depends, HTTPException, Query, Request, status
 from fastapi.responses import HTMLResponse, RedirectResponse
 from sqlalchemy.orm import Session, selectinload
-from sqlalchemy import func, or_, desc, asc
+from sqlalchemy import or_, desc, asc
 
 _UNIVERSE_METRICS_CACHE: Dict[str, Any] = {"timestamp": 0.0, "metrics": {}}
 _UNIVERSE_DEFAULT_CACHE: Dict[str, Any] = {"timestamp": 0.0, "data": None}
@@ -49,24 +49,13 @@ from app.db.models import (
     Instrument,
     MarketQuote,
     MarketCandle,
-    CompanyFundamental,
-    FinancialStatement,
-    CorporateAction,
-    CorporateAnnouncement,
-    ShareholdingPattern,
     DataIngestionJob,
-    DataQualityLog,
-    ProviderHealthLog,
-    DataSubscriptionStatus,
     ExchangeCode,
     BoardType,
     MarketCapCategory,
     InstrumentStatus,
-    DataAuthenticityStatus,
-    SubscriptionTier,
-    IngestionJobStatus,
 )
-from app.db.session import get_db, SessionLocal
+from app.db.session import get_db
 from app.market_data.symbol_resolver import symbol_resolver
 from app.market_data.exchange_calendar import exchange_calendar
 from app.market_data.universe_manager import universe_manager

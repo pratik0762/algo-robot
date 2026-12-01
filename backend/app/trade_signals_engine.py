@@ -12,9 +12,9 @@ from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timezone, timedelta
 from typing import Dict, List, Optional, Any
 
-from app.market_data_service import market_data_service, DEFAULT_UNIVERSE_SYMBOLS
+from app.market_data_service import market_data_service
 from app.strategy_engine import strategy_engine
-from app.strategy_registry import get_all_registered_strategies, get_strategy_logic, STRATEGY_REGISTRY
+from app.strategy_registry import get_all_registered_strategies
 from app.instrument_adapters import (
     adapt_futures_contract,
     adapt_options_contract,

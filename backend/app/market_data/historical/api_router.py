@@ -6,14 +6,14 @@ derivatives contracts, coverage reports, backfill jobs, and data quality logs.
 
 from __future__ import annotations
 import logging
-from typing import Any, Dict, List, Optional
+from typing import Any, Dict, Optional
 from datetime import datetime, timezone
-from fastapi import APIRouter, Depends, Query, HTTPException, UploadFile, File
+from fastapi import APIRouter, Depends, Query, UploadFile, File
 from sqlalchemy.orm import Session
 from sqlalchemy import or_
 
 from app.db.session import get_db
-from app.db.models import Instrument, DataSource, QualityStatus
+from app.db.models import Instrument, DataSource
 from app.market_data.historical.data_manager import historical_data_manager
 
 logger = logging.getLogger("algo_robot.historical.api")

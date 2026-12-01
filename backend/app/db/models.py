@@ -6,7 +6,7 @@ orders, trade executions, signal lifecycle records, and historical market data.
 
 from datetime import datetime, timezone
 import enum
-from typing import Any, Dict, Optional
+from typing import Any, Dict
 from sqlalchemy import (
     Boolean,
     Column,

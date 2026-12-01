@@ -8,12 +8,12 @@ from __future__ import annotations
 import asyncio
 import logging
 import time
-from typing import Any, Dict, List, Optional, Set
-from fastapi import WebSocket, WebSocketDisconnect
+from typing import Any, Dict, Optional, Set
+from fastapi import WebSocket
 
 from app.risk.pre_trade_validator import PreTradeRiskValidator, ProposedOrder, OrderRiskValidationResult
-from app.risk.kill_switch import KillSwitchManager, kill_switch_manager, KillSwitchEvent
-from app.risk.portfolio_risk_manager import PortfolioRiskManager, portfolio_risk_manager
+from app.risk.kill_switch import kill_switch_manager, KillSwitchEvent
+from app.risk.portfolio_risk_manager import portfolio_risk_manager
 from app.db.session import SessionLocal
 from app.db.models import RiskSetting
 

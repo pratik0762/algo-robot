@@ -9,21 +9,17 @@ import logging
 import os
 import sys
 import time
+from datetime import datetime, timezone
 from typing import Any, Dict, List, Optional
+from sqlalchemy.orm import Session
 from fastapi import Depends, FastAPI, Header, HTTPException, Query, Request, Response, WebSocket, WebSocketDisconnect
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.middleware.gzip import GZipMiddleware
-from fastapi.responses import HTMLResponse, JSONResponse, StreamingResponse, ORJSONResponse
+from fastapi.responses import HTMLResponse, StreamingResponse, ORJSONResponse
 
 from app.models import (
     CompanySummary,
     CompanyDetail,
-    IndexItem,
-    GiftNiftyDetail,
-    IndiaVixDetail,
-    NewsItem,
-    NewsResponse,
-    DealItem,
     DealsResponse,
     Week52Response
 )
@@ -41,9 +37,9 @@ from app.institutional_holdings_engine import institutional_engine
 from app.deals_engine import deals_engine
 from app.week52_engine import week52_engine
 from app.signals_heatmap_engine import signals_heatmap_engine
-from app.trade_signals_engine import get_trade_signals, generate_live_signal_event, AVAILABLE_STRATEGIES
+from app.trade_signals_engine import get_trade_signals, generate_live_signal_event
 from app.dashboard_html import get_backend_dashboard_html
-from app.db.session import init_db, get_db, SessionLocal
+from app.db.session import init_db, get_db
 from app.db.models import Company, Instrument
 from app.market_data.symbol_resolver import symbol_resolver
 from app.config import settings

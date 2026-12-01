@@ -5,10 +5,9 @@ with zero dropped volume and instantaneous candle close event triggers.
 """
 
 from __future__ import annotations
-import asyncio
 import threading
 import time
-from typing import Any, Callable, Dict, List, Optional, Awaitable
+from typing import Any, Callable, Dict, List, Awaitable
 from app.market_data.base_adapter import NormalizedTick
 
 TIMEFRAME_SECONDS: Dict[str, int] = {

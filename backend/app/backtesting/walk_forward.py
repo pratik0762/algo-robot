@@ -6,14 +6,12 @@ and compute Walk-Forward Efficiency (WFE).
 """
 
 from __future__ import annotations
-import copy
 import logging
-from typing import Any, Dict, List, Optional, Tuple
+from typing import Any, Dict, List, Optional
 import numpy as np
 
 from app.backtesting.engine import QuantitativeBacktestingEngine
 from app.backtesting.metrics import PerformanceMetricsCalculator
-from app.market_data_service import MarketDataService
 
 logger = logging.getLogger("algo_robot.backtesting.walk_forward")
 

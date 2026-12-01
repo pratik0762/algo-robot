@@ -7,7 +7,7 @@ Guarantees sub-microsecond evaluation per stock without unsafe eval/exec securit
 from __future__ import annotations
 import ast
 import operator
-from typing import Any, Dict, Set
+from typing import Any, Dict
 
 
 # Safe AST operators

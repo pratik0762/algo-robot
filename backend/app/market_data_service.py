@@ -105,16 +105,32 @@ class MarketDataService:
         if cache_key in self._memory_candle_cache:
             return self._memory_candle_cache[cache_key]
 
-        filepath = self._get_cache_filepath(symbol, timeframe)
-        if os.path.exists(filepath):
-            try:
-                with open(filepath, "r", encoding="utf-8") as f:
-                    candles = json.load(f)
-                    if isinstance(candles, list) and len(candles) > 0:
-                        self._memory_candle_cache[cache_key] = candles
-                        return candles
-            except Exception as e:
-                logger.debug("Failed reading candle cache for %s (%s): %s", symbol, timeframe, e)
+        sym_clean = symbol.upper().replace(".NS", "").replace("-EQ", "")
+        tf = timeframe.strip()
+        candidates = [
+            f"{sym_clean}_{tf}.json",
+            f"{sym_clean}_{tf.lower()}.json",
+            f"{sym_clean}_{tf.upper()}.json",
+            f"PAYTM_NSE_{sym_clean}_{tf}.json",
+            f"PAYTM_NSE_{sym_clean}_{tf.lower()}.json",
+            f"PAYTM_NSE_{sym_clean}_{tf.upper()}.json",
+        ]
+
+        best_candles: List[Dict[str, Any]] = []
+        for cand in set(candidates):
+            filepath = os.path.join(self.cache_dir, cand)
+            if os.path.exists(filepath):
+                try:
+                    with open(filepath, "r", encoding="utf-8") as f:
+                        candles = json.load(f)
+                        if isinstance(candles, list) and len(candles) > len(best_candles):
+                            best_candles = candles
+                except Exception as e:
+                    logger.debug("Failed reading candle cache for %s (%s): %s", filepath, tf, e)
+
+        if best_candles:
+            self._memory_candle_cache[cache_key] = best_candles
+            return best_candles
         return []
 
     def save_cached_candles(self, symbol: str, timeframe: str, candles: List[Dict[str, Any]]) -> None:
@@ -183,14 +199,22 @@ class MarketDataService:
 
         # Check normalized historical database first unless force_live is requested
         if not force_live:
-            # Check Paytm historical adapter first (Rule 1 primary provider)
+            # 1. Fast path: check local disk cache first (0ms instantaneous lookup)
+            cached_disk = self.load_cached_candles(sym_clean, timeframe)
+            if cached_disk and len(cached_disk) >= 5:
+                if limit and len(cached_disk) > limit:
+                    return cached_disk[-limit:]
+                return cached_disk
+
+            # 2. Check Paytm historical adapter (Rule 1 primary provider)
             try:
                 from app.market_data.historical.paytm_historical_adapter import paytm_historical_adapter
                 paytm_candles = paytm_historical_adapter.fetch_candles(
                     symbol=sym_clean,
                     exchange="NSE",
                     timeframe=timeframe.lower(),
-                    limit=limit or 500
+                    limit=limit or 500,
+                    persist=False
                 )
                 if paytm_candles and len(paytm_candles) >= 5:
                     return [

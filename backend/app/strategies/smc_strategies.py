@@ -12,7 +12,7 @@ from __future__ import annotations
 from dataclasses import dataclass, field
 import logging
 import time
-from typing import Any, Dict, List, Optional, Tuple
+from typing import Any, Dict, List, Optional
 import numpy as np
 
 from app.indicators.technical import (
@@ -500,7 +500,7 @@ class VwapBandMeanReversionStrategy:
             sl = round(float(lows[-1]) - (0.3 * atr), 2)
             risk = max(ltp - sl, atr * 0.5)
             t1 = round(curr_vwap, 2)
-            t2 = round(curr_upper1[-1] if hasattr(upper1, "__getitem__") else (curr_vwap + risk), 2)
+            t2 = round(upper1[-1] if hasattr(upper1, "__getitem__") else (curr_vwap + risk), 2)
 
             if t1 > ltp:
                 return StrategySignalCandidate(
@@ -524,7 +524,7 @@ class VwapBandMeanReversionStrategy:
             sl = round(float(highs[-1]) + (0.3 * atr), 2)
             risk = max(sl - ltp, atr * 0.5)
             t1 = round(curr_vwap, 2)
-            t2 = round(curr_lower1[-1] if hasattr(lower1, "__getitem__") else (curr_vwap - risk), 2)
+            t2 = round(lower1[-1] if hasattr(lower1, "__getitem__") else (curr_vwap - risk), 2)
 
             if t1 < ltp:
                 return StrategySignalCandidate(

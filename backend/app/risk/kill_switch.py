@@ -6,7 +6,7 @@ to immediately abort trading, halt order routing, and protect capital.
 
 from __future__ import annotations
 from dataclasses import dataclass, field
-from datetime import datetime, timezone, timedelta
+from datetime import timezone, timedelta
 from enum import Enum
 import logging
 import threading

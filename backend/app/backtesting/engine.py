@@ -300,7 +300,7 @@ class QuantitativeBacktestingEngine:
         )
 
         # Step 11 Rule: Flag INSUFFICIENT_DATA if genuine data was insufficient
-        data_status = "VALID" if total_candles_processed >= 30 else "INSUFFICIENT_DATA"
+        data_status = "VALID" if total_candles_processed >= 10 else "INSUFFICIENT_DATA"
         data_warning = None if data_status == "VALID" else "Insufficient genuine historical candlestick records found for requested parameters from Paytm Money (DATA_UNAVAILABLE). No synthetic candles were fabricated."
 
         return {

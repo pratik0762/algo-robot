@@ -8,12 +8,8 @@ filings submitted to the National Stock Exchange of India (NSE).
 
 from __future__ import annotations
 
-import asyncio
 from datetime import datetime, timezone, timedelta
-import json
 import logging
-import os
-import time
 from typing import Any, Dict, List, Optional
 
 from app.companies_data import NIFTY_50_REGISTRY

@@ -8,10 +8,10 @@ Ensures 100% backward compatibility for all existing routes and algorithms.
 from __future__ import annotations
 import logging
 import re
-from typing import Dict, List, Optional, Tuple, Any
+from typing import Dict, Optional, Tuple, Any
 from sqlalchemy.orm import Session, selectinload
 
-from app.db.models import Company, Instrument, ExchangeCode, BoardType, InstrumentStatus
+from app.db.models import Company, Instrument, ExchangeCode
 from app.db.session import SessionLocal
 
 logger = logging.getLogger("algo_robot.market_data.resolver")

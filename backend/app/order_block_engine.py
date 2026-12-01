@@ -6,9 +6,7 @@ Liquidity pool & sweep mapping, Sector Flow and Market Breadth intelligence.
 
 from __future__ import annotations
 
-import os
 import time
-import math
 import logging
 from datetime import datetime, timezone, timedelta
 from typing import Dict, List, Any, Optional, Tuple
@@ -16,7 +14,7 @@ from typing import Dict, List, Any, Optional, Tuple
 from app.market_data_service import market_data_service
 from app.tick_engine import tick_engine, BASE_EQUITY_PRICES
 from app.companies_data import NIFTY_50_REGISTRY
-from app.indicators import compute_atr, compute_ema, compute_rsi
+from app.indicators import compute_atr, compute_ema
 
 logger = logging.getLogger("order_block_engine")
 IST = timezone(timedelta(hours=5, minutes=30))

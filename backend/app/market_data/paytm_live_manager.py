@@ -13,13 +13,12 @@ import logging
 import threading
 import time
 from collections import OrderedDict
-from typing import Any, Dict, List, Optional, Set
+from typing import Any, Dict, Optional, Set
 
 from app.market_data.paytm_adapter import paytm_adapter
 from app.market_data.paytm_security_master import paytm_security_master
-from app.market_data.live_quote_service import live_quote_service
 from app.db.session import SessionLocal
-from app.db.models import Company, Instrument
+from app.db.models import Instrument
 
 logger = logging.getLogger("algo_robot.market_data.paytm_live_manager")
 

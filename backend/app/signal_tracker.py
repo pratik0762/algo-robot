@@ -80,7 +80,8 @@ class SignalTracker:
     def evaluate_signal_lifecycle(
         self,
         signal: Dict[str, Any],
-        live_quote: Optional[Dict[str, Any]]
+        live_quote: Optional[Dict[str, Any]],
+        auto_save: bool = True
     ) -> Dict[str, Any]:
         """Evaluates an active signal against genuine current market tick and high/low ranges."""
         sig_id = signal["id"]
@@ -205,10 +206,11 @@ class SignalTracker:
         if hit_event:
             signal.update(hit_event)
             self._outcomes_history[sig_id] = hit_event
-            self._save_persisted_outcomes()
+            if auto_save:
+                self._save_persisted_outcomes()
             try:
                 from app.trade_ledger import trade_ledger
-                trade_ledger.record_signal(signal)
+                trade_ledger.record_signal(signal, auto_save=auto_save)
             except Exception as ex:
                 logger.debug("Failed syncing signal outcome into trade ledger: %s", ex)
             logger.info("Signal outcome recorded: [%s] %s -> %s (%s)", signal["type"], signal["symbol"], hit_event["status"], hit_event["pnl_percent"])
@@ -220,11 +222,24 @@ class SignalTracker:
         signals: List[Dict[str, Any]],
         live_quotes: Dict[str, Dict[str, Any]]
     ) -> List[Dict[str, Any]]:
-        """Processes all signals against current quotes and attaches lifecycle metrics."""
+        """Processes all signals against current quotes and attaches lifecycle metrics with atomic batch commit."""
+        changed = False
         for sig in signals:
             sym = sig.get("symbol")
             quote = live_quotes.get(sym)
-            self.evaluate_signal_lifecycle(sig, quote)
+            old_status = sig.get("status")
+            self.evaluate_signal_lifecycle(sig, quote, auto_save=False)
+            if sig.get("status") != old_status:
+                changed = True
+
+        if changed:
+            self._save_persisted_outcomes()
+            try:
+                from app.trade_ledger import trade_ledger
+                trade_ledger._save_ledger()
+            except Exception:
+                pass
+
         return signals
 
     def get_performance_analytics(self, signals: List[Dict[str, Any]]) -> Dict[str, Any]:
