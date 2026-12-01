@@ -64,3 +64,6 @@ Thumbs.db
 scratch/
 
 
+
+# Runtime trade-signal ledger (grows beyond GitHub 100MB limit)
+backend/app/data/trade_signals_ledger.json
